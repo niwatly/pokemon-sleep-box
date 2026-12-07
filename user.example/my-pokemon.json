@@ -1,6 +1,6 @@
 {
  "schema_version": 3,
  "updated_at": null,
- "notes": "ユーザーの手持ち個体DB。正本はゲーム画面。レベルアップ等の変更は上書き。source=game_screenshot はゲーム画面で確認済み、source=raenonx はRaenonXのボックス登録値（2026-10-11取込、未確認）。食材・ポケモン名のキーはnitoyonのデータ(src/data/pokemon.json)の英語名。exp_to_next はゲーム画面の「あとEXP」。sleep_together_tier_hours はRaenonXの区分（0/200/500/1000/2000時間以上）。main_skill.level が null は未確認。main_skill.name は種族の既定スキル（RaenonX未登録のため）。",
+ "notes": "手持ちの個体。ボックス（動画・画像で更新、個体情報）と毎日のバックアップが書き、手では直さない。正本はゲームの画面。種族、食材、スキルの名前は data/game/ の英語名。exp_to_next はゲームの画面の「あとEXP」。main_skill.level が null は未確認。",
  "pokemon": []
 }

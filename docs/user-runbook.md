@@ -52,10 +52,12 @@
 7. `node scripts/user.mjs set-url box <5 で返った URL>` を実行する
 8. `node scripts/publish-files.mjs --mark box` を実行する
 9. `node scripts/user.mjs task-prompt` を実行する。出力は予定のタスクの指示の文で、1 行目が `[書き戻し <owner>/<name>]`
-10. 9 の出力をそのまま指示の文にして、毎日 1 回の予定のタスク（claude.ai のスケジュール済みタスク）を作る。毎回新しいセッションで、このリポジトリの環境で動かす。時刻は利用者に聞かず、利用者の時間帯の 4〜6 時のどこかにする
+10. 9 の出力をそのまま指示の文にして、毎日 1 回の予定のタスク（claude.ai のスケジュール済みタスク）を作る。時刻は利用者に聞かず、利用者の時間帯の 4〜6 時のどこかにする
+   - このセッションから、Claude Code Remote の create_trigger（ToolSearch で読み込む）で、`create_new_session_on_fire` を `true` にして作る。`environment_id` は渡さない（このセッションの環境を引き継ぐ）。動くたびに、このセッションと同じ環境とリポジトリ（利用者のリポジトリ）で新しいセッションが立ち、リポジトリを clone し直してから指示の文に従う
+   - 作った後、get_trigger で、動く先のリポジトリが 1 の `<owner>/<name>` であることを確かめる。違えば（create_trigger が使えないときも）、利用者に [Claude Code](https://claude.ai/code) の予定のタスクの画面で、リポジトリに自分のリポジトリを選び、9 の出力を指示の文にして作ってもらう
 11. `git add user .gitignore` を実行し、「セットアップ」という件名で commit する
 12. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
-13. 利用者に、ボックスの URL と、毎日のバックアップの時刻を伝える。3 の build の出力に「絵：…取れなかった」があれば、ボックスは絵の代わりに名前と色の印で動くことと、環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を足してから「アップデートして」と頼めば絵が入ることも伝える（README の「始め方」の 3）
+13. 利用者に、ボックスの URL と、毎日のバックアップの時刻を伝える。3 の build の出力に「絵：…取れなかった」があれば、ボックスは絵の代わりに名前と色の印で動くことと、環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を足してから「アップデートして」と頼めば絵が入ることも伝える（README の「始め方」の 4）
 
 ## アップデート
 
@@ -64,7 +66,7 @@
 1. 利用者が版を指定していれば、それを版にして 4 へ
 2. `node scripts/user.mjs latest` を実行する
 3. 2 の出力で分ける
-   - `reason` が `no-access`：このセッションに upstream のリポジトリ（niwatly/pokemon-sleep-box、読むだけ）を足し、2 からやり直す。足せなければ、利用者に Claude を GitHub に接続したかを確かめてもらって止める
+   - `reason` が `no-access`：Claude Code Remote の add_repo（ToolSearch で読み込む）で、このセッションに upstream のリポジトリ（niwatly/pokemon-sleep-box、読むだけ）を足し、2 からやり直す。足せなければ（list_repos に upstream が無い、または add_repo が断る）、利用者に次の 2 つを確かめてもらって止める：upstream への招待を GitHub で受け入れたか、[Claude を GitHub に接続](https://claude.ai/connect-github)したか
    - `newer` が `false`：今が一番新しい版だと伝えて終える
    - それ以外：出力の `latest` を版にする
 4. [書き戻しの手順書](writeback-runbook.md)を 1 回通す。DB にある反映待ちの変更を、版を置き換える前に `user/` に入れるため
@@ -123,7 +125,7 @@ Artifact が開けない、消えたと言われたら、今の `user/` のま�
 
 | 節 | 見るもの | 期待する状態 | 失敗したとき |
 |---|---|---|---|
-| セットアップ | ボックスの URL と、予定のタスクの一覧 | ボックスに一覧が出る。予定のタスクが 1 つある | 止めた手順と理由を伝える。作った `user/` は消さない（やり直すと 3 がそのまま使う） |
+| セットアップ | ボックスの URL と、予定のタスクの一覧 | ボックスが開き、個体が 0 体なら「データなし」と「ボックス更新」のボタンが出る（「読み込み中」のまま止まらない）。予定のタスクが 1 つある | 止めた手順と理由を伝える。作った `user/` は消さない（やり直すと 3 がそのまま使う） |
 | アップデート | `node scripts/user.mjs status` の `version` | 新しい版 | push の前ならスクリプトが前の版に戻している。push の後なら、前の版を指定してアップデートをもう一度行う |
 | 新しい Artifact に公開する | 新しい URL のボックス | 一覧が出る | セットアップの 4 からやり直す |
 | 個体を前の日に戻す | ボックスの個体の数 | 4 で伝えた `after` と同じ | 戻す前の日を指定して、この節をもう一度行う（戻す前の commit も履歴に残っている） |
