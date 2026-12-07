@@ -155,6 +155,10 @@
    "sha256": "11093b9f5c45e517e8361986e09985435a5e3090f84eec0b28051cc996ec02f0"
   },
   {
+   "path": "item/shard.webp",
+   "sha256": "98b1793b66f9574ca73d606754605a40a66a818c4e87e7f82a94ca2bf0d1d0a9"
+  },
+  {
    "path": "meal/1000.webp",
    "sha256": "3bcb694c6ad407de644232b61fd68c812046c5aaee8b8ae407f92ab7a864c3ff"
   },
