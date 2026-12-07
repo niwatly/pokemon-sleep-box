@@ -21,7 +21,7 @@ function tree() {
   const t = mkdtempSync(join(tmpdir(), "build-test-"));
   mkdirSync(join(t, "scripts"));
   for (const f of ["build.mjs", "build-app.mjs", "fetch-img.mjs", "publish-files.mjs", "lib"]) cpSync(join(REPO, "scripts", f), join(t, "scripts", f), { recursive: true });
-  for (const f of ["apps.json", "calc", "public", "data", "node_modules"]) symlinkSync(join(REPO, f), join(t, f)); // data：料理（meals.json）と食材（ingredients.json）は data/db から読む。node_modules：コメントを落とす babel（2026-11-29 段 6）
+  for (const f of ["apps.json", "VERSION", "calc", "public", "data", "node_modules"]) symlinkSync(join(REPO, f), join(t, f)); // data：料理（meals.json）と食材（ingredients.json）は data/db から読む。node_modules：コメントを落とす babel（2026-11-29 段 6）
   cpSync(join(REPO, "src"), join(t, "src"), { recursive: true });
   return t;
 }
@@ -39,7 +39,7 @@ test("build：作り終えると dist と build.json があり、一時のディ
     const stamp = JSON.parse(readFileSync(join(t, "dist/build.json"), "utf8"));
     assert.deepEqual(stamp.apps, ["box", "catalog"]);
     assert.ok(existsSync(join(t, "dist/catalog/index.html")), "部品のカタログ（2026-11-29 backlog 33 の段 5b）");
-    assert.ok(readFileSync(join(t, "dist/box/index.html"), "utf8").includes(`版 ${stamp.built}`));
+    assert.ok(readFileSync(join(t, "dist/box/index.html"), "utf8").includes(`版 v${readFileSync(join(REPO, "VERSION"), "utf8").trim()}`), "一覧の下の版は VERSION（2026-12-07）");
     assert.ok(!existsSync(join(t, "dist.tmp")) && !existsSync(join(t, "dist.old")));
   } finally { rmSync(t, { recursive: true, force: true }); }
 });

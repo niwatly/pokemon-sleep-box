@@ -76,7 +76,7 @@ html.shoot .wpane { height: auto; overflow: visible; }
 .small { margin: 0; font-size: var(--text-s); color: var(--ink3); }
 .count { margin: 0; font-size: var(--text-s); color: var(--ink3); }
 .build { margin: 0; font-size: 12px; color: var(--ink3); }
-html.shoot .build { visibility: hidden; } /* 作るたびに変わるので撮らない */
+html.shoot .build { visibility: hidden; } /* 版を上げるたびに変わるので撮らない */
 
 /* とくいなもの：白い図柄を色の丸に載せる */
 /* タイプ：素材の変換（scripts/assets.py）で、図柄を白に埋め、丸の外の余白を切り落としてある */
