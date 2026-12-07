@@ -1,5 +1,4 @@
 {
- "notes": "絵の一覧。絵そのもの（public/img/<種類>/ とタイプ・メインスキルの svg.json）は repository に置かず、build が bundle の束を配信から取って開く（scripts/fetch-img.mjs）。無い絵は名前とタイプの色の印で描く",
  "bundle": "img-68b59f20.tar.gz",
  "bundle_sha256": "68b59f20a247953f4ca116488842082f54149ce307c37a6860676d7da42f945b",
  "files": [
@@ -2548,6 +2547,7 @@
  },
  "meal_missing": [],
  "missing": [],
+ "notes": "絵の一覧。絵そのもの（public/img/<種類>/ とタイプ・メインスキルの svg.json）は repository に置かず、build が bundle の束を配信から取って開く（scripts/fetch-img.mjs）。無い絵は名前とタイプの色の印で描く",
  "pokemon": {
   "アゴジムシ": "pk/0736.webp",
   "アチゲータ": "pk/0910.webp",
@@ -3057,6 +3057,7 @@
   "ワニノコ": "pk-shiny/0158.webp"
  },
  "skill": {
+  "おてつだいカバー": "skill/skillful-help.webp",
   "おてつだいサポート": "skill/helper-support.webp",
   "おてつだいブースト": "skill/helper-boost.webp",
   "きのみゾーン": "skill/berry-zone.webp",

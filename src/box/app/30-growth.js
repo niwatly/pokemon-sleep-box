@@ -50,7 +50,7 @@ function extraHelpsOf(ind) {
     // いやしのはどうは、5 体のうち 2 匹（本人も入る）に当たる。回数はボックスの前提（TEAM_BOX.pair。ラティオスと一緒の編成）で引く。
     //  D5 は起動時に withTeam(TEAM_BOX) を重ねてあるので、食材活用（uc5data.js の analyze の ind.pair）と同じ前提
     if (ind.base.skill === "Energizing Cheer S (Heal Pulse)") return (D5.healPulse(sl, U.TEAM_BOX?.pair ?? true) ?? 0) * 2 / 5;
-    const t = kind === "support" ? D5.EXTRA_HELPFUL : D5.HELPER_BOOST[3]; // ブーストはチームに同じタイプ 3 体の前提
+    const t = kind === "support" ? D5.supportTable(ind.base.skill) : D5.HELPER_BOOST[3]; // ブーストはチームに同じタイプ 3 体の前提
     return kind === "support" ? t[Math.min(sl, t.length) - 1] / 5 : t[Math.min(sl, t.length) - 1];
   } catch (e) { return 0; }
 }

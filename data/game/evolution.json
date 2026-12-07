@@ -152,9 +152,23 @@
   },
   "Growlithe": {
    "family": 58,
-   "stage": 0
+   "stage": 0,
+   "to": [
+    "Arcanine"
+   ]
+  },
+  "Growlithe (Hisui)": {
+   "family": 58,
+   "stage": 0,
+   "to": [
+    "Arcanine (Hisui)"
+   ]
   },
   "Arcanine": {
+   "family": 58,
+   "stage": 1
+  },
+  "Arcanine (Hisui)": {
    "family": 58,
    "stage": 1
   },

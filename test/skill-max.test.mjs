@@ -15,7 +15,7 @@ const json = (f) => JSON.parse(readFileSync(new URL(f, root), "utf8"));
 // 種族のスキル（英名）ごとの最大 Lv
 const MAX = {
   "Dream Shard Magnet S": 8, "Dream Shard Magnet S (Random)": 8, "Dream Shard Magnet S (Aura Sphere)": 8, Versatile: 8,
-  "Extra Helpful S": 7, "Ingredient Magnet S": 7, "Ingredient Magnet S (Plus)": 7, "Ingredient Magnet S (Present)": 7,
+  "Extra Helpful S": 7, "Skillful Help S": 7, "Ingredient Magnet S": 7, "Ingredient Magnet S (Plus)": 7, "Ingredient Magnet S (Present)": 7,
   "Charge Strength S": 7, "Charge Strength S (Random)": 7, "Charge Strength S (Stockpile)": 7, "Charge Strength M": 7, "Charge Strength M (Bad Dreams)": 7,
   "Cooking Power-Up S": 7, "Cooking Power-Up S (Minus)": 7, Metronome: 7, "Skill Copy (Transform)": 7, "Skill Copy (Mimic)": 7,
   "Ingredient Draw S": 7, "Ingredient Draw S (Super Luck)": 7, "Ingredient Draw S (Hyper Cutter)": 7, "Cooking Assist S (Bulk Up)": 7, "Cooking Advance S (Mystical Fire)": 7,
@@ -42,6 +42,7 @@ test("おてつだいサポートS は Lv7（2026-11-29 利用者）", () => {
 test("効果量の表の長さが最大 Lv とそろう", () => {
   for (const [name, [, vals]] of Object.entries(MAIN_SKILLS)) assert.equal(vals.length, skillMaxLevel(name), `uc1.js MAIN_SKILLS ${name}`);
   assert.equal(D.EXTRA_HELPFUL.length, skillMaxLevel("おてつだいサポートS"));
+  assert.equal(D.SKILLFUL_HELP.length, skillMaxLevel("おてつだいカバーS"));
   for (const v of Object.values(D.HELPER_BOOST)) assert.equal(v.length, skillMaxLevel("おてつだいブースト"));
   assert.equal(D.DRAW.length, skillMaxLevel("食材セレクトS"));
   const lvs = (o) => Object.keys(o).map(Number).sort((a, b) => a - b);
