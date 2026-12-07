@@ -1,0 +1,73 @@
+/* 2 枚目のおてつだい（src/box/app/20-detail.js）と条件の部品（25-premise.js）：ステータスの帯、産量、時間帯、稼働の行、条件の組、section の見出し（.sech。形と余白は ds.css の .sh）、札とスキル、slider */
+.rcard { display: grid; gap: var(--space-2); background: var(--surface); border-radius: var(--radius-surface); padding: var(--space-3) var(--space-3) 0; } /* 育成計画のカード（30-growth.js の growthView） */
+/* おてつだいの面（2026-11-28 backlog 28。見本 docs/mock/28-redesign/ の案 X。設計書「おてつだい（2 枚目の面）」）：
+   ステータスの帯 → 産量（値、割合の帯、時間帯のボタン、稼働の行、睡眠の様子、分析の入口）→ 条件（計算レベル、札）→ 育成計画の入口 */
+.slim { padding: var(--space-2) 0; border-bottom: var(--hairline) solid var(--line); } /* 中は値の並び（ds.css の .vals。参考の値。2026-12-02 問い 12） */
+.slim .up { font-size: 11px; color: var(--ink3); margin-left: 1px; }
+.yld { display: grid; gap: var(--space-2); }
+/* 見出しを置かず、産量と時間帯の切り替えの上下に --space-5 の余白（2026-11-28 利用者「案Cがいいな」。見本 docs/mock/28-yld/） */
+.yld { padding-top: var(--space-5); gap: var(--space-3); } /* 下の余白は持たない：次の section の見出しの上の --space-5 が受け持つ（2026-12-04 利用者「レベリングセクションとの余白少し縮めたい」。前は下にも --space-5 で、二重に 48px 空いていた） */
+.yld .ybw { display: flex; justify-content: center; align-items: center; gap: var(--space-3); } .yld .ybw .qb { margin-left: 0; }
+.sun, .moon { width: 14px; height: 14px; flex: none; }
+.sun { fill: var(--cat3); stroke: var(--cat3); stroke-width: 1.6; stroke-linecap: round; } .moon { fill: var(--cat4); }
+.yvals { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: var(--space-1) var(--space-2) 0; }
+.yv { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+button.yv { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-part); }
+button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.yi { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.yi img, .yi .nimg { width: 28px; height: 28px; display: block; }
+.yi.stk { width: auto; padding: 0 8px; border-radius: var(--radius-round); } .yi.stk img { width: 22px; height: 22px; } .yi.stk img + img { margin-left: -5px; } /* 食材が 2 種類以上：丸を横に伸ばし、絵を少し重ねる（最大 4 種類） */
+/* 産量の指標の詳細（2026-11-28 利用者「産量の指標には、それぞれに詳細があること、タップすればそれがわかることをUIで表現したい」。見本 docs/mock/28-stack/ 4 回目）：
+   押せる指標（食材、スキル）は数と帯の下に藍の「▾」。開くと上向きに回る。押せない指標は同じ高さを空ける */
+button.yv .chev { width: 16px; height: 16px; fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: -3px 0 -1px; /* 14px から 16px にした分（2px）を上下の余白で吸い、行の高さを変えない（2026-11-30）*/ transition: transform var(--duration) ease-out; }
+button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.nochev { display: block; height: 12px; }
+.ydetw { overflow: hidden; } .ydetw:empty { display: none; }
+.ydet { display: grid; grid-template-rows: 28px 1fr; height: 84px; box-sizing: border-box; margin-top: var(--space-1); padding: var(--space-1) var(--space-3) var(--space-1); background: var(--surface); border-radius: var(--radius-surface); } /* 高さは中身によらず同じ（2026-11-28 利用者「詳細カードの高さは内容によらず固定したい」） */
+.ydet > .gh > :is(.drill, .dnote) { margin-left: auto; } /* 頭は組の見出し（ds.css の .gh。2026-12-02 問い 5。前は .dh と .dt）。右の「確率分布 ›」は奥へ進む印の小さい形 .drill.sm */
+.ydet .dings { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--space-5); font-variant-numeric: tabular-nums; } .ydet .dings > span { display: inline-flex; align-items: center; gap: 4px; } .ydet .dings b { font-weight: var(--weight-bold); }
+.ydet .dnote { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ydet .dnote b { color: var(--ink); font-weight: var(--weight-medium); }
+.ydet .dsk { display: grid; gap: 3px; align-content: center; }
+.dbar { display: flex; gap: 1px; height: 12px; border-radius: 4px; overflow: hidden; background: var(--surface); }
+.dbar i { display: block; height: 100%; background: var(--hue); }
+.dlab { position: relative; height: 18px; font-size: var(--text-s); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.dlab span { position: absolute; top: 0; transform: translateX(-50%); display: flex; align-items: baseline; gap: 3px; line-height: 18px; white-space: nowrap; } .dlab b { font-size: var(--text-s); color: var(--ink); font-weight: var(--weight-bold); }
+.ydet.b-aw { --hue: var(--cat3); } .ydet.b-sl { --hue: var(--cat4); } .ydet.b-day { --hue: var(--act); }
+@media (prefers-reduced-motion: reduce) { button.yv .chev { transition: none; } } /* 値の詳細の山だけ（collapsing tile の「›」も .chev なので、絞らないと margin が漏れていた。2026-11-30） */
+.yv > b { font-size: var(--text-l); line-height: 1.3; font-weight: var(--weight-bold); } /* 数は名前より大きくしない（同じ --text-l。2026-11-24 利用者、2026-12-02 問い 1） */
+.split { display: flex; gap: 1px; width: 64px; max-width: 100%; height: 4px; border-radius: 2px; overflow: hidden; }
+.split i { display: block; height: 100%; background: var(--cat3); transition: background var(--duration); } .split i + i { background: var(--cat4); }
+.yvals[data-band-on="aw"] .split i + i, .yvals[data-band-on="sl"] .split i:first-child { background: var(--line); }
+.ywork { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: var(--space-3); min-height: var(--touch); font-size: var(--text-s); color: var(--ink2); }
+.ywork.slider { grid-template-columns: max-content minmax(0, 1fr) auto; border-top: 0; color: var(--ink2); } .ywork.slider input { height: var(--touch); }
+.ywork b { color: var(--ink); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; } .ywork b.chg { color: var(--act); } /* 1日の稼働時間の、中立と違う時間（仮定の印） */
+.ywork .wt { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); } .ywork .wt > span { display: inline-flex; align-items: center; gap: 4px; }
+.cnd { display: grid; } /* section の見出しと card の間は .sh の高さの中の余白だけ（2026-12-02 問い 2） */
+.lvrow { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-3); font-size: var(--text-s); }
+.lvrow .pl { color: var(--ink2); }
+.lvrow .seg2 { display: flex; } .lvrow .seg2 button { flex: 1 1 0; min-width: 0; } /* 計算レベルの segmented button は幅いっぱいに等分（2026-11-28） */
+.lvroad { display: grid; gap: 2px; font-size: var(--text-s); } .lvroad .pl { color: var(--ink2); }
+.lvroad .graph { background: none; padding-inline: 0; padding-top: 28px; } /* 上の余白は「手持ちのアメ N」の 1 行分だけ（2026-11-28 利用者「ここの余白短くしたい」。前は 44px） */ /* 道は面に載せない（2026-11-28 利用者「ここのカード、情報の区分けじゃなくただの背景になってないかね」） */ /* 計算レベルを道で選ぶ形（見本で比べる案） */
+.graph:has(.road.lite) { padding-top: 14px; } .road.lite { margin-bottom: 34px; } button.pt { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } button.pt:disabled { cursor: default; }
+/* 条件の組（シミュレーション設定と育成計画の設定）：組の見出しの下に chip を折り返して並べる */
+.lvbody { display: grid; gap: var(--space-2); }
+.lvsw { display: grid; overflow: hidden; margin-inline: calc(-1 * var(--space-3)); } .lvsw > .lvp { grid-area: 1 / 1; display: grid; gap: var(--space-2); align-content: start; min-width: 0; padding-inline: var(--space-3); } .lvsw > .lvp[inert] { visibility: hidden; height: 0; overflow: hidden; } /* シミュレーション設定とレベリングの中身を重ねる。横に滑らせるときはカードの端で切る。隠れた方は高さを持たず、card は見えている方の高さ（2026-12-04 周 9） */
+.sech h3 { display: flex; align-items: center; gap: 2px; } .lvtg { display: grid; place-items: center; width: var(--touch); height: var(--touch); margin-block: -6px; padding: 4px; background-clip: content-box; border: 0; border-radius: 50%; background-color: transparent; color: var(--ink2); cursor: pointer; -webkit-tap-highlight-color: transparent; } /* シミュレーション設定とレベリングの切り替えのアイコンボタン（見出しのすぐ右） */
+.lvtg svg { width: 22px; height: 22px; fill: currentColor; } /* swap_horiz（2026-11-28 利用者「左右方向の矢印が縦に並ぶアイコンあったよね」） */
+/* 押せる大きさは 44px、見える丸は 36px。選んでいる状態は持たない（2026-11-28 利用者「選択中の状態は持たなくて良い」） */
+.lvt { display: inline-grid; } .lvt > span { grid-area: 1 / 1; } .lvt > [aria-hidden="true"] { visibility: hidden; } /* 2 つの見出しを重ね、長い方の幅を取る。切り替えても切り替えのアイコンの位置が動かない（2026-11-28 利用者「タップで位置が変わらないようにしてほしい」） */ .lvtg:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+.lvbody .gset { border-top: 0; padding-top: 0; } .lvbody > .vrow { margin-bottom: var(--space-1); } /* 到達レベルの並びと条件の組の間は 12px（2026-12-04 利用者「到達レベルの行の下に少しだけ余白ほしい」。前は 8px） */
+.ggrp { display: grid; gap: 6px; } .gset { gap: var(--space-2); border-top: var(--hairline) solid var(--tint); padding: var(--space-1) 0 var(--space-2); }
+.gh .moon, .gh .isle { width: 16px; height: 16px; } .isle { fill: none; stroke: var(--ink2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cgrid > .ywork { grid-template-columns: minmax(0, 1fr); } .cgrid > .ywork.slider { grid-template-columns: minmax(0, 1fr) auto; } /* 条件の組の稼働時間の行：名前は左の列（.cl.row）にあるので、行は slider と値だけ（2026-12-04 周 9） */
+.grow { display: flex; justify-content: flex-end; margin-top: calc(-1 * var(--space-2)); } /* 計算レベルの道のすぐ下の右に「育成計画 ›」（2026-11-28 利用者「計算レベルの近くに置きたい」） */
+@media (prefers-reduced-motion: reduce) { .split i { transition: none; } }
+.dfoot { align-items: center; min-height: var(--touch); } /* 累積といいキャンプチケットの toggle chip。スライダーのすぐ下に左寄せ（2026-12-02 利用者「他と揃えて左寄せで」。前は右寄せの累積のスイッチ） */
+/* 稼働のスライダーは区切りの見出しの行の中（「起床中 ━━●━ 15.5h 68回」）。押せる高さは --touch のまま、見出しの行が 44px になる（2026-11-19 backlog 13） */
+/* 稼働のスライダーは、それで変わる産量の下（カードの値の下の 1 行）に置く。上に置くと、動かす指で値が隠れる（2026-11-19 利用者「操作領域は、操作の結果変わる領域の下において」。
+   同じ日の backlog 13 で見出しの行に上げたのを戻した）。行は「稼働 ━━●━ 15.5h」 */
+.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-width: 0; border-top: var(--hairline) solid var(--tint); font-size: var(--text-s); color: var(--ink3); }
+.slider input { width: 100%; accent-color: var(--act); height: var(--touch); margin: 0; }
+.slider output { font-size: var(--text-s); color: var(--ink); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
+/* 3 枚目への入口（食材活用、確率分布）を起床中のカードの一番下の 1 行に右寄せで並べる。押せる高さ 44px は保つ（2026-11-19 backlog 13） */
+.slider output.chg, .slider .pl.chg { color: var(--act); } /* 既定から変えた今の値（デザインシステムの slider。2026-12-03） */

@@ -1,0 +1,901 @@
+{
+ "species": {
+  "Bulbasaur": {
+   "family": 1,
+   "stage": 0
+  },
+  "Ivysaur": {
+   "family": 1,
+   "stage": 1
+  },
+  "Venusaur": {
+   "family": 1,
+   "stage": 2
+  },
+  "Charmander": {
+   "family": 4,
+   "stage": 0
+  },
+  "Charmeleon": {
+   "family": 4,
+   "stage": 1
+  },
+  "Charizard": {
+   "family": 4,
+   "stage": 2
+  },
+  "Squirtle": {
+   "family": 7,
+   "stage": 0
+  },
+  "Wartortle": {
+   "family": 7,
+   "stage": 1
+  },
+  "Blastoise": {
+   "family": 7,
+   "stage": 2
+  },
+  "Caterpie": {
+   "family": 10,
+   "stage": 0
+  },
+  "Metapod": {
+   "family": 10,
+   "stage": 1
+  },
+  "Butterfree": {
+   "family": 10,
+   "stage": 2
+  },
+  "Rattata": {
+   "family": 19,
+   "stage": 0
+  },
+  "Raticate": {
+   "family": 19,
+   "stage": 1
+  },
+  "Ekans": {
+   "family": 23,
+   "stage": 0
+  },
+  "Arbok": {
+   "family": 23,
+   "stage": 1
+  },
+  "Pikachu": {
+   "family": 172,
+   "stage": 1
+  },
+  "Raichu": {
+   "family": 172,
+   "stage": 2
+  },
+  "Sandshrew": {
+   "family": 27,
+   "stage": 0
+  },
+  "Sandslash": {
+   "family": 27,
+   "stage": 1
+  },
+  "Clefairy": {
+   "family": 173,
+   "stage": 1
+  },
+  "Clefable": {
+   "family": 173,
+   "stage": 2
+  },
+  "Vulpix": {
+   "family": 37,
+   "stage": 0,
+   "to": [
+    "Ninetales"
+   ]
+  },
+  "Vulpix (Alola)": {
+   "family": 37,
+   "stage": 0,
+   "to": [
+    "Ninetales (Alola)"
+   ]
+  },
+  "Ninetales": {
+   "family": 37,
+   "stage": 1
+  },
+  "Ninetales (Alola)": {
+   "family": 37,
+   "stage": 1
+  },
+  "Jigglypuff": {
+   "family": 174,
+   "stage": 1
+  },
+  "Wigglytuff": {
+   "family": 174,
+   "stage": 2
+  },
+  "Diglett": {
+   "family": 50,
+   "stage": 0
+  },
+  "Dugtrio": {
+   "family": 50,
+   "stage": 1
+  },
+  "Meowth": {
+   "family": 52,
+   "stage": 0
+  },
+  "Persian": {
+   "family": 52,
+   "stage": 1
+  },
+  "Psyduck": {
+   "family": 54,
+   "stage": 0
+  },
+  "Golduck": {
+   "family": 54,
+   "stage": 1
+  },
+  "Mankey": {
+   "family": 56,
+   "stage": 0
+  },
+  "Primeape": {
+   "family": 56,
+   "stage": 1
+  },
+  "Growlithe": {
+   "family": 58,
+   "stage": 0
+  },
+  "Arcanine": {
+   "family": 58,
+   "stage": 1
+  },
+  "Bellsprout": {
+   "family": 69,
+   "stage": 0
+  },
+  "Weepinbell": {
+   "family": 69,
+   "stage": 1
+  },
+  "Victreebel": {
+   "family": 69,
+   "stage": 2
+  },
+  "Geodude": {
+   "family": 74,
+   "stage": 0
+  },
+  "Graveler": {
+   "family": 74,
+   "stage": 1
+  },
+  "Golem": {
+   "family": 74,
+   "stage": 2
+  },
+  "Slowpoke": {
+   "family": 79,
+   "stage": 0
+  },
+  "Slowbro": {
+   "family": 79,
+   "stage": 1
+  },
+  "Magnemite": {
+   "family": 81,
+   "stage": 0
+  },
+  "Magneton": {
+   "family": 81,
+   "stage": 1
+  },
+  "Doduo": {
+   "family": 84,
+   "stage": 0
+  },
+  "Dodrio": {
+   "family": 84,
+   "stage": 1
+  },
+  "Gastly": {
+   "family": 92,
+   "stage": 0
+  },
+  "Haunter": {
+   "family": 92,
+   "stage": 1
+  },
+  "Gengar": {
+   "family": 92,
+   "stage": 2
+  },
+  "Onix": {
+   "family": 95,
+   "stage": 0
+  },
+  "Cubone": {
+   "family": 104,
+   "stage": 0
+  },
+  "Marowak": {
+   "family": 104,
+   "stage": 1
+  },
+  "Chansey": {
+   "family": 440,
+   "stage": 1
+  },
+  "Mr. Mime": {
+   "family": 439,
+   "stage": 1
+  },
+  "Eevee": {
+   "family": 133,
+   "stage": 0
+  },
+  "Vaporeon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Jolteon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Flareon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Dratini": {
+   "family": 147,
+   "stage": 0
+  },
+  "Dragonair": {
+   "family": 147,
+   "stage": 1
+  },
+  "Dragonite": {
+   "family": 147,
+   "stage": 2
+  },
+  "Chikorita": {
+   "family": 152,
+   "stage": 0
+  },
+  "Bayleef": {
+   "family": 152,
+   "stage": 1
+  },
+  "Meganium": {
+   "family": 152,
+   "stage": 2
+  },
+  "Cyndaquil": {
+   "family": 155,
+   "stage": 0
+  },
+  "Quilava": {
+   "family": 155,
+   "stage": 1
+  },
+  "Typhlosion": {
+   "family": 155,
+   "stage": 2
+  },
+  "Totodile": {
+   "family": 158,
+   "stage": 0
+  },
+  "Croconaw": {
+   "family": 158,
+   "stage": 1
+  },
+  "Feraligatr": {
+   "family": 158,
+   "stage": 2
+  },
+  "Pichu": {
+   "family": 172,
+   "stage": 0
+  },
+  "Cleffa": {
+   "family": 173,
+   "stage": 0
+  },
+  "Igglybuff": {
+   "family": 174,
+   "stage": 0
+  },
+  "Togepi": {
+   "family": 175,
+   "stage": 0
+  },
+  "Togetic": {
+   "family": 175,
+   "stage": 1
+  },
+  "Natu": {
+   "family": 177,
+   "stage": 0
+  },
+  "Xatu": {
+   "family": 177,
+   "stage": 1
+  },
+  "Mareep": {
+   "family": 179,
+   "stage": 0
+  },
+  "Flaaffy": {
+   "family": 179,
+   "stage": 1
+  },
+  "Ampharos": {
+   "family": 179,
+   "stage": 2
+  },
+  "Sudowoodo": {
+   "family": 438,
+   "stage": 1
+  },
+  "Wooper": {
+   "family": 194,
+   "stage": 0,
+   "to": [
+    "Quagsire"
+   ]
+  },
+  "Wooper (Paldea)": {
+   "family": 194,
+   "stage": 0,
+   "to": [
+    "Clodsire"
+   ]
+  },
+  "Quagsire": {
+   "family": 194,
+   "stage": 1
+  },
+  "Espeon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Umbreon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Murkrow": {
+   "family": 198,
+   "stage": 0
+  },
+  "Slowking": {
+   "family": 79,
+   "stage": 1
+  },
+  "Wobbuffet": {
+   "family": 360,
+   "stage": 1
+  },
+  "Steelix": {
+   "family": 95,
+   "stage": 1
+  },
+  "Sneasel": {
+   "family": 215,
+   "stage": 0
+  },
+  "Houndour": {
+   "family": 228,
+   "stage": 0
+  },
+  "Houndoom": {
+   "family": 228,
+   "stage": 1
+  },
+  "Blissey": {
+   "family": 440,
+   "stage": 2
+  },
+  "Larvitar": {
+   "family": 246,
+   "stage": 0
+  },
+  "Pupitar": {
+   "family": 246,
+   "stage": 1
+  },
+  "Tyranitar": {
+   "family": 246,
+   "stage": 2
+  },
+  "Treecko": {
+   "family": 252,
+   "stage": 0
+  },
+  "Grovyle": {
+   "family": 252,
+   "stage": 1
+  },
+  "Sceptile": {
+   "family": 252,
+   "stage": 2
+  },
+  "Torchic": {
+   "family": 255,
+   "stage": 0
+  },
+  "Combusken": {
+   "family": 255,
+   "stage": 1
+  },
+  "Blaziken": {
+   "family": 255,
+   "stage": 2
+  },
+  "Mudkip": {
+   "family": 258,
+   "stage": 0
+  },
+  "Marshtomp": {
+   "family": 258,
+   "stage": 1
+  },
+  "Swampert": {
+   "family": 258,
+   "stage": 2
+  },
+  "Ralts": {
+   "family": 280,
+   "stage": 0
+  },
+  "Kirlia": {
+   "family": 280,
+   "stage": 1
+  },
+  "Gardevoir": {
+   "family": 280,
+   "stage": 2
+  },
+  "Slakoth": {
+   "family": 287,
+   "stage": 0
+  },
+  "Vigoroth": {
+   "family": 287,
+   "stage": 1
+  },
+  "Slaking": {
+   "family": 287,
+   "stage": 2
+  },
+  "Aron": {
+   "family": 304,
+   "stage": 0
+  },
+  "Lairon": {
+   "family": 304,
+   "stage": 1
+  },
+  "Aggron": {
+   "family": 304,
+   "stage": 2
+  },
+  "Gulpin": {
+   "family": 316,
+   "stage": 0
+  },
+  "Swalot": {
+   "family": 316,
+   "stage": 1
+  },
+  "Trapinch": {
+   "family": 328,
+   "stage": 0
+  },
+  "Vibrava": {
+   "family": 328,
+   "stage": 1
+  },
+  "Flygon": {
+   "family": 328,
+   "stage": 2
+  },
+  "Swablu": {
+   "family": 333,
+   "stage": 0
+  },
+  "Altaria": {
+   "family": 333,
+   "stage": 1
+  },
+  "Shuppet": {
+   "family": 353,
+   "stage": 0
+  },
+  "Banette": {
+   "family": 353,
+   "stage": 1
+  },
+  "Wynaut": {
+   "family": 360,
+   "stage": 0
+  },
+  "Spheal": {
+   "family": 363,
+   "stage": 0
+  },
+  "Sealeo": {
+   "family": 363,
+   "stage": 1
+  },
+  "Walrein": {
+   "family": 363,
+   "stage": 2
+  },
+  "Bagon": {
+   "family": 371,
+   "stage": 0
+  },
+  "Shelgon": {
+   "family": 371,
+   "stage": 1
+  },
+  "Salamence": {
+   "family": 371,
+   "stage": 2
+  },
+  "Turtwig": {
+   "family": 387,
+   "stage": 0
+  },
+  "Grotle": {
+   "family": 387,
+   "stage": 1
+  },
+  "Torterra": {
+   "family": 387,
+   "stage": 2
+  },
+  "Chimchar": {
+   "family": 390,
+   "stage": 0
+  },
+  "Monferno": {
+   "family": 390,
+   "stage": 1
+  },
+  "Infernape": {
+   "family": 390,
+   "stage": 2
+  },
+  "Piplup": {
+   "family": 393,
+   "stage": 0
+  },
+  "Prinplup": {
+   "family": 393,
+   "stage": 1
+  },
+  "Empoleon": {
+   "family": 393,
+   "stage": 2
+  },
+  "Shinx": {
+   "family": 403,
+   "stage": 0
+  },
+  "Luxio": {
+   "family": 403,
+   "stage": 1
+  },
+  "Luxray": {
+   "family": 403,
+   "stage": 2
+  },
+  "Drifloon": {
+   "family": 425,
+   "stage": 0
+  },
+  "Drifblim": {
+   "family": 425,
+   "stage": 1
+  },
+  "Honchkrow": {
+   "family": 198,
+   "stage": 1
+  },
+  "Bonsly": {
+   "family": 438,
+   "stage": 0
+  },
+  "Mime Jr.": {
+   "family": 439,
+   "stage": 0
+  },
+  "Happiny": {
+   "family": 440,
+   "stage": 0
+  },
+  "Riolu": {
+   "family": 447,
+   "stage": 0
+  },
+  "Lucario": {
+   "family": 447,
+   "stage": 1
+  },
+  "Croagunk": {
+   "family": 453,
+   "stage": 0
+  },
+  "Toxicroak": {
+   "family": 453,
+   "stage": 1
+  },
+  "Snover": {
+   "family": 459,
+   "stage": 0
+  },
+  "Abomasnow": {
+   "family": 459,
+   "stage": 1
+  },
+  "Weavile": {
+   "family": 215,
+   "stage": 1
+  },
+  "Magnezone": {
+   "family": 81,
+   "stage": 2
+  },
+  "Togekiss": {
+   "family": 175,
+   "stage": 2
+  },
+  "Leafeon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Glaceon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Gallade": {
+   "family": 280,
+   "stage": 2,
+   "sex": "♂"
+  },
+  "Munna": {
+   "family": 517,
+   "stage": 0
+  },
+  "Musharna": {
+   "family": 517,
+   "stage": 1
+  },
+  "Dwebble": {
+   "family": 557,
+   "stage": 0
+  },
+  "Crustle": {
+   "family": 557,
+   "stage": 1
+  },
+  "Foongus": {
+   "family": 590,
+   "stage": 0
+  },
+  "Amoonguss": {
+   "family": 590,
+   "stage": 1
+  },
+  "Rufflet": {
+   "family": 627,
+   "stage": 0
+  },
+  "Braviary": {
+   "family": 627,
+   "stage": 1
+  },
+  "Tyrunt": {
+   "family": 696,
+   "stage": 0
+  },
+  "Tyrantrum": {
+   "family": 696,
+   "stage": 1
+  },
+  "Sylveon": {
+   "family": 133,
+   "stage": 1
+  },
+  "Pumpkaboo (Small)": {
+   "family": 710,
+   "stage": 0,
+   "to": [
+    "Gourgeist (Small)"
+   ]
+  },
+  "Pumpkaboo (Medium)": {
+   "family": 710,
+   "stage": 0,
+   "to": [
+    "Gourgeist (Medium)"
+   ]
+  },
+  "Pumpkaboo (Large)": {
+   "family": 710,
+   "stage": 0,
+   "to": [
+    "Gourgeist (Large)"
+   ]
+  },
+  "Pumpkaboo (Jumbo)": {
+   "family": 710,
+   "stage": 0,
+   "to": [
+    "Gourgeist (Jumbo)"
+   ]
+  },
+  "Gourgeist (Small)": {
+   "family": 710,
+   "stage": 1
+  },
+  "Gourgeist (Medium)": {
+   "family": 710,
+   "stage": 1
+  },
+  "Gourgeist (Large)": {
+   "family": 710,
+   "stage": 1
+  },
+  "Gourgeist (Jumbo)": {
+   "family": 710,
+   "stage": 1
+  },
+  "Noibat": {
+   "family": 714,
+   "stage": 0
+  },
+  "Noivern": {
+   "family": 714,
+   "stage": 1
+  },
+  "Grubbin": {
+   "family": 736,
+   "stage": 0
+  },
+  "Charjabug": {
+   "family": 736,
+   "stage": 1
+  },
+  "Vikavolt": {
+   "family": 736,
+   "stage": 2
+  },
+  "Cutiefly": {
+   "family": 742,
+   "stage": 0
+  },
+  "Ribombee": {
+   "family": 742,
+   "stage": 1
+  },
+  "Stufful": {
+   "family": 759,
+   "stage": 0
+  },
+  "Bewear": {
+   "family": 759,
+   "stage": 1
+  },
+  "Toxel": {
+   "family": 848,
+   "stage": 0
+  },
+  "Toxtricity (Amped)": {
+   "family": 848,
+   "stage": 1
+  },
+  "Toxtricity (Low Key)": {
+   "family": 848,
+   "stage": 1
+  },
+  "Sprigatito": {
+   "family": 906,
+   "stage": 0
+  },
+  "Floragato": {
+   "family": 906,
+   "stage": 1
+  },
+  "Meowscarada": {
+   "family": 906,
+   "stage": 2
+  },
+  "Fuecoco": {
+   "family": 909,
+   "stage": 0
+  },
+  "Crocalor": {
+   "family": 909,
+   "stage": 1
+  },
+  "Skeledirge": {
+   "family": 909,
+   "stage": 2
+  },
+  "Quaxly": {
+   "family": 912,
+   "stage": 0
+  },
+  "Quaxwell": {
+   "family": 912,
+   "stage": 1
+  },
+  "Quaquaval": {
+   "family": 912,
+   "stage": 2
+  },
+  "Pawmi": {
+   "family": 921,
+   "stage": 0
+  },
+  "Pawmo": {
+   "family": 921,
+   "stage": 1
+  },
+  "Pawmot": {
+   "family": 921,
+   "stage": 2
+  },
+  "Tinkatink": {
+   "family": 957,
+   "stage": 0
+  },
+  "Tinkatuff": {
+   "family": 957,
+   "stage": 1
+  },
+  "Tinkaton": {
+   "family": 957,
+   "stage": 2
+  },
+  "Cetoddle": {
+   "family": 974,
+   "stage": 0
+  },
+  "Cetitan": {
+   "family": 974,
+   "stage": 1
+  },
+  "Clodsire": {
+   "family": 194,
+   "stage": 1
+  },
+  "Misdreavus": {
+   "family": 200,
+   "stage": 0
+  },
+  "Mismagius": {
+   "family": 200,
+   "stage": 1
+  },
+  "Cottonee": {
+   "family": 546,
+   "stage": 0
+  },
+  "Whimsicott": {
+   "family": 546,
+   "stage": 1
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "commit": "14e006517994469fb09e9edfafe5e73cbd5175f8",
+ "skip": [
+  ".claude/rules/design-template.md",
+  "docs/research/2026-12-02-back-gesture.md",
+  "docs/writeback-runbook.md",
+  "scripts/apply-changes.mjs",
+  "scripts/build.mjs",
+  "scripts/publish-files.mjs",
+  "src/lib/writeback.js",
+  "test/writeback.test.mjs"
+ ],
+ "synced_at": "2026-12-06"
+}

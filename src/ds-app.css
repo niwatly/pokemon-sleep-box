@@ -1,0 +1,28 @@
+/* アプリだけの部品の CSS（src/ds.css の後に、<!-- @ds-css --> の位置に入る。テンプレートの取り込み直しで上書きされない）。
+   2026-11-30 テンプレートへの戻し（2 回目）で、前の src/box/ds.css から、テンプレートの src/ds.css に入らなかった部品をここへ移した（前の順のまま。
+   ybands の :active は src/ds.css の tchip の media と分けたが、ybands の規則どうしの順は前と同じ） */
+/* 作業の画面の面（バックアップと一括更新の 1 まとまり。見出しは card の外の .sh で、.wsec が 2 つを包む）と、その中の薄い説明の文（.muted）。
+   前はバックアップ（box.html の .bk .panel）と一括更新（bulk.css の .bu .panel）が同じ値の写しを持っていた（2026-11-30 backlog 33 の CSS の整理 段 2） */
+.panel { background: var(--surface); border-radius: var(--radius-surface); padding: var(--space-3); display: grid; gap: var(--space-3); }
+.wsec { display: grid; min-width: 0; } /* 作業の画面の section（見出し .sh を card の外に置き、その下に .panel。2026-12-02 問い 2、3。前は .panel の中の h2） */
+.muted { margin: 0; font-size: var(--text-s); color: var(--ink2); }
+/* サインインしていない・読み込み失敗のときは出さない（バックアップはオーナーが個体を読めたときだけの入口。前の頭の段の歯車も出ていなかった） */
+html[data-state="signed-out"] .topbar .gear, html[data-state="error"] .topbar .gear { display: none; }
+/* 時間帯の切り替え（起床中・睡眠中）：choice chip（src/ds.css の button.chc）の並び。選んでいる方をもう一度押すと外れて 1 日に戻る。
+   名前の左に色の線のアイコン（16px の箱の中に 14×4px）、右に回数。ここは並べ方とアイコンと回数だけ（2026-11-30 backlog 34 周 2。前は ybands の独自の button で、選んだ方の文字が藍） */
+.ybands { display: flex; justify-content: center; gap: var(--space-2); }
+.ybands small { font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--ink3); font-variant-numeric: tabular-nums; } /* おてつだいの回数（その時間帯の） */
+.ybands .chc .sun, .ybands .chc .moon { display: block; flex: none; width: 16px; height: 16px; } /* 時間帯の chip のアイコンは昼夜の絵（稼働時間の行と同じ太陽と月。色はグラフの起床中・睡眠中。2026-12-02 利用者「ここ、昼夜のアイコンにしない？」。前は色の線） */
+/* とくいの札（デザインシステムの「部品」の tag の分類。src/ds.css の .tag と同じ大きさ：高さ 20px、12px の太字、内側 6px）。押せないので枠は付けず、決まった色の地に白い文字。種族名の右 */
+.sptag { position: relative; display: inline-block; box-sizing: border-box; height: 20px; margin-left: 2px; padding: 0 6px; border-radius: var(--radius-round); color: #fff; font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 20px; white-space: nowrap; vertical-align: middle; }
+.sptag-Berries { background: var(--spec-tag-Berries); } .sptag-Ingredients { background: var(--spec-tag-Ingredients); } .sptag-Skills { background: var(--spec-tag-Skills); } .sptag-All { background: var(--spec-tag-All); }
+
+/* 性別と色違いのアイコン（16px。ゲームの図鑑の画面の丸を写した形。2026-12-04 backlog 21。利用者「いいね アイコンサイズは他と揃えて」）：
+   丸の地と縁は --sex-m、--sex-f、--shiny、中の記号は白（地の色がテーマで変わらない部品）。置き場は個体の見出しの名前の行の右（src/box/ident.css）と一覧のタイルの右上（色違いだけ。src/box/list.css） */
+.sx { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: -3px; }
+.sx circle.bg { stroke-width: 4; }
+.sx .gl { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.sx .gs { fill: #fff; }
+.sx-m circle.bg { fill: var(--sex-m); stroke: var(--sex-m-edge); }
+.sx-f circle.bg { fill: var(--sex-f); stroke: var(--sex-f-edge); }
+.sx-s circle.bg { fill: var(--shiny); stroke: var(--shiny-edge); }

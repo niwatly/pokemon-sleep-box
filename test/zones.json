@@ -1,0 +1,412 @@
+{
+  "_": [
+    "区画の定義（docs/design.md「詳細設計」の各画面の区画の表と 1 対 1 にそろえる）。test/app.spec.mjs が読み、場面ごとに読み込んだ後と操作のたびに測って確かめる（docs/design.md「検証」の「区画と動き」）。",
+    "screens の 1 つが 1 つの画面。app：どのアプリの場面で測るか。host：ページの側でこれが合うときだけ測る。when：これが合うときだけ、画面が出ているとみなす（2026-11-06 中に置いたページ（iframe）を測る frame をなくした。食材活用をページに取り込んだため）。",
+    "states：[名前, セレクタ] を上から見て、最初に合ったものがその時点の状態（どれにも合わなければ default）。overflow：最後の時点で、文書とこれらの要素が横にはみ出していないか確かめる。",
+    "zones の 1 つが 1 つの区画。sel：CSS セレクタ（最初に合った要素。each なら合った全部）。高さが 0 の時点は測らない。height：数（その px に固定）か {eq|min|max}。値は数か \"vh-56\"（その文書の画面の高さから）。fits：縦にスクロールしない（scrollHeight が clientHeight 以内）。",
+    "steady：操作の前後で位置（面の中の縦の位置）と高さが変わらない。\"h\" なら高さだけ、\"state\" なら同じ状態の間だけで比べる。in：決まりが効く状態。sizes：決まりが効く画面の寸法（\"375x553\" の形）。",
+    "known：今は合っていない決まり。[{ check: height|fits|steady|overflow, scenes?: [場面], sizes?: [寸法], why: 理由 }]。合うものは検証を飛ばし、一覧を出す（直したら消す）。",
+    "required：画面を測れた（when に合った）時点で、この区画が無ければ失敗にする（true か、効く状態の配列）。選び方の綴りの誤りや、ページの class の改名で決まりが黙って効かなくなるのを見つける（2026-11-29 backlog 33 の段 10）。選び方が誤っていて例外になるときは、required でなくても失敗にする。"
+  ],
+  "screens": [
+    {
+      "id": "page",
+      "title": "ボックスの面",
+      "app": "box",
+      "overflow": [
+        ".pane"
+      ],
+      "zones": []
+    },
+    {
+      "id": "list",
+      "title": "一覧",
+      "app": "box",
+      "when": "#list .grid, #list .empty",
+      "overflow": [
+        "#list-pane"
+      ],
+      "zones": [
+        {
+          "name": "パンくずの帯",
+          "sel": "#topbar",
+          "required": true,
+          "height": 44,
+          "steady": true,
+          "note": "画面の上端に 1 本（2026-11-06。面ごとのパンくずと一覧の見出しはやめた）。右端に歯車（メニューの入口。2026-11-14）"
+        },
+        {
+          "name": "段の見出し",
+          "sel": "#list .sh",
+          "required": [
+            "default",
+            "取り消しの行あり"
+          ],
+          "each": true,
+          "height": 44,
+          "steady": "state",
+          "note": "1 本の一覧の段の見出し「レギュラー」「図鑑」と右の件数（2026-11-22 backlog 17。利用者「A」。前は頭の段の「レギュラー｜図鑑」の区切り）。一覧が 0 件のときは置かない。反映待ちの一括登録の取り消しの行が出る・消えるときは、行の分だけ下がる"
+        },
+        {
+          "name": "取り消しの行",
+          "sel": "#list .undo",
+          "height": {
+            "min": 44
+          },
+          "in": [
+            "取り消しの行あり"
+          ],
+          "note": "反映待ちの一括登録があるときだけ、頭の段の下に 1 行と「取り消す」（2026-11-11 利用者。10-list.js の bulkUndoRow）"
+        },
+        {
+          "name": "タイル",
+          "sel": "#list .grid:not(.c5) .tile",
+          "required": [
+            "default",
+            "取り消しの行あり"
+          ],
+          "each": true,
+          "height": 106,
+          "steady": "state",
+          "note": "名前は 1 行に収めて縮める。札は隅に重ね、下に行を足さない。Lv の上に少し余白（2026-11-22 個体の識別。前は 102px）。反映待ちの一括登録の取り消しの行が出る・消えるときは、行の分だけ下がる（2026-11-11）"
+        },
+        {
+          "name": "図鑑のタイル",
+          "sel": "#list .grid.c5 .tile",
+          "required": [
+            "default",
+            "取り消しの行あり"
+          ],
+          "each": true,
+          "height": 77,
+          "note": "図鑑（2026-11-20 backlog 02・12）：5 列、絵 48px、Lv の行なし。手持ちの無い系統は点線の枠"
+        },
+        {
+          "name": "タイプの見出し",
+          "sel": "#list .gh",
+          "required": [
+            "default",
+            "取り消しの行あり"
+          ],
+          "height": 28,
+          "note": "図鑑のタイプごとの見出し（組の見出し .gh。タイプの絵、名前、手持ちのある系統の数／系統の数）"
+        },
+        {
+          "name": "ほかのアプリ",
+          "sel": "#list-pane > .apps",
+          "height": 44
+        },
+        {
+          "name": "版",
+          "sel": "#list-pane > .build",
+          "required": true
+        },
+        {
+          "name": "空の画面",
+          "sel": "#list .empty",
+          "required": [
+            "空"
+          ]
+        }
+      ],
+      "states": [
+        [
+          "取り消しの行あり",
+          "#list .undo"
+        ],
+        [
+          "空",
+          "#list .empty"
+        ]
+      ]
+    },
+    {
+      "id": "detail",
+      "title": "おてつだい",
+      "app": "box",
+      "when": "#detail .idh",
+      "overflow": [
+        "#detail-pane"
+      ],
+      "states": [
+        [
+          "育成後",
+          "#detail [data-clv][aria-checked=\"true\"]:not([data-clv=\"\"])"
+        ],
+        [
+          "いまの Lv",
+          "#detail [data-clv]"
+        ]
+      ],
+      "zones": [
+        {
+          "name": "見出し",
+          "sel": "#detail .idh",
+          "required": true,
+          "steady": true,
+          "note": "個体の見出し（15-ident.js。2026-11-22 個体の識別）：絵（左上にタイプ）、SP、Lv・名前・種族、とくい・せいかく・食材の並び。右上に「個体情報 ›」"
+        },
+        {
+          "name": "未確認の注記",
+          "sel": "#detail .idh + p.small",
+          "height": 19
+        },
+        {
+          "name": "ステータスの帯",
+          "sel": "#detail .slim",
+          "required": [
+            "いまの Lv",
+            "育成後"
+          ],
+          "steady": "h",
+          "note": "おてつだい時間・最大所持数・食材確率・スキル確率の 2 行（2026-11-28 backlog 28。利用者「ステータスはもっとスリム化して産量より上に置きたいな」）"
+        },
+        {
+          "name": "産量",
+          "sel": "#detail .yld",
+          "required": [
+            "いまの Lv",
+            "育成後"
+          ],
+          "note": "見出し、値と割合の帯、詳細（押すと開く。2026-11-28 利用者「最初は閉じておく」）、時間帯のボタン、稼働の行（2026-11-28 backlog 28）。詳細を開くとその分高くなる"
+        },
+        {
+          "name": "詳細",
+          "sel": "#detail .ydet",
+          "height": 84,
+          "note": "産量の指標の詳細（食材の内訳、スキルの発動回数）。中身によらず同じ高さ（2026-11-28 利用者「詳細カードの高さは内容によらず固定したい」）"
+        },
+        {
+          "name": "稼働の行",
+          "sel": "#detail .ywork",
+          "required": [
+            "いまの Lv",
+            "育成後"
+          ],
+          "height": 44,
+          "steady": "h",
+          "note": "1日のときは 2 つの時間を文字で、時間帯を選ぶとスライダー。高さは同じ"
+        },
+        {
+          "name": "計算レベルの道",
+          "sel": "#detail .lvroad",
+          "required": [
+            "いまの Lv",
+            "育成後"
+          ],
+          "note": "育成計画の道で選ぶ（2026-11-28 利用者「アメの数もありで」）。どの Lv を選んでも高さは変わらない",
+          "steady": "h"
+        },
+        {
+          "name": "計算の前提",
+          "sel": "#detail .yld .qb",
+          "required": [
+            "いまの Lv",
+            "育成後"
+          ],
+          "height": 16,
+          "each": true,
+          "note": "「?」（見出しの中は 16px の丸。2026-11-23 利用者「ヘルプアイコンと隣のラベル、縦幅を合わせたい」）。産量の見出しの右"
+        },
+        {
+          "name": "counter chip",
+          "sel": "#detail .cchip",
+          "required": [
+            "いまの Lv",
+            "育成後"
+          ],
+          "each": true,
+          "height": 32,
+          "note": "レベリングの週数、睡眠EXPボーナス、リラックスチケット（2026-11-28）。高さ 32px、押せる範囲は左右半分ずつで上下 44px"
+        }
+      ]
+    },
+    {
+      "id": "cand",
+      "title": "比較の面",
+      "app": "box",
+      "when": "#cand .cw",
+      "overflow": [
+        "#cand-pane"
+      ],
+      "zones": [
+        {
+          "name": "時間帯",
+          "sel": "#cand .cbands",
+          "required": true,
+          "height": 32,
+          "steady": "h",
+          "note": "時間帯の切り替え（起床中・睡眠中。おてつだいの産量の下と同じ部品）。2026-11-29 貼り付けをやめ、表と一緒に流れる。2026-11-30 choice chip（chip の高さ 32px。前は 36px）"
+        },
+        {
+          "name": "列の頭",
+          "sel": "#cand .cvh",
+          "height": 46,
+          "steady": "h",
+          "note": "5 つの産量の絵のボタン（44px）。表の上に貼り付く。視点を替えても高さが変わらない（2026-11-20 視点の表）"
+        },
+        {
+          "name": "行",
+          "sel": "#cand .cvr:not(.na):not(.oth)",
+          "each": true,
+          "height": {
+            "min": 108,
+            "max": 109
+          },
+          "note": "上の段 52px（個体の行：絵、Lv・名前・せいかく／食材の並び・金のサブスキルの 2 行と、順位、「⋮」。2026-11-22 個体の識別。前は 44px）、下の段に 5 つの升目（押せる 44px 以上。産量の絵と数。視点の列は絵と数の下に棒、ほかは絵の下に数。2026-11-20 列の頭のボタンをやめ、升目を押して視点を替える）。組の先頭の行は区切りの線の 1px だけ低い。視点、時間帯、Lv を替えても高さが変わらない"
+        },
+        {
+          "name": "数のない行",
+          "sel": "#cand .cvr.na, #cand .cvr.oth",
+          "each": true,
+          "height": {
+            "min": 44,
+            "max": 45
+          },
+          "note": "計算できない子とほかの種族の子は上の段だけ"
+        },
+        {
+          "name": "組の見出し",
+          "sel": "#cand .clst .gh",
+          "height": 28,
+          "note": "組の見出し（ds.css の .gh、28px。2026-12-02 件数を右端の small に移し、.cgh をやめた。2026-11-22 backlog 27。前は 24px）。測るのは最初の組の見出し（2 つ目からは区切りの線の 1px だけ高い）。2026-11-21 一度 24〜25px に広げたが、25px は比較の面が計算を終える前に測っていた揺れだった（backlog 07 の 7。data-busy を計算の終わりまで外さないよう直し、24px に戻した）"
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "スキルの確率分布",
+      "app": "box",
+      "when": "#growth .dcard",
+      "overflow": [
+        "#growth-pane"
+      ],
+      "zones": [
+        {
+          "name": "累積といいキャンプチケットの行",
+          "sel": "#growth .dfoot",
+          "required": true,
+          "height": 44,
+          "steady": true,
+          "note": "スライダーのすぐ下に左寄せで toggle chip「累積」「いいキャンプチケット」（2026-12-02 利用者「こっちも chip に揃えようか」「いいキャンプchip もこっちに移動」「他と揃えて左寄せで」。前は右寄せの累積のスイッチ）。見出し「起床中」は同じ日にやめた（利用者「このラベルも削除で」）"
+        },
+        {
+          "name": "グラフのカード",
+          "sel": "#growth .dcard",
+          "required": true,
+          "steady": true,
+          "note": "面の残りの高さ全部"
+        },
+        {
+          "name": "グラフ",
+          "sel": "#growth .dchart",
+          "required": true,
+          "height": {
+            "min": 170
+          }
+        },
+        {
+          "name": "稼働時間の行",
+          "sel": "#growth .dsl",
+          "required": true,
+          "height": 44
+        },
+        {
+          "name": "面",
+          "sel": "#growth-pane",
+          "required": true,
+          "fits": true,
+          "note": "グラフのカードまで 1 画面に収める"
+        }
+      ]
+    },
+    {
+      "id": "uc5page",
+      "title": "食材活用の面",
+      "app": "box",
+      "when": "#uc5box:not([hidden]) .uc5w",
+      "overflow": [
+        "#growth-pane"
+      ],
+      "zones": [
+        {
+          "name": "食材活用の入れ物",
+          "sel": "#uc5box .uc5",
+          "required": true,
+          "height": "vh-68",
+          "note": "面の高さ（画面の高さ − パンくずの帯 44px）から上下の余白 12px×2 を引いた分（2026-11-06）。2026-11-06 iframe から入れ物（<section class=\"uc5\">）に替えた"
+        },
+        {
+          "name": "面",
+          "sel": "#growth-pane",
+          "required": true,
+          "fits": true
+        }
+      ]
+    },
+    {
+      "id": "uc5",
+      "title": "食材活用",
+      "app": "box",
+      "host": "#uc5box:not([hidden]) .uc5[data-ready]",
+      "states": [
+        [
+          "member",
+          ".uc5 #app:not(.mealpick):has(#mealbar .mbase:not(.empty))"
+        ],
+        [
+          "meal",
+          ".uc5 #app"
+        ]
+      ],
+      "overflow": [
+        "#uc5list"
+      ],
+      "zones": [
+        {
+          "name": "料理の段",
+          "sel": ".uc5 #mealbar",
+          "required": true,
+          "height": 56,
+          "steady": true
+        },
+        {
+          "name": "チームの段",
+          "sel": ".uc5 #slots",
+          "required": true,
+          "height": 58,
+          "steady": true
+        },
+        {
+          "name": "図",
+          "sel": ".uc5 #fig",
+          "required": [
+            "member"
+          ],
+          "height": 199,
+          "in": [
+            "member"
+          ],
+          "steady": true,
+          "note": "行 24px×4、ほかの食材 1 行で決まる一定の px。面の高さによらない"
+        },
+        {
+          "name": "一覧",
+          "sel": "#uc5list",
+          "required": true,
+          "height": {
+            "min": 154
+          },
+          "in": [
+            "member"
+          ],
+          "sizes": [
+            "375x553"
+          ],
+          "note": "頭の段 44px と 2 行"
+        }
+      ],
+      "when": "#uc5box:not([hidden]) .uc5[data-ready]"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+ "_": "ページが CDN から読むスクリプトを、node_modules の同じ版で返す（test/lib/page.mjs。撮影がネットにつながらない環境でも同じ中身で動かすため）。キーは URL の glob、値は repository の根からのパス",
+ "https://cdn.jsdelivr.net/npm/mp4box@0.5.2/**": "node_modules/mp4box/dist/mp4box.all.min.js"
+}

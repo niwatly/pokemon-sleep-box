@@ -1,0 +1,47 @@
+name: 不具合
+description: ボックスが開かない、表示や計算がおかしいなど。先に Claude Code に直すよう頼み、それでも直らないときに使ってください
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このリポジトリは公開していて、ここに書いたことは誰でも読めます。次のものは貼らないでください。
+        - ポケモンのニックネームや、ボックスの中身の一覧
+        - ボックスを開く URL（`https://claude.ai/` で始まるもの）
+        - メールアドレス
+  - type: input
+    id: version
+    attributes:
+      label: 環境：版
+      description: 自分のリポジトリで Claude Code に「今の版を教えて」と頼むと分かります（例：v0.3.0）
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: 環境：実行環境
+      description: ボックスを開いた端末とアプリ。スマートフォンの Claude アプリは、動くかを確かめていません。そこで起きたことも書いてもらえれば見ます
+      options:
+        - PC のブラウザの Claude
+        - スマートフォンのブラウザの Claude
+        - PC の Claude アプリ
+        - スマートフォンの Claude アプリ
+    validations:
+      required: true
+  - type: textarea
+    id: premise
+    attributes:
+      label: 前提
+      description: 起きる前にしたこと（セットアップ、アップデート、バックアップから戻す、一括更新など）
+  - type: textarea
+    id: problem
+    attributes:
+      label: 問題
+      description: 押したボタンや開いた画面の順に書き、そのときに思っていたことと、実際に起きたことを分けて書いてください。画面のスクリーンショットがあれば貼ってください（ニックネームが写っていたら塗りつぶしてください）。Claude Code に直すよう頼んだなら、頼んだ言葉と返事の要点も書いてください
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: リスク
+      description: このままにすると、さらに何が起きそうか（個体のデータが消える、間違った値で育成を決めてしまう、など）。思い当たらなければ空でかまいません

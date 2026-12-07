@@ -1,0 +1,27 @@
+name: 要望
+description: 足してほしい機能や、ゲームの更新（新しいポケモンや料理）への対応
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このリポジトリは公開していて、ここに書いたことは誰でも読めます。ポケモンのニックネーム、ボックスを開く URL、メールアドレスは貼らないでください。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 課題
+      description: 何をしたいときに、今のボックスのどこで困るか
+    validations:
+      required: true
+  - type: textarea
+    id: users
+    attributes:
+      label: 対象ユーザ
+      description: どんな使い方をする人が困るか（例：手持ちが 100 体を超える人、毎日レギュラーを入れ替える人、自分だけ）
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: アプローチ
+      description: こうなれば解決する、という案。ゲームの更新への対応なら、足してほしいポケモンや料理の名前。無ければ空でかまいません

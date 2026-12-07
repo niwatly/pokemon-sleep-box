@@ -1,0 +1,51 @@
+/* 育成計画（src/box/app/30-growth.js）：結果、道（.graph と .road と地点 .pt） */
+/* 育成計画（30-growth.js の growthView。2026-11-23 backlog 25 でおてつだいの面に入れた）：育成結果 → 条件（目標レベルの道、週の増減、計算の設定）→ 必要なもの（小さく） */
+.pcard .graph { margin: 0; padding: 0; background: none; }
+/* 手持ちのアメは道の中に、塗りの右の端の上に書く（2026-11-23 利用者のコメント「手持ちの雨はグラフ内で書きたい」。前は見出しの右） */
+.pcard .graph { padding-top: 22px; }
+.road .own { position: absolute; left: calc(var(--x) * 1%); bottom: calc(100% + 4px); transform: translateX(-50%); font-size: 11px; color: var(--ink2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.road .own b { color: var(--act); font-size: var(--text-s); font-weight: var(--weight-bold); }
+.road .own.end { transform: translateX(-100%); } .road .own.start { transform: none; }
+/* 計算レベルの行。育成計画の面への入口を兼ね、詳細の面の主な操作として大きく置く */
+
+/* 育成計画の面。色の決まり：手持ちのアメは --act、足りない分は --warn-soft と --warn */
+/* 道（グラフ）：長さはアメの数。目盛りの点が計算レベルの選択（ラジオ）。塗り（--act）が手持ちで届く分、残り（--tint）が足りない分、始まりから今まで（--ink3）がもう上げた分（2026-12-04 周 9。利用者「おｋ」。前は残りが --warn-soft、もう上げた分が藍の薄め） */
+.graph { background: var(--surface); border-radius: var(--radius-surface); padding: 44px var(--space-3) 6px; } /* 面の内側の左右は --space-3（デザインシステム。2026-11-06 利用者「カードのパディングの ds からずれてない？」。前は 22px） */
+.road { position: relative; height: 10px; margin: 0 10px 50px; border-radius: var(--radius-round); background: var(--tint); }
+.road.none { background: var(--tint); }
+.road .fill { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-round); background: var(--act); }
+.road .done { position: absolute; inset: 0 auto 0 0; border-radius: var(--radius-round); background: var(--ink3); } /* 始まりから現在まで（もう上げた分。頑張った分、あとちょっとが見えるように。選べない） */
+.road .lb0 { position: absolute; left: 0; top: 30px; font-size: 11px; color: var(--ink3); transform: translateX(-50%); } /* 始まりの地点（選べない） */
+/* 「手持ちのアメ」の数（2026-11-04 点検：「手持ち」だけでは何の数か読めない）。道の端からはみ出さないよう、真ん中を端から 48px 以内に寄せない */
+/* 地点の押せる範囲は、点を中心に左右 22px。隣の点が近いときは、隣との真ん中で分ける（重ならないように。2026-11-04 点検：
+   近い地点の範囲が重なり、後ろの点が前の点の丸を覆っていた）。道の幅の 1% を 1cqi で測り、--x（点の位置）、
+   --ml と --mr（左右の隣との真ん中。隣が無ければ遠く）から、ボタンの左端 --l、右端 --r、ボタンの中の点の位置 --c を決める */
+.road { container-type: inline-size; }
+.pt { --l: max(calc(var(--x) * 1cqi - 22px), calc(var(--ml) * 1cqi)); --r: min(calc(var(--x) * 1cqi + 22px), calc(var(--mr) * 1cqi)); --c: calc(var(--x) * 1cqi - var(--l));
+  position: absolute; top: -17px; left: var(--l); width: calc(var(--r) - var(--l)); height: 70px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pt::before { content: ""; position: absolute; left: var(--c); top: 12px; transform: translateX(-50%); width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink3); }
+.pt[data-on="true"]::before { width: 24px; height: 24px; top: 8px; border: 7px solid var(--act); }
+/* 選んだ点が移る動き（描き直しでも、60-render.js の keepMotion が前の状態から今の状態へ移す。2026-11-23 利用者「アニメーションなしで切り替わる」） */
+.pt::before { transition: width var(--duration) ease-out, height var(--duration) ease-out, top var(--duration) ease-out, border-width var(--duration) ease-out, border-color var(--duration); }
+@media (prefers-reduced-motion: reduce) { .pt::before { transition: none; } }
+.pt:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; border-radius: var(--radius-part); }
+/* 文字は点の真下（ボタンの幅より広くてよい。文字を押してもその地点を選ぶよう、隣のボタンより上に置く） */
+.pt .pl { position: absolute; z-index: 1; left: var(--c); top: 32px; transform: translateX(-50%); display: grid; justify-items: center; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.pt[data-on="true"] .pl { top: 36px; color: var(--ink); font-weight: var(--weight-bold); }
+.pt .pl.end { transform: translateX(calc(-100% + 12px)); justify-items: end; } .pt .pl.start { transform: translateX(-12px); justify-items: start; }
+.pt .pl small { font-size: 11px; color: var(--ink3); font-weight: var(--weight-regular); }
+.pt.err::before { border-style: dashed; }
+/* 選んだ Lv の中身（1 枚） */
+/* 地点ごとの 1 枚を縦に並べる。選んだ地点より手前の 1 枚は上に畳み（高さと透明度を動かす）、後ろの地点が繰り上がる */
+/* 選んだ地点の 1 枚には、道の点から下へ向く切り欠き（道の左右の余白 22px に合わせる） */
+/* 育成後の仮定（進化・銀種・金種）。選んだ地点の見出しの行の下に 1 段（2026-11-06 利用者のコメント「スキル名が長いとはみ出る」。前は見出しの行の右）。
+   1 つの塊が面より長いときだけ、塊の中でも折り返す（はみ出さない） */
+/* 地点の 1 枚の中身（2026-11-09 backlog 04）。上の段は目標までの必要量（アメ、睡眠、おひるね島）を 3 つ並べて 1 行、
+   下の段は睡眠と島の週を足したあとに残るアメ（週の 2 つの増減と、アメと使うゆめのかけら） */
+/* アメの面。使うゆめのかけらは、アメで上げるときに付いてくるものとして同じ面の右に小さく置く */
+/* 育成結果：「Lv○ アメが ○個不足」「Lv○ 手持ちのアメ ○個」（2026-11-09 利用者） */
+/* 置き場所：おてつだいは名前の行の右端、確率分布は「起床中」の見出しの行の右端、育成計画は道の面のカードの右上
+   （道の上に 44px あけ、「手持ちのアメ」の数と地点の点に重ならないようにする。押せる範囲は下へは 8px だけ広げ、Lv70 の点の押せる範囲をふさがない） */
+.graph { position: relative; }
+.graph > .qb { position: absolute; top: var(--space-3); right: var(--space-3); }
+.graph > .qb::before { inset: -16px -8px -8px -16px; }

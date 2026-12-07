@@ -1,0 +1,7650 @@
+{
+"count": 253,
+"species": [
+{
+"id": 1,
+"name": "Bulbasaur",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 4400,
+"ingRate": 25.7,
+"skillRate": 1.9,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "tomato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "potato",
+"c3": 6
+},
+"name_ja": "フシギダネ"
+},
+{
+"id": 2,
+"name": "Ivysaur",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 3300,
+"ingRate": 25.5,
+"skillRate": 1.9,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "tomato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "potato",
+"c3": 6
+},
+"name_ja": "フシギソウ"
+},
+{
+"id": 3,
+"name": "Venusaur",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 2800,
+"ingRate": 26.6,
+"skillRate": 2.1,
+"carryLimit": 17,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "tomato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "potato",
+"c3": 6
+},
+"name_ja": "フシギバナ"
+},
+{
+"id": 4,
+"name": "Charmander",
+"type": "fire",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 3500,
+"ingRate": 20.1,
+"skillRate": 1.1,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "ginger",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "herb",
+"c3": 6
+},
+"name_ja": "ヒトカゲ"
+},
+{
+"id": 5,
+"name": "Charmeleon",
+"type": "fire",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 3000,
+"ingRate": 22.7,
+"skillRate": 1.6,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "ginger",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "herb",
+"c3": 6
+},
+"name_ja": "リザード"
+},
+{
+"id": 6,
+"name": "Charizard",
+"type": "fire",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 2400,
+"ingRate": 22.4,
+"skillRate": 1.6,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "ginger",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "herb",
+"c3": 6
+},
+"name_ja": "リザードン"
+},
+{
+"id": 7,
+"name": "Squirtle",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 4500,
+"ingRate": 27.1,
+"skillRate": 2,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "cacao",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "sausage",
+"c3": 7
+},
+"name_ja": "ゼニガメ"
+},
+{
+"id": 8,
+"name": "Wartortle",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 3400,
+"ingRate": 27.1,
+"skillRate": 2,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "cacao",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "sausage",
+"c3": 7
+},
+"name_ja": "カメール"
+},
+{
+"id": 9,
+"name": "Blastoise",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 2800,
+"ingRate": 27.5,
+"skillRate": 2.1,
+"carryLimit": 17,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "cacao",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "sausage",
+"c3": 7
+},
+"name_ja": "カメックス"
+},
+{
+"id": 10,
+"name": "Caterpie",
+"type": "bug",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 4400,
+"ingRate": 17.9,
+"skillRate": 0.8,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tomato",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 4
+},
+"name_ja": "キャタピー"
+},
+{
+"id": 11,
+"name": "Metapod",
+"type": "bug",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 4200,
+"ingRate": 20.8,
+"skillRate": 1.8,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tomato",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 4
+},
+"name_ja": "トランセル"
+},
+{
+"id": 12,
+"name": "Butterfree",
+"type": "bug",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 2500,
+"ingRate": 19.7,
+"skillRate": 1.4,
+"carryLimit": 21,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tomato",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 4
+},
+"name_ja": "バタフリー"
+},
+{
+"id": 19,
+"name": "Rattata",
+"type": "normal",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 4900,
+"ingRate": 23.7,
+"skillRate": 3,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "コラッタ"
+},
+{
+"id": 20,
+"name": "Raticate",
+"type": "normal",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 2950,
+"ingRate": 23.7,
+"skillRate": 3,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "ラッタ"
+},
+{
+"id": 23,
+"name": "Ekans",
+"type": "poison",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 5000,
+"ingRate": 23.5,
+"skillRate": 3.3,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "herb",
+"c3": 3
+},
+"name_ja": "アーボ"
+},
+{
+"id": 24,
+"name": "Arbok",
+"type": "poison",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 3400,
+"ingRate": 26.4,
+"skillRate": 5.7,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "herb",
+"c3": 3
+},
+"name_ja": "アーボック"
+},
+{
+"id": 25,
+"name": "Pikachu",
+"type": "electric",
+"specialty": "Berries",
+"skill": "Charge Strength S",
+"frequency": 2700,
+"ingRate": 20.7,
+"skillRate": 2.1,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 3
+},
+"name_ja": "ピカチュウ"
+},
+{
+"id": 25,
+"name": "Pikachu (Holiday)",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S",
+"frequency": 2500,
+"ingRate": 13.1,
+"skillRate": 4.2,
+"carryLimit": 20,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 3
+},
+"name_ja": "ピカチュウ (ホリデー)"
+},
+{
+"id": 25,
+"name": "Pikachu (Halloween)",
+"type": "electric",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 2500,
+"ingRate": 21.8,
+"skillRate": 2.8,
+"carryLimit": 18,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 3
+},
+"name_ja": "ピカチュウ (ハロウィン)"
+},
+{
+"id": 25,
+"name": "Pikachu (Captain)",
+"type": "electric",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 2500,
+"ingRate": 17.5,
+"skillRate": 1.8,
+"carryLimit": 21,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 3
+},
+"name_ja": "ピカチュウ (キャプテン)"
+},
+{
+"id": 26,
+"name": "Raichu",
+"type": "electric",
+"specialty": "Berries",
+"skill": "Charge Strength S",
+"frequency": 2200,
+"ingRate": 22.4,
+"skillRate": 3.2,
+"carryLimit": 21,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 3
+},
+"name_ja": "ライチュウ"
+},
+{
+"id": 27,
+"name": "Sandshrew",
+"type": "ground",
+"specialty": "Skills",
+"skill": "Ingredient Draw S",
+"frequency": 5300,
+"ingRate": 10.0,
+"skillRate": 4.6,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "potato",
+"c3": 7
+},
+"name_ja": "サンド"
+},
+{
+"id": 28,
+"name": "Sandslash",
+"type": "ground",
+"specialty": "Skills",
+"skill": "Ingredient Draw S",
+"frequency": 2800,
+"ingRate": 10.8,
+"skillRate": 4.3,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "potato",
+"c3": 7
+},
+"name_ja": "サンドパン"
+},
+{
+"id": 35,
+"name": "Clefairy",
+"type": "fairy",
+"specialty": "Berries",
+"skill": "Metronome",
+"frequency": 4000,
+"ingRate": 16.8,
+"skillRate": 3.6,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 3
+},
+"name_ja": "ピッピ"
+},
+{
+"id": 36,
+"name": "Clefable",
+"type": "fairy",
+"specialty": "Berries",
+"skill": "Metronome",
+"frequency": 2800,
+"ingRate": 16.8,
+"skillRate": 4,
+"carryLimit": 24,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 3
+},
+"name_ja": "ピクシー"
+},
+{
+"id": 37,
+"name": "Vulpix",
+"type": "fire",
+"specialty": "Berries",
+"skill": "Energizing Cheer S",
+"frequency": 4700,
+"ingRate": 16.8,
+"skillRate": 3.2,
+"carryLimit": 13,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "ロコン"
+},
+{
+"id": 37,
+"name": "Vulpix (Alola)",
+"type": "ice",
+"specialty": "Berries",
+"skill": "Extra Helpful S",
+"frequency": 5600,
+"ingRate": 23,
+"skillRate": 2.8,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "ロコン (アローラ)"
+},
+{
+"id": 38,
+"name": "Ninetales",
+"type": "fire",
+"specialty": "Berries",
+"skill": "Energizing Cheer S",
+"frequency": 2600,
+"ingRate": 16.4,
+"skillRate": 2.9,
+"carryLimit": 23,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "キュウコン"
+},
+{
+"id": 38,
+"name": "Ninetales (Alola)",
+"type": "ice",
+"specialty": "Berries",
+"skill": "Extra Helpful S",
+"frequency": 2900,
+"ingRate": 23.2,
+"skillRate": 2.8,
+"carryLimit": 20,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "キュウコン (アローラ)"
+},
+{
+"id": 39,
+"name": "Jigglypuff",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 3900,
+"ingRate": 18.2,
+"skillRate": 4.3,
+"carryLimit": 9,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "cacao",
+"c3": 2
+},
+"name_ja": "プリン"
+},
+{
+"id": 40,
+"name": "Wigglytuff",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 2750,
+"ingRate": 19.1,
+"skillRate": 4,
+"carryLimit": 22,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "cacao",
+"c3": 2
+},
+"name_ja": "プクリン"
+},
+{
+"id": 50,
+"name": "Diglett",
+"type": "ground",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 4300,
+"ingRate": 19.2,
+"skillRate": 2.1,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "leek",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "soy",
+"c3": 8
+},
+"name_ja": "ディグダ"
+},
+{
+"id": 51,
+"name": "Dugtrio",
+"type": "ground",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 2650,
+"ingRate": 19,
+"skillRate": 2,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "leek",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "soy",
+"c3": 8
+},
+"name_ja": "ダグトリオ"
+},
+{
+"id": 52,
+"name": "Meowth",
+"type": "normal",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S",
+"frequency": 4400,
+"ingRate": 16.3,
+"skillRate": 4.2,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "ニャース"
+},
+{
+"id": 53,
+"name": "Persian",
+"type": "normal",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S",
+"frequency": 2800,
+"ingRate": 16.9,
+"skillRate": 4.4,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "ペルシアン"
+},
+{
+"id": 54,
+"name": "Psyduck",
+"type": "water",
+"specialty": "Skills",
+"skill": "Charge Strength S (Random)",
+"frequency": 5400,
+"ingRate": 13.6,
+"skillRate": 12.6,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "sausage",
+"c3": 5
+},
+"name_ja": "コダック"
+},
+{
+"id": 55,
+"name": "Golduck",
+"type": "water",
+"specialty": "Skills",
+"skill": "Charge Strength S (Random)",
+"frequency": 3400,
+"ingRate": 16.2,
+"skillRate": 12.5,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "sausage",
+"c3": 5
+},
+"name_ja": "ゴルダック"
+},
+{
+"id": 56,
+"name": "Mankey",
+"type": "fighting",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 4200,
+"ingRate": 19.7,
+"skillRate": 2.2,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "マンキー"
+},
+{
+"id": 57,
+"name": "Primeape",
+"type": "fighting",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 2800,
+"ingRate": 20,
+"skillRate": 2.4,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "オコリザル"
+},
+{
+"id": 58,
+"name": "Growlithe",
+"type": "fire",
+"specialty": "Skills",
+"skill": "Extra Helpful S",
+"frequency": 4300,
+"ingRate": 13.8,
+"skillRate": 5,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "milk",
+"c3": 5
+},
+"name_ja": "ガーディ"
+},
+{
+"id": 59,
+"name": "Arcanine",
+"type": "fire",
+"specialty": "Skills",
+"skill": "Extra Helpful S",
+"frequency": 2500,
+"ingRate": 13.6,
+"skillRate": 4.9,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "milk",
+"c3": 5
+},
+"name_ja": "ウインディ"
+},
+{
+"id": 69,
+"name": "Bellsprout",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 5200,
+"ingRate": 23.3,
+"skillRate": 3.9,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "leek",
+"c3": 4
+},
+"name_ja": "マダツボミ"
+},
+{
+"id": 70,
+"name": "Weepinbell",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3800,
+"ingRate": 23.5,
+"skillRate": 4,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "leek",
+"c3": 4
+},
+"name_ja": "ウツドン"
+},
+{
+"id": 71,
+"name": "Victreebel",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 2800,
+"ingRate": 23.3,
+"skillRate": 3.9,
+"carryLimit": 17,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "leek",
+"c3": 4
+},
+"name_ja": "ウツボット"
+},
+{
+"id": 74,
+"name": "Geodude",
+"type": "rock",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 5700,
+"ingRate": 28.1,
+"skillRate": 5.2,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "mushroom",
+"c3": 4
+},
+"name_ja": "イシツブテ"
+},
+{
+"id": 75,
+"name": "Graveler",
+"type": "rock",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 4000,
+"ingRate": 27.2,
+"skillRate": 4.8,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "mushroom",
+"c3": 4
+},
+"name_ja": "ゴローン"
+},
+{
+"id": 76,
+"name": "Golem",
+"type": "rock",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 3100,
+"ingRate": 28,
+"skillRate": 5.2,
+"carryLimit": 16,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "mushroom",
+"c3": 4
+},
+"name_ja": "ゴローニャ"
+},
+{
+"id": 79,
+"name": "Slowpoke",
+"type": "water",
+"specialty": "Skills",
+"skill": "Energizing Cheer S",
+"frequency": 5700,
+"ingRate": 15.1,
+"skillRate": 7.8,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tail",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "tomato",
+"c3": 5
+},
+"name_ja": "ヤドン"
+},
+{
+"id": 80,
+"name": "Slowbro",
+"type": "water",
+"specialty": "Skills",
+"skill": "Energizing Cheer S",
+"frequency": 3800,
+"ingRate": 19.7,
+"skillRate": 8,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tail",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "tomato",
+"c3": 5
+},
+"name_ja": "ヤドラン"
+},
+{
+"id": 81,
+"name": "Magnemite",
+"type": "steel",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S",
+"frequency": 5800,
+"ingRate": 18.2,
+"skillRate": 6.4,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "コイル"
+},
+{
+"id": 82,
+"name": "Magneton",
+"type": "steel",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S",
+"frequency": 4000,
+"ingRate": 18.2,
+"skillRate": 6.3,
+"carryLimit": 11,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "レアコイル"
+},
+{
+"id": 83,
+"name": "Farfetch'd",
+"type": "flying",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3000,
+"ingRate": 16,
+"skillRate": 4.3,
+"carryLimit": 18,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "leek",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 8,
+"c3": 13
+},
+"ing3": {
+"name": "ginger",
+"c3": 12
+},
+"name_ja": "カモネギ"
+},
+{
+"id": 84,
+"name": "Doduo",
+"type": "flying",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 3800,
+"ingRate": 18.4,
+"skillRate": 2,
+"carryLimit": 13,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "ドードー"
+},
+{
+"id": 85,
+"name": "Dodrio",
+"type": "flying",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 2300,
+"ingRate": 18.4,
+"skillRate": 2,
+"carryLimit": 21,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "ドードリオ"
+},
+{
+"id": 92,
+"name": "Gastly",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 3800,
+"ingRate": 14.4,
+"skillRate": 1.5,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "mushroom",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "oil",
+"c3": 8
+},
+"name_ja": "ゴース"
+},
+{
+"id": 93,
+"name": "Haunter",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 3000,
+"ingRate": 15.7,
+"skillRate": 2.2,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "mushroom",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "oil",
+"c3": 8
+},
+"name_ja": "ゴースト"
+},
+{
+"id": 94,
+"name": "Gengar",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 2200,
+"ingRate": 16.6,
+"skillRate": 2.4,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "mushroom",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "oil",
+"c3": 8
+},
+"name_ja": "ゲンガー"
+},
+{
+"id": 95,
+"name": "Onix",
+"type": "rock",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 3100,
+"ingRate": 13.2,
+"skillRate": 2.3,
+"carryLimit": 22,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "イワーク"
+},
+{
+"id": 104,
+"name": "Cubone",
+"type": "ground",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 4800,
+"ingRate": 22.3,
+"skillRate": 4.4,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "ginger",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "カラカラ"
+},
+{
+"id": 105,
+"name": "Marowak",
+"type": "ground",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 3300,
+"ingRate": 22.5,
+"skillRate": 4.5,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "ginger",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "ガラガラ"
+},
+{
+"id": 113,
+"name": "Chansey",
+"type": "normal",
+"specialty": "Ingredients",
+"skill": "Energy for Everyone S",
+"frequency": 3300,
+"ingRate": 23.6,
+"skillRate": 2.3,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "honey",
+"c3": 8
+},
+"name_ja": "ラッキー"
+},
+{
+"id": 115,
+"name": "Kangaskhan",
+"type": "normal",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S",
+"frequency": 2650,
+"ingRate": 22.2,
+"skillRate": 3.2,
+"carryLimit": 21,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "ginger",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "soy",
+"c3": 8
+},
+"name_ja": "ガルーラ"
+},
+{
+"id": 122,
+"name": "Mr. Mime",
+"type": "psychic",
+"specialty": "Ingredients",
+"skill": "Skill Copy (Mimic)",
+"frequency": 2800,
+"ingRate": 21.6,
+"skillRate": 3.9,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "leek",
+"c3": 4
+},
+"name_ja": "バリヤード"
+},
+{
+"id": 127,
+"name": "Pinsir",
+"type": "bug",
+"specialty": "Ingredients",
+"skill": "Charge Strength M",
+"frequency": 2400,
+"ingRate": 21.6,
+"skillRate": 3.1,
+"carryLimit": 24,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "apple",
+"c2": 5,
+"c3": 8
+},
+"ing3": {
+"name": "sausage",
+"c3": 7
+},
+"name_ja": "カイロス"
+},
+{
+"id": 132,
+"name": "Ditto",
+"type": "normal",
+"specialty": "Ingredients",
+"skill": "Skill Copy (Transform)",
+"frequency": 3500,
+"ingRate": 20.1,
+"skillRate": 3.6,
+"carryLimit": 17,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "leek",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "tail",
+"c3": 3
+},
+"name_ja": "メタモン"
+},
+{
+"id": 133,
+"name": "Eevee",
+"type": "normal",
+"specialty": "Skills",
+"skill": "Ingredient Magnet S",
+"frequency": 3700,
+"ingRate": 19.2,
+"skillRate": 5.5,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "イーブイ"
+},
+{
+"id": 133,
+"name": "Eevee (Halloween)",
+"type": "normal",
+"specialty": "Skills",
+"skill": "Ingredient Magnet S",
+"frequency": 3200,
+"ingRate": 12,
+"skillRate": 4.6,
+"carryLimit": 18,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "milk",
+"c3": 9
+},
+"name_ja": "イーブイ (ハロウィン)"
+},
+{
+"id": 133,
+"name": "Eevee (Holiday)",
+"type": "normal",
+"specialty": "Berries",
+"skill": "Dream Shard Magnet S",
+"frequency": 3100,
+"ingRate": 15.6,
+"skillRate": 3.2,
+"carryLimit": 20,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "イーブイ (ホリデー)"
+},
+{
+"id": 134,
+"name": "Vaporeon",
+"type": "water",
+"specialty": "Skills",
+"skill": "Ingredient Magnet S",
+"frequency": 3100,
+"ingRate": 21.2,
+"skillRate": 6.1,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "シャワーズ"
+},
+{
+"id": 135,
+"name": "Jolteon",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Extra Helpful S",
+"frequency": 2200,
+"ingRate": 15.1,
+"skillRate": 3.9,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "サンダース"
+},
+{
+"id": 136,
+"name": "Flareon",
+"type": "fire",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S",
+"frequency": 2700,
+"ingRate": 18.5,
+"skillRate": 5.2,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "ブースター"
+},
+{
+"id": 147,
+"name": "Dratini",
+"type": "dragon",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 5000,
+"ingRate": 25,
+"skillRate": 2,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 900,
+"ing1": {
+"name": "herb",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "corn",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "oil",
+"c3": 8
+},
+"name_ja": "ミニリュウ"
+},
+{
+"id": 148,
+"name": "Dragonair",
+"type": "dragon",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3800,
+"ingRate": 26.2,
+"skillRate": 2.5,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 900,
+"ing1": {
+"name": "herb",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "corn",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "oil",
+"c3": 8
+},
+"name_ja": "ハクリュー"
+},
+{
+"id": 149,
+"name": "Dragonite",
+"type": "dragon",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 2600,
+"ingRate": 26.4,
+"skillRate": 2.6,
+"carryLimit": 20,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 900,
+"ing1": {
+"name": "herb",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "corn",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "oil",
+"c3": 8
+},
+"name_ja": "カイリュー"
+},
+{
+"id": 150,
+"name": "Mewtwo",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Berry Zone (Psystrike)",
+"frequency": 2300,
+"ingRate": 16,
+"skillRate": 2.9,
+"carryLimit": 24,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "ミュウツー"
+},
+{
+"id": 151,
+"name": "Mew",
+"type": "psychic",
+"specialty": "All",
+"skill": "Versatile",
+"frequency": 2900,
+"ingRate": 20,
+"skillRate": 4,
+"carryLimit": 26,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1320,
+"ing1": {
+"name": "egg",
+"c1": 2,
+"c2": 0,
+"c3": 0
+},
+"ing2": {
+"name": "herb",
+"c2": 4,
+"c3": 0
+},
+"ing3": {
+"name": "unknown",
+"c3": 0
+},
+"name_ja": "ミュウ",
+"mythIng": [
+{
+"name": "leek",
+"c1": 2,
+"c2": 3,
+"c3": 4
+},
+{
+"name": "egg",
+"c1": 2,
+"c2": 4,
+"c3": 6
+},
+{
+"name": "herb",
+"c1": 2,
+"c2": 4,
+"c3": 5
+},
+{
+"name": "sausage",
+"c1": 2,
+"c2": 4,
+"c3": 7
+},
+{
+"name": "oil",
+"c1": 2,
+"c2": 4,
+"c3": 6
+},
+{
+"name": "tail",
+"c1": 0,
+"c2": 0,
+"c3": 2
+},
+{
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+{
+"name": "avocado",
+"c1": 2,
+"c2": 3,
+"c3": 4
+}
+]
+},
+{
+"id": 152,
+"name": "Chikorita",
+"type": "grass",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 4400,
+"ingRate": 16.9,
+"skillRate": 3.9,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "leek",
+"c3": 3
+},
+"name_ja": "チコリータ"
+},
+{
+"id": 153,
+"name": "Bayleef",
+"type": "grass",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 3300,
+"ingRate": 16.8,
+"skillRate": 3.8,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "leek",
+"c3": 3
+},
+"name_ja": "ベイリーフ"
+},
+{
+"id": 154,
+"name": "Meganium",
+"type": "grass",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 2800,
+"ingRate": 17.5,
+"skillRate": 4.6,
+"carryLimit": 20,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "leek",
+"c3": 3
+},
+"name_ja": "メガニウム"
+},
+{
+"id": 155,
+"name": "Cyndaquil",
+"type": "fire",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 3500,
+"ingRate": 18.6,
+"skillRate": 2.1,
+"carryLimit": 14,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "ginger",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "oil",
+"c3": 3
+},
+"name_ja": "ヒノアラシ"
+},
+{
+"id": 156,
+"name": "Quilava",
+"type": "fire",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 3000,
+"ingRate": 21.1,
+"skillRate": 4.1,
+"carryLimit": 18,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "ginger",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "oil",
+"c3": 3
+},
+"name_ja": "マグマラシ"
+},
+{
+"id": 157,
+"name": "Typhlosion",
+"type": "fire",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 2400,
+"ingRate": 20.8,
+"skillRate": 3.9,
+"carryLimit": 23,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "ginger",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "oil",
+"c3": 3
+},
+"name_ja": "バクフーン"
+},
+{
+"id": 158,
+"name": "Totodile",
+"type": "water",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 4500,
+"ingRate": 25.3,
+"skillRate": 5.2,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "ワニノコ"
+},
+{
+"id": 159,
+"name": "Croconaw",
+"type": "water",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 3400,
+"ingRate": 25.3,
+"skillRate": 5.2,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "アリゲイツ"
+},
+{
+"id": 160,
+"name": "Feraligatr",
+"type": "water",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 2800,
+"ingRate": 25.7,
+"skillRate": 5.5,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "オーダイル"
+},
+{
+"id": 172,
+"name": "Pichu",
+"type": "electric",
+"specialty": "Berries",
+"skill": "Charge Strength S",
+"frequency": 4300,
+"ingRate": 21,
+"skillRate": 2.3,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 3
+},
+"name_ja": "ピチュー"
+},
+{
+"id": 173,
+"name": "Cleffa",
+"type": "fairy",
+"specialty": "Berries",
+"skill": "Metronome",
+"frequency": 5600,
+"ingRate": 16.4,
+"skillRate": 3.4,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 3
+},
+"name_ja": "ピィ"
+},
+{
+"id": 174,
+"name": "Igglybuff",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 5200,
+"ingRate": 17,
+"skillRate": 3.8,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "cacao",
+"c3": 2
+},
+"name_ja": "ププリン"
+},
+{
+"id": 175,
+"name": "Togepi",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Metronome",
+"frequency": 4800,
+"ingRate": 15.1,
+"skillRate": 4.9,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "cacao",
+"c3": 3
+},
+"name_ja": "トゲピー"
+},
+{
+"id": 176,
+"name": "Togetic",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Metronome",
+"frequency": 3800,
+"ingRate": 16.3,
+"skillRate": 5.6,
+"carryLimit": 10,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "cacao",
+"c3": 3
+},
+"name_ja": "トゲチック"
+},
+{
+"id": 177,
+"name": "Natu",
+"type": "psychic",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 4500,
+"ingRate": 18.5,
+"skillRate": 1.6,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "apple",
+"c3": 5
+},
+"name_ja": "ネイティ"
+},
+{
+"id": 178,
+"name": "Xatu",
+"type": "psychic",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 2500,
+"ingRate": 19.1,
+"skillRate": 2.5,
+"carryLimit": 19,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "apple",
+"c3": 5
+},
+"name_ja": "ネイティオ"
+},
+{
+"id": 179,
+"name": "Mareep",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 4600,
+"ingRate": 12.8,
+"skillRate": 4.7,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 3,
+"c3": 4
+},
+"ing3": null,
+"name_ja": "メリープ"
+},
+{
+"id": 180,
+"name": "Flaaffy",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 3300,
+"ingRate": 12.7,
+"skillRate": 4.6,
+"carryLimit": 11,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 3,
+"c3": 4
+},
+"ing3": null,
+"name_ja": "モココ"
+},
+{
+"id": 181,
+"name": "Ampharos",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 2500,
+"ingRate": 13,
+"skillRate": 4.7,
+"carryLimit": 15,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 3,
+"c3": 4
+},
+"ing3": null,
+"name_ja": "デンリュウ"
+},
+{
+"id": 185,
+"name": "Sudowoodo",
+"type": "rock",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 4000,
+"ingRate": 21.7,
+"skillRate": 7.2,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "mushroom",
+"c3": 2
+},
+"name_ja": "ウソッキー"
+},
+{
+"id": 194,
+"name": "Wooper",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 5900,
+"ingRate": 20.1,
+"skillRate": 3.8,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 6,
+"c3": 10
+},
+"ing3": {
+"name": "sausage",
+"c3": 12
+},
+"name_ja": "ウパー"
+},
+{
+"id": 194,
+"name": "Wooper (Paldea)",
+"type": "poison",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 6400,
+"ingRate": 20.9,
+"skillRate": 5.6,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "coffee",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "potato",
+"c3": 9
+},
+"name_ja": "ウパー (パルデア)"
+},
+{
+"id": 195,
+"name": "Quagsire",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3400,
+"ingRate": 19,
+"skillRate": 3.2,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 6,
+"c3": 10
+},
+"ing3": {
+"name": "sausage",
+"c3": 12
+},
+"name_ja": "ヌオー"
+},
+{
+"id": 196,
+"name": "Espeon",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 2400,
+"ingRate": 16.4,
+"skillRate": 4.4,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "エーフィ"
+},
+{
+"id": 197,
+"name": "Umbreon",
+"type": "dark",
+"specialty": "Skills",
+"skill": "Charge Energy S (Moonlight)",
+"frequency": 3200,
+"ingRate": 21.9,
+"skillRate": 10.1,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "ブラッキー"
+},
+{
+"id": 198,
+"name": "Murkrow",
+"type": "dark",
+"specialty": "Skills",
+"skill": "Ingredient Draw S (Super Luck)",
+"frequency": 3600,
+"ingRate": 14.1,
+"skillRate": 6.2,
+"carryLimit": 13,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 3,
+"c3": 6
+},
+"ing3": {
+"name": "herb",
+"c3": 4
+},
+"name_ja": "ヤミカラス"
+},
+{
+"id": 199,
+"name": "Slowking",
+"type": "water",
+"specialty": "Skills",
+"skill": "Energizing Cheer S",
+"frequency": 3400,
+"ingRate": 16.6,
+"skillRate": 8.7,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tail",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "tomato",
+"c3": 5
+},
+"name_ja": "ヤドキング"
+},
+{
+"id": 202,
+"name": "Wobbuffet",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Energizing Cheer S",
+"frequency": 3500,
+"ingRate": 21.1,
+"skillRate": 8.2,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "oil",
+"c3": 3
+},
+"name_ja": "ソーナンス"
+},
+{
+"id": 208,
+"name": "Steelix",
+"type": "steel",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 3000,
+"ingRate": 15.4,
+"skillRate": 3.2,
+"carryLimit": 25,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "ハガネール"
+},
+{
+"id": 213,
+"name": "Shuckle",
+"type": "bug",
+"specialty": "Skills",
+"skill": "Energy for Everyone S (Berry Juice)",
+"frequency": 3600,
+"ingRate": 20.5,
+"skillRate": 5.9,
+"carryLimit": 16,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "ツボツボ"
+},
+{
+"id": 214,
+"name": "Heracross",
+"type": "bug",
+"specialty": "Skills",
+"skill": "Cooking Assist S (Bulk Up)",
+"frequency": 2300,
+"ingRate": 15.8,
+"skillRate": 4.7,
+"carryLimit": 20,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 4
+},
+"name_ja": "ヘラクロス"
+},
+{
+"id": 215,
+"name": "Sneasel",
+"type": "dark",
+"specialty": "Berries",
+"skill": "Tasty Chance S",
+"frequency": 3200,
+"ingRate": 25.5,
+"skillRate": 1.9,
+"carryLimit": 17,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 4
+},
+"name_ja": "ニューラ"
+},
+{
+"id": 225,
+"name": "Delibird",
+"type": "flying",
+"specialty": "Ingredients",
+"skill": "Ingredient Magnet S (Present)",
+"frequency": 2500,
+"ingRate": 18.8,
+"skillRate": 3,
+"carryLimit": 20,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "apple",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "cacao",
+"c3": 5
+},
+"name_ja": "デリバード"
+},
+{
+"id": 228,
+"name": "Houndour",
+"type": "dark",
+"specialty": "Berries",
+"skill": "Charge Strength M",
+"frequency": 4900,
+"ingRate": 20.1,
+"skillRate": 3.7,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "leek",
+"c3": 3
+},
+"name_ja": "デルビル"
+},
+{
+"id": 229,
+"name": "Houndoom",
+"type": "dark",
+"specialty": "Berries",
+"skill": "Charge Strength M",
+"frequency": 3300,
+"ingRate": 20.3,
+"skillRate": 4,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "leek",
+"c3": 3
+},
+"name_ja": "ヘルガー"
+},
+{
+"id": 242,
+"name": "Blissey",
+"type": "normal",
+"specialty": "Ingredients",
+"skill": "Energy for Everyone S",
+"frequency": 3100,
+"ingRate": 23.8,
+"skillRate": 2.3,
+"carryLimit": 21,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "honey",
+"c3": 8
+},
+"name_ja": "ハピナス"
+},
+{
+"id": 243,
+"name": "Raikou",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Helper Boost",
+"frequency": 2100,
+"ingRate": 19.2,
+"skillRate": 1.9,
+"carryLimit": 22,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "ライコウ"
+},
+{
+"id": 244,
+"name": "Entei",
+"type": "fire",
+"specialty": "Skills",
+"skill": "Helper Boost",
+"frequency": 2400,
+"ingRate": 18.7,
+"skillRate": 2.3,
+"carryLimit": 19,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "tomato",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "mushroom",
+"c3": 3
+},
+"name_ja": "エンテイ"
+},
+{
+"id": 245,
+"name": "Suicune",
+"type": "water",
+"specialty": "Skills",
+"skill": "Helper Boost",
+"frequency": 2700,
+"ingRate": 27.7,
+"skillRate": 2.6,
+"carryLimit": 17,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "corn",
+"c3": 2
+},
+"name_ja": "スイクン"
+},
+{
+"id": 246,
+"name": "Larvitar",
+"type": "rock",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 4800,
+"ingRate": 23.8,
+"skillRate": 4.1,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 900,
+"ing1": {
+"name": "ginger",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 5,
+"c3": 8
+},
+"ing3": {
+"name": "sausage",
+"c3": 8
+},
+"name_ja": "ヨーギラス"
+},
+{
+"id": 247,
+"name": "Pupitar",
+"type": "rock",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3600,
+"ingRate": 24.7,
+"skillRate": 4.5,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 900,
+"ing1": {
+"name": "ginger",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 5,
+"c3": 8
+},
+"ing3": {
+"name": "sausage",
+"c3": 8
+},
+"name_ja": "サナギラス"
+},
+{
+"id": 248,
+"name": "Tyranitar",
+"type": "dark",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 2700,
+"ingRate": 26.6,
+"skillRate": 5.2,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 900,
+"ing1": {
+"name": "ginger",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 5,
+"c3": 8
+},
+"ing3": {
+"name": "sausage",
+"c3": 8
+},
+"name_ja": "バンギラス"
+},
+{
+"id": 252,
+"name": "Treecko",
+"type": "grass",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 4500,
+"ingRate": 17.2,
+"skillRate": 3.5,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "キモリ"
+},
+{
+"id": 253,
+"name": "Grovyle",
+"type": "grass",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 3300,
+"ingRate": 15,
+"skillRate": 3.5,
+"carryLimit": 11,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "ジュプトル"
+},
+{
+"id": 254,
+"name": "Sceptile",
+"type": "grass",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 2300,
+"ingRate": 10.7,
+"skillRate": 3,
+"carryLimit": 17,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "ジュカイン"
+},
+{
+"id": 255,
+"name": "Torchic",
+"type": "fire",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 4300,
+"ingRate": 16,
+"skillRate": 4.4,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "oil",
+"c3": 5
+},
+"name_ja": "アチャモ"
+},
+{
+"id": 256,
+"name": "Combusken",
+"type": "fighting",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 3400,
+"ingRate": 17,
+"skillRate": 5.2,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "oil",
+"c3": 5
+},
+"name_ja": "ワカシャモ"
+},
+{
+"id": 257,
+"name": "Blaziken",
+"type": "fighting",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 2600,
+"ingRate": 15.3,
+"skillRate": 4.9,
+"carryLimit": 22,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "oil",
+"c3": 5
+},
+"name_ja": "バシャーモ"
+},
+{
+"id": 258,
+"name": "Mudkip",
+"type": "water",
+"specialty": "Berries",
+"skill": "Tasty Chance S",
+"frequency": 4700,
+"ingRate": 19.2,
+"skillRate": 2.4,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "milk",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "mushroom",
+"c3": 3
+},
+"name_ja": "ミズゴロウ"
+},
+{
+"id": 259,
+"name": "Marshtomp",
+"type": "ground",
+"specialty": "Berries",
+"skill": "Tasty Chance S",
+"frequency": 3500,
+"ingRate": 16.8,
+"skillRate": 2.8,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "milk",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "mushroom",
+"c3": 3
+},
+"name_ja": "ヌマクロー"
+},
+{
+"id": 260,
+"name": "Swampert",
+"type": "ground",
+"specialty": "Berries",
+"skill": "Tasty Chance S",
+"frequency": 2800,
+"ingRate": 14.6,
+"skillRate": 3.4,
+"carryLimit": 20,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "milk",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "mushroom",
+"c3": 3
+},
+"name_ja": "ラグラージ"
+},
+{
+"id": 280,
+"name": "Ralts",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 4800,
+"ingRate": 14.5,
+"skillRate": 4.3,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "ラルトス"
+},
+{
+"id": 281,
+"name": "Kirlia",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 3500,
+"ingRate": 14.6,
+"skillRate": 4.3,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "キルリア"
+},
+{
+"id": 282,
+"name": "Gardevoir",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 2400,
+"ingRate": 14.4,
+"skillRate": 4.2,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "サーナイト"
+},
+{
+"id": 287,
+"name": "Slakoth",
+"type": "normal",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 4900,
+"ingRate": 21.6,
+"skillRate": 1.9,
+"carryLimit": 7,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "apple",
+"c3": 4
+},
+"name_ja": "ナマケロ"
+},
+{
+"id": 288,
+"name": "Vigoroth",
+"type": "normal",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 3200,
+"ingRate": 20.4,
+"skillRate": 1.5,
+"carryLimit": 9,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "apple",
+"c3": 4
+},
+"name_ja": "ヤルキモノ"
+},
+{
+"id": 289,
+"name": "Slaking",
+"type": "normal",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 3600,
+"ingRate": 33.9,
+"skillRate": 6.7,
+"carryLimit": 16,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "apple",
+"c3": 4
+},
+"name_ja": "ケッキング"
+},
+{
+"id": 302,
+"name": "Sableye",
+"type": "dark",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S (Random)",
+"frequency": 3600,
+"ingRate": 18.8,
+"skillRate": 6.8,
+"carryLimit": 16,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "cacao",
+"c3": 3
+},
+"name_ja": "ヤミラミ"
+},
+{
+"id": 303,
+"name": "Mawile",
+"type": "steel",
+"specialty": "Ingredients",
+"skill": "Ingredient Draw S (Hyper Cutter)",
+"frequency": 3200,
+"ingRate": 20.4,
+"skillRate": 3.8,
+"carryLimit": 17,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "corn",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "tomato",
+"c3": 8
+},
+"name_ja": "クチート"
+},
+{
+"id": 304,
+"name": "Aron",
+"type": "steel",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 5700,
+"ingRate": 27.3,
+"skillRate": 4.6,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "coffee",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "soy",
+"c3": 7
+},
+"name_ja": "ココドラ"
+},
+{
+"id": 305,
+"name": "Lairon",
+"type": "steel",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 4200,
+"ingRate": 27.7,
+"skillRate": 4.8,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "coffee",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "soy",
+"c3": 7
+},
+"name_ja": "コドラ"
+},
+{
+"id": 306,
+"name": "Aggron",
+"type": "steel",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3000,
+"ingRate": 28.5,
+"skillRate": 5.2,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "coffee",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "soy",
+"c3": 7
+},
+"name_ja": "ボスゴドラ"
+},
+{
+"id": 311,
+"name": "Plusle",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Ingredient Magnet S (Plus)",
+"frequency": 2400,
+"ingRate": 10.3,
+"skillRate": 4.9,
+"carryLimit": 16,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "leek",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "milk",
+"c3": 6
+},
+"name_ja": "プラスル"
+},
+{
+"id": 312,
+"name": "Minun",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S (Minus)",
+"frequency": 2400,
+"ingRate": 17.4,
+"skillRate": 4.9,
+"carryLimit": 16,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "milk",
+"c3": 4
+},
+"name_ja": "マイナン"
+},
+{
+"id": 316,
+"name": "Gulpin",
+"type": "poison",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S (Random)",
+"frequency": 5900,
+"ingRate": 21.4,
+"skillRate": 6.3,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "ゴクリン"
+},
+{
+"id": 317,
+"name": "Swalot",
+"type": "poison",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S (Random)",
+"frequency": 3500,
+"ingRate": 21,
+"skillRate": 7,
+"carryLimit": 19,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "マルノーム"
+},
+{
+"id": 328,
+"name": "Trapinch",
+"type": "ground",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5000,
+"ingRate": 15.2,
+"skillRate": 3.1,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "avocado",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "herb",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "soy",
+"c3": 12
+},
+"name_ja": "ナックラー"
+},
+{
+"id": 329,
+"name": "Vibrava",
+"type": "ground",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3700,
+"ingRate": 15.5,
+"skillRate": 3.4,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "avocado",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "herb",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "soy",
+"c3": 12
+},
+"name_ja": "ビブラーバ"
+},
+{
+"id": 330,
+"name": "Flygon",
+"type": "ground",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 2700,
+"ingRate": 17.2,
+"skillRate": 3.9,
+"carryLimit": 17,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "avocado",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "herb",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "soy",
+"c3": 12
+},
+"name_ja": "フライゴン"
+},
+{
+"id": 333,
+"name": "Swablu",
+"type": "flying",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 4200,
+"ingRate": 17.7,
+"skillRate": 3.2,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "apple",
+"c3": 5
+},
+"name_ja": "チルット"
+},
+{
+"id": 334,
+"name": "Altaria",
+"type": "dragon",
+"specialty": "Berries",
+"skill": "Charge Energy S",
+"frequency": 3500,
+"ingRate": 25.8,
+"skillRate": 6.1,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "apple",
+"c3": 5
+},
+"name_ja": "チルタリス"
+},
+{
+"id": 353,
+"name": "Shuppet",
+"type": "ghost",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 3900,
+"ingRate": 17.1,
+"skillRate": 2.6,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "mushroom",
+"c3": 3
+},
+"name_ja": "カゲボウズ"
+},
+{
+"id": 354,
+"name": "Banette",
+"type": "ghost",
+"specialty": "Berries",
+"skill": "Charge Strength S (Random)",
+"frequency": 2600,
+"ingRate": 17.9,
+"skillRate": 3.3,
+"carryLimit": 19,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "mushroom",
+"c3": 3
+},
+"name_ja": "ジュペッタ"
+},
+{
+"id": 359,
+"name": "Absol",
+"type": "dark",
+"specialty": "Ingredients",
+"skill": "Charge Strength M",
+"frequency": 2950,
+"ingRate": 17.8,
+"skillRate": 3.8,
+"carryLimit": 21,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "apple",
+"c2": 8,
+"c3": 12
+},
+"ing3": {
+"name": "mushroom",
+"c3": 7
+},
+"name_ja": "アブソル"
+},
+{
+"id": 360,
+"name": "Wynaut",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Energizing Cheer S",
+"frequency": 5800,
+"ingRate": 21.3,
+"skillRate": 6.9,
+"carryLimit": 7,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "oil",
+"c3": 3
+},
+"name_ja": "ソーナノ"
+},
+{
+"id": 363,
+"name": "Spheal",
+"type": "ice",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 5600,
+"ingRate": 22.4,
+"skillRate": 2.3,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "ginger",
+"c3": 4
+},
+"name_ja": "タマザラシ"
+},
+{
+"id": 363,
+"name": "Spheal (Holiday)",
+"type": "ice",
+"specialty": "Skills",
+"skill": "Tasty Chance S",
+"frequency": 3300,
+"ingRate": 21.4,
+"skillRate": 5,
+"carryLimit": 20,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "ginger",
+"c3": 4
+},
+"name_ja": "タマザラシ (ホリデー)"
+},
+{
+"id": 364,
+"name": "Sealeo",
+"type": "ice",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 4000,
+"ingRate": 22.1,
+"skillRate": 2.1,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "ginger",
+"c3": 4
+},
+"name_ja": "トドグラー"
+},
+{
+"id": 365,
+"name": "Walrein",
+"type": "ice",
+"specialty": "Berries",
+"skill": "Ingredient Magnet S",
+"frequency": 3000,
+"ingRate": 22.3,
+"skillRate": 2.2,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "sausage",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "ginger",
+"c3": 4
+},
+"name_ja": "トドゼルガ"
+},
+{
+"id": 371,
+"name": "Bagon",
+"type": "dragon",
+"specialty": "Berries",
+"skill": "Cooking Power-Up S",
+"frequency": 5300,
+"ingRate": 20.9,
+"skillRate": 2.7,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 900,
+"ing1": {
+"name": "potato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "sausage",
+"c3": 4
+},
+"name_ja": "タツベイ"
+},
+{
+"id": 372,
+"name": "Shelgon",
+"type": "dragon",
+"specialty": "Berries",
+"skill": "Cooking Power-Up S",
+"frequency": 3800,
+"ingRate": 20.6,
+"skillRate": 2.7,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 900,
+"ing1": {
+"name": "potato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "sausage",
+"c3": 4
+},
+"name_ja": "コモルー"
+},
+{
+"id": 373,
+"name": "Salamence",
+"type": "dragon",
+"specialty": "Berries",
+"skill": "Cooking Power-Up S",
+"frequency": 2800,
+"ingRate": 21.7,
+"skillRate": 3.4,
+"carryLimit": 22,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 900,
+"ing1": {
+"name": "potato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "sausage",
+"c3": 4
+},
+"name_ja": "ボーマンダ"
+},
+{
+"id": 380,
+"name": "Latias",
+"type": "dragon",
+"specialty": "Skills",
+"skill": "Energizing Cheer S (Heal Pulse)",
+"frequency": 2800,
+"ingRate": 11.4,
+"skillRate": 4.9,
+"carryLimit": 19,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "pumpkin",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "mushroom",
+"c3": 2
+},
+"name_ja": "ラティアス"
+},
+{
+"id": 381,
+"name": "Latios",
+"type": "dragon",
+"specialty": "Skills",
+"skill": "Berry Burst (Draco Meteor)",
+"frequency": 2800,
+"ingRate": 19.8,
+"skillRate": 3,
+"carryLimit": 19,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "milk",
+"c3": 4
+},
+"name_ja": "ラティオス"
+},
+{
+"id": 387,
+"name": "Turtwig",
+"type": "grass",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 4500,
+"ingRate": 13.2,
+"skillRate": 4.1,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "ginger",
+"c3": 6
+},
+"name_ja": "ナエトル"
+},
+{
+"id": 388,
+"name": "Grotle",
+"type": "grass",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 3700,
+"ingRate": 15,
+"skillRate": 4.6,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "ginger",
+"c3": 6
+},
+"name_ja": "ハヤシガメ"
+},
+{
+"id": 389,
+"name": "Torterra",
+"type": "ground",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 2900,
+"ingRate": 15.6,
+"skillRate": 4.8,
+"carryLimit": 17,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "ginger",
+"c3": 6
+},
+"name_ja": "ドダイトス"
+},
+{
+"id": 390,
+"name": "Chimchar",
+"type": "fire",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 4100,
+"ingRate": 11.4,
+"skillRate": 3.3,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "coffee",
+"c3": 3
+},
+"name_ja": "ヒコザル"
+},
+{
+"id": 391,
+"name": "Monferno",
+"type": "fighting",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 3100,
+"ingRate": 11.4,
+"skillRate": 3.3,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "coffee",
+"c3": 3
+},
+"name_ja": "モウカザル"
+},
+{
+"id": 392,
+"name": "Infernape",
+"type": "fighting",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 2400,
+"ingRate": 10.6,
+"skillRate": 3.3,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "coffee",
+"c3": 3
+},
+"name_ja": "ゴウカザル"
+},
+{
+"id": 393,
+"name": "Piplup",
+"type": "water",
+"specialty": "Berries",
+"skill": "Extra Helpful S",
+"frequency": 4500,
+"ingRate": 15.9,
+"skillRate": 2.6,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "leek",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "ポッチャマ"
+},
+{
+"id": 394,
+"name": "Prinplup",
+"type": "water",
+"specialty": "Berries",
+"skill": "Extra Helpful S",
+"frequency": 3700,
+"ingRate": 16.3,
+"skillRate": 3.5,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "leek",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "ポッタイシ"
+},
+{
+"id": 395,
+"name": "Empoleon",
+"type": "steel",
+"specialty": "Berries",
+"skill": "Extra Helpful S",
+"frequency": 3200,
+"ingRate": 16.8,
+"skillRate": 3.8,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "leek",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "honey",
+"c3": 4
+},
+"name_ja": "エンペルト"
+},
+{
+"id": 403,
+"name": "Shinx",
+"type": "electric",
+"specialty": "Ingredients",
+"skill": "Cooking Power-Up S",
+"frequency": 4400,
+"ingRate": 18.1,
+"skillRate": 1.8,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "oil",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "coffee",
+"c3": 5
+},
+"name_ja": "コリンク"
+},
+{
+"id": 404,
+"name": "Luxio",
+"type": "electric",
+"specialty": "Ingredients",
+"skill": "Cooking Power-Up S",
+"frequency": 3200,
+"ingRate": 18.2,
+"skillRate": 1.8,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "oil",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "coffee",
+"c3": 5
+},
+"name_ja": "ルクシオ"
+},
+{
+"id": 405,
+"name": "Luxray",
+"type": "electric",
+"specialty": "Ingredients",
+"skill": "Cooking Power-Up S",
+"frequency": 2400,
+"ingRate": 20,
+"skillRate": 2.3,
+"carryLimit": 21,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "oil",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "coffee",
+"c3": 5
+},
+"name_ja": "レントラー"
+},
+{
+"id": 425,
+"name": "Drifloon",
+"type": "ghost",
+"specialty": "Skills",
+"skill": "Charge Strength S (Stockpile)",
+"frequency": 4800,
+"ingRate": 13.7,
+"skillRate": 7.1,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "potato",
+"c3": 4
+},
+"name_ja": "フワンテ"
+},
+{
+"id": 426,
+"name": "Drifblim",
+"type": "ghost",
+"specialty": "Skills",
+"skill": "Charge Strength S (Stockpile)",
+"frequency": 2500,
+"ingRate": 12.8,
+"skillRate": 6.3,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "oil",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "potato",
+"c3": 4
+},
+"name_ja": "フワライド"
+},
+{
+"id": 430,
+"name": "Honchkrow",
+"type": "dark",
+"specialty": "Skills",
+"skill": "Ingredient Draw S (Super Luck)",
+"frequency": 3200,
+"ingRate": 14.3,
+"skillRate": 6.7,
+"carryLimit": 18,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 3,
+"c3": 6
+},
+"ing3": {
+"name": "herb",
+"c3": 4
+},
+"name_ja": "ドンカラス"
+},
+{
+"id": 438,
+"name": "Bonsly",
+"type": "rock",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 6300,
+"ingRate": 18.9,
+"skillRate": 6.1,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "soy",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "mushroom",
+"c3": 2
+},
+"name_ja": "ウソハチ"
+},
+{
+"id": 439,
+"name": "Mime Jr.",
+"type": "psychic",
+"specialty": "Ingredients",
+"skill": "Skill Copy (Mimic)",
+"frequency": 4300,
+"ingRate": 20.1,
+"skillRate": 3.2,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "leek",
+"c3": 4
+},
+"name_ja": "マネネ"
+},
+{
+"id": 440,
+"name": "Happiny",
+"type": "normal",
+"specialty": "Ingredients",
+"skill": "Energy for Everyone S",
+"frequency": 5400,
+"ingRate": 21,
+"skillRate": 1.3,
+"carryLimit": 7,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "honey",
+"c3": 8
+},
+"name_ja": "ピンプク"
+},
+{
+"id": 442,
+"name": "Spiritomb",
+"type": "dark",
+"specialty": "Ingredients",
+"skill": "Extra Helpful S",
+"frequency": 3500,
+"ingRate": 19.8,
+"skillRate": 3.6,
+"carryLimit": 27,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "pumpkin",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "leek",
+"c3": 6
+},
+"name_ja": "ミカルゲ"
+},
+{
+"id": 447,
+"name": "Riolu",
+"type": "fighting",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S",
+"frequency": 4200,
+"ingRate": 12.6,
+"skillRate": 3.8,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "egg",
+"c3": 4
+},
+"name_ja": "リオル"
+},
+{
+"id": 448,
+"name": "Lucario",
+"type": "fighting",
+"specialty": "Skills",
+"skill": "Dream Shard Magnet S (Aura Sphere)",
+"frequency": 2600,
+"ingRate": 15,
+"skillRate": 5.1,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "egg",
+"c3": 4
+},
+"name_ja": "ルカリオ"
+},
+{
+"id": 453,
+"name": "Croagunk",
+"type": "poison",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5600,
+"ingRate": 22.8,
+"skillRate": 4.2,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 5,
+"c3": 8
+},
+"ing3": null,
+"name_ja": "グレッグル"
+},
+{
+"id": 454,
+"name": "Toxicroak",
+"type": "poison",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3400,
+"ingRate": 22.9,
+"skillRate": 4.3,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 5,
+"c3": 8
+},
+"ing3": null,
+"name_ja": "ドクロッグ"
+},
+{
+"id": 459,
+"name": "Snover",
+"type": "ice",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 5600,
+"ingRate": 25.1,
+"skillRate": 4.4,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "egg",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "mushroom",
+"c3": 5
+},
+"name_ja": "ユキカブリ"
+},
+{
+"id": 460,
+"name": "Abomasnow",
+"type": "ice",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 3000,
+"ingRate": 25,
+"skillRate": 4.4,
+"carryLimit": 21,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "egg",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "mushroom",
+"c3": 5
+},
+"name_ja": "ユキノオー"
+},
+{
+"id": 461,
+"name": "Weavile",
+"type": "dark",
+"specialty": "Berries",
+"skill": "Tasty Chance S",
+"frequency": 2700,
+"ingRate": 25.1,
+"skillRate": 1.8,
+"carryLimit": 21,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "egg",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "soy",
+"c3": 4
+},
+"name_ja": "マニューラ"
+},
+{
+"id": 462,
+"name": "Magnezone",
+"type": "steel",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S",
+"frequency": 3100,
+"ingRate": 17.9,
+"skillRate": 6.2,
+"carryLimit": 13,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "herb",
+"c2": 2,
+"c3": 3
+},
+"ing3": null,
+"name_ja": "ジバコイル"
+},
+{
+"id": 468,
+"name": "Togekiss",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Metronome",
+"frequency": 2600,
+"ingRate": 15.8,
+"skillRate": 5.3,
+"carryLimit": 16,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "egg",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "cacao",
+"c3": 3
+},
+"name_ja": "トゲキッス"
+},
+{
+"id": 470,
+"name": "Leafeon",
+"type": "grass",
+"specialty": "Skills",
+"skill": "Energizing Cheer S",
+"frequency": 3000,
+"ingRate": 20.5,
+"skillRate": 6.9,
+"carryLimit": 13,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "リーフィア"
+},
+{
+"id": 471,
+"name": "Glaceon",
+"type": "ice",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S",
+"frequency": 3200,
+"ingRate": 21.9,
+"skillRate": 6.3,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "グレイシア"
+},
+{
+"id": 475,
+"name": "Gallade",
+"type": "fighting",
+"specialty": "Skills",
+"skill": "Extra Helpful S",
+"frequency": 2400,
+"ingRate": 14.7,
+"skillRate": 5.4,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "エルレイド"
+},
+{
+"id": 488,
+"name": "Cresselia",
+"type": "psychic",
+"specialty": "Skills",
+"skill": "Energy for Everyone S (Lunar Blessing)",
+"frequency": 2300,
+"ingRate": 23.9,
+"skillRate": 4.1,
+"carryLimit": 22,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1080,
+"ing1": {
+"name": "ginger",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "tomato",
+"c3": 4
+},
+"name_ja": "クレセリア"
+},
+{
+"id": 491,
+"name": "Darkrai",
+"type": "dark",
+"specialty": "All",
+"skill": "Charge Strength M (Bad Dreams)",
+"frequency": 2900,
+"ingRate": 19.2,
+"skillRate": 2.3,
+"carryLimit": 28,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 1320,
+"ing1": {
+"name": "sausage",
+"c1": 2,
+"c2": 0,
+"c3": 0
+},
+"ing2": {
+"name": "unknown",
+"c2": 0,
+"c3": 0
+},
+"ing3": {
+"name": "unknown",
+"c3": 0
+},
+"name_ja": "ダークライ",
+"mythIng": [
+{
+"name": "apple",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+{
+"name": "herb",
+"c1": 2,
+"c2": 3,
+"c3": 5
+},
+{
+"name": "sausage",
+"c1": 2,
+"c2": 4,
+"c3": 6
+},
+{
+"name": "milk",
+"c1": 2,
+"c2": 4,
+"c3": 6
+},
+{
+"name": "honey",
+"c1": 2,
+"c2": 4,
+"c3": 6
+},
+{
+"name": "soy",
+"c1": 2,
+"c2": 4,
+"c3": 6
+},
+{
+"name": "corn",
+"c1": 2,
+"c2": 3,
+"c3": 4
+},
+{
+"name": "coffee",
+"c1": 2,
+"c2": 3,
+"c3": 4
+}
+]
+},
+{
+"id": 517,
+"name": "Munna",
+"type": "psychic",
+"specialty": "Berries",
+"skill": "Dream Shard Magnet S (Random)",
+"frequency": 5700,
+"ingRate": 19.7,
+"skillRate": 4.3,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "coffee",
+"c3": 2
+},
+"name_ja": "ムンナ"
+},
+{
+"id": 518,
+"name": "Musharna",
+"type": "psychic",
+"specialty": "Berries",
+"skill": "Dream Shard Magnet S (Random)",
+"frequency": 2800,
+"ingRate": 18.8,
+"skillRate": 4.1,
+"carryLimit": 24,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "honey",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "coffee",
+"c3": 2
+},
+"name_ja": "ムシャーナ"
+},
+{
+"id": 557,
+"name": "Dwebble",
+"type": "bug",
+"specialty": "Skills",
+"skill": "Ingredient Draw S",
+"frequency": 4300,
+"ingRate": 17.5,
+"skillRate": 5.4,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "avocado",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "oil",
+"c3": 5
+},
+"name_ja": "イシズマイ"
+},
+{
+"id": 558,
+"name": "Crustle",
+"type": "bug",
+"specialty": "Skills",
+"skill": "Ingredient Draw S",
+"frequency": 3200,
+"ingRate": 23.9,
+"skillRate": 6.4,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "avocado",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "oil",
+"c3": 5
+},
+"name_ja": "イワパレス"
+},
+{
+"id": 590,
+"name": "Foongus",
+"type": "poison",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5700,
+"ingRate": 17.4,
+"skillRate": 3.5,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "egg",
+"c2": 7,
+"c3": 10
+},
+"ing3": {
+"name": "tomato",
+"c3": 11
+},
+"name_ja": "タマゲタケ"
+},
+{
+"id": 591,
+"name": "Amoonguss",
+"type": "poison",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3500,
+"ingRate": 20.4,
+"skillRate": 4.7,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "mushroom",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "egg",
+"c2": 7,
+"c3": 10
+},
+"ing3": {
+"name": "tomato",
+"c3": 11
+},
+"name_ja": "モロバレル"
+},
+{
+"id": 627,
+"name": "Rufflet",
+"type": "flying",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 3800,
+"ingRate": 12.5,
+"skillRate": 3.1,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "coffee",
+"c3": 2
+},
+"name_ja": "ワシボン"
+},
+{
+"id": 628,
+"name": "Braviary",
+"type": "flying",
+"specialty": "Skills",
+"skill": "Berry Burst",
+"frequency": 2400,
+"ingRate": 12.1,
+"skillRate": 3.5,
+"carryLimit": 18,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "corn",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "coffee",
+"c3": 2
+},
+"name_ja": "ウォーグル"
+},
+{
+"id": 696,
+"name": "Tyrunt",
+"type": "rock",
+"specialty": "Berries",
+"skill": "Cooking Power-Up S",
+"frequency": 5200,
+"ingRate": 20.3,
+"skillRate": 2.4,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "チゴラス"
+},
+{
+"id": 697,
+"name": "Tyrantrum",
+"type": "rock",
+"specialty": "Berries",
+"skill": "Cooking Power-Up S",
+"frequency": 2800,
+"ingRate": 17.8,
+"skillRate": 2.9,
+"carryLimit": 23,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "sausage",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "ガチゴラス"
+},
+{
+"id": 700,
+"name": "Sylveon",
+"type": "fairy",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 2600,
+"ingRate": 17.8,
+"skillRate": 4,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "ニンフィア"
+},
+{
+"id": 701,
+"name": "Hawlucha",
+"type": "flying",
+"specialty": "Skills",
+"skill": "Ingredient Draw S",
+"frequency": 2400,
+"ingRate": 19.2,
+"skillRate": 5.2,
+"carryLimit": 21,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "ginger",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "sausage",
+"c3": 5
+},
+"name_ja": "ルチャブル"
+},
+{
+"id": 702,
+"name": "Dedenne",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Tasty Chance S",
+"frequency": 2500,
+"ingRate": 17.7,
+"skillRate": 4.5,
+"carryLimit": 19,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "corn",
+"c3": 2
+},
+"name_ja": "デデンネ"
+},
+{
+"id": 710,
+"name": "Pumpkaboo (Small)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5300,
+"ingRate": 12,
+"skillRate": 4.9,
+"carryLimit": 7,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "バケッチャ (こだましゅ)"
+},
+{
+"id": 710,
+"name": "Pumpkaboo (Medium)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5400,
+"ingRate": 12,
+"skillRate": 4.9,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "バケッチャ (ちゅうだましゅ)"
+},
+{
+"id": 710,
+"name": "Pumpkaboo (Large)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5500,
+"ingRate": 12,
+"skillRate": 4.9,
+"carryLimit": 15,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "バケッチャ (おおだましゅ)"
+},
+{
+"id": 710,
+"name": "Pumpkaboo (Jumbo)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 5600,
+"ingRate": 12,
+"skillRate": 4.9,
+"carryLimit": 21,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "バケッチャ (ギガだましゅ)"
+},
+{
+"id": 711,
+"name": "Gourgeist (Small)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3100,
+"ingRate": 13,
+"skillRate": 4.9,
+"carryLimit": 10,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "パンプジン (こだましゅ)"
+},
+{
+"id": 711,
+"name": "Gourgeist (Medium)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3200,
+"ingRate": 13,
+"skillRate": 4.9,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "パンプジン (ちゅうだましゅ)"
+},
+{
+"id": 711,
+"name": "Gourgeist (Large)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3300,
+"ingRate": 13,
+"skillRate": 4.9,
+"carryLimit": 19,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "パンプジン (おおだましゅ)"
+},
+{
+"id": 711,
+"name": "Gourgeist (Jumbo)",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3400,
+"ingRate": 13,
+"skillRate": 4.9,
+"carryLimit": 25,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "pumpkin",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "soy",
+"c2": 11,
+"c3": 18
+},
+"ing3": {
+"name": "potato",
+"c3": 15
+},
+"name_ja": "パンプジン (ギガだましゅ)"
+},
+{
+"id": 714,
+"name": "Noibat",
+"type": "dragon",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 5100,
+"ingRate": 19.8,
+"skillRate": 4.8,
+"carryLimit": 7,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "leek",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "オンバット"
+},
+{
+"id": 715,
+"name": "Noivern",
+"type": "dragon",
+"specialty": "Skills",
+"skill": "Charge Strength M",
+"frequency": 2700,
+"ingRate": 19.5,
+"skillRate": 4.8,
+"carryLimit": 18,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "leek",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "sausage",
+"c3": 3
+},
+"name_ja": "オンバーン"
+},
+{
+"id": 736,
+"name": "Grubbin",
+"type": "bug",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 4600,
+"ingRate": 15.5,
+"skillRate": 2.9,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "mushroom",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "honey",
+"c3": 11
+},
+"name_ja": "アゴジムシ"
+},
+{
+"id": 737,
+"name": "Charjabug",
+"type": "bug",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 3300,
+"ingRate": 15.4,
+"skillRate": 2.8,
+"carryLimit": 15,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "mushroom",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "honey",
+"c3": 11
+},
+"name_ja": "デンヂムシ"
+},
+{
+"id": 738,
+"name": "Vikavolt",
+"type": "bug",
+"specialty": "Ingredients",
+"skill": "Charge Strength S",
+"frequency": 2800,
+"ingRate": 19.4,
+"skillRate": 5.1,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "mushroom",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "honey",
+"c3": 11
+},
+"name_ja": "クワガノン"
+},
+{
+"id": 742,
+"name": "Cutiefly",
+"type": "fairy",
+"specialty": "Ingredients",
+"skill": "Ingredient Draw S",
+"frequency": 4500,
+"ingRate": 19.9,
+"skillRate": 1.9,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "oil",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "corn",
+"c3": 5
+},
+"name_ja": "アブリー"
+},
+{
+"id": 743,
+"name": "Ribombee",
+"type": "fairy",
+"specialty": "Ingredients",
+"skill": "Ingredient Draw S",
+"frequency": 2300,
+"ingRate": 19.4,
+"skillRate": 2.5,
+"carryLimit": 19,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "honey",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "oil",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "corn",
+"c3": 5
+},
+"name_ja": "アブリボン"
+},
+{
+"id": 759,
+"name": "Stufful",
+"type": "fighting",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 4100,
+"ingRate": 22.5,
+"skillRate": 1.1,
+"carryLimit": 13,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 6,
+"c3": 10
+},
+"ing3": {
+"name": "egg",
+"c3": 9
+},
+"name_ja": "ヌイコグマ"
+},
+{
+"id": 760,
+"name": "Bewear",
+"type": "fighting",
+"specialty": "Ingredients",
+"skill": "Charge Strength S (Random)",
+"frequency": 2800,
+"ingRate": 22.9,
+"skillRate": 1.3,
+"carryLimit": 20,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 6,
+"c3": 10
+},
+"ing3": {
+"name": "egg",
+"c3": 9
+},
+"name_ja": "キテルグマ"
+},
+{
+"id": 764,
+"name": "Comfey",
+"type": "fairy",
+"specialty": "Ingredients",
+"skill": "Energizing Cheer S",
+"frequency": 2500,
+"ingRate": 16.7,
+"skillRate": 3.5,
+"carryLimit": 20,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "corn",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "ginger",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "cacao",
+"c3": 7
+},
+"name_ja": "キュワワー"
+},
+{
+"id": 777,
+"name": "Togedemaru",
+"type": "steel",
+"specialty": "Skills",
+"skill": "Energizing Cheer S (Nuzzle)",
+"frequency": 2700,
+"ingRate": 16.9,
+"skillRate": 5.5,
+"carryLimit": 18,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "avocado",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "cacao",
+"c3": 2
+},
+"name_ja": "トゲデマル"
+},
+{
+"id": 778,
+"name": "Mimikyu",
+"type": "ghost",
+"specialty": "Skills",
+"skill": "Berry Burst (Disguise)",
+"frequency": 2500,
+"ingRate": 15.3,
+"skillRate": 3.5,
+"carryLimit": 19,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 1,
+"c3": 2
+},
+"ing3": {
+"name": "mushroom",
+"c3": 2
+},
+"name_ja": "ミミッキュ"
+},
+{
+"id": 780,
+"name": "Drampa",
+"type": "dragon",
+"specialty": "Ingredients",
+"skill": "Tasty Chance S",
+"frequency": 3500,
+"ingRate": 29.4,
+"skillRate": 4.6,
+"carryLimit": 25,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "avocado",
+"c2": 3,
+"c3": 4
+},
+"ing3": {
+"name": "sausage",
+"c3": 7
+},
+"name_ja": "ジジーロン"
+},
+{
+"id": 845,
+"name": "Cramorant",
+"type": "flying",
+"specialty": "Ingredients",
+"skill": "Tasty Chance S",
+"frequency": 2700,
+"ingRate": 16.5,
+"skillRate": 3.9,
+"carryLimit": 19,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "oil",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "potato",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "egg",
+"c3": 8
+},
+"name_ja": "ウッウ"
+},
+{
+"id": 848,
+"name": "Toxel",
+"type": "poison",
+"specialty": "Skills",
+"skill": "Ingredient Magnet S",
+"frequency": 5600,
+"ingRate": 20.9,
+"skillRate": 4.8,
+"carryLimit": 6,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "エレズン"
+},
+{
+"id": 849,
+"name": "Toxtricity (Amped)",
+"type": "poison",
+"specialty": "Skills",
+"skill": "Ingredient Magnet S (Plus)",
+"frequency": 3100,
+"ingRate": 23.9,
+"skillRate": 6.4,
+"carryLimit": 18,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "ストリンダー (ハイ)"
+},
+{
+"id": 849,
+"name": "Toxtricity (Low Key)",
+"type": "poison",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S (Minus)",
+"frequency": 3100,
+"ingRate": 23.9,
+"skillRate": 6.4,
+"carryLimit": 18,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "milk",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "apple",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "leek",
+"c3": 2
+},
+"name_ja": "ストリンダー (ロー)"
+},
+{
+"id": 906,
+"name": "Sprigatito",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Cooking Power-Up S",
+"frequency": 4600,
+"ingRate": 20.8,
+"skillRate": 2.3,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "milk",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "ginger",
+"c3": 8
+},
+"name_ja": "ニャオハ"
+},
+{
+"id": 907,
+"name": "Floragato",
+"type": "grass",
+"specialty": "Ingredients",
+"skill": "Cooking Power-Up S",
+"frequency": 3500,
+"ingRate": 20.9,
+"skillRate": 2.3,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "milk",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "ginger",
+"c3": 8
+},
+"name_ja": "ニャローテ"
+},
+{
+"id": 908,
+"name": "Meowscarada",
+"type": "dark",
+"specialty": "Ingredients",
+"skill": "Cooking Power-Up S",
+"frequency": 2600,
+"ingRate": 19,
+"skillRate": 2.2,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "milk",
+"c2": 6,
+"c3": 9
+},
+"ing3": {
+"name": "ginger",
+"c3": 8
+},
+"name_ja": "マスカーニャ"
+},
+{
+"id": 909,
+"name": "Fuecoco",
+"type": "fire",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 4200,
+"ingRate": 25.4,
+"skillRate": 5.3,
+"carryLimit": 11,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "herb",
+"c3": 5
+},
+"name_ja": "ホゲータ"
+},
+{
+"id": 910,
+"name": "Crocalor",
+"type": "fire",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3100,
+"ingRate": 24.7,
+"skillRate": 5,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "herb",
+"c3": 5
+},
+"name_ja": "アチゲータ"
+},
+{
+"id": 911,
+"name": "Skeledirge",
+"type": "ghost",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 2700,
+"ingRate": 26.8,
+"skillRate": 6.2,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "apple",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 4,
+"c3": 6
+},
+"ing3": {
+"name": "herb",
+"c3": 5
+},
+"name_ja": "ラウドボーン"
+},
+{
+"id": 912,
+"name": "Quaxly",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Charge Strength M",
+"frequency": 4800,
+"ingRate": 26.1,
+"skillRate": 2.8,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "leek",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "oil",
+"c3": 6
+},
+"name_ja": "クワッス"
+},
+{
+"id": 913,
+"name": "Quaxwell",
+"type": "water",
+"specialty": "Ingredients",
+"skill": "Charge Strength M",
+"frequency": 3600,
+"ingRate": 25.9,
+"skillRate": 2.7,
+"carryLimit": 14,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "leek",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "oil",
+"c3": 6
+},
+"name_ja": "ウェルカモ"
+},
+{
+"id": 914,
+"name": "Quaquaval",
+"type": "fighting",
+"specialty": "Ingredients",
+"skill": "Charge Strength M",
+"frequency": 2600,
+"ingRate": 23.2,
+"skillRate": 2.4,
+"carryLimit": 19,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "soy",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "leek",
+"c2": 2,
+"c3": 4
+},
+"ing3": {
+"name": "oil",
+"c3": 6
+},
+"name_ja": "ウェーニバル"
+},
+{
+"id": 921,
+"name": "Pawmi",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 4600,
+"ingRate": 11.1,
+"skillRate": 3.6,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "milk",
+"c2": 3,
+"c3": 6
+},
+"ing3": {
+"name": "egg",
+"c3": 5
+},
+"name_ja": "パモ"
+},
+{
+"id": 922,
+"name": "Pawmo",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 3300,
+"ingRate": 10.9,
+"skillRate": 3.6,
+"carryLimit": 12,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "milk",
+"c2": 3,
+"c3": 6
+},
+"ing3": {
+"name": "egg",
+"c3": 5
+},
+"name_ja": "パモット"
+},
+{
+"id": 923,
+"name": "Pawmot",
+"type": "electric",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 2400,
+"ingRate": 14.1,
+"skillRate": 3.9,
+"carryLimit": 18,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "milk",
+"c2": 3,
+"c3": 6
+},
+"ing3": {
+"name": "egg",
+"c3": 5
+},
+"name_ja": "パーモット"
+},
+{
+"id": 957,
+"name": "Tinkatink",
+"type": "fairy",
+"specialty": "Berries",
+"skill": "Charge Strength M",
+"frequency": 4500,
+"ingRate": 20.2,
+"skillRate": 1.6,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 2,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "カヌチャン"
+},
+{
+"id": 958,
+"name": "Tinkatuff",
+"type": "fairy",
+"specialty": "Berries",
+"skill": "Charge Strength M",
+"frequency": 3300,
+"ingRate": 18.6,
+"skillRate": 1.8,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "ナカヌチャン"
+},
+{
+"id": 959,
+"name": "Tinkaton",
+"type": "fairy",
+"specialty": "Berries",
+"skill": "Charge Strength M",
+"frequency": 2400,
+"ingRate": 18.5,
+"skillRate": 2,
+"carryLimit": 20,
+"evolutionCount": 2,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "tomato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "cacao",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "potato",
+"c3": 3
+},
+"name_ja": "デカヌチャン"
+},
+{
+"id": 974,
+"name": "Cetoddle",
+"type": "ice",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 5100,
+"ingRate": 22.3,
+"skillRate": 4.2,
+"carryLimit": 12,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 5,
+"c3": 9
+},
+"ing3": {
+"name": "pumpkin",
+"c3": 4
+},
+"name_ja": "アルクジラ"
+},
+{
+"id": 975,
+"name": "Cetitan",
+"type": "ice",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 2800,
+"ingRate": 20.9,
+"skillRate": 4.2,
+"carryLimit": 25,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "sausage",
+"c2": 5,
+"c3": 9
+},
+"ing3": {
+"name": "pumpkin",
+"c3": 4
+},
+"name_ja": "ハルクジラ"
+},
+{
+"id": 980,
+"name": "Clodsire",
+"type": "poison",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 3500,
+"ingRate": 20.8,
+"skillRate": 5.5,
+"carryLimit": 20,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "cacao",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "coffee",
+"c2": 4,
+"c3": 7
+},
+"ing3": {
+"name": "potato",
+"c3": 9
+},
+"name_ja": "ドオー"
+},
+{
+"id": 200,
+"name": "Misdreavus",
+"type": "ghost",
+"specialty": "Skills",
+"skill": "Cooking Power-Up S",
+"frequency": 2800,
+"ingRate": 15,
+"skillRate": 4.7,
+"carryLimit": 13,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "tomato",
+"c3": 4
+},
+"name_ja": "ムウマ"
+},
+{
+"id": 429,
+"name": "Mismagius",
+"type": "ghost",
+"specialty": "Skills",
+"skill": "Cooking Advance S (Mystical Fire)",
+"frequency": 2400,
+"ingRate": 14.2,
+"skillRate": 3.6,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "potato",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "coffee",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "tomato",
+"c3": 4
+},
+"name_ja": "ムウマージ"
+},
+{
+"id": 546,
+"name": "Cottonee",
+"type": "fairy",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 4600,
+"ingRate": 20,
+"skillRate": 3.5,
+"carryLimit": 10,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "nuts",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "avocado",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "tomato",
+"c3": 7
+},
+"name_ja": "モンメン"
+},
+{
+"id": 547,
+"name": "Whimsicott",
+"type": "fairy",
+"specialty": "Ingredients",
+"skill": "Charge Energy S",
+"frequency": 2400,
+"ingRate": 19.9,
+"skillRate": 3.8,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "nuts",
+"c1": 2,
+"c2": 5,
+"c3": 7
+},
+"ing2": {
+"name": "avocado",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "tomato",
+"c3": 7
+},
+"name_ja": "エルフーン"
+}
+]
+}

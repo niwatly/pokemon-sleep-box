@@ -1,0 +1,1112 @@
+{
+ "source": "2026-11-11 の iPhone の一括登録（intake/last-ios、385 画面）から、確認画面の見直し（docs/notes/confirm-ux-2026-11-11.md）の場面に使う 13 体の画面を写したもの。ろちり（ボーマンダ Lv29）の鍵の枠の食材の名前だけ、新しい読み取り（lib/read.js の applyTags が locked を付けて残す）の形に作った（3 枠目の名前は作り物）",
+ "seconds": 271.42333333333335,
+ "screens": [
+  {
+   "candy": 214,
+   "candy_of": "ミズゴロウのアメ",
+   "exp_text": "0",
+   "help_text": "31分7秒ごと",
+   "ing_same": [
+    true,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 1,
+     "name": "ワカクサコーン"
+    },
+    {
+     "count": 2,
+     "name": "ワカクサコーン"
+    },
+    {
+     "count": 5,
+     "name": "モーモーミルク"
+    }
+   ],
+   "level": 70,
+   "nickname": "ぷるの",
+   "sp": 8391,
+   "specialty": "きのみ",
+   "sprite_guess": "ラグラージ",
+   "t": 0.05,
+   "tag_counts": {
+    "counts": [
+     1,
+     2,
+     5
+    ],
+    "icon_d": [
+     0.9,
+     53.4,
+     53.4
+    ],
+    "same": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 448,
+   "candy_of": "フシギダネのアメ",
+   "exp_text": "3,067",
+   "help_text": "35分1秒ごと",
+   "ing_same": [
+    true,
+    true,
+    true
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "あまいミツ"
+    },
+    {
+     "count": 5,
+     "name": "あまいミツ"
+    },
+    {
+     "count": 7,
+     "name": "あまいミツ"
+    }
+   ],
+   "level": 68,
+   "nickname": "れちこ",
+   "sp": 5245,
+   "specialty": "食材",
+   "sprite_guess": "フシギソウ",
+   "t": 3.26,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     7
+    ],
+    "icon_d": [
+     1.5,
+     8.2,
+     7.2
+    ],
+    "same": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "candy": 747,
+   "candy_of": "ゼニガメのアメ",
+   "exp_text": "2,595",
+   "help_text": "37分2秒ごと",
+   "ing_same": [
+    false,
+    false,
+    true
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "モーモーミルク"
+    },
+    {
+     "count": 3,
+     "name": "リラックスカカオ"
+    },
+    {
+     "count": 5,
+     "name": "リラックスカカオ"
+    }
+   ],
+   "level": 60,
+   "nickname": "にもた",
+   "sp": 4312,
+   "specialty": "食材",
+   "sprite_guess": "カメックス",
+   "t": 17.51,
+   "tag_counts": {
+    "counts": [
+     2,
+     3,
+     5
+    ],
+    "icon_d": [
+     48,
+     49,
+     6.3
+    ],
+    "same": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "candy": 256,
+   "candy_of": "ヌイコグマのアメ",
+   "exp_text": "148",
+   "help_text": "37分2秒ごと",
+   "ing_same": [
+    true,
+    true,
+    true
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "ワカクサコーン"
+    },
+    {
+     "count": 5,
+     "name": "ワカクサコーン"
+    },
+    {
+     "count": 7,
+     "name": "ワカクサコーン"
+    }
+   ],
+   "level": 60,
+   "nickname": "れりぽ",
+   "sp": 4998,
+   "specialty": "食材",
+   "sprite_guess": "キテルグマ",
+   "t": 24.51,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     7
+    ],
+    "icon_d": [
+     0.9,
+     9.1,
+     8.8
+    ],
+    "same": [
+     true,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "candy": 387,
+   "candy_of": "デデンネのアメ",
+   "exp_text": "503",
+   "help_text": "31分57秒ごと",
+   "ing_same": [
+    false,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 1,
+     "name": "とくせんリンゴ"
+    },
+    {
+     "count": 1,
+     "name": "リラックスカカオ"
+    },
+    null
+   ],
+   "level": 55,
+   "nickname": "ろもぽ",
+   "sp": 4157,
+   "specialty": "スキル",
+   "sprite_guess": "デデンネ",
+   "t": 27.21,
+   "tag_counts": {
+    "counts": [
+     1,
+     1,
+     2
+    ],
+    "icon_d": [
+     30.5,
+     59,
+     42.2
+    ],
+    "same": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 339,
+   "candy_of": "カラカラのアメ",
+   "exp_text": "1,006",
+   "help_text": "38分18秒ごと",
+   "ing_same": [
+    false,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 1,
+     "name": "あったかジンジャー"
+    },
+    {
+     "count": 2,
+     "name": "リラックスカカオ"
+    },
+    null
+   ],
+   "level": 51,
+   "nickname": "むちり 806",
+   "sp": 2919,
+   "specialty": "きのみ",
+   "sprite_guess": "ガラガラ",
+   "t": 29.95,
+   "tag_counts": {
+    "counts": [
+     1,
+     2,
+     4
+    ],
+    "icon_d": [
+     26.2,
+     36.1,
+     50.9
+    ],
+    "same": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 782,
+   "candy_of": "イシツブテのアメ",
+   "exp_text": "1,018",
+   "help_text": "46分36秒ごと",
+   "ing_same": [
+    false,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "マメミート"
+    },
+    {
+     "count": 4,
+     "name": "ほっこりポテト"
+    },
+    null
+   ],
+   "level": 50,
+   "nickname": "きりぽ",
+   "sp": 2835,
+   "specialty": "食材",
+   "sprite_guess": "ゴローニャ",
+   "t": 34.13,
+   "tag_counts": {
+    "counts": [
+     2,
+     4,
+     4
+    ],
+    "icon_d": [
+     19.5,
+     38.4,
+     37
+    ],
+    "same": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 828,
+   "candy_of": "ヨーギラスのアメ",
+   "exp_text": "1,831",
+   "help_text": "40分35秒ごと",
+   "ing_same": [
+    true,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "あったかジンジャー"
+    },
+    {
+     "count": 5,
+     "name": "あったかジンジャー"
+    },
+    null
+   ],
+   "level": 50,
+   "nickname": "にった",
+   "sp": 3416,
+   "specialty": "食材",
+   "sprite_guess": "バンギラス",
+   "t": 36.16,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     7
+    ],
+    "icon_d": [
+     0.5,
+     36,
+     36
+    ],
+    "same": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 93,
+   "candy_of": "チコリータのアメ",
+   "exp_text": "520",
+   "help_text": "36分45秒ごと",
+   "ing_same": [
+    true,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 1,
+     "name": "リラックスカカオ"
+    },
+    {
+     "count": 2,
+     "name": "リラックスカカオ"
+    },
+    null
+   ],
+   "level": 43,
+   "nickname": "ぴりり",
+   "sp": 2684,
+   "specialty": "きのみ",
+   "sprite_guess": "メガニウム",
+   "t": 40.01,
+   "tag_counts": {
+    "counts": [
+     1,
+     2,
+     5
+    ],
+    "icon_d": [
+     0.5,
+     55,
+     55.1
+    ],
+    "same": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 747,
+   "candy_of": "ゼニガメのアメ",
+   "exp_text": "517",
+   "help_text": "43分57秒ごと",
+   "ing_same": [
+    true,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "モーモーミルク"
+    },
+    {
+     "count": 5,
+     "name": "モーモーミルク"
+    },
+    null
+   ],
+   "level": 30,
+   "nickname": "ぴちの",
+   "sp": 1577,
+   "specialty": "食材",
+   "sprite_guess": "カメックス",
+   "t": 46.51,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     5
+    ],
+    "icon_d": [
+     0.8,
+     36.2,
+     36.2
+    ],
+    "same": [
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "candy": 601,
+   "candy_of": "タツベイ",
+   "exp_text": "1,062",
+   "help_text": "37分53秒ごと",
+   "ing_same": [
+    false,
+    false,
+    true
+   ],
+   "ingredients": [
+    {
+     "count": 1,
+     "name": "ほっこりポテト"
+    },
+    {
+     "name": "ほっこりポテト",
+     "count": 2,
+     "locked": true
+    },
+    {
+     "name": "マメミート",
+     "count": 4,
+     "locked": true
+    }
+   ],
+   "level": 29,
+   "nickname": "ろちり",
+   "sp": 1734,
+   "specialty": "きのみ",
+   "sprite_guess": "ボーマンダ",
+   "t": 52.8,
+   "tag_counts": {
+    "counts": [
+     1,
+     2,
+     4
+    ],
+    "icon_d": [
+     30.3,
+     31.1,
+     7
+    ],
+    "same": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "candy": 171,
+   "candy_of": "アルクジラのアメ",
+   "exp_text": "440",
+   "help_text": "1時間28分48秒ごと",
+   "ing_same": [
+    false,
+    false,
+    true
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "ほっこりポテト"
+    },
+    null,
+    null
+   ],
+   "level": 15,
+   "nickname": "れもの",
+   "sp": 446,
+   "specialty": "食材",
+   "sprite_guess": "アルクジラ",
+   "t": 104.35,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     null
+    ],
+    "icon_d": [
+     34.3,
+     35.1,
+     8
+    ],
+    "same": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "candy": 782,
+   "candy_of": "イシツブテのアメ",
+   "exp_text": "407",
+   "help_text": "1時間32分54秒ごと",
+   "ing_same": [
+    false,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "ワカクサ大豆"
+    },
+    null,
+    null
+   ],
+   "level": 12,
+   "nickname": "へちの",
+   "sp": 413,
+   "specialty": "食材",
+   "sprite_guess": "イシツブテ",
+   "t": 119.65,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     4
+    ],
+    "icon_d": [
+     30.1,
+     38.4,
+     21.8
+    ],
+    "same": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "carry_text": "9個",
+   "level": 12,
+   "main_skill": "エナジーチャージS",
+   "nature": "おっとり",
+   "nickname": "へちの",
+   "skill_level": 1,
+   "sleep_text": "0分",
+   "sp": 413,
+   "sprite_guess": "イシツブテ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "t": 127.85
+  },
+  {
+   "carry_text": "12個",
+   "level": 15,
+   "main_skill": "げんきチャージS",
+   "nature": "ひかえめ",
+   "nickname": "れもの",
+   "skill_level": 1,
+   "sleep_text": "0分",
+   "sp": 446,
+   "sprite_guess": "ププリン",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "食材確率アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキルレベルアップS"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "t": 146.4
+  },
+  {
+   "carry_text": "32個",
+   "level": 29,
+   "main_skill": "料理パワーアップS",
+   "nature": "うっかりや",
+   "nickname": "ろちり",
+   "skill_level": 1,
+   "sleep_text": "0分",
+   "sp": 1734,
+   "sprite_guess": "ラグラージ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードS"
+    }
+   ],
+   "t": 206.96
+  },
+  {
+   "carry_text": "27個",
+   "level": 30,
+   "main_skill": "食材ゲットS",
+   "nature": "がんばりや",
+   "nickname": "ぴちの",
+   "skill_level": 2,
+   "sleep_text": "18時間23分",
+   "sp": 1577,
+   "sprite_guess": "カメックス",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    }
+   ],
+   "t": 215.5
+  },
+  {
+   "carry_text": "33個",
+   "level": 43,
+   "main_skill": "エナジーチャージS",
+   "nature": "のんき",
+   "nickname": "ぴりり",
+   "skill_level": 3,
+   "sleep_text": "552時間55分",
+   "sp": 2684,
+   "sprite_guess": "モロバレル",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップL"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "t": 222.84
+  },
+  {
+   "carry_text": "35個",
+   "level": 50,
+   "main_skill": "げんきチャージS",
+   "nature": "うっかりや",
+   "nickname": "にった",
+   "skill_level": 3,
+   "sleep_text": "66時間56分",
+   "sp": 3416,
+   "sprite_guess": "サナギラス",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキルレベルアップM"
+    }
+   ],
+   "t": 227.4
+  },
+  {
+   "carry_text": "38個",
+   "level": 50,
+   "main_skill": "エナジーチャージS",
+   "nature": "のんき",
+   "nickname": "きりぽ",
+   "skill_level": 3,
+   "sleep_text": "1017時間34分",
+   "sp": 2835,
+   "sprite_guess": "ドダイトス",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "t": 230.46
+  },
+  {
+   "carry_text": "20個",
+   "level": 51,
+   "main_skill": "げんきチャージS",
+   "nature": "さみしがり",
+   "nickname": "むちり 806",
+   "skill_level": 2,
+   "sleep_text": "78時間10分",
+   "sp": 2919,
+   "sprite_guess": "カラカラ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "t": 235.7
+  },
+  {
+   "carry_text": "34個",
+   "level": 55,
+   "main_skill": "料理チャンスS",
+   "nature": "おくびょう",
+   "nickname": "ろもぽ",
+   "skill_level": 6,
+   "sleep_text": "983時間14分",
+   "sp": 4157,
+   "sprite_guess": "デデンネ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップS"
+    }
+   ],
+   "t": 239.11
+  },
+  {
+   "carry_text": "40個",
+   "level": 60,
+   "main_skill": "エナジーチャージS",
+   "nature": "ゆうかん",
+   "nickname": "れりぽ",
+   "skill_level": 2,
+   "sleep_text": "832時間5分",
+   "sp": 4998,
+   "sprite_guess": "キテルグマ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードS"
+    }
+   ],
+   "t": 242.7
+  },
+  {
+   "carry_text": "33個",
+   "level": 60,
+   "main_skill": "食材ゲットS",
+   "nature": "やんちゃ",
+   "nickname": "にもた",
+   "skill_level": 4,
+   "sleep_text": "1531時間6分",
+   "sp": 4312,
+   "sprite_guess": "ゴローニャ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "スキルレベルアップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "スキルレベルアップS"
+    }
+   ],
+   "t": 251.05
+  },
+  {
+   "carry_text": "25個",
+   "level": 68,
+   "main_skill": "食材ゲットS",
+   "nature": "やんちゃ",
+   "nickname": "れちこ",
+   "skill_level": 3,
+   "sleep_text": "1790時間43分",
+   "sp": 5245,
+   "sprite_guess": "フシギソウ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキルレベルアップS"
+    }
+   ],
+   "t": 266.31
+  },
+  {
+   "carry_text": "25個",
+   "level": 68,
+   "main_skill": "食材ゲットS",
+   "nature": "やんちゃ",
+   "nickname": "れちこ",
+   "skill_level": 3,
+   "sleep_text": "1790時間43分",
+   "sp": 5245,
+   "sprite_guess": "フシギソウ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "最大所持数アップS"
+    },
+    {
+     "lock_level": null,
+     "name": "スキルレベルアップS"
+    }
+   ],
+   "t": 267.01
+  },
+  {
+   "carry_text": "33個",
+   "level": 70,
+   "main_skill": "料理チャンスS",
+   "nature": "いじっぱり",
+   "nickname": "ぷるの",
+   "skill_level": 6,
+   "sleep_text": "604時間19分",
+   "sp": 8391,
+   "sprite_guess": "ボーマンダ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    }
+   ],
+   "t": 269.4
+  },
+  {
+   "carry_text": "33個",
+   "level": 70,
+   "main_skill": "料理チャンスS",
+   "nature": "いじっぱり",
+   "nickname": "ぷるの",
+   "skill_level": 6,
+   "sleep_text": "604時間19分",
+   "sp": 8391,
+   "sprite_guess": "ラグラージ",
+   "subskills": [
+    {
+     "lock_level": null,
+     "name": "きのみの数S"
+    },
+    {
+     "lock_level": null,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "lock_level": null,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "lock_level": null,
+     "name": "スキル確率アップM"
+    },
+    {
+     "lock_level": null,
+     "name": "食材確率アップM"
+    }
+   ],
+   "t": 270.25
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "ingredients": [
+  {"id":1,"key":"leek","name_ja":"ふといながねぎ","energy":185},
+  {"id":2,"key":"mushroom","name_ja":"あじわいキノコ","energy":167},
+  {"id":3,"key":"egg","name_ja":"とくせんエッグ","energy":115},
+  {"id":4,"key":"potato","name_ja":"ほっこりポテト","energy":124},
+  {"id":5,"key":"apple","name_ja":"とくせんリンゴ","energy":90},
+  {"id":6,"key":"herb","name_ja":"げきからハーブ","energy":130},
+  {"id":7,"key":"sausage","name_ja":"マメミート","energy":103},
+  {"id":8,"key":"milk","name_ja":"モーモーミルク","energy":98},
+  {"id":9,"key":"honey","name_ja":"あまいミツ","energy":101},
+  {"id":10,"key":"oil","name_ja":"ピュアなオイル","energy":121},
+  {"id":11,"key":"ginger","name_ja":"あったかジンジャー","energy":109},
+  {"id":12,"key":"tomato","name_ja":"あんみんトマト","energy":110},
+  {"id":13,"key":"cacao","name_ja":"リラックスカカオ","energy":151},
+  {"id":14,"key":"tail","name_ja":"おいしいシッポ","energy":342},
+  {"id":15,"key":"soy","name_ja":"ワカクサ大豆","energy":100},
+  {"id":16,"key":"corn","name_ja":"ワカクサコーン","energy":140},
+  {"id":17,"key":"coffee","name_ja":"めざましコーヒー","energy":153},
+  {"id":18,"key":"pumpkin","name_ja":"ずっしりカボチャ","energy":250},
+  {"id":19,"key":"avocado","name_ja":"つやつやアボカド","energy":162},
+  {"id":20,"key":"nuts","name_ja":"ひとくちナッツ","energy":112}
+ ]
+}

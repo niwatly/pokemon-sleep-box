@@ -1,0 +1,7842 @@
+[
+ {
+  "id": "S1",
+  "title": "ボックスの一覧",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": []
+ },
+ {
+  "id": "S2",
+  "title": "個体のデータが空",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "files": {
+   "data/my-pokemon.json": {
+    "schema_version": 3,
+    "updated_at": "2026-11-03",
+    "notes": "",
+    "pokemon": []
+   }
+  },
+  "actions": []
+ },
+ {
+  "id": "S3",
+  "title": "サインインしていない",
+  "dark": true,
+  "user": null,
+  "db": null,
+  "sample": null,
+  "actions": []
+ },
+ {
+  "id": "S4",
+  "title": "同梱したデータが読めない",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "files": {
+   "data/my-pokemon.json": null
+  },
+  "actions": []
+ },
+ {
+  "id": "S5",
+  "title": "個体のおてつだい",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   }
+  ]
+ },
+ {
+  "id": "S6",
+  "title": "レベリング（おてつだいの面の見出しの右の切り替えから。2026-11-28 育成計画の pane をやめた）で道の Lv60 の点を押す（backlog 28）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"60\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ]
+ },
+ {
+  "id": "S60",
+  "title": "育成計画で睡眠を 2 週、おひるね島を 1 週足すと、各地点の「足したあとのアメ」が減る。計算の設定を開くと、ボーナス・チケット・ものひろいが並ぶ（2026-11-09 backlog 04）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"60\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   },
+   {
+    "click": "#detail [data-wk=\"s\"][data-d=\"1\"]"
+   },
+   {
+    "click": "#detail [data-wk=\"s\"][data-d=\"1\"]"
+   },
+   {
+    "click": "#detail [data-wk=\"n\"][data-d=\"1\"]"
+   }
+  ],
+  "sizes": [
+   {
+    "width": 390,
+    "height": 1300
+   }
+  ]
+ },
+ {
+  "id": "S61",
+  "title": "手持ちのアメで目標に届く個体（きるぽ Lv66、アメ 1,891）の育成計画：育成結果が「Lv70 手持ちのアメ ○個」（使った後に残る数）になる（2026-11-09 利用者）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p014\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ]
+ },
+ {
+  "id": "S7",
+  "title": "計算を止める欠けのある個体",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p006\"]"
+   }
+  ]
+ },
+ {
+  "id": "S8",
+  "title": "広い画面で一覧と詳細が並ぶ",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "raw": true,
+  "sizes": [
+   {
+    "width": 1024,
+    "height": 720
+   }
+  ],
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   }
+  ]
+ },
+ {
+  "id": "S9",
+  "title": "おてつだいの面の条件の計算レベルで 60 を押すと、頭が Lv60 になり、ステータスと産量がその Lv の育成後になる。札（進化、銀種）は自動で入らない（2026-11-28 backlog 28）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"60\"]"
+   }
+  ]
+ },
+ {
+  "id": "S10",
+  "title": "広い画面でおてつだいの面をレベリングに切り替える（計算レベル 70。2026-11-28 育成計画は 3 枚目でなくおてつだいの面の中）（backlog 28）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "raw": true,
+  "sizes": [
+   {
+    "width": 1280,
+    "height": 800
+   }
+  ],
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"70\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ]
+ },
+ {
+  "id": "S11",
+  "title": "食材が 3 種類の個体で、育成後の食材の内訳が見える。計算の設定を開いてものひろいのアメを入れる（2026-12-04 初めは切ってある。前は入っていて切っていた）（2026-11-09 島の領域の切り替えを計算の設定へ移した）。p096（ピィ）は育成候補なので、レギュラーにする束を重ねて一覧から開く（2026-11-11 一覧が「レギュラー｜育成候補」に分かれた）",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261111T000000-s11": {
+     "id": "20261111T000000-s11",
+     "created_at": "2026-11-11T00:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p096"
+        },
+        "status"
+       ],
+       "from": "candidate",
+       "to": null
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p096\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"70\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   },
+   {
+    "click": "#detail [data-gs=\"nap\"]"
+   }
+  ]
+ },
+ {
+  "id": "S12",
+  "title": "スキルの確率分布（初期：ちょうどその回数の確率）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   }
+  ]
+ },
+ {
+  "id": "S13",
+  "title": "確率分布のグラフの下のスライダーで時点を 7 時間にすると、おてつだいの面の起床中も 7 時間になる",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "range": [
+     "#growth input.dsl",
+     420
+    ]
+   },
+   {
+    "pane": "detail"
+   }
+  ]
+ },
+ {
+  "id": "S14",
+  "title": "確率分布の累積を入れると、その回数以上（3回以上 など）の確率",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "click": "[data-act=\"cumul\"]"
+   }
+  ]
+ },
+ {
+  "id": "S15",
+  "title": "食材活用（3 枚目の面に。らるりがエースに決まり、料理の枠を選んだ状態で料理の一覧。らるりの貢献の順のカード）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   }
+  ]
+ },
+ {
+  "id": "S17",
+  "title": "食材活用で料理の一覧（エースの貢献の順のカード）の先頭の料理を選び（サポート 1 の枠へ移る）、先頭の候補のカード（この料理での値の順）を押すとサポート 1 に入り、サポート 2 の枠に移る（並びは変わらない。値は入れると増える +）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list .crows .crow:not(.inteam) > .cpick"
+   }
+  ]
+ },
+ {
+  "id": "S18",
+  "title": "食材活用で埋まったサポート 1 の枠を押すと × が出て、候補のカードを押すと入れ替わる。× を押すと外れて、空の枠を選んだまま",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list .crows .crow:not(.inteam) > .cpick"
+   },
+   {
+    "click": "#slots [data-slot=\"1\"]"
+   },
+   {
+    "click": "#uc5list .crows .crow:not(.inteam) > .cpick"
+   },
+   {
+    "click": "#slots [data-slot=\"1\"] .rmx"
+   }
+  ]
+ },
+ {
+  "id": "S19",
+  "title": "おてつだいの面で起床中を 18 時間にしてから食材活用を開き、S17 のあと料理の枠を押す（時間の同期）。メンバーがいるので届く料理の絵に ×回分、届かない料理は薄い絵。札は 持ってくる数/1 回分の数",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "range": [
+     "#detail input[data-k=\"aw\"]",
+     1080
+    ]
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list .crows .crow:not(.inteam) > .cpick"
+   },
+   {
+    "click": ".uc5 [data-mealbar]"
+   },
+   {
+    "waitFor": ".uc5"
+   }
+  ]
+ },
+ {
+  "id": "S20",
+  "title": "食材活用で料理の一覧の先頭の料理を選び、一覧を 図鑑 に替えて、先頭の同じ食材の型の組を開く（2026-11-05。図鑑は (種族, 型) ごとの行で名前の横に AAA などの型、食材の個数まで同じ型は 1 行にまとめる。2026-11-30 その組は stacked list item（重ねた一覧の行））",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list [data-src=\"dex\"]"
+   },
+   {
+    "click": "#uc5list .crow.sli .sli-more"
+   }
+  ]
+ },
+ {
+  "id": "S189",
+  "title": "食材活用：おまかせを当ててから、開いてほかの案を選ぶと、その案が当たったまま代表になって閉じる（撮らない。2026-11-30 前は当てたおまかせが捨てられ、おまかせの行が消えた）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list [data-omk] .sli-main"
+   },
+   {
+    "check": "document.querySelector('#uc5list [data-omk]').classList.contains('on')"
+   },
+   {
+    "click": "#uc5list [data-omk] .sli-more"
+   },
+   {
+    "click": "#uc5list [data-omk] .sli-opt"
+   },
+   {
+    "check": "(() => { const o = document.querySelector('#uc5list [data-omk]'); return o && o.classList.contains('on') && !o.classList.contains('open') && o.dataset.sliRep === '1'; })()"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S21",
+  "title": "食材セレクトの個体の育成計画（産量の食材に、スキルの分を候補に割って足す）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p013\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ]
+ },
+ {
+  "id": "S22",
+  "title": "おてつだいブーストの個体の育成計画（産量に、自分に当たるおてつだいの分を足す）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p051\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ]
+ },
+ {
+  "id": "S23",
+  "title": "計算レベル 60 で銀種・金種の札を押す（backlog 28）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"60\"]"
+   },
+   {
+    "click": "#detail [data-seed=\"silver\"]"
+   },
+   {
+    "click": "#detail [data-seed=\"gold\"]"
+   }
+  ]
+ },
+ {
+  "id": "S24",
+  "title": "食材活用の一覧の見出しの行の「?」を押すと、計算の前提が吹き出しで出る（2026-11-05）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list .crows .crow:not(.inteam) > .cpick"
+   },
+   {
+    "click": "#uc5list [data-pre]"
+   }
+  ]
+ },
+ {
+  "id": "S25",
+  "title": "レベリングに切り替えると、見出しに計算の前提の「?」は出ない（2026-11-28 利用者「アメ似関する前提、ヘルプじゃなくui で工夫しない？」「これだけなんとかなればあとは消せる気がする」。前は「?」を押して吹き出し）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S26",
+  "title": "おてつだいの産量の時間帯の切り替えの右の「?」を押すと、計算の前提が吹き出しで出る。確率分布と比較の面に共通の前提（スキル天井）もここに書く（2026-11-06。2026-11-28 確率分布の「?」をやめてここへ）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail .yld .qb"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S27",
+  "title": "計算レベル 80 で、産量の時間帯の切り替えの右の「?」を押すと計算の前提が吹き出しで出る。Lv80 の仮定は道に「仮定」とあるので書かない（backlog 28。2026-11-28）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"80\"]"
+   },
+   {
+    "click": "#detail .yld .qb"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S28",
+  "title": "反映待ちの束が DB にある：束の値を正本に重ねて出し、その個体の札に反映待ちの印（時計）。凡例にも印の意味",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261107T200000-test": {
+     "id": "20261107T200000-test",
+     "created_at": "2026-11-07T20:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p001"
+        },
+        "level"
+       ],
+       "from": 70,
+       "to": 71
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "sample": null,
+  "actions": []
+ },
+ {
+  "id": "S29",
+  "title": "パンくずの帯の歯車のメニューからバックアップを作業の画面で開く（帯の代わりに「バックアップ」と「終了」）：予定のタスクが無い。未設定と設定のしかた（7 手順の略図、指示の文とコピー）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_o",
+     "name": "ほかのタスク",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "別の指示"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S30",
+  "title": "バックアップの面：印の付いた予定のタスクが有効で前回は成功。反映待ちの体数と、保存できなかった束の理由。帯の歯車に注意の点",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261107T200000-test": {
+     "id": "20261107T200000-test",
+     "created_at": "2026-11-07T20:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p001"
+        },
+        "level"
+       ],
+       "from": 70,
+       "to": 71
+      }
+     ],
+     "error": null
+    },
+    "changes/20261107T190000-bad": {
+     "id": "20261107T190000-bad",
+     "created_at": "2026-11-07T19:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p002"
+        },
+        "level"
+       ],
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "error": "食い違い：[\"pokemon\",{\"id\":\"p002\"},\"level\"] の今の値は 70（束は 1 から変える）。食い違い：[\"pokemon\",{\"id\":\"p002\"},\"subskills\"] の今の値は []（束は [] から変える）"
+    }
+   }
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_x",
+     "name": "ポケスリ バックアップ同期",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "__OWNER_TASK_MARK__\nrepository の docs/writeback-runbook.md を読み、その手順に従ってください。"
+     },
+     "last_run": {
+      "status": "ROUTINE_RUN_STATUS_SUCCEEDED",
+      "fired_at": "2026-11-08T00:03:14Z"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S31",
+  "title": "バックアップの面：印の付いた予定のタスクが止まっている",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_x",
+     "name": "ポケスリ バックアップ同期",
+     "enabled": false,
+     "derived_state": {
+      "prompt": "__OWNER_TASK_MARK__\nrepository の docs/writeback-runbook.md を読み、その手順に従ってください。"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S32",
+  "title": "バックアップの面：前回が失敗",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_x",
+     "name": "ポケスリ バックアップ同期",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "__OWNER_TASK_MARK__\nrepository の docs/writeback-runbook.md を読み、その手順に従ってください。"
+     },
+     "last_run": {
+      "status": "ROUTINE_RUN_STATUS_FAILED",
+      "fired_at": "2026-11-08T00:03:14Z"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S33",
+  "title": "バックアップの面：印の付いた予定のタスクが 2 つ",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_x",
+     "name": "ポケスリ バックアップ同期",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "__OWNER_TASK_MARK__\nrepository の docs/writeback-runbook.md を読み、その手順に従ってください。"
+     }
+    },
+    {
+     "id": "trig_y",
+     "name": "ポケスリ バックアップ同期（2）",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "__OWNER_TASK_MARK__\nrepository の docs/writeback-runbook.md を読み、その手順に従ってください。"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S34",
+  "title": "バックアップの面：一覧を読めない（読み込み失敗ともう一度確かめる）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "error": "tool_error"
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S35",
+  "title": "バックアップの面：コネクタが使えない（mcp が渡らない）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   }
+  ]
+ },
+ {
+  "id": "S36",
+  "title": "歯車のメニューの「動画・画像で更新」から一括登録を作業の画面で開く（2026-11-16 backlog 11。一覧の頭の段の入口はやめた）：撮り方の 3 手順（動く例は動きを減らす設定で止まる）と「動画を選ぶ」「スクリーンショットを選ぶ」（2026-11-16 backlog 01）",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick\"]"
+   }
+  ]
+ },
+ {
+  "id": "S37",
+  "title": "一括登録：読み取りの後、上に集計（新規、更新、変化なし）と「更新する」。確かめる段に、勧めの答えを選んだ個体（同じ名前の候補がいるぬっのは、その個体を更新）。新規と更新は内訳の 1 行の下に 1 体ずつの行を畳まずに並べる（2026-11-11 見直し、2026-11-30 畳むのをやめた）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-v19.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ]
+ },
+ {
+  "id": "S38",
+  "title": "一括登録：更新の組の見出しを押して開く（1 体ずつの行は開かない。頭は個体の行の見出し、その下に変わる所と「更新する｜除外」）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-v19.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ]
+ },
+ {
+  "id": "S40",
+  "title": "一括登録：確認の「更新する」で束を DB に書き、「更新しました」のダイアログ（反映待ちの印、閉じる）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-v19.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S41",
+  "title": "一括登録：書き込んだ後に「閉じる」で作業の画面を閉じ、開く前の面（一覧）へ。更新した個体の札に反映待ちの印",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-v19.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   },
+   {
+    "click": "#bulk [data-bu=\"tobox\"]"
+   }
+  ]
+ },
+ {
+  "id": "S49",
+  "title": "一括登録：照合が 1 体に絞れない個体（下の画面が無いへちの。ボックスの同じ系統のへちの）は「選ぶ」に出し、候補と「新規として登録する」から選ばせる。勧めの候補（へちの）を選んだ形で開く",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-pick.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ]
+ },
+ {
+  "id": "S50",
+  "title": "一括登録：S76 で更新の選択肢「へちのを更新」を押し、ダイアログの「更新する」でその個体の更新に移る（行は新規の組に残り、下の段は変わる所と「更新する｜除外」）。もう一度押すと新規に戻る（絵は撮らない）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-pick.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .bu-rk .sli[data-bcands~=\"p021\"] .sli-main"
+   },
+   {
+    "waitFor": "#bulk .cdlg.bu-pv"
+   },
+   {
+    "click": "#bulk [data-bpv=\"ok\"]"
+   },
+   {
+    "check": "document.querySelector('#bulk .bu-rk .sli').classList.contains('on') && !!document.querySelector(\"#bulk .bu-rk [data-bset$=':upd']\") && !document.querySelector('#bulk .cdlg')"
+   },
+   {
+    "click": "#bulk .bu-rk .sli[data-bcands~=\"p021\"] .sli-main"
+   },
+   {
+    "check": "!document.querySelector('#bulk .bu-rk .sli').classList.contains('on') && !!document.querySelector(\"#bulk .bu-rk [data-bset$=':candidate']\")"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S44",
+  "title": "反映待ちの束があるとき、食材活用の個体の写しも重ねた値から作り直す（ふるた Lv70→71。ふるたの食材活用を開く）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261107T200000-test": {
+     "id": "20261107T200000-test",
+     "created_at": "2026-11-07T20:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p001"
+        },
+        "level"
+       ],
+       "from": 70,
+       "to": 71
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   }
+  ]
+ },
+ {
+  "id": "S47",
+  "title": "動画を選ぶと、再生せずにデコーダ（WebCodecs）でコマを取り出して読み、読み終えた画面になる（2026-11-08 R9。読み取りの答えは空）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[]"
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "waitFor": ".bu [data-bu=again], .bu .dock, .bu .err"
+   }
+  ]
+ },
+ {
+  "id": "S48",
+  "title": "DB に前回の読み取り結果（intake/last-<端末>）が残っていて、まだ更新に使っていない：「前回の読み取り結果から続ける」を押すと、LLM を呼ばずに照合して個体を選ぶ画面になる（2026-11-08。3 体分）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "intake/last-other": {
+     "at": "2099-11-08T13:15:34.708Z",
+     "seconds": 46.8,
+     "screens": [
+      {
+       "batch": 0,
+       "candy": 122,
+       "candy_of": "パモのアメ",
+       "exp_text": "0",
+       "help_text": "34分28秒ごと",
+       "image": 1,
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "リラックスカカオ"
+        },
+        {
+         "count": 2,
+         "name": "リラックスカカオ"
+        },
+        {
+         "count": 4,
+         "name": "リラックスカカオ"
+        }
+       ],
+       "level": 70,
+       "nickname": "ふるた",
+       "pos": 3,
+       "sp": 7506,
+       "specialty": "スキル",
+       "sprite_guess": "パモット",
+       "t": 3.16
+      },
+      {
+       "batch": 0,
+       "candy": 103,
+       "candy_of": "エンテイのアメ",
+       "exp_text": "1,248",
+       "help_text": "35分16秒ごと",
+       "image": 1,
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ピュアなオイル"
+        },
+        {
+         "count": 2,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 3,
+         "name": "あじわいキノコ"
+        }
+       ],
+       "level": 60,
+       "nickname": "ぱるの",
+       "pos": 4,
+       "sp": 6888,
+       "specialty": "スキル",
+       "sprite_guess": "エンテイ",
+       "t": 3.81
+      },
+      {
+       "batch": 0,
+       "candy": 232,
+       "candy_of": "キモリのアメ",
+       "exp_text": "647",
+       "help_text": "28分32秒ごと",
+       "image": 2,
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 2,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 2,
+         "name": "ふといながねぎ"
+        }
+       ],
+       "level": 68,
+       "nickname": "ぺっの",
+       "pos": 1,
+       "sp": 6688,
+       "specialty": "スキル",
+       "sprite_guess": "ジュカイン",
+       "t": 4.41
+      },
+      {
+       "batch": 0,
+       "candy": 232,
+       "candy_of": "キモリのアメ",
+       "exp_text": "647",
+       "help_text": "28分32秒ごと",
+       "image": 2,
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 2,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 2,
+         "name": "ふといながねぎ"
+        }
+       ],
+       "level": 68,
+       "nickname": "ぺっの",
+       "pos": 2,
+       "sp": 6688,
+       "specialty": "スキル",
+       "sprite_guess": "ジュカイン",
+       "t": 5.06
+      },
+      {
+       "batch": 12,
+       "carry_text": "30個",
+       "image": 4,
+       "level": 68,
+       "main_skill": "きのみバースト",
+       "nature": "おとなしい",
+       "nickname": "ぺっの",
+       "pos": 4,
+       "skill_level": 6,
+       "sleep_text": "514時間42分",
+       "sp": 6688,
+       "sprite_guess": "ジュカイン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 80,
+         "name": "食材確率アップS"
+        }
+       ],
+       "t": 42.7
+      },
+      {
+       "batch": 16,
+       "carry_text": "45個",
+       "image": 1,
+       "level": 60,
+       "main_skill": "おてつだいブースト",
+       "nature": "なまいき",
+       "nickname": "ぱるの",
+       "pos": 1,
+       "skill_level": 6,
+       "sleep_text": "2789時間34分",
+       "sp": 6888,
+       "sprite_guess": "エンテイ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": 60,
+         "name": "おてつだいスピードS"
+        }
+       ],
+       "t": 43.41
+      },
+      {
+       "batch": 16,
+       "carry_text": "34個",
+       "image": 1,
+       "level": 70,
+       "main_skill": "げんきオールS",
+       "nature": "おとなしい",
+       "nickname": "ふるた",
+       "pos": 2,
+       "skill_level": 6,
+       "sleep_text": "1134時間15分",
+       "sp": 7506,
+       "sprite_guess": "デデンネ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "リサーチEXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "食材確率アップS"
+        }
+       ],
+       "t": 44.01
+      }
+     ]
+    }
+   }
+  },
+  "sample": {
+   "images": true,
+   "text": "[]"
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": ".bu [data-bu=resume]"
+   },
+   {
+    "click": ".bu [data-bu=resume]"
+   },
+   {
+    "waitFor": ".bu [data-bu=go]"
+   }
+  ]
+ },
+ {
+  "id": "S51",
+  "title": "ゲームデータの更新で足したムウマとムウマージの個体の一覧：札に絵が出る（2026-11-08 UC6。画像は RaenonX の CDN から取り直し、素材と画素が一致）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "files": {
+   "data/my-pokemon.json": {
+    "schema_version": 3,
+    "updated_at": "2026-11-08",
+    "notes": "",
+    "pokemon": [
+     {
+      "id": "p900",
+      "nickname": "ムウマ",
+      "species_ja": "ムウマ",
+      "species_key": "Misdreavus",
+      "level": 12,
+      "specialty": "スキル",
+      "nature": "さみしがり",
+      "subskills": [
+       {
+        "unlock_level": 10,
+        "name": "スキル確率アップM"
+       },
+       {
+        "unlock_level": 25,
+        "name": "おてつだいスピードS"
+       },
+       {
+        "unlock_level": 50,
+        "name": "最大所持数アップS"
+       },
+       {
+        "unlock_level": 75,
+        "name": "スキルレベルアップS"
+       },
+       {
+        "unlock_level": 100,
+        "name": "食材確率アップS"
+       }
+      ],
+      "ingredients": [
+       {
+        "slot_level": 1,
+        "key": "potato",
+        "count": 1
+       },
+       {
+        "slot_level": 30,
+        "key": "coffee",
+        "count": 2
+       },
+       {
+        "slot_level": 60,
+        "key": "tomato",
+        "count": 4
+       }
+      ],
+      "main_skill": {
+       "name": "料理パワーアップS",
+       "level": 2
+      },
+      "exp_to_next": 0,
+      "exp_type": 600,
+      "source": "test",
+      "verified": false
+     },
+     {
+      "id": "p901",
+      "nickname": "ムウマージ",
+      "species_ja": "ムウマージ",
+      "species_key": "Mismagius",
+      "level": 35,
+      "specialty": "スキル",
+      "nature": "さみしがり",
+      "subskills": [
+       {
+        "unlock_level": 10,
+        "name": "スキル確率アップM"
+       },
+       {
+        "unlock_level": 25,
+        "name": "おてつだいスピードS"
+       },
+       {
+        "unlock_level": 50,
+        "name": "最大所持数アップS"
+       },
+       {
+        "unlock_level": 75,
+        "name": "スキルレベルアップS"
+       },
+       {
+        "unlock_level": 100,
+        "name": "食材確率アップS"
+       }
+      ],
+      "ingredients": [
+       {
+        "slot_level": 1,
+        "key": "potato",
+        "count": 1
+       },
+       {
+        "slot_level": 30,
+        "key": "coffee",
+        "count": 2
+       },
+       {
+        "slot_level": 60,
+        "key": "tomato",
+        "count": 4
+       }
+      ],
+      "main_skill": {
+       "name": "マジカルフレイム（料理アドバンスS）",
+       "level": 2
+      },
+      "exp_to_next": 0,
+      "exp_type": 600,
+      "source": "test",
+      "verified": false
+     }
+    ]
+   }
+  },
+  "actions": []
+ },
+ {
+  "id": "S52",
+  "title": "S51 でムウマージを押す：詳細（おてつだいの面）の頭に絵が出る（2026-11-08 UC6）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "files": {
+   "data/my-pokemon.json": {
+    "schema_version": 3,
+    "updated_at": "2026-11-08",
+    "notes": "",
+    "pokemon": [
+     {
+      "id": "p900",
+      "nickname": "ムウマ",
+      "species_ja": "ムウマ",
+      "species_key": "Misdreavus",
+      "level": 12,
+      "specialty": "スキル",
+      "nature": "さみしがり",
+      "subskills": [
+       {
+        "unlock_level": 10,
+        "name": "スキル確率アップM"
+       },
+       {
+        "unlock_level": 25,
+        "name": "おてつだいスピードS"
+       },
+       {
+        "unlock_level": 50,
+        "name": "最大所持数アップS"
+       },
+       {
+        "unlock_level": 75,
+        "name": "スキルレベルアップS"
+       },
+       {
+        "unlock_level": 100,
+        "name": "食材確率アップS"
+       }
+      ],
+      "ingredients": [
+       {
+        "slot_level": 1,
+        "key": "potato",
+        "count": 1
+       },
+       {
+        "slot_level": 30,
+        "key": "coffee",
+        "count": 2
+       },
+       {
+        "slot_level": 60,
+        "key": "tomato",
+        "count": 4
+       }
+      ],
+      "main_skill": {
+       "name": "料理パワーアップS",
+       "level": 2
+      },
+      "exp_to_next": 0,
+      "exp_type": 600,
+      "source": "test",
+      "verified": false
+     },
+     {
+      "id": "p901",
+      "nickname": "ムウマージ",
+      "species_ja": "ムウマージ",
+      "species_key": "Mismagius",
+      "level": 35,
+      "specialty": "スキル",
+      "nature": "さみしがり",
+      "subskills": [
+       {
+        "unlock_level": 10,
+        "name": "スキル確率アップM"
+       },
+       {
+        "unlock_level": 25,
+        "name": "おてつだいスピードS"
+       },
+       {
+        "unlock_level": 50,
+        "name": "最大所持数アップS"
+       },
+       {
+        "unlock_level": 75,
+        "name": "スキルレベルアップS"
+       },
+       {
+        "unlock_level": 100,
+        "name": "食材確率アップS"
+       }
+      ],
+      "ingredients": [
+       {
+        "slot_level": 1,
+        "key": "potato",
+        "count": 1
+       },
+       {
+        "slot_level": 30,
+        "key": "coffee",
+        "count": 2
+       },
+       {
+        "slot_level": 60,
+        "key": "tomato",
+        "count": 4
+       }
+      ],
+      "main_skill": {
+       "name": "マジカルフレイム（料理アドバンスS）",
+       "level": 2
+      },
+      "exp_to_next": 0,
+      "exp_type": 600,
+      "source": "test",
+      "verified": false
+     }
+    ]
+   }
+  },
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p901\"]"
+   }
+  ]
+ },
+ {
+  "id": "S80",
+  "title": "読み込み直し（公開し直し）：おてつだいの面を開いたまま読み込み直すと、同じ個体のおてつだいの面に戻る。ブラウザが横の位置を持ち越しても、空の面にならない（backlog 09 の 4）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "reload": "keep"
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && document.querySelector(\"#detail h2\")"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S81",
+  "title": "読み込み直し：計算レベル 60 を選んだまま読み込み直すと、同じ個体の同じ計算レベルで開く（backlog 28）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"60\"]"
+   },
+   {
+    "reload": true
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && document.querySelector('#detail [data-clv=\"60\"]')?.getAttribute('aria-checked')===\"true\""
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S82",
+  "title": "読み込み直し：確率分布（3 枚目）を開いたまま読み込み直すと、確率分布に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "reload": "keep"
+   }
+  ]
+ },
+ {
+  "id": "S83",
+  "title": "読み込み直し：保存してあった個体がボックスから無くなっていたら、一覧に戻す",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "session": {
+     "box-nav": {
+      "v": 1,
+      "at": "now",
+      "flow": "ind",
+      "pane": "detail",
+      "ind": "p999",
+      "third": "growth",
+      "scroll": {}
+     }
+    }
+   },
+   {
+    "reload": "keep"
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"list\" && document.getElementById(\"panes\").scrollLeft===0"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S84",
+  "title": "読み込み直し：一覧を下まで送ったまま読み込み直すと、一覧の縦の位置が戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "scroll": "#list-pane"
+   },
+   {
+    "reload": true
+   },
+   {
+    "check": "document.getElementById(\"list-pane\").scrollTop>0"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S85",
+  "title": "読み込み直し：歯車から開いたバックアップ（作業の画面）のまま読み込み直すと、作業の画面に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_o",
+     "name": "ほかのタスク",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "別の指示"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   },
+   {
+    "reload": "keep"
+   },
+   {
+    "check": "document.documentElement.dataset.work===\"backup\" && document.documentElement.dataset.pane===\"list\""
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S86",
+  "title": "読み込み直し：動画で一括更新（作業の画面。動画を選ぶ前）のまま読み込み直すと、作業の画面に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick\"]"
+   },
+   {
+    "reload": "keep"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.work===\"bulk\" && document.documentElement.dataset.pane===\"list\""
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S87",
+  "title": "読み込み直し：食材活用（3 枚目）を開いたまま読み込み直すと、同じエースの食材活用に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "reload": "keep"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"growth\" && !!document.querySelector('.uc5[data-ready][data-ace=\"p081\"]')"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S90",
+  "title": "個別登録：一括登録の確認画面の「選ぶ」の個体（上の画面だけのぬっの）で「画像で読み直す」を押し、上と下の画面のスクリーンショット 2 枚を選ぶと、1 体分を読み取り、照合して、その個体を置き換え、同じ確認画面の「更新」に移る。スキップの行には「画像で更新」",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"にるた\", \"level\": 65, \"exp_text\": \"1,022\", \"sp\": 4987, \"candy_of\": \"ピカチュウのアメ\", \"candy\": 1331, \"specialty\": \"きのみ\", \"help_text\": \"24分44秒ごと\", \"ingredients\": [[\"とくせんリンゴ\", 1], [\"あったかジンジャー\", 2], [\"とくせんエッグ\", 3]], \"sprite_guess\": \"ライチュウ\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"にるた\", \"level\": 65, \"sp\": 4987, \"carry_text\": \"39個\", \"main_skill\": \"エナジーチャージS\", \"skill_level\": 3, \"subskills\": [\"きのみの数S\", \"おてつだいスピードM\", \"食材確率アップM\", \"最大所持数アップL\", \"リサーチEXPボーナス\"], \"nature\": \"いじっぱり\", \"sleep_text\": \"2428時間45分\", \"sprite_guess\": \"ライチュウ\"}]"
+  },
+  "bulkFile": "fixtures/bulk-v19.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "upload": [
+     "#bulk .bu-rk [data-bshot]",
+     [
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg"
+     ]
+    ]
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ]
+ },
+ {
+  "id": "S91",
+  "title": "個別登録：S90 の後に「更新する」を押すと、一括登録と同じ束を DB に 1 つ書き、「更新しました」を出す",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"にるた\", \"level\": 65, \"exp_text\": \"1,022\", \"sp\": 4987, \"candy_of\": \"ピカチュウのアメ\", \"candy\": 1331, \"specialty\": \"きのみ\", \"help_text\": \"24分44秒ごと\", \"ingredients\": [[\"とくせんリンゴ\", 1], [\"あったかジンジャー\", 2], [\"とくせんエッグ\", 3]], \"sprite_guess\": \"ライチュウ\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"にるた\", \"level\": 65, \"sp\": 4987, \"carry_text\": \"39個\", \"main_skill\": \"エナジーチャージS\", \"skill_level\": 3, \"subskills\": [\"きのみの数S\", \"おてつだいスピードM\", \"食材確率アップM\", \"最大所持数アップL\", \"リサーチEXPボーナス\"], \"nature\": \"いじっぱり\", \"sleep_text\": \"2428時間45分\", \"sprite_guess\": \"ライチュウ\"}]"
+  },
+  "bulkFile": "fixtures/bulk-v19.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "upload": [
+     "#bulk .bu-rk [data-bshot]",
+     [
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg"
+     ]
+    ]
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk [data-bu=\"go\"]"
+   }
+  ],
+  "raw": true,
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "S92",
+  "title": "削除：個体情報の見出しの「⋮」の「ボックスから外す」を押すと（2026-11-29 backlog 26。前はおてつだいの一番下の「この個体を削除」）、確認のダイアログを 1 回出す",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "raw": true,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p011\"]"
+   },
+   {
+    "click": "#detail [data-act=\"info\"]"
+   },
+   {
+    "click": "#growth .info [data-cmenu]"
+   },
+   {
+    "click": "#cmenu [data-cm=\"rel\"]"
+   }
+  ]
+ },
+ {
+  "id": "S93",
+  "title": "削除：確認で「ボックスから外す」を押すと、変更の束に remove を書き、一覧の後ろに「削除待ち」の札で残る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p011\"]"
+   },
+   {
+    "click": "#detail [data-act=\"info\"]"
+   },
+   {
+    "click": "#growth .info [data-cmenu]"
+   },
+   {
+    "click": "#cmenu [data-cm=\"rel\"]"
+   },
+   {
+    "click": "[data-rm=\"yes\"]"
+   },
+   {
+    "pane": "list"
+   }
+  ],
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1,
+    "ops": [
+     [
+      "remove:p011"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S94",
+  "title": "削除：DB に削除の束がある（反映待ち）とき、一覧の削除待ちの個体を押すと、詳細の面に「削除待ち」と「削除を取り消す」を出す",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261109T010000-rm01": {
+     "id": "20261109T010000-rm01",
+     "created_at": "2026-11-09T01:00:00.000Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "remove",
+       "at": [
+        "pokemon",
+        {
+         "id": "p011"
+        }
+       ],
+       "from": {
+        "id": "p011",
+        "nickname": "にるた",
+        "label": "にるた",
+        "species_ja": "ライチュウ",
+        "species_key": "Raichu",
+        "level": 65,
+        "specialty": "きのみ",
+        "nature": "いじっぱり",
+        "subskills": [
+         {
+          "unlock_level": 10,
+          "name": "きのみの数S"
+         },
+         {
+          "unlock_level": 25,
+          "name": "おてつだいスピードM"
+         },
+         {
+          "unlock_level": 50,
+          "name": "食材確率アップM"
+         },
+         {
+          "unlock_level": 70,
+          "name": "最大所持数アップL"
+         },
+         {
+          "unlock_level": 80,
+          "name": "リサーチEXPボーナス"
+         }
+        ],
+        "ingredients": [
+         {
+          "slot_level": 1,
+          "key": "apple",
+          "count": 1
+         },
+         {
+          "slot_level": 30,
+          "key": "ginger",
+          "count": 2
+         },
+         {
+          "slot_level": 60,
+          "key": "egg",
+          "count": 3
+         }
+        ],
+        "main_skill": {
+         "name": "エナジーチャージS",
+         "level": null
+        },
+        "sleep_together_minutes": null,
+        "sleep_together_tier_hours": 500,
+        "exp_to_next": null,
+        "exp_type": 600,
+        "screen": null,
+        "recorded_at": "2026-10-11",
+        "source": "raenonx",
+        "verified": false,
+        "verified_at": null,
+        "raenonx_uuid_prefix": "5602ef3e",
+        "shiny": false,
+        "note": null,
+        "candy": 1320,
+        "candy_recorded_at": "2026-11-06"
+       }
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p011\"]"
+   }
+  ]
+ },
+ {
+  "id": "S95",
+  "title": "削除：「削除を取り消す」を押すと、束からその操作を除き（操作が無くなった束は消す）、個体がボックスに戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261109T010000-rm01": {
+     "id": "20261109T010000-rm01",
+     "created_at": "2026-11-09T01:00:00.000Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "remove",
+       "at": [
+        "pokemon",
+        {
+         "id": "p011"
+        }
+       ],
+       "from": {
+        "id": "p011",
+        "nickname": "にるた",
+        "label": "にるた",
+        "species_ja": "ライチュウ",
+        "species_key": "Raichu",
+        "level": 65,
+        "specialty": "きのみ",
+        "nature": "いじっぱり",
+        "subskills": [
+         {
+          "unlock_level": 10,
+          "name": "きのみの数S"
+         },
+         {
+          "unlock_level": 25,
+          "name": "おてつだいスピードM"
+         },
+         {
+          "unlock_level": 50,
+          "name": "食材確率アップM"
+         },
+         {
+          "unlock_level": 70,
+          "name": "最大所持数アップL"
+         },
+         {
+          "unlock_level": 80,
+          "name": "リサーチEXPボーナス"
+         }
+        ],
+        "ingredients": [
+         {
+          "slot_level": 1,
+          "key": "apple",
+          "count": 1
+         },
+         {
+          "slot_level": 30,
+          "key": "ginger",
+          "count": 2
+         },
+         {
+          "slot_level": 60,
+          "key": "egg",
+          "count": 3
+         }
+        ],
+        "main_skill": {
+         "name": "エナジーチャージS",
+         "level": null
+        },
+        "sleep_together_minutes": null,
+        "sleep_together_tier_hours": 500,
+        "exp_to_next": null,
+        "exp_type": 600,
+        "screen": null,
+        "recorded_at": "2026-10-11",
+        "source": "raenonx",
+        "verified": false,
+        "verified_at": null,
+        "raenonx_uuid_prefix": "5602ef3e",
+        "shiny": false,
+        "note": null,
+        "candy": 1320,
+        "candy_recorded_at": "2026-11-06"
+       }
+      }
+     ],
+     "error": null
+    }
+   }
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p011\"]"
+   },
+   {
+    "click": "[data-act=\"unremove\"]"
+   },
+   {
+    "pane": "list"
+   }
+  ],
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 0
+   }
+  ]
+ },
+ {
+  "id": "S100",
+  "title": "戻る（backlog 08）：確率分布（3 枚目）で端末の「戻る」（history.back）をすると、おてつだい（2 枚目）に戻る。画面は閉じない",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && history.state && history.state.boxPane===1"
+   }
+  ]
+ },
+ {
+  "id": "S101",
+  "title": "戻る：確率分布から「戻る」を 2 回すると一覧に戻る。一覧では履歴の項目を残さない（次の「戻る」は今までどおり画面を閉じる）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "back": 2
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"list\" && !(history.state && history.state.boxPane)"
+   }
+  ]
+ },
+ {
+  "id": "S102",
+  "title": "戻る：パンくずで一覧へ戻ると積んだ項目を history.go で減らし、別の個体を開いてから「戻る」で一覧に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "click": "#topbar [data-go=\"list\"]"
+   },
+   {
+    "check": "!(history.state && history.state.boxPane)"
+   },
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"list\" && !(history.state && history.state.boxPane)"
+   }
+  ]
+ },
+ {
+  "id": "S103",
+  "title": "戻る：確率分布で読み込み直した（公開し直した）後も、「戻る」でおてつだいに戻る（同じタブの履歴の項目を引き継ぐ）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "reload": true
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && history.state.boxPane===1"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S104",
+  "title": "戻る：歯車のメニューからバックアップ（作業の画面）を開き、「戻る」で作業の画面を閉じて一覧に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_o",
+     "name": "ほかのタスク",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "別の指示"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"list\" && !document.documentElement.dataset.work && !(history.state && history.state.boxPane)"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S105",
+  "title": "戻る：動画で一括更新（作業の画面。動画を選ぶ前）を開き、「戻る」で確かめずに閉じて一覧に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick\"]"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"list\" && !document.documentElement.dataset.work && !(history.state && history.state.boxPane)"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S110",
+  "title": "一括登録の読み取りの途中（2026-11-11 レビューの 4、9、利用枠）：DB に前回の読み取りの記録（intake/last-<端末> の reads）があると、読み取りの段に入った時点で、前回の 1 組の時間の中央値から全体の見込みを 1 行で出す。受け取った画面の数と経過、Claude の呼び出しの回数と送った絵、推定のトークン数を 1 行",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "intake/last-other": {
+     "at": "2026-11-10T13:00:00.000Z",
+     "seconds": 46.8,
+     "screens": [],
+     "reads": [
+      {
+       "i": 0,
+       "n": 16,
+       "sent": 10,
+       "tiled": 11,
+       "end": 48
+      },
+      {
+       "i": 1,
+       "n": 16,
+       "sent": 30,
+       "tiled": 31,
+       "end": 71
+      },
+      {
+       "i": 2,
+       "n": 16,
+       "sent": 50,
+       "tiled": 51,
+       "end": 90
+      },
+      {
+       "i": 3,
+       "n": 16,
+       "sent": 70,
+       "tiled": 71,
+       "end": 114
+      },
+      {
+       "i": 4,
+       "n": 16,
+       "sent": 90,
+       "tiled": 91,
+       "end": 129
+      },
+      {
+       "i": 5,
+       "n": 16,
+       "sent": 110,
+       "tiled": 111,
+       "end": 152
+      }
+     ]
+    }
+   }
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   }
+  ]
+ },
+ {
+  "id": "S111",
+  "title": "S110 で、前回の記録が無い：この回の組が返るまで「見込みを計算中」",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   }
+  ]
+ },
+ {
+  "id": "S112",
+  "title": "読み取りの組が「接続が切れた」（upstream_error）で 2 回失敗する：1 回目はその場で列に戻して読み直し、2 回目で失敗のまま。読み終えた画面に、失敗の知らせ（読み取れなかった個体は今回は更新しない。2026-11-21）と、Claude の呼び出し 2 回（うち失敗 2）の 1 行",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[]",
+   "fail": {
+    "code": "upstream_error",
+    "n": 2
+   }
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "waitFor": ".bu [data-bu=reread]"
+   }
+  ]
+ },
+ {
+  "id": "S113",
+  "title": "S112 で「読み取れなかった所を読み直す」（2026-11-21 前は「失敗した所を読み直す」）：進みは読み直す組の画面だけで数える（前は「380 / 16 画面」のように分子が全部の組だった。レビューの 5）。呼び出しの回数は続けて数える",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true,
+   "fail": {
+    "code": "upstream_error",
+    "n": 2
+   }
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "waitFor": ".bu [data-bu=reread]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "click": ".bu [data-bu=reread]"
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   }
+  ]
+ },
+ {
+  "id": "S120",
+  "title": "一括登録の確認画面の見直し（2026-11-11 見本 docs/mock/01-confirm/）：確かめる段は、照合の勧めの答えを選んだ状態で出す。カードはボックスの個体と動画の個体を左右に並べ、違う所だけ（にもたは同じ個体、ぴちのは別の個体、ろもぽの性格はボックスの値）。新規と更新は内訳の 1 行で畳み、変わる所の無い個体は数だけ",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S121",
+  "title": "S120 で、ぴちのの更新の選択肢「ぴちのを更新」を押す：更新のダイアログ（ボックスの今の個体に、更新した後の違う所を重ねて切り替える。撮るのは動きの初め＝今の形。違う所は 2px の `--ink` の枠）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .bu-rk .sli[data-bcands~=\"p008\"] .sli-main"
+   },
+   {
+    "waitFor": "#bulk .cdlg.bu-pv"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  },
+  "raw": true
+ },
+ {
+  "id": "S122",
+  "title": "S120 で、ろちりの行の頭を押して開く：区切りのボタン「育成候補｜レギュラー｜除外」は頭の下の段、中身は個体情報の部品（鍵の枠も食材の絵と数を薄く）。アメと EXP は出さない",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk [data-bopen]:has-text(\"ろちり\")"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S123",
+  "title": "S120 で、へちのの「除外」を押す：個体の見出しと変わる所が薄れ、上の数が減る（「登録しません」の文は出さない）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .bu-ru:has-text(\"へちの\") [data-bset$=\":off\"]"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S124",
+  "title": "S120 のまま「更新する」：束に一括登録の印（kind: bulk と数）を付けて書き、「更新しました」に、反映までは一覧の上から取り消せることを 1 行",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   },
+   {
+    "check": "Object.values(window.__MOCK_DB__()).some((d) => d.kind === 'bulk' && d.counts && d.batch)"
+   }
+  ],
+  "raw": true,
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S125",
+  "title": "S124 で「閉じる」：一覧の頭の段の下に「一括登録（新規・更新の数）は、9 時の反映まで取り消せます」と「取り消す」",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   },
+   {
+    "click": "#bulk [data-bu=\"tobox\"]"
+   },
+   {
+    "waitFor": "#list .undo"
+   }
+  ],
+  "raw": true,
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S126",
+  "title": "S125 で「取り消す」：束を DB から消し、正本に重ね直す。取り消しの行と反映待ちの印が消える（確認は出さない）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-confirm.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   },
+   {
+    "click": "#bulk [data-bu=\"tobox\"]"
+   },
+   {
+    "waitFor": "#list .undo"
+   },
+   {
+    "click": "#list [data-bulkundo]"
+   },
+   {
+    "check": "new Promise((ok) => { const t = setInterval(() => { if (!document.querySelector('#list .undo')) { clearInterval(t); ok(true); } }, 50); })"
+   }
+  ],
+  "raw": true,
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 0
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S127",
+  "title": "「前回の読み取り結果から続ける」で、動画の結果と一緒に、画像で読み直した結果（記録の shots）も戻す：上の画面だけだったぬっのが、画像の 2 画面で更新に入る（2026-11-11 利用者「やり直しデータの範囲に画像登録の結果も含めたい」）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "intake/last-other": {
+     "at": "2099-01-01T00:00:00.000Z",
+     "seconds": 47,
+     "screens": [
+      {
+       "batch": 0,
+       "candy": 120,
+       "candy_of": "ルカリオのアメ",
+       "carry_text": null,
+       "help_text": "32分52秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ピュアなオイル"
+        },
+        {
+         "count": 2,
+         "name": "ピュアなオイル"
+        },
+        {
+         "count": 4,
+         "name": "ほっこりポテト"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "くちり",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 8543,
+       "specialty": "スキル",
+       "sprite_guess": "ルカリオ",
+       "subskills": null,
+       "t": 0.13
+      },
+      {
+       "batch": 0,
+       "candy": 213,
+       "candy_of": "ミズゴロウのアメ",
+       "carry_text": null,
+       "help_text": "31分7秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ワカクサコーン"
+        },
+        {
+         "count": 2,
+         "name": "ワカクサコーン"
+        },
+        {
+         "count": 5,
+         "name": "モーモーミルク"
+        }
+       ],
+       "level": 70,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぷるの",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 8391,
+       "specialty": "きのみ",
+       "sprite_guess": "ラグラージ",
+       "subskills": null,
+       "t": 2.5
+      },
+      {
+       "batch": 0,
+       "candy": 122,
+       "candy_of": "パモのアメ",
+       "carry_text": null,
+       "help_text": "34分28秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "リラックスカカオ"
+        },
+        {
+         "count": 2,
+         "name": "リラックスカカオ"
+        },
+        {
+         "count": 4,
+         "name": "リラックスカカオ"
+        }
+       ],
+       "level": 70,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ふるた",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 7506,
+       "specialty": "スキル",
+       "sprite_guess": "パモ",
+       "subskills": null,
+       "t": 3.21
+      },
+      {
+       "batch": 0,
+       "candy": 103,
+       "candy_of": "エンテイのアメ",
+       "carry_text": null,
+       "help_text": "35分16秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ピュアなオイル"
+        },
+        {
+         "count": 2,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 3,
+         "name": "あじわいキノコ"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぱるの",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 6888,
+       "specialty": "スキル",
+       "sprite_guess": "エンテイ",
+       "subskills": null,
+       "t": 3.91
+      },
+      {
+       "batch": 0,
+       "candy": 232,
+       "candy_of": "キモリのアメ",
+       "carry_text": null,
+       "help_text": "28分32秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 2,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 2,
+         "name": "ふといながねぎ"
+        }
+       ],
+       "level": 68,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぺっの",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 6688,
+       "specialty": "スキル",
+       "sprite_guess": "ジュカイン",
+       "subskills": null,
+       "t": 4.51
+      },
+      {
+       "batch": 0,
+       "candy": 106,
+       "candy_of": "ライコウのアメ",
+       "carry_text": null,
+       "help_text": "26分29秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "おいしいシッポ"
+        },
+        {
+         "count": 2,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 2,
+         "name": "ふといながねぎ"
+        }
+       ],
+       "level": 61,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "にりこ",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 6668,
+       "specialty": "スキル",
+       "sprite_guess": "ライコウ",
+       "subskills": null,
+       "t": 5.83
+      },
+      {
+       "batch": 0,
+       "candy": 415,
+       "candy_of": "イワークのアメ",
+       "carry_text": null,
+       "help_text": "30分59秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 2,
+         "name": "おいしいシッポ"
+        },
+        {
+         "count": 4,
+         "name": "あんみんトマト"
+        }
+       ],
+       "level": 65,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "くもこ",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 6520,
+       "specialty": "きのみ",
+       "sprite_guess": "ボスゴドラ",
+       "subskills": null,
+       "t": 6.61
+      },
+      {
+       "batch": 0,
+       "candy": 142,
+       "candy_of": "ミュウのアメ",
+       "carry_text": null,
+       "help_text": "37分24秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "とくせんエッグ"
+        },
+        {
+         "count": 4,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": null,
+         "name": null
+        }
+       ],
+       "level": 51,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "らちこ",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 6390,
+       "specialty": "オール",
+       "sprite_guess": "ミュウ",
+       "subskills": null,
+       "t": 7.32
+      },
+      {
+       "batch": 0,
+       "candy": 522,
+       "candy_of": "ラティオスのアメ",
+       "carry_text": null,
+       "help_text": "36分11秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 2,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 3,
+         "name": "とくせんエッグ"
+        }
+       ],
+       "level": 50,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "れるり",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 6194,
+       "specialty": "スキル",
+       "sprite_guess": "ラティオス",
+       "subskills": null,
+       "t": 8
+      },
+      {
+       "batch": 0,
+       "candy": 122,
+       "candy_of": "アチャモのアメ",
+       "carry_text": null,
+       "help_text": "32分20秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "あじわいキノコ"
+        },
+        {
+         "count": 4,
+         "name": "ほっこりポテト"
+        },
+        {
+         "count": 4,
+         "name": "あじわいキノコ"
+        }
+       ],
+       "level": 67,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "きもの",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5977,
+       "specialty": "きのみ",
+       "sprite_guess": "バシャーモ",
+       "subskills": null,
+       "t": 8.6
+      },
+      {
+       "batch": 0,
+       "candy": 1891,
+       "candy_of": "ロコンのアメ",
+       "carry_text": null,
+       "help_text": "37分42秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ほっこりポテト"
+        },
+        {
+         "count": 2,
+         "name": "ワカクサコーン"
+        },
+        {
+         "count": 3,
+         "name": "ワカクサコーン"
+        }
+       ],
+       "level": 66,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "きるぽ",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5940,
+       "specialty": "きのみ",
+       "sprite_guess": "キュウコン",
+       "subskills": null,
+       "t": 9.3
+      },
+      {
+       "batch": 0,
+       "candy": 601,
+       "candy_of": "タツベイのアメ",
+       "carry_text": null,
+       "help_text": "35分23秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ほっこりポテト"
+        },
+        {
+         "count": 3,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 4,
+         "name": "ほっこりポテト"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぷちる",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5843,
+       "specialty": "きのみ",
+       "sprite_guess": "ボーマンダ",
+       "subskills": null,
+       "t": 9.9
+      },
+      {
+       "batch": 0,
+       "candy": 92,
+       "candy_of": "チコリータのアメ",
+       "carry_text": null,
+       "help_text": "40分19秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "リラックスカカオ"
+        },
+        {
+         "count": 2,
+         "name": "リラックスカカオ"
+        },
+        {
+         "count": 5,
+         "name": "あまいミツ"
+        }
+       ],
+       "level": 69,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "らちり",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5764,
+       "specialty": "きのみ",
+       "sprite_guess": "メガニウム",
+       "subskills": null,
+       "t": 10.51
+      },
+      {
+       "batch": 0,
+       "candy": 875,
+       "candy_of": "ワシボンのアメ",
+       "carry_text": null,
+       "help_text": "35分40秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "おいしいシッポ"
+        },
+        {
+         "count": 2,
+         "name": "おいしいシッポ"
+        },
+        {
+         "count": 4,
+         "name": "マメミート"
+        }
+       ],
+       "level": 55,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぱちの",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5500,
+       "specialty": "スキル",
+       "sprite_guess": "ウォーグル",
+       "subskills": null,
+       "t": 11.11
+      },
+      {
+       "batch": 0,
+       "candy": 927,
+       "candy_of": "ラティアスのアメ",
+       "carry_text": null,
+       "help_text": "38分58秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 2,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 2,
+         "name": "ずっしりカボチャ"
+        }
+       ],
+       "level": 37,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ふりぽ",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5440,
+       "specialty": "スキル",
+       "sprite_guess": "ラティアス",
+       "subskills": null,
+       "t": 11.81
+      },
+      {
+       "batch": 0,
+       "candy": 1311,
+       "candy_of": "ヒノアラシのアメ",
+       "carry_text": null,
+       "help_text": "31分36秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 2,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 4,
+         "name": "あったかジンジャー"
+        }
+       ],
+       "level": 62,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぷっの",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5104,
+       "specialty": "きのみ",
+       "sprite_guess": "バクフーン",
+       "subskills": null,
+       "t": 12.41
+      },
+      {
+       "batch": 4,
+       "candy": 448,
+       "candy_of": "フシギダネのアメ",
+       "carry_text": null,
+       "help_text": "35分6秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "あまいミツ"
+        },
+        {
+         "count": 5,
+         "name": "あまいミツ"
+        },
+        {
+         "count": 7,
+         "name": "あまいミツ"
+        }
+       ],
+       "level": 67,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "れちこ",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5094,
+       "specialty": "食材",
+       "sprite_guess": "フシギソウ",
+       "subskills": null,
+       "t": 13.01
+      },
+      {
+       "batch": 4,
+       "candy": 1120,
+       "candy_of": "ニャオハのアメ",
+       "carry_text": null,
+       "help_text": "40分48秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "ほっこりポテト"
+        },
+        {
+         "count": 6,
+         "name": "モーモーミルク"
+        },
+        {
+         "count": 7,
+         "name": "ほっこりポテト"
+        }
+       ],
+       "level": 63,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "みるり",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5073,
+       "specialty": "食材",
+       "sprite_guess": "マスカーニャ",
+       "subskills": null,
+       "t": 13.61
+      },
+      {
+       "batch": 4,
+       "candy": 172,
+       "candy_of": "ミニリュウのアメ",
+       "carry_text": null,
+       "help_text": "41分5秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 5,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 7,
+         "name": "あったかジンジャー"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ろっぽ",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 5019,
+       "specialty": "食材",
+       "sprite_guess": "カイリュー",
+       "subskills": null,
+       "t": 14.23
+      },
+      {
+       "batch": 4,
+       "candy": 256,
+       "candy_of": "ヌイコグマのアメ",
+       "carry_text": null,
+       "help_text": "37分2秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "ワカクサコーン"
+        },
+        {
+         "count": 5,
+         "name": "ワカクサコーン"
+        },
+        {
+         "count": 7,
+         "name": "ワカクサコーン"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "れりぽ",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4998,
+       "specialty": null,
+       "sprite_guess": "キテルグマ",
+       "subskills": null,
+       "t": 14.71
+      },
+      {
+       "batch": 4,
+       "candy": 1331,
+       "candy_of": "ピカチュウのアメ",
+       "carry_text": null,
+       "help_text": "24分44秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "とくせんリンゴ"
+        },
+        {
+         "count": 2,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 3,
+         "name": "とくせんエッグ"
+        }
+       ],
+       "level": 65,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "にるた",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4987,
+       "specialty": "きのみ",
+       "sprite_guess": "ライチュウ",
+       "subskills": null,
+       "t": 15.33
+      },
+      {
+       "batch": 4,
+       "candy": 390,
+       "candy_of": "アゴジムシのアメ",
+       "carry_text": null,
+       "help_text": "41分9秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "ほっこりポテト"
+        },
+        {
+         "count": 4,
+         "name": "あじわいキノコ"
+        },
+        {
+         "count": 7,
+         "name": "ほっこりポテト"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "らるり",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4927,
+       "specialty": "食材",
+       "sprite_guess": "クワガノン",
+       "subskills": null,
+       "t": 15.9
+      },
+      {
+       "batch": 4,
+       "candy": 1331,
+       "candy_of": "ピカチュウのアメ",
+       "carry_text": null,
+       "help_text": "37分6秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "とくせんリンゴ"
+        },
+        {
+         "count": 2,
+         "name": "あったかジンジャー"
+        },
+        {
+         "count": 4,
+         "name": "とくせんリンゴ"
+        }
+       ],
+       "level": 67,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぴもの",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4885,
+       "specialty": "きのみ",
+       "sprite_guess": "ピカチュウ",
+       "subskills": null,
+       "t": 16.5
+      },
+      {
+       "batch": 4,
+       "candy": 766,
+       "candy_of": "キャタピーのアメ",
+       "carry_text": null,
+       "help_text": "33分35秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "あまいミツ"
+        },
+        {
+         "count": 2,
+         "name": "あんみんトマト"
+        },
+        {
+         "count": 4,
+         "name": "ほっこりポテト"
+        }
+       ],
+       "level": 65,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "むりた",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4740,
+       "specialty": "きのみ",
+       "sprite_guess": "バタフリー",
+       "subskills": null,
+       "t": 17
+      },
+      {
+       "batch": 4,
+       "candy": 568,
+       "candy_of": "ウパーのアメ",
+       "carry_text": null,
+       "help_text": "53分28秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "あじわいキノコ"
+        },
+        {
+         "count": 5,
+         "name": "あじわいキノコ"
+        },
+        {
+         "count": 7,
+         "name": "あじわいキノコ"
+        }
+       ],
+       "level": 62,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぬもこ",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4639,
+       "specialty": "食材",
+       "sprite_guess": "ウパー (パルデア)",
+       "subskills": null,
+       "t": 18.11
+      },
+      {
+       "batch": 4,
+       "candy": 946,
+       "candy_of": "クワッスのアメ",
+       "carry_text": null,
+       "help_text": "38分13秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "ほっこりポテト"
+        },
+        {
+         "count": 2,
+         "name": "ふといながねぎ"
+        },
+        {
+         "count": 4,
+         "name": "ふといながねぎ"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "れもり",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4587,
+       "specialty": "食材",
+       "sprite_guess": "ウェーニバル",
+       "subskills": null,
+       "t": 18.61
+      },
+      {
+       "batch": 4,
+       "candy": 124,
+       "candy_of": "ツボツボのアメ",
+       "carry_text": null,
+       "help_text": "46分32秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "ピュアなオイル"
+        },
+        {
+         "count": 2,
+         "name": "ピュアなオイル"
+        },
+        {
+         "count": 3,
+         "name": "ほっこりポテト"
+        }
+       ],
+       "level": 50,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "ぱちこ",
+       "pos": 3,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4510,
+       "specialty": "スキル",
+       "sprite_guess": "ツボツボ",
+       "subskills": null,
+       "t": 19.21
+      },
+      {
+       "batch": 4,
+       "candy": 481,
+       "candy_of": "ガーディのアメ",
+       "carry_text": null,
+       "help_text": "31分14秒ごと",
+       "ingredients": [
+        {
+         "count": 1,
+         "name": "マメミート"
+        },
+        {
+         "count": 2,
+         "name": "マメミート"
+        },
+        {
+         "count": 5,
+         "name": "モーモーミルク"
+        }
+       ],
+       "level": 65,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "にるこ",
+       "pos": 4,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4484,
+       "specialty": "スキル",
+       "sprite_guess": "ウインディ",
+       "subskills": null,
+       "t": 19.81
+      },
+      {
+       "batch": 4,
+       "candy": 477,
+       "candy_of": "ヒトカゲのアメ",
+       "carry_text": null,
+       "help_text": "30分16秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "おいしいシッポ"
+        },
+        {
+         "count": 5,
+         "name": "おいしいシッポ"
+        },
+        {
+         "count": 7,
+         "name": "あったかジンジャー"
+        }
+       ],
+       "level": 61,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "らもた",
+       "pos": 1,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4400,
+       "specialty": "食材",
+       "sprite_guess": "リザードン",
+       "subskills": null,
+       "t": 20.31
+      },
+      {
+       "batch": 4,
+       "candy": 336,
+       "candy_of": "ナックラーのアメ",
+       "carry_text": null,
+       "help_text": "30分43秒ごと",
+       "ingredients": [
+        {
+         "count": 2,
+         "name": "ワカクサ大豆"
+        },
+        {
+         "count": 5,
+         "name": "ワカクサ大豆"
+        },
+        {
+         "count": 7,
+         "name": "ワカクサ大豆"
+        }
+       ],
+       "level": 60,
+       "main_skill": null,
+       "nature": null,
+       "nickname": "れもぽ",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": null,
+       "sp": 4372,
+       "specialty": "食材",
+       "sprite_guess": "フライゴン",
+       "subskills": null,
+       "t": 20.91
+      },
+      {
+       "batch": 4,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "27個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "エナジーチャージS",
+       "nature": "やんちゃ",
+       "nickname": "れもぽ",
+       "pos": 3,
+       "skill_level": 2,
+       "sleep_text": "129時間46分",
+       "sp": 4372,
+       "specialty": null,
+       "sprite_guess": "フライゴン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "最大所持数アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "睡眠EXPボーナス"
+        }
+       ],
+       "t": 23.21
+      },
+      {
+       "batch": 4,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "30個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 61,
+       "main_skill": "食材ゲットS",
+       "nature": "せっかち",
+       "nickname": "らもた",
+       "pos": 4,
+       "skill_level": 3,
+       "sleep_text": "357時間17分",
+       "sp": 4400,
+       "specialty": null,
+       "sprite_guess": "リザードン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップS"
+        }
+       ],
+       "t": 24.8
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "29個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 65,
+       "main_skill": "おてつだいサポートS",
+       "nature": "せっかち",
+       "nickname": "にるこ",
+       "pos": 1,
+       "skill_level": 5,
+       "sleep_text": "2242時間59分",
+       "sp": 4484,
+       "specialty": null,
+       "sprite_guess": "ウインディ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "食材確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "げんき回復ボーナス"
+        }
+       ],
+       "t": 25.5
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "16個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 50,
+       "main_skill": "きのみジュース (げんきオールS)",
+       "nature": "れいせい",
+       "nickname": "ぱちこ",
+       "pos": 2,
+       "skill_level": 6,
+       "sleep_text": "124時間26分",
+       "sp": 4510,
+       "specialty": null,
+       "sprite_guess": "ツボツボ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "最大所持数アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキルレベルアップS"
+        }
+       ],
+       "t": 26.3
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "30個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "エナジーチャージM",
+       "nature": "のんき",
+       "nickname": "れもり",
+       "pos": 3,
+       "skill_level": 3,
+       "sleep_text": "389時間43分",
+       "sp": 4587,
+       "specialty": null,
+       "sprite_guess": "ラティオス",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "げんき回復ボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキル確率アップM"
+        }
+       ],
+       "t": 26.91
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "42個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 62,
+       "main_skill": "げんきチャージS",
+       "nature": "ひかえめ",
+       "nickname": "ぬもこ",
+       "pos": 4,
+       "skill_level": 2,
+       "sleep_text": "644時間51分",
+       "sp": 4639,
+       "specialty": null,
+       "sprite_guess": "ハピナス",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "ゆめのかけらボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキル確率アップS"
+        }
+       ],
+       "t": 27.51
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "46個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "料理パワーアップS",
+       "nature": "うっかりや",
+       "nickname": "へもた",
+       "pos": 1,
+       "skill_level": 3,
+       "sleep_text": "770時間42分",
+       "sp": 4687,
+       "specialty": null,
+       "sprite_guess": "ルクシオ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップL"
+        }
+       ],
+       "t": 28.21
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "34個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 65,
+       "main_skill": "食材ゲットS",
+       "nature": "ずぶとい",
+       "nickname": "むりた",
+       "pos": 2,
+       "skill_level": 3,
+       "sleep_text": "772時間15分",
+       "sp": 4740,
+       "specialty": null,
+       "sprite_guess": "バタフリー",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいスピードS"
+        }
+       ],
+       "t": 28.91
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "28個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 67,
+       "main_skill": "エナジーチャージS",
+       "nature": "うっかりや",
+       "nickname": "ぴもの",
+       "pos": 3,
+       "skill_level": 2,
+       "sleep_text": "1619時間14分",
+       "sp": 4885,
+       "specialty": null,
+       "sprite_guess": "ピカチュウ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "ゆめのかけらボーナス"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップS"
+        }
+       ],
+       "t": 29.53
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "30個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "エナジーチャージS",
+       "nature": "うっかりや",
+       "nickname": "らるり",
+       "pos": 4,
+       "skill_level": 3,
+       "sleep_text": "268時間48分",
+       "sp": 4927,
+       "specialty": null,
+       "sprite_guess": "ヤミカラス",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップS"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップM"
+        }
+       ],
+       "t": 30.11
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "40個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "エナジーチャージS",
+       "nature": "ゆうかん",
+       "nickname": "れりぽ",
+       "pos": 1,
+       "skill_level": 2,
+       "sleep_text": "832時間5分",
+       "sp": 4998,
+       "specialty": null,
+       "sprite_guess": "プクリン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいスピードS"
+        }
+       ],
+       "t": 31.63
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "51個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "げんきチャージS",
+       "nature": "ひかえめ",
+       "nickname": "ろっぽ",
+       "pos": 2,
+       "skill_level": 3,
+       "sleep_text": "948時間58分",
+       "sp": 5019,
+       "specialty": null,
+       "sprite_guess": "カイリュー",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップS"
+        }
+       ],
+       "t": 32.3
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "49個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 63,
+       "main_skill": "料理パワーアップS",
+       "nature": "ひかえめ",
+       "nickname": "みるり",
+       "pos": 3,
+       "skill_level": 3,
+       "sleep_text": "728時間38分",
+       "sp": 5073,
+       "specialty": null,
+       "sprite_guess": "ウツボット",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいボーナス"
+        }
+       ],
+       "t": 32.9
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "25個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 67,
+       "main_skill": "食材ゲットS",
+       "nature": "やんちゃ",
+       "nickname": "るるり",
+       "pos": 4,
+       "skill_level": 3,
+       "sleep_text": "1779時間42分",
+       "sp": 5094,
+       "specialty": null,
+       "sprite_guess": "フシギソウ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "最大所持数アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキルレベルアップS"
+        }
+       ],
+       "t": 33.6
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "47個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 62,
+       "main_skill": "エナジーチャージS",
+       "nature": "やんちゃ",
+       "nickname": "ぷっの",
+       "pos": 1,
+       "skill_level": 3,
+       "sleep_text": "2277時間32分",
+       "sp": 5104,
+       "specialty": null,
+       "sprite_guess": "バクフーン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "リサーチEXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップS"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキルレベルアップS"
+        }
+       ],
+       "t": 34.2
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "26個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 37,
+       "main_skill": "いやしのはどう (げんきエールS)",
+       "nature": "ゆうかん",
+       "nickname": "ふりぽ",
+       "pos": 2,
+       "skill_level": 6,
+       "sleep_text": "254時間7分",
+       "sp": 5440,
+       "specialty": null,
+       "sprite_guess": "ラティアス",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "最大所持数アップS"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 50,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 70,
+         "name": "食材確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいスピードS"
+        }
+       ],
+       "t": 34.8
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "26個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 55,
+       "main_skill": "きのみバースト",
+       "nature": "のんき",
+       "nickname": "ぱちの",
+       "pos": 3,
+       "skill_level": 6,
+       "sleep_text": "622時間21分",
+       "sp": 5500,
+       "specialty": null,
+       "sprite_guess": "ドードリオ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキルレベルアップM"
+        }
+       ],
+       "t": 35.3
+      },
+      {
+       "batch": 8,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "51個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 69,
+       "main_skill": "エナジーチャージS",
+       "nature": "ようき",
+       "nickname": "らちり",
+       "pos": 4,
+       "skill_level": 3,
+       "sleep_text": "580時間33分",
+       "sp": 5764,
+       "specialty": null,
+       "sprite_guess": "ジュカイン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいスピードM"
+        }
+       ],
+       "t": 36.51
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "33個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "料理パワーアップS",
+       "nature": "のうてんき",
+       "nickname": "ぷちる",
+       "pos": 1,
+       "skill_level": 3,
+       "sleep_text": "357時間4分",
+       "sp": 5843,
+       "specialty": null,
+       "sprite_guess": "フライゴン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "リサーチEXPボーナス"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップL"
+        }
+       ],
+       "t": 37.21
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "36個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 66,
+       "main_skill": "げんきエールS",
+       "nature": "しんちょう",
+       "nickname": "きるぽ",
+       "pos": 2,
+       "skill_level": 6,
+       "sleep_text": "2768時間30分",
+       "sp": 5940,
+       "specialty": null,
+       "sprite_guess": "ブースター",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいボーナス"
+        }
+       ],
+       "t": 37.81
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "32個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 67,
+       "main_skill": "げんきチャージS",
+       "nature": "きまぐれ",
+       "nickname": "きもの",
+       "pos": 3,
+       "skill_level": 3,
+       "sleep_text": "72時間53分",
+       "sp": 5977,
+       "specialty": null,
+       "sprite_guess": "バシャーモ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 80,
+         "name": "スキル確率アップS"
+        }
+       ],
+       "t": 38.51
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "19個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 50,
+       "main_skill": "りゅうせいぐん (きのみバースト)",
+       "nature": "しんちょう",
+       "nickname": "れるり",
+       "pos": 4,
+       "skill_level": 6,
+       "sleep_text": "137時間27分",
+       "sp": 6194,
+       "specialty": null,
+       "sprite_guess": "ラティオス",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキルレベルアップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップS"
+        }
+       ],
+       "t": 39.21
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "41個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 51,
+       "main_skill": "オールマイティー",
+       "nature": "きまぐれ",
+       "nickname": "らちこ",
+       "pos": 1,
+       "skill_level": 8,
+       "sleep_text": "582時間25分",
+       "sp": 6390,
+       "specialty": null,
+       "sprite_guess": "ミュウ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 80,
+         "name": null
+        }
+       ],
+       "t": 40.72
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "38個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 65,
+       "main_skill": "食材ゲットS",
+       "nature": "ゆうかん",
+       "nickname": "くもこ",
+       "pos": 2,
+       "skill_level": 7,
+       "sleep_text": "2867時間18分",
+       "sp": 6520,
+       "specialty": null,
+       "sprite_guess": "ハガネール",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードS"
+        },
+        {
+         "lock_level": 70,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップS"
+        }
+       ],
+       "t": 41.35
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "48個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 61,
+       "main_skill": "おてつだいブースト",
+       "nature": "きまぐれ",
+       "nickname": "にりこ",
+       "pos": 3,
+       "skill_level": 6,
+       "sleep_text": "2063時間21分",
+       "sp": 6668,
+       "specialty": null,
+       "sprite_guess": "ライコウ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキルレベルアップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "食材確率アップS"
+        }
+       ],
+       "t": 42.1
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "30個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 68,
+       "main_skill": "きのみバースト",
+       "nature": "おとなしい",
+       "nickname": "ぺっの",
+       "pos": 4,
+       "skill_level": 6,
+       "sleep_text": "514時間42分",
+       "sp": 6688,
+       "specialty": null,
+       "sprite_guess": "ジュカイン",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 80,
+         "name": "食材確率アップS"
+        }
+       ],
+       "t": 42.8
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "45個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "おてつだいブースト",
+       "nature": "なまいき",
+       "nickname": "ぱるの",
+       "pos": 1,
+       "skill_level": 6,
+       "sleep_text": "2789時間34分",
+       "sp": 6888,
+       "specialty": null,
+       "sprite_guess": "エンテイ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "最大所持数アップL"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "食材確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "睡眠EXPボーナス"
+        },
+        {
+         "lock_level": 80,
+         "name": "おてつだいスピードS"
+        }
+       ],
+       "t": 43.51
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "34個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 70,
+       "main_skill": "げんきオールS",
+       "nature": "おとなしい",
+       "nickname": "ふるた",
+       "pos": 2,
+       "skill_level": null,
+       "sleep_text": "1134時間15分",
+       "sp": 7506,
+       "specialty": null,
+       "sprite_guess": "デデンネ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "おてつだいボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": null,
+         "name": "リサーチEXPボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "食材確率アップS"
+        }
+       ],
+       "t": 44.12
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "33個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 70,
+       "main_skill": "料理チャンスS",
+       "nature": "いじっぱり",
+       "nickname": "ぷるの",
+       "pos": 3,
+       "skill_level": 6,
+       "sleep_text": "604時間19分",
+       "sp": 8391,
+       "specialty": null,
+       "sprite_guess": "レントラー",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "きのみの数S"
+        },
+        {
+         "lock_level": null,
+         "name": "ゆめのかけらボーナス"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 80,
+         "name": "食材確率アップM"
+        }
+       ],
+       "t": 44.61
+      },
+      {
+       "batch": 12,
+       "candy": null,
+       "candy_of": null,
+       "carry_text": "28個",
+       "help_text": null,
+       "ingredients": null,
+       "level": 60,
+       "main_skill": "はどうだん (ゆめのかけらゲットS)",
+       "nature": "しんちょう",
+       "nickname": "くちり",
+       "pos": 4,
+       "skill_level": 8,
+       "sleep_text": "572時間6分",
+       "sp": 8543,
+       "specialty": null,
+       "sprite_guess": "ルカリオ",
+       "subskills": [
+        {
+         "lock_level": null,
+         "name": "最大所持数アップS"
+        },
+        {
+         "lock_level": null,
+         "name": "おてつだいスピードM"
+        },
+        {
+         "lock_level": null,
+         "name": "スキル確率アップM"
+        },
+        {
+         "lock_level": 70,
+         "name": "スキル確率アップS"
+        },
+        {
+         "lock_level": 80,
+         "name": "最大所持数アップL"
+        }
+       ],
+       "t": 45.21
+      }
+     ],
+     "shots": [
+      {
+       "target": 20,
+       "screens": [
+        {
+         "nickname": "にるた",
+         "level": 65,
+         "exp_text": "1,022",
+         "sp": 4987,
+         "candy_of": "ピカチュウのアメ",
+         "candy": 1331,
+         "specialty": "きのみ",
+         "help_text": "24分44秒ごと",
+         "ingredients": [
+          {
+           "name": "とくせんリンゴ",
+           "count": 1
+          },
+          {
+           "name": "あったかジンジャー",
+           "count": 2
+          },
+          {
+           "name": "とくせんエッグ",
+           "count": 3
+          }
+         ],
+         "sprite_guess": "ライチュウ",
+         "t": 0
+        },
+        {
+         "nickname": "にるた",
+         "level": 65,
+         "sp": 4987,
+         "carry_text": "39個",
+         "main_skill": "エナジーチャージS",
+         "skill_level": 3,
+         "subskills": [
+          {
+           "name": "きのみの数S",
+           "lock_level": null
+          },
+          {
+           "name": "おてつだいスピードM",
+           "lock_level": null
+          },
+          {
+           "name": "食材確率アップM",
+           "lock_level": null
+          },
+          {
+           "name": "最大所持数アップL",
+           "lock_level": null
+          },
+          {
+           "name": "リサーチEXPボーナス",
+           "lock_level": null
+          }
+         ],
+         "nature": "いじっぱり",
+         "sleep_text": "2428時間45分",
+         "sprite_guess": "ライチュウ",
+         "t": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "sample": {
+   "images": true
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"resume\"]"
+   },
+   {
+    "click": "#bulk [data-bu=\"resume\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "check": "[...document.querySelectorAll('#bulk [data-brow] .idn')].some((b) => b.textContent === 'にるた')"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S70",
+  "title": "一覧を下へ送って図鑑の段を見る：ゲームの全種族を進化の系統ごとのタイル（絵と名前は進化前、右上に育成候補の体数）で、進化前のタイプ別に 5 列で出す。手持ちの無い系統は点線の枠で薄く、押せない（2026-11-20 backlog 17。2026-11-22 一覧と図鑑を 1 本に。2026-11-29 画面の大きさで撮る）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "scrollTo": "#list h2.sh:has-text(\"図鑑\")"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S71",
+  "title": "S70 でイーブイの系統を押す：比較の面（パンくず「ボックス › イーブイのレギュラー選抜」。視点の表。2026-11-20）。比較の条件の進化の既定は、押したタイルのタイプ（ノーマル）を持つ系統のいちばん先の姿のイーブイ（進化させない。2026-11-21 前はレギュラーが進化した先のブースター）。選んだ進化先の子だけを比べ、ほかの進化先に分かれた子は「ほかの種族」の組に数なしで置く（2026-11-20）。計算できない子は「計算できない」の組に理由つきで",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"133\"]"
+   }
+  ]
+ },
+ {
+  "id": "S72",
+  "title": "S71 で比較の条件を開き、進化（選ぶ欄。先頭の「なし」と 8 つの最終進化）にシャワーズを選ぶ：計算できる子だけ数が出て、スキル Lv 未登録などの子は「計算できない」の組に理由つき。進化の欄に点線の下線",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"133\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "シャワーズ"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S73",
+  "title": "ヤミカラスの系統（最終進化はドンカラスだけ）の比較の面で、育成候補の行の右の「⋮」を押す：「個体情報を見る」「レギュラーにする」「ボックスから外す」のメニュー（2026-11-20 視点の表で「基準にする」を消した）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "click": "#cand [data-cmenu=\"p069\"]"
+   }
+  ]
+ },
+ {
+  "id": "S74",
+  "title": "S73 で「レギュラーにする」：status を消す束を DB に書き、行がレギュラーの組に移り、通知に「取り消す」",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "click": "#cand [data-cmenu=\"p069\"]"
+   },
+   {
+    "click": "#cmenu [data-cm=\"reg\"]"
+   },
+   {
+    "waitFor": "#ctoast"
+   }
+  ],
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1,
+    "ops": [
+     [
+      "set:p069"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S75",
+  "title": "S73 で「ボックスから外す」：削除の部品（48-remove.js）の確かめのダイアログを「ボックスから外しますか」の文言で出す",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "click": "#cand [data-cmenu=\"p069\"]"
+   },
+   {
+    "click": "#cmenu [data-cm=\"rel\"]"
+   },
+   {
+    "waitFor": "#rmdlg .cdlg"
+   }
+  ]
+ },
+ {
+  "id": "S76",
+  "title": "一括登録：照合が 1 体に絞れない個体（下の画面が無いへちの）は、初めは新規として選んである。新規の行と同じ区切りのボタン（Lv12 なので既定は育成候補）と、その下に更新の選択肢「へちのを更新」（2026-11-11 backlog 03。2026-12-01 確かめる段をやめ、新規の組に入れた）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-pick.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ]
+ },
+ {
+  "id": "S77",
+  "title": "S76 で区分をレギュラーに切り替える",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-pick.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .bu-rk [data-bset$=\":regular\"]"
+   }
+  ]
+ },
+ {
+  "id": "S78",
+  "title": "S76 のまま「更新する」：新規の個体の add に status: \"candidate\" が入る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-pick.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   },
+   {
+    "check": "Object.values(window.__MOCK_DB__()).some((d) => (d.ops || []).some((o) => o.op === 'add' && o.value.status === 'candidate'))"
+   }
+  ],
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1,
+    "ops": [
+     [
+      "add:"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S79",
+  "title": "S77（レギュラーに切り替え）で「更新する」：新規の個体の add に status が入らない",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-pick.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk .bu-rk [data-bset$=\":regular\"]"
+   },
+   {
+    "click": "#bulk .panel [data-bu=\"go\"]"
+   },
+   {
+    "waitFor": "#bulk .cdlg #bu-sh"
+   },
+   {
+    "check": "Object.values(window.__MOCK_DB__()).some((d) => (d.ops || []).some((o) => o.op === 'add' && !('status' in o.value)))"
+   }
+  ],
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1,
+    "ops": [
+     [
+      "add:"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S106",
+  "title": "S72（進化先にシャワーズ）で Lv50、時間帯を睡眠中、視点をきのみにした後に読み込み直す：比較の面、比較の条件の値（Lv、進化）、時間帯、視点が残る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"133\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "シャワーズ"
+    ]
+   },
+   {
+    "click": "#cand [data-pm=\"cand:lv\"][data-v=\"50\"]"
+   },
+   {
+    "click": "#cand [data-pm=\"cand:band\"][data-v=\"sl\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"b\"]"
+   },
+   {
+    "reload": "keep"
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'cand' && document.documentElement.dataset.pane === 'cand' && document.querySelector('#cand [data-pmsel=\"cand:evo\"]').value === 'シャワーズ' && document.querySelector('#cand [data-pm=\"cand:lv\"][data-v=\"50\"]').getAttribute('aria-checked') === 'true' && document.querySelector('#cand [data-pm=\"cand:band\"][data-v=\"sl\"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#cand .cvv[data-lens=\"b\"]').getAttribute('aria-pressed') === 'true'"
+   }
+  ]
+ },
+ {
+  "id": "S107",
+  "title": "広い画面（1280×800）で育成候補の系統を開く：一覧（3 割）と比較の面（7 割）が並ぶ",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "raw": true,
+  "sizes": [
+   {
+    "width": 1280,
+    "height": 800
+   }
+  ],
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   }
+  ]
+ },
+ {
+  "id": "S140",
+  "title": "パンくずの帯の歯車を押すと、そのそばにメニュー（「動画・画像で更新」「バックアップ」）が出る。保存できなかった変更があるので、歯車とバックアップの項目に注意の点（2026-11-14 利用者「歯車アイコンはパンくずリストと同じ行に。それとバックアップ直遷移じゃなくてメニューを挟んで」）",
+  "narrow": true,
+  "dark": true,
+  "raw": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {
+    "changes/20261107T200000-test": {
+     "id": "20261107T200000-test",
+     "created_at": "2026-11-07T20:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p001"
+        },
+        "level"
+       ],
+       "from": 70,
+       "to": 71
+      }
+     ],
+     "error": null
+    },
+    "changes/20261107T190000-bad": {
+     "id": "20261107T190000-bad",
+     "created_at": "2026-11-07T19:00:00Z",
+     "file": "user/my-pokemon.json",
+     "ops": [
+      {
+       "op": "set",
+       "at": [
+        "pokemon",
+        {
+         "id": "p002"
+        },
+        "level"
+       ],
+       "from": 1,
+       "to": 2
+      }
+     ],
+     "error": "食い違い：[\"pokemon\",{\"id\":\"p002\"},\"level\"] の今の値は 70（束は 1 から変える）。食い違い：[\"pokemon\",{\"id\":\"p002\"},\"subskills\"] の今の値は []（束は [] から変える）"
+    }
+   }
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_x",
+     "name": "ポケスリ バックアップ同期",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "__OWNER_TASK_MARK__\nrepository の docs/writeback-runbook.md を読み、その手順に従ってください。"
+     },
+     "last_run": {
+      "status": "ROUTINE_RUN_STATUS_SUCCEEDED",
+      "fired_at": "2026-11-08T00:03:14Z"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   }
+  ]
+ },
+ {
+  "id": "S141",
+  "title": "個体のおてつだいの面でも、歯車はパンくずの帯の右端の同じ位置に出て、押すとメニューが出る（保存できなかった変更が無いので点は無い）",
+  "raw": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#gear"
+   }
+  ]
+ },
+ {
+  "id": "S142",
+  "title": "作業の画面（backlog 11）：おてつだいの面を下まで送った所から、歯車のメニューでバックアップを開き、「終了」で閉じると、同じ個体のおてつだいの面の同じ縦の位置に戻る（確かめない）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_o",
+     "name": "ほかのタスク",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "別の指示"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "scroll": "#detail-pane"
+   },
+   {
+    "check": "(window.__y = document.getElementById('detail-pane').scrollTop) > 0"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.work===\"backup\" && history.state.boxWork===\"backup\" && history.state.boxPane===1"
+   },
+   {
+    "click": "#endb"
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && document.getElementById('detail-pane').scrollTop===window.__y && history.state && history.state.boxPane===1 && !history.state.boxWork"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S143",
+  "title": "作業の画面：S142 と同じ所から開いたバックアップを、端末の「戻る」で閉じても、同じ個体のおてつだいの面の同じ縦の位置に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "mcp": {
+   "triggers": [
+    {
+     "id": "trig_o",
+     "name": "ほかのタスク",
+     "enabled": true,
+     "derived_state": {
+      "prompt": "別の指示"
+     }
+    }
+   ]
+  },
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "scroll": "#detail-pane"
+   },
+   {
+    "check": "(window.__y = document.getElementById('detail-pane').scrollTop) > 0"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"backup\"]"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && document.getElementById('detail-pane').scrollTop===window.__y && history.state && history.state.boxPane===1 && !history.state.boxWork"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S144",
+  "title": "作業の画面：一括更新の読み取りの途中で「終了」を押すと、確かめのダイアログ「一括更新を中断しますか」（続ける／中断する）が出て、作業の画面は閉じない",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   },
+   {
+    "click": "#endb"
+   },
+   {
+    "waitFor": "#wkdlg [data-wk=\"abort\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.work===\"bulk\""
+   }
+  ]
+ },
+ {
+  "id": "S145",
+  "title": "作業の画面：S144 の読み取りの途中で端末の「戻る」を押しても、同じ確かめのダイアログが出て、作業の画面に残る（履歴の項目は積み直す）。「続ける」で消える",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "!!document.getElementById('wkdlg') && document.documentElement.dataset.work===\"bulk\" && history.state.boxWork===\"bulk\""
+   },
+   {
+    "click": "#wkdlg [data-wk=\"stay\"]"
+   },
+   {
+    "check": "!document.getElementById('wkdlg') && document.documentElement.dataset.work===\"bulk\""
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S146",
+  "title": "作業の画面：S144 で「中断する」を押すと、開く前のおてつだいの面に戻る。読み取りは続き、歯車のメニューの「動画・画像で更新」に「読み取り中」",
+  "raw": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   },
+   {
+    "click": "#endb"
+   },
+   {
+    "click": "#wkdlg [data-wk=\"abort\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && history.state.boxPane===1 && !history.state.boxWork"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "waitFor": "#cmenu [data-act=\"bulk\"] small"
+   }
+  ]
+ },
+ {
+  "id": "S147",
+  "title": "作業の画面：S146 の後、歯車のメニューから「動画・画像で更新」を開き直すと、読み取りの途中から続く",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"ふるた\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"ふるた\"}",
+   "hold": true
+  },
+  "clock": true,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "pauseClock": true
+   },
+   {
+    "upload": [
+     "[data-bu=pick]",
+     "fixtures/bulk-h264.mp4"
+    ]
+   },
+   {
+    "tickUntil": "#bu-prog[data-step=read] .bu-num:has-text(\"2 / 3\")"
+   },
+   {
+    "click": "#endb"
+   },
+   {
+    "click": "#wkdlg [data-wk=\"abort\"]"
+   },
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bu-prog[data-step=read]"
+   },
+   {
+    "check": "document.documentElement.dataset.work===\"bulk\" && [...document.querySelectorAll(\"#bu-prog[data-step=read] .bu-num\")].some((e) => e.textContent.includes(\"2 / 3\"))"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S150",
+  "title": "動画・画像で更新（2026-11-16 backlog 01）：最初の段の「スクリーンショットを選ぶ」から 2 体分の 4 枚（上・下・上・下）を選ぶと、動画と同じ読み取り、照合を通って確かめる段になる（ボックスは 11/11 の写し。にるた（SP）とくちた（アメ、EXP など）が更新）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"にるた\", \"level\": 65, \"exp_text\": \"1,022\", \"sp\": 4987, \"candy_of\": \"ピカチュウのアメ\", \"candy\": 1331, \"specialty\": \"きのみ\", \"help_text\": \"24分44秒ごと\", \"ingredients\": [[\"とくせんリンゴ\", 1], [\"あったかジンジャー\", 2], [\"とくせんエッグ\", 3]], \"sprite_guess\": \"ライチュウ\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"にるた\", \"level\": 65, \"sp\": 4987, \"carry_text\": \"39個\", \"main_skill\": \"エナジーチャージS\", \"skill_level\": 3, \"subskills\": [\"きのみの数S\", \"おてつだいスピードM\", \"食材確率アップM\", \"最大所持数アップL\", \"リサーチEXPボーナス\"], \"nature\": \"いじっぱり\", \"sleep_text\": \"2428時間45分\", \"sprite_guess\": \"ライチュウ\", \"caught_text\": \"2024年7月22日\", \"field_text\": \"ワカクサ本島\"}, {\"nickname\": \"くちた\", \"level\": 60, \"exp_text\": \"2,847\", \"sp\": 4047, \"candy_of\": \"カゲボウズのアメ\", \"candy\": 120, \"specialty\": \"きのみ\", \"ingredients\": [[\"ピュアなオイル\", 1], [\"あったかジンジャー\", 2], [\"あじわいキノコ\", 3]], \"sprite_guess\": \"ジュペッタ\", \"image\": 1, \"pos\": 3}, {\"nickname\": \"くちた\", \"level\": 60, \"sp\": 4047, \"main_skill\": \"エナジーチャージS\", \"skill_level\": 2, \"subskills\": [\"おてつだいボーナス\", \"きのみの数S\", \"おてつだいスピードM\", \"スキル確率アップS\", \"食材確率アップS\"], \"nature\": \"おだやか\", \"sleep_text\": \"42時間21分\", \"sprite_guess\": \"ジュペッタ\", \"image\": 1, \"pos\": 4, \"caught_text\": \"2025年3月1日\", \"field_text\": \"シアンの砂浜\"}]"
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick-img\"]"
+   },
+   {
+    "upload": [
+     "#bulk [data-bu=\"pick-img\"]",
+     [
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg",
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg"
+     ]
+    ]
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S151",
+  "title": "動画・画像で更新：にるたの下を選び忘れ、上・上・下の 3 枚。上と下は選んだ順ではなく値（Lv、SP、名前）で対にするので、くちたは上と下で 1 体、にるたは上だけの個体になり、確かめる段で候補から選ぶ（同じ名前のぬっのを勧める）。更新 2 体で「更新する」が押せる（2026-11-16 利用者「更新のみだと登録ボタンが押せない？」。iPhone は選んだ順にファイルを渡さないことがある）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"にるた\", \"level\": 65, \"exp_text\": \"1,022\", \"sp\": 4987, \"candy_of\": \"ピカチュウのアメ\", \"candy\": 1331, \"specialty\": \"きのみ\", \"help_text\": \"24分44秒ごと\", \"ingredients\": [[\"とくせんリンゴ\", 1], [\"あったかジンジャー\", 2], [\"とくせんエッグ\", 3]], \"sprite_guess\": \"ライチュウ\"}, {\"nickname\": \"くちた\", \"level\": 60, \"exp_text\": \"2,847\", \"sp\": 4047, \"candy_of\": \"カゲボウズのアメ\", \"candy\": 120, \"specialty\": \"きのみ\", \"ingredients\": [[\"ピュアなオイル\", 1], [\"あったかジンジャー\", 2], [\"あじわいキノコ\", 3]], \"sprite_guess\": \"ジュペッタ\", \"image\": 1, \"pos\": 2}, {\"nickname\": \"くちた\", \"level\": 60, \"sp\": 4047, \"main_skill\": \"エナジーチャージS\", \"skill_level\": 2, \"subskills\": [\"おてつだいボーナス\", \"きのみの数S\", \"おてつだいスピードM\", \"スキル確率アップS\", \"食材確率アップS\"], \"nature\": \"おだやか\", \"sleep_text\": \"42時間21分\", \"sprite_guess\": \"ジュペッタ\", \"image\": 1, \"pos\": 3, \"caught_text\": \"2025年3月1日\", \"field_text\": \"シアンの砂浜\"}]"
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick-img\"]"
+   },
+   {
+    "upload": [
+     "#bulk [data-bu=\"pick-img\"]",
+     [
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg"
+     ]
+    ]
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S179",
+  "title": "動画・画像で更新：S150 で「更新する」を押すと、ボックスに出会った日が無い 2 体（にるた、くちた）に、読んだ出会った日（caught_at と caught_field（出会ったフィールド。2026-11-21））を埋める set が束に入る（2026-11-20 backlog 01。ゲームの値は変わらないので、ある値は上書きしない）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true,
+   "text": "[{\"image\": 1, \"pos\": 1, \"nickname\": \"にるた\", \"level\": 65, \"exp_text\": \"1,022\", \"sp\": 4987, \"candy_of\": \"ピカチュウのアメ\", \"candy\": 1331, \"specialty\": \"きのみ\", \"help_text\": \"24分44秒ごと\", \"ingredients\": [[\"とくせんリンゴ\", 1], [\"あったかジンジャー\", 2], [\"とくせんエッグ\", 3]], \"sprite_guess\": \"ライチュウ\"}, {\"image\": 1, \"pos\": 2, \"nickname\": \"にるた\", \"level\": 65, \"sp\": 4987, \"carry_text\": \"39個\", \"main_skill\": \"エナジーチャージS\", \"skill_level\": 3, \"subskills\": [\"きのみの数S\", \"おてつだいスピードM\", \"食材確率アップM\", \"最大所持数アップL\", \"リサーチEXPボーナス\"], \"nature\": \"いじっぱり\", \"sleep_text\": \"2428時間45分\", \"sprite_guess\": \"ライチュウ\", \"caught_text\": \"2024年7月22日\", \"field_text\": \"ワカクサ本島\"}, {\"nickname\": \"くちた\", \"level\": 60, \"exp_text\": \"2,847\", \"sp\": 4047, \"candy_of\": \"カゲボウズのアメ\", \"candy\": 120, \"specialty\": \"きのみ\", \"ingredients\": [[\"ピュアなオイル\", 1], [\"あったかジンジャー\", 2], [\"あじわいキノコ\", 3]], \"sprite_guess\": \"ジュペッタ\", \"image\": 1, \"pos\": 3}, {\"nickname\": \"くちた\", \"level\": 60, \"sp\": 4047, \"main_skill\": \"エナジーチャージS\", \"skill_level\": 2, \"subskills\": [\"おてつだいボーナス\", \"きのみの数S\", \"おてつだいスピードM\", \"スキル確率アップS\", \"食材確率アップS\"], \"nature\": \"おだやか\", \"sleep_text\": \"42時間21分\", \"sprite_guess\": \"ジュペッタ\", \"image\": 1, \"pos\": 4, \"caught_text\": \"2025年3月1日\", \"field_text\": \"シアンの砂浜\"}]"
+  },
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk [data-bu=\"pick-img\"]"
+   },
+   {
+    "upload": [
+     "#bulk [data-bu=\"pick-img\"]",
+     [
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg",
+      "fixtures/shot-mekabu-top.jpg",
+      "fixtures/shot-mekabu-bottom.jpg"
+     ]
+    ]
+   },
+   {
+    "waitFor": "#bulk .vals"
+   },
+   {
+    "click": "#bulk [data-bu=\"go\"]"
+   },
+   {
+    "check": "new Promise((ok) => { const t = setInterval(() => { const ops = Object.values(window.__MOCK_DB__()).flatMap((d) => d.ops || []).filter((o) => o.op === 'set' && o.at && o.at[2] === 'caught_at'); const fs = Object.values(window.__MOCK_DB__()).flatMap((d) => d.ops || []).filter((o) => o.op === 'set' && o.at && o.at[2] === 'caught_field'); if (ops.length === 2 && ops.some((o) => o.to === '2024-07-22') && ops.some((o) => o.to === '2025-03-01') && fs.length === 2 && fs.some((o) => o.to === 'ワカクサ本島') && fs.some((o) => o.to === 'シアンの砂浜')) { clearInterval(t); ok(true); } }, 50); })"
+   }
+  ],
+  "raw": true,
+  "dbAfter": [
+   {
+    "coll": "changes",
+    "count": 1
+   }
+  ],
+  "filesFrom": {
+   "data/my-pokemon.json": "test/fixtures/box-confirm.json"
+  }
+ },
+ {
+  "id": "S160",
+  "title": "図鑑でコリンクの系統を押す：比較の面（視点の表。2026-11-20 利用者「おもろいな。使ってみたいからボックスに入れて」）。上に 1 行の「比較の条件」と時間帯、表の頭に 5 つの産量の絵（視点は既定の食材 A のあんみんトマト。食材がとくいな系統なので）。視点の列だけ広く、太字の数と棒。行は上に名前と「あんみんトマト ◯位」と「⋮」、下に 5 つの数。レギュラー 2 体と育成候補 5 体をあんみんトマトの多い順に",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "check": "[...document.querySelectorAll('#cand .cvr.na')].some((r) => /(食材|サブスキル)の枠が未登録/.test(r.innerText) && !/Lv\\d+ の枠/.test(r.innerText)) && [...document.querySelectorAll('#cand .gh')].some((g) => g.innerText.includes('計算できない'))"
+   }
+  ]
+ },
+ {
+  "id": "S161",
+  "title": "S160 で表を下へ送ると比較の条件が頭の行の下へくぐって閉じ、表の途中で頭の行を押すと開く（表の行は本体の下の隙間の下にくっついたまま。collapsing tile。2026-11-29 画面の大きさで撮る）",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "scroll": "#cand-pane"
+   },
+   {
+    "waitFor": "#cand .ct-head.shut"
+   },
+   {
+    "click": "#cand .ct-head [data-ct-toggle]"
+   },
+   {
+    "waitFor": "#cand .ct-body.ct-det:not(.shut)"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S162",
+  "title": "S160 で計算レベルの Lv50 を押す：数と並びが Lv50 の値に。開いたとき（Lv70）と違うので戻すアイコンが押せる形に（2026-11-29 前は既定と同じ Lv70 を押していて、絵が S160 と同じだった）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-pm=\"cand:lv\"][data-v=\"50\"]"
+   },
+   {
+    "check": "document.querySelector('#cand [data-pm=\"cand:lv\"][data-v=\"50\"]').classList.contains('on')"
+   }
+  ]
+ },
+ {
+  "id": "S163",
+  "title": "S160 で表の頭のきのみの絵を押す：視点がきのみに。きのみの列が広がり太字の数と棒、表がきのみの多い順に並び替わり、行の順位と組の見出しが「きのみ」に",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"b\"]"
+   },
+   {
+    "check": "document.querySelector('#cand .cvv[data-lens=\"b\"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#cand .cvr .rk').getAttribute('aria-label').startsWith('きのみ')"
+   }
+  ]
+ },
+ {
+  "id": "S164",
+  "title": "S160 で時間帯の「睡眠中」を押す：表の数、棒、並び、順位が睡眠中の数に",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-pm=\"cand:band\"][data-v=\"sl\"]"
+   }
+  ]
+ },
+ {
+  "id": "S165",
+  "title": "S161 でコリンク（進化させない）・眠った時間 2000h：たたんだ 1 行の値に点線の下線。もう進化したレントラーとルクシオの子は「ほかの種族」の組に（2026-11-20 比べる姿をそろえる）",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "コリンク"
+    ]
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:sleep\"]",
+     "2000"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S170",
+  "title": "S160 で表の頭のスキルの絵を押す：視点がスキルに（列の幅、棒、行の並び替えが 300ms で動く。撮るのは動きを減らす設定の止まった絵）。行の順位が「スキル ◯位」、組の見出しが「スキルの多い順（回）」",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"s\"]"
+   },
+   {
+    "check": "document.querySelector('#cand .cvv[data-lens=\"s\"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#cand .cvr:not(.na):not(.oth) .cvc')[0].querySelectorAll('.cvv[aria-pressed=\"true\"]').length === 1"
+   }
+  ]
+ },
+ {
+  "id": "S171",
+  "title": "S160 で行（ぱりた）の数の段の地と順位を押す：何も起きない（押せる所は数の升目、絵と個体の情報、「⋮」。2026-11-20 視点の表、2026-12-02 絵と個体の情報を押すとおてつだい）。面も表も送らない",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "check": "(document.querySelector('#cand .cvr[data-id=\"nmwdturxi3y\"] .cvc').click(), document.querySelector('#cand .cvr[data-id=\"nmwdturxi3y\"] .rk').click(), true)"
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'cand' && !document.getElementById('cmenu') && document.getElementById('cand-pane').scrollTop === 0 && document.querySelector('#cand .clst').scrollTop === 0 && document.querySelector('#cand .cvv[data-lens=\"tomato\"]').getAttribute('aria-pressed') === 'true'"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S172",
+  "title": "S178（比べる姿がルクシオ）で「ほかの種族」の行（へもた）の「レントラーで比べる ›」を押す：比べる姿がレントラーに戻り、全員を比べる",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "ルクシオ"
+    ]
+   },
+   {
+    "click": "#cand .cvr.oth[data-id=\"p067\"] .cvo"
+   },
+   {
+    "check": "!document.querySelector('#cand .cvr.oth') && document.querySelectorAll('#cand .cvr:not(.na)').length >= 6"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S173",
+  "title": "S163 の後、既定の視点（あんみんトマト）の絵を押す：視点が既定に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"b\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"tomato\"]"
+   },
+   {
+    "check": "document.querySelector('#cand .cvv[data-lens=\"tomato\"]').getAttribute('aria-pressed') === 'true'"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S174",
+  "title": "S163 の後、もう一度きのみの絵を押す：視点が既定（食材がとくいな系統なので食材 A のあんみんトマト）に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"b\"]"
+   },
+   {
+    "click": "#cand [data-lens=\"b\"]"
+   },
+   {
+    "check": "document.querySelector('#cand .cvv[data-lens=\"b\"]').getAttribute('aria-pressed') === 'false' && document.querySelector('#cand .cvv[data-lens=\"tomato\"]').getAttribute('aria-pressed') === 'true'"
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S175",
+  "title": "レギュラーのいないムウマの系統（育成候補 3 体）：操作は同じ。視点の既定はとくいなもののスキル。表は育成候補の組だけ",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"200\"]"
+   }
+  ]
+ },
+ {
+  "id": "S176",
+  "title": "食材が 2 種類のワニノコの系統：系統に無い食材 C の列は出さない（列は 4 つ）。視点の既定はとくいなもののきのみ",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"158\"]"
+   },
+   {
+    "check": "document.querySelectorAll('#cand .cvr:not(.na):not(.oth) .cvc')[0].querySelectorAll('.cvv').length === 4 && document.querySelector('#cand .cvv[data-lens=\"b\"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#cand .cvr:not(.na):not(.oth) .cvv').length === 4 * document.querySelectorAll('#cand .cvr:not(.na):not(.oth)').length"
+   }
+  ]
+ },
+ {
+  "id": "S177",
+  "title": "S72（イーブイ、進化先にシャワーズ）で表を一番下まで送る：計算できない子は「計算できない」の組に理由（スキル Lv 未登録など）つきで、数の段は無い（「⋮」は使える）",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"133\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "シャワーズ"
+    ]
+   },
+   {
+    "scroll": "#cand-pane"
+   },
+   {
+    "check": "document.querySelectorAll('#cand .cvr.na').length > 0 && !document.querySelector('#cand .cvr.na .cvc') && [...document.querySelectorAll('#cand .gh')].some((e) => e.textContent.includes('計算できない'))"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S178",
+  "title": "S161 で進化にルクシオを選ぶ：ルクシオとルクシオへ進化できる子（コリンク）だけを比べ、もうレントラーの子（へもた、レントラー）は「ほかの種族 2 体」の組に数なしで置く（2026-11-20 利用者「問題は一般化してほしい」）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "ルクシオ"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "S166",
+  "title": "育成計画（へもた、レントラー Lv60）で Lv70 を選び、育成の条件を開く：数の下に部品。Lv は道で選ぶので文、最終進化なので進化も文。1 日のおてつだいは起床中と睡眠中の 2 行で、後・今・増分",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p067\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"70\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   }
+  ]
+ },
+ {
+  "id": "S167",
+  "title": "育成計画（へちの、イシツブテ Lv12。レギュラー）で Lv30 を選ぶ：進化の欄は出ない（進化を変えるのは育成候補だけ。2026-11-23 利用者「レギュラーが進化をいじることなくない？」）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p021\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"30\"]"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   },
+   {
+    "check": "!document.querySelector('#detail select[data-evo]')"
+   }
+  ]
+ },
+ {
+  "id": "S168",
+  "title": "Lv70 に届いた個体（ぷるの、ラグラージ）の育成計画：道の代わりに 1 行、今と育成の条件の値と増分。たねは効かないので行を文に。眠った時間を 2000h にする",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p055\"]"
+   },
+   {
+    "check": "(s => { if (!s) return false; s.value = '2000'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })(document.querySelector('#detail select[data-slept]'))"
+   }
+  ]
+ },
+ {
+  "id": "S169",
+  "title": "育成計画（イーブイ Lv14）の育成の条件：進化は 4 つ以上なので選ぶ欄（先頭の「なし」と 8 つの最終進化。開いたときは「なし」）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p027\"]"
+   }
+  ]
+ },
+ {
+  "id": "S152",
+  "title": "個体情報：おてつだいの面の頭の「個体情報 ›」で 3 枚目に開く。ゲームの個体の画面の形と並びを写し縦を詰めた形（2026-11-21 作り直し。見本 docs/mock/14-info2/ の A2）：頭（絵、SP、Lv とニックネーム、種族ととくい）、アメとあと EXP、おてつだい能力（きのみ、食材、おてつだい時間、最大所持数）、メインスキルの札とサブスキル（2 列の等級の札、開いていない枠は薄く鍵のタブ）、詳細ステータス（せいかく、出会った日、出会ったフィールド、一緒に眠った時間）。行は 44px で固定。直す機能と注記は無い",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p067\"]"
+   },
+   {
+    "click": "[data-act=\"info\"]"
+   }
+  ]
+ },
+ {
+  "id": "S153",
+  "title": "個体情報：未登録の枠がある個体（ニックネームなしのレントラー p068）。スキル Lv は「Lv.—」、読めていないサブスキルの枠は点線、眠った時間などは点線の「未登録」。開いていない食材・サブスキルの枠は薄く鍵の札（2026-11-21 作り直し）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p068\"]"
+   },
+   {
+    "click": "[data-act=\"info\"]"
+   }
+  ]
+ },
+ {
+  "id": "S157",
+  "title": "個体情報：レギュラー選抜の行の「⋮」の「個体情報を見る」から開くと、おてつだいを通って個体情報まで進んだ状態（流れ candd。パンくずは「ボックス › … › 名前 › 個体情報」。2026-11-29 行の絵の長押しと同じ行き先にそろえた）。読み込み直し（公開し直し）でも同じ所に戻る（backlog 14、09、18）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "click": "#cand .cvr .kebab"
+   },
+   {
+    "click": "#cmenu [data-cm=\"info\"]"
+   },
+   {
+    "reload": true
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'candd' && document.documentElement.dataset.pane === 'growth' && !!document.querySelector('#growth .info[data-info]')"
+   }
+  ]
+ },
+ {
+  "id": "S158",
+  "title": "個体情報：おてつだいの面から開き、読み込み直しても個体情報に戻る。端末の「戻る」でおてつだいの面へ（backlog 14、08、09）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p067\"]"
+   },
+   {
+    "click": "[data-act=\"info\"]"
+   },
+   {
+    "reload": true
+   },
+   {
+    "check": "document.documentElement.dataset.pane === 'growth' && !!document.querySelector('#growth .info[data-info=\"p067\"]')"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane === 'detail'"
+   }
+  ]
+ },
+ {
+  "id": "S180",
+  "title": "レギュラー選抜の行の絵を押すと、その個体のおてつだい（流れ candd。2026-11-22 backlog 23）。パンくずは「ボックス › ヤミカラスのレギュラー選抜 › 名前」",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "check": "(globalThis.__NOSNAP = true, document.querySelector('#cand [data-iopen=\"p069\"]').scrollIntoView({ block: 'center' }), true)"
+   },
+   {
+    "click": "#cand [data-iopen=\"p069\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'candd' && document.documentElement.dataset.pane === 'detail' && document.querySelectorAll('#crumbs > button, #crumbs > b').length === 3"
+   }
+  ]
+ },
+ {
+  "id": "S181",
+  "title": "S180 から育成計画へ進むと 4 段。狭い幅のパンくずは途中を「…」にたたむ。端末の「戻る」2 回でレギュラー選抜に戻り、開いていた行を強調する",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "check": "(globalThis.__NOSNAP = true, document.querySelector('#cand [data-iopen=\"p069\"]').scrollIntoView({ block: 'center' }), true)"
+   },
+   {
+    "click": "#cand [data-iopen=\"p069\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.pane === 'growth' && !!document.querySelector('#crumbs .more') && document.querySelector('#crumbs .more').getAttribute('aria-label').includes('レギュラー選抜')"
+   },
+   {
+    "back": 2
+   },
+   {
+    "check": "document.documentElement.dataset.pane === 'cand' && !!document.querySelector('#cand .cvr[aria-current=\"true\"][data-id=\"p069\"]')"
+   }
+  ]
+ },
+ {
+  "id": "S182",
+  "title": "広い幅（1280px）で S181 の育成計画まで：右端の 3 枚（レギュラー選抜・おてつだい・育成計画）を並べ、パンくずは 4 段をたたまずに出す。読み込み直しても同じ面に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "check": "(globalThis.__NOSNAP = true, document.querySelector('#cand [data-iopen=\"p069\"]').scrollIntoView({ block: 'center' }), true)"
+   },
+   {
+    "click": "#cand [data-iopen=\"p069\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"skill\"]"
+   },
+   {
+    "reload": true
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'candd' && document.documentElement.dataset.pane === 'growth' && !document.querySelector('#crumbs .more') && document.querySelectorAll('#crumbs > button, #crumbs > b').length === 4"
+   }
+  ],
+  "sizes": [
+   {
+    "width": 1280,
+    "height": 800
+   }
+  ]
+ },
+ {
+  "id": "S183",
+  "title": "いいキャンプチケットはアプリ全体で 1 つ（2026-11-23 backlog 25）だが、一覧から個体を開くとなしに戻る：ふるたでオンにしてから、ほかの個体（にった）を開くとオフ（2026-12-04 周 9。利用者「違う個体をひらいたときに前回の条件が残ってて勘違いすることがよくあるんだよね」。前はオンのまま）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-act=\"camp\"]"
+   },
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "check": "document.querySelector('#detail [data-act=\"camp\"]').getAttribute('aria-pressed') === 'false'"
+   }
+  ]
+ },
+ {
+  "id": "S184",
+  "title": "真っ白ミントを使った個体（ろもぽ。mint_used）：真っ白ミントの札はチェックが付いて押せない。銀種・金種は使う余地が無い個体では押せない（2026-11-24）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p080\"]"
+   },
+   {
+    "check": "(() => { const m = document.querySelector('#detail [data-mint]'); return m.disabled && m.getAttribute('aria-pressed') === 'true'; })()"
+   }
+  ]
+ },
+ {
+  "id": "S185",
+  "title": "おてつだいの面（へちの Lv12）で計算レベル 60 を押す：頭は Lv60、ステータスの値に ↑。時間帯は初期状態の起床中（2026-11-28 利用者「初期状態を起床中にして」）で、数は起床中の値、割合の帯は起床中だけ色、稼働の行はスライダー（2026-11-28 backlog 28）",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p021\"]"
+   },
+   {
+    "click": "#detail [data-clv=\"60\"]"
+   }
+  ]
+ },
+ {
+  "id": "S186",
+  "title": "おてつだいの面（くちり。4 つ目の値）で「睡眠中」を押し、スキルの数を押す：値の行の下にスキルの発動回数の詳細（0回・1回・2回の積み上げの帯）が開く（2026-11-28 backlog 28）",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p071\"]"
+   },
+   {
+    "click": "#detail [data-band=\"sl\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   }
+  ]
+ },
+ {
+  "id": "S187",
+  "title": "食材が 3 種類の個体（むりた、バタフリー Lv65）で食材の数を押す：値の行の下に食材の内訳（種類ごとの数）と、起床中なので「食材活用 ›」が開く（2026-11-28 backlog 28）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p005\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   }
+  ]
+ },
+ {
+  "id": "S188",
+  "title": "部品のカタログ（src/catalog.html）：デザインシステムの部品とトークンを、名前・いつ使うか・実装・実物（ライトとダークを並べる）・状態（押せる、選ばれた、押せない、フォーカス）で並べる。ボックスと同じ class と CSS で描く（2026-11-29 backlog 33 の段 5b）",
+  "app": "catalog",
+  "dark": true,
+  "sizes": [
+   {
+    "width": 1080,
+    "height": 800
+   }
+  ],
+  "user": null,
+  "db": null,
+  "sample": null,
+  "actions": []
+ },
+ {
+  "id": "S190",
+  "title": "一括更新の全部の形（試しのページと同じデータ test/fixtures/bulk-all.json）：スキップ、新規（先頭に更新の選択肢のある 5 体）、更新、変わる所なしを 1 枚で撮る（2026-12-01 利用者「見本一枚で全てのuiパターンが確認できるようなモックデータを用意して」「これは今後も使う」。同じ日、確かめる段をやめた）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": {
+   "images": true
+  },
+  "bulkFile": "fixtures/bulk-all.json",
+  "actions": [
+   {
+    "click": "#gear"
+   },
+   {
+    "click": "#cmenu [data-act=\"bulk\"]"
+   },
+   {
+    "waitFor": "#bulk .vals"
+   }
+  ]
+ },
+ {
+  "id": "S191",
+  "title": "dropdown chip の選ぶ画面（2026-12-02 利用者「android がダサすぎた」。端末の選ぶ画面の代わりに自作のメニュー）：比較の条件の「眠った時間」を押すと、chip の下に選び肢（なし、500h、1000h、2000h）が開き、今の値（なし）の行は淡い藍の面と藍の枠。chip は藍の枠",
+  "raw": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand label.tchip.sel:has-text(\"眠った時間\")"
+   },
+   {
+    "waitFor": ".ddm"
+   }
+  ]
+ },
+ {
+  "id": "S192",
+  "title": "仮定の印（2026-12-04 backlog 34 周 9。利用者「一旦これ 採用で」）：S160 は開いたときから進化（レントラー）と銀種に印。進化をコリンク、眠った時間を 2000h、銀種を外し、いいキャンプチケットを付ける：中立（なし、オフ）と違う進化、眠った時間、いいキャンプチケットの名前と値が藍、外した銀種は印なし。時間帯は起床中が初め。開いたときから仮定があるので戻すアイコンは押せる（2026-12-04 戻すは中立へ）",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "check": "document.querySelector('#cand [data-pm=\"cand:band\"][data-v=\"aw\"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#cand .chg').length === 2 && document.querySelector('#cand [data-pm=\"cand:silver\"]').classList.contains('chg') && document.querySelector('#cand [data-pmsel=\"cand:evo\"]').closest('.tchip').classList.contains('chg') && !document.querySelector('#cand .creset').disabled"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "コリンク"
+    ]
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:sleep\"]",
+     "2000"
+    ]
+   },
+   {
+    "click": "#cand [data-pm=\"cand:silver\"]"
+   },
+   {
+    "click": "#cand [data-ccamp]"
+   },
+   {
+    "check": "document.querySelectorAll('#cand .tchip.chg').length === 3 && !document.querySelector('#cand [data-pm=\"cand:silver\"]').classList.contains('chg') && document.querySelector('#cand [data-ccamp]').classList.contains('chg') && document.querySelector('#cand [data-pmsel=\"cand:sleep\"]').closest('.tchip').classList.contains('chg') && !document.querySelector('#cand [data-pm=\"cand:gold\"]').classList.contains('chg') && !document.querySelector('#cand .creset').disabled"
+   }
+  ]
+ },
+ {
+  "id": "S193",
+  "title": "S192 に時間帯の睡眠中と常時いつのまに育成を足し、戻すアイコンを押す：仮定をすべて外して中立に戻る（進化は「なし」、銀種・眠った時間・いいキャンプチケット・常時いつのまに育成はなし）。時間帯は仮定に数えず睡眠中のまま。印は 0 で、戻すアイコンは押せない形（2026-12-04 利用者が「中立へ戻す」を選んだ。前は開いたときの値に戻り、銀種が残った）〔撮らない〕",
+  "shot": false,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "click": "#cand [data-pm=\"cand:band\"][data-v=\"sl\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "コリンク"
+    ]
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:sleep\"]",
+     "2000"
+    ]
+   },
+   {
+    "click": "#cand [data-pm=\"cand:silver\"]"
+   },
+   {
+    "click": "#cand [data-ccamp]"
+   },
+   {
+    "click": "#cand [data-csneaky]"
+   },
+   {
+    "check": "document.querySelectorAll('#cand .chg').length === 4"
+   },
+   {
+    "click": "#cand [data-pmdef=\"cand\"]"
+   },
+   {
+    "check": "document.querySelectorAll('#cand .chg').length === 0 && document.querySelector('#cand [data-pm=\"cand:band\"][data-v=\"sl\"]').getAttribute('aria-pressed') === 'true' && document.querySelector('#cand [data-pmsel=\"cand:evo\"]').value === 'now' && document.querySelector('#cand [data-pm=\"cand:silver\"]').getAttribute('aria-pressed') === 'false' && document.querySelector('#cand [data-pmsel=\"cand:sleep\"]').value === 'now' && document.querySelector('#cand [data-ccamp]').getAttribute('aria-pressed') === 'false' && document.querySelector('#cand [data-pmdef=\"cand\"]').disabled"
+   }
+  ]
+ },
+ {
+  "id": "S194",
+  "title": "選抜から開いたおてつだいの開いたときの値と、開き直すと初めの値に戻ること（2026-12-04 周 9）：レギュラー選抜（ヤミカラス、Lv70、銀種あり）から開いたおてつだいは、選抜から引き継いだ値で開き、銀種に印（中立のオフと違う）、戻すアイコンは押せる。レベリングの週数を 1 にして選抜に戻り、同じ個体を開き直すと、週数は 0、銀種は引き継いだ値（印あり）に戻る。戻すアイコン（section の見出しの右端）を押すと中立に戻り（銀種なし、計算レベルは今、印なし）、戻すアイコンは押せない形（利用者「このキャッシュはペインを閉じたらリセットするようにしたい」。前は週数が残った）〔撮らない〕",
+  "shot": false,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "check": "(globalThis.__NOSNAP = true, document.querySelector('#cand [data-iopen=\"p069\"]').scrollIntoView({ block: 'center' }), true)"
+   },
+   {
+    "click": "#cand [data-iopen=\"p069\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'candd' && document.querySelector('#detail [data-seed=\"silver\"]').classList.contains('chg') && document.querySelector('#detail [data-seed=\"silver\"]').getAttribute('aria-pressed') === 'true' && !document.querySelector('#detail [data-act=\"sim-reset\"]').disabled"
+   },
+   {
+    "click": "#detail [data-lvsec=\"lv\"]"
+   },
+   {
+    "click": "#detail [data-wk=\"s\"][data-d=\"1\"]"
+   },
+   {
+    "check": "document.querySelector('#detail [data-wk=\"s\"][data-d=\"1\"]').closest('.cchip').querySelector('.nm b > span').textContent === '1週'"
+   },
+   {
+    "click": "#detail [data-lvsec=\"sim\"]"
+   },
+   {
+    "back": 1
+   },
+   {
+    "click": "#cand [data-iopen=\"p069\"]"
+   },
+   {
+    "check": "document.querySelector('#detail [data-wk=\"s\"][data-d=\"1\"]').closest('.cchip').querySelector('.nm b > span').textContent === '0週' && document.querySelector('#detail [data-seed=\"silver\"]').classList.contains('chg') && document.querySelector('#detail [data-seed=\"silver\"]').getAttribute('aria-pressed') === 'true' && !document.querySelector('#detail [data-act=\"sim-reset\"]').disabled"
+   },
+   {
+    "click": "#detail [data-act=\"sim-reset\"]"
+   },
+   {
+    "check": "document.querySelector('#detail [data-seed=\"silver\"]').getAttribute('aria-pressed') === 'false' && document.querySelectorAll('#detail .cnd .chg').length === 0 && document.querySelector('#detail [data-act=\"sim-reset\"]').disabled"
+   }
+  ]
+ },
+ {
+  "id": "S195",
+  "title": "S160 で進化の dropdown chip の先頭の「なし（今の姿で比べる）」を選ぶ（2026-12-02 利用者「もしかしたら進化のchip はそのままっていう選択肢必要かも」「足そうか」。2026-12-04 周 9 で「そのまま」から「なし」）：全員を今の姿のまま比べ、「ほかの種族」の組は出ない。chip の値は「なし」（中立なので印なし）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"403\"]"
+   },
+   {
+    "select": [
+     "#cand [data-pmsel=\"cand:evo\"]",
+     "now"
+    ]
+   },
+   {
+    "check": "!document.querySelector('#cand .cvr.oth') && document.querySelector('#cand [data-pmsel=\"cand:evo\"]').closest('.tchip').querySelector('.sv > span').textContent === 'なし' && !document.querySelector('#cand [data-pmsel=\"cand:evo\"]').closest('.tchip').classList.contains('chg') && document.querySelector('#cand [data-pmsel=\"cand:evo\"] option').textContent === 'なし（今の姿で比べる）'"
+   }
+  ]
+ },
+ {
+  "id": "S196",
+  "title": "レギュラー選抜の行の名前（個体の情報）を押しても、その個体のおてつだいへ進む（2026-12-02 利用者「遷移する領域、画像だけじゃなくステータスも含めた領域にしたい」）〔撮らない〕",
+  "shot": false,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"198\"]"
+   },
+   {
+    "check": "(globalThis.__NOSNAP = true, document.querySelector('#cand [data-iopen=\"p069\"]').scrollIntoView({ block: 'center' }), true)"
+   },
+   {
+    "click": "#cand .cvr[data-id=\"p069\"] .idt .l2"
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'candd' && document.documentElement.dataset.pane === 'detail' && document.querySelector('#cand .cvr[data-id=\"p069\"] .cvp').contains(document.querySelector('#cand .cvr[data-id=\"p069\"] .idt')) && !document.querySelector('#cand .cvr[data-id=\"p069\"] .cvp .rk, #cand .cvr[data-id=\"p069\"] .cvp .kebab')"
+   }
+  ]
+ },
+ {
+  "id": "S197",
+  "title": "一覧から開いたおてつだいは中立（たねなし、真っ白ミントなし）で開き、印なし。真っ白ミントを付けると名前が藍、戻すアイコンで消える〔撮らない〕",
+  "shot": false,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p071\"]"
+   },
+   {
+    "check": "document.documentElement.dataset.flow === 'ind' && !document.querySelector('#detail .chg') && document.querySelector('#detail [data-seed=\"silver\"]').getAttribute('aria-pressed') !== 'true'"
+   },
+   {
+    "click": "#detail [data-mint]"
+   },
+   {
+    "check": "document.querySelector('#detail [data-mint]').classList.contains('chg') && document.querySelectorAll('#detail .chg').length === 1"
+   },
+   {
+    "click": "#detail [data-act=\"sim-reset\"]"
+   },
+   {
+    "check": "!document.querySelector('#detail .chg')"
+   }
+  ]
+ },
+ {
+  "id": "S198",
+  "title": "食材活用で埋まったサポート 1 の枠を押すと、右上に外す印の × が出る（アイコンの決まりどおり 16px・線 2px、地なしで下の地の色の縁取り。2026-12-04 backlog 34 周 8 の問い 3）",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "click": "#uc5list .vmain[data-meal]"
+   },
+   {
+    "click": "#uc5list .crows .crow:not(.inteam) > .cpick"
+   },
+   {
+    "click": "#slots [data-slot=\"1\"]"
+   }
+  ]
+ },
+ {
+  "id": "S199",
+  "title": "性別（2026-12-04 backlog 21）：ラルトスの系統のレギュラー選抜（進化は初めのエルレイド）。性別が ♀ の 2 体（れった、色違い）はエルレイドに進化できないので「ほかの種族」の組に入り、たどり着ける最終の姿で「サーナイトで比べる ›」。♂ のぷった は表に残る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"280\"]"
+   }
+  ]
+ },
+ {
+  "id": "S200",
+  "title": "性別（2026-12-04 backlog 21）：S199 で進化をサーナイトにして ♀ の色違い（ラルトス）の行からおてつだいを開き、進化の chip を押す。頭の種族名の右に ♀ と色違いのアイコン（16px、ゲームの図鑑の丸の形）。進化の選び肢は「なし」「キルリア」「サーナイト」で、エルレイドは無い",
+  "raw": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"280\"]"
+   },
+   {
+    "click": "#cand label.tchip.sel:has-text(\"進化\")"
+   },
+   {
+    "click": ".ddm-opt:has-text(\"サーナイト\")"
+   },
+   {
+    "click": "#cand .cvr:has-text(\"色違い\") .cvp"
+   },
+   {
+    "click": "#detail label.tchip.sel:has-text(\"進化\")"
+   },
+   {
+    "waitFor": ".ddm"
+   }
+  ]
+ }
+]

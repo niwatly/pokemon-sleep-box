@@ -1,0 +1,51 @@
+{
+ "source": "test/cut/long-android-167.json の「へちの」（イシツブテ Lv12）の上の画面だけ（下の画面が欠けた形）。ボックスにはゴローニャが 3 体いて、ふちぽ（確かめた Lv52）は Lv が下がるので外れ、らもぽ・へちの（未確認の値）が残る。照合は決めずに利用者に選ばせる（2026-11-09）",
+ "seconds": 2,
+ "screens": [
+  {
+   "batch": 48,
+   "candy": 782,
+   "candy_of": "イシツブテのアメ",
+   "exp_text": "407",
+   "help_text": "1時間32分54秒ごと",
+   "image": 1,
+   "ing_same": [
+    false,
+    false,
+    false
+   ],
+   "ingredients": [
+    {
+     "count": 2,
+     "name": "ほっこりポテト"
+    },
+    null,
+    null
+   ],
+   "level": 12,
+   "nickname": "へちの",
+   "pos": 3,
+   "sp": 413,
+   "specialty": "食材",
+   "sprite_guess": "イシツブテ",
+   "t": 119.65,
+   "tag_counts": {
+    "counts": [
+     2,
+     5,
+     4
+    ],
+    "icon_d": [
+     29.7,
+     37.9,
+     21.6
+    ],
+    "same": [
+     false,
+     false,
+     false
+    ]
+   }
+  }
+ ]
+}

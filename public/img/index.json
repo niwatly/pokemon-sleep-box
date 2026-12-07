@@ -1,0 +1,3121 @@
+{
+ "notes": "絵の一覧。絵そのもの（public/img/<種類>/ とタイプ・メインスキルの svg.json）は repository に置かず、build が bundle の束を配信から取って開く（scripts/fetch-img.mjs）。無い絵は名前とタイプの色の印で描く",
+ "bundle": "img-68b59f20.tar.gz",
+ "bundle_sha256": "68b59f20a247953f4ca116488842082f54149ce307c37a6860676d7da42f945b",
+ "files": [
+  {
+   "path": "berry/bug.webp",
+   "sha256": "34002c499ff1492bd6e7a6422dabd17eb5a2a344ab76f23a09da2d8b00bd83fa"
+  },
+  {
+   "path": "berry/dark.webp",
+   "sha256": "3cb2b0df26f3bb9ac823c4a1dbd6f04a04ede458059d808a1b967aac928dacc4"
+  },
+  {
+   "path": "berry/dragon.webp",
+   "sha256": "77d1a164fa1250cd906c9cffed8eee59514418b4c3a658254e35cbcb1ee2dedd"
+  },
+  {
+   "path": "berry/electric.webp",
+   "sha256": "954d1426fc48fde1e48fb2018e000ef2abffe17dcaea551acaff5f180f8d8eba"
+  },
+  {
+   "path": "berry/fairy.webp",
+   "sha256": "2643d87910371a6c151124a226f7d1e525ad782649778f7fa9cbfb7931cdc49a"
+  },
+  {
+   "path": "berry/fighting.webp",
+   "sha256": "baca7b423327ad849424faaa74de686a7e606e8bca733c1d9dd96af458af9b56"
+  },
+  {
+   "path": "berry/fire.webp",
+   "sha256": "3b2b481af7a55759cfeded1fc7f9b314e552932020a7fa7fe7dc2efb93bbf87f"
+  },
+  {
+   "path": "berry/flying.webp",
+   "sha256": "65d1a0a0a49bdbb2f0482debd4a7ee03dff9c23dac42ce726e6824685d66d6f2"
+  },
+  {
+   "path": "berry/ghost.webp",
+   "sha256": "d20906f816b86883c7eeb663bb697b9c8b56d916a036b0f734a0325ca3a63ef9"
+  },
+  {
+   "path": "berry/grass.webp",
+   "sha256": "011642ede048e6331030d2d324f2f30bca299a36d2851e6ae4e0e23b1a1db29a"
+  },
+  {
+   "path": "berry/ground.webp",
+   "sha256": "6622401686661c987bc377ddeb9a153a2691180a3caf634d9105280ef38f225f"
+  },
+  {
+   "path": "berry/ice.webp",
+   "sha256": "5d5c8d9cfb3041213014a4900edafeac52da2587294d435639c5dc9600c4d750"
+  },
+  {
+   "path": "berry/normal.webp",
+   "sha256": "7fe6f29d5fa6cac7ceafc3586fd5314e68a8f90699659d5ed4a45646c34c35a8"
+  },
+  {
+   "path": "berry/poison.webp",
+   "sha256": "5d8bbdeff51b65a153d44712abfaff663ea997fff25d5b1c0caedc288298b492"
+  },
+  {
+   "path": "berry/psychic.webp",
+   "sha256": "255227ccffb24f15ded0fdaee798657d8dd720d9c0b08fd6708debd2e36e44a6"
+  },
+  {
+   "path": "berry/rock.webp",
+   "sha256": "15703e56b5eebcc37e1857d2b7b4daa2a5b425f5462c9e890cc020b1d7e5f891"
+  },
+  {
+   "path": "berry/steel.webp",
+   "sha256": "27917aedc08b3c125f00da074581a28d3dd297c70183f4a3c5a5b71bb1f75787"
+  },
+  {
+   "path": "berry/water.webp",
+   "sha256": "d9e8da0131070e59d68d715fce1ee1bb866703579f8f7f280fb7bb99c3068465"
+  },
+  {
+   "path": "ing/apple.webp",
+   "sha256": "0561c7c4b4a63f030820c17e32577b74340ff25bb32de9fa7add8e4b874cadbe"
+  },
+  {
+   "path": "ing/avocado.webp",
+   "sha256": "66df76e201f639bfff347103462b09588dcbbcf4603a46ea3ec1b625786442d0"
+  },
+  {
+   "path": "ing/cacao.webp",
+   "sha256": "0b8db17f32afd29b92a2e25e8c11f269bef3513f292624f30421f884e49aee7d"
+  },
+  {
+   "path": "ing/coffee.webp",
+   "sha256": "2d370a5aaef22fe4b0b122f4e6976b0ebf903a1b28b84392922fe5c8fd795e71"
+  },
+  {
+   "path": "ing/corn.webp",
+   "sha256": "bc368ad479be701393fd3e35fd1cbe1e769ef3f3c6daa21bf354d4e6ffa245d5"
+  },
+  {
+   "path": "ing/egg.webp",
+   "sha256": "304c95845b5e955b3047d73277d23854e1b09ec18050d04a3d7fbb71ec963fca"
+  },
+  {
+   "path": "ing/ginger.webp",
+   "sha256": "c5468573cb73623ae20e6af9d836954f11a8c53d9dba59decec696590861359f"
+  },
+  {
+   "path": "ing/herb.webp",
+   "sha256": "71748f42f54741cd5d651d0459d36819f8db55936cbc11d2217770c1b396b37f"
+  },
+  {
+   "path": "ing/honey.webp",
+   "sha256": "32343fd94eab8dc7d51d2b0a10b3f71caaf47828c7bcecb2238d28460047c3b7"
+  },
+  {
+   "path": "ing/leek.webp",
+   "sha256": "6101b56ac5082d7b2be3e2663a50fe0a145f15dbffdd38bfb7fc22d318ccb6c2"
+  },
+  {
+   "path": "ing/milk.webp",
+   "sha256": "b8b684a9b33234dd71951353088a35aa3656aa2e198fb56a190e2f9d7229125d"
+  },
+  {
+   "path": "ing/mushroom.webp",
+   "sha256": "4d5ac312e30596eb0472f523529393ac4b90a538142bcc848aaa856fbc365774"
+  },
+  {
+   "path": "ing/nuts.webp",
+   "sha256": "6196e3c82fc77689cb14a6837ca5d584c6ca015ced9b56408c122e60e4ec0b1d"
+  },
+  {
+   "path": "ing/oil.webp",
+   "sha256": "de3144e090d9dda85139563502b9c6e3fb3e1f087589cb2c280c19c63630ad42"
+  },
+  {
+   "path": "ing/potato.webp",
+   "sha256": "b1351c16942fdbeb5f005d82536f3ff85517dd22731f64330e9098ed9e57956a"
+  },
+  {
+   "path": "ing/pumpkin.webp",
+   "sha256": "684b8a7661c5329cfab98a723001ac3d66a62f8a6511fb39021255b4c8d9274c"
+  },
+  {
+   "path": "ing/sausage.webp",
+   "sha256": "ae9777a6ce99184bf245f281094e2d89a2febf8c05b8fc0019efe905ba4e0e1b"
+  },
+  {
+   "path": "ing/soy.webp",
+   "sha256": "edd648a789a844437cb56c3abf533f173a1273da676ffdd141e3799acef731fa"
+  },
+  {
+   "path": "ing/tail.webp",
+   "sha256": "de4c1d96839182cc0f8e0d86247e87eff8c4cba32831a035fa7432d28d56f8b7"
+  },
+  {
+   "path": "ing/tomato.webp",
+   "sha256": "11093b9f5c45e517e8361986e09985435a5e3090f84eec0b28051cc996ec02f0"
+  },
+  {
+   "path": "item/shard.webp",
+   "sha256": "98b1793b66f9574ca73d606754605a40a66a818c4e87e7f82a94ca2bf0d1d0a9"
+  },
+  {
+   "path": "meal/1000.webp",
+   "sha256": "3bcb694c6ad407de644232b61fd68c812046c5aaee8b8ae407f92ab7a864c3ff"
+  },
+  {
+   "path": "meal/1001.webp",
+   "sha256": "813f6ae25a888557857cbe0ace1395063320fa555bf39eba4d7d6bed61f31f3a"
+  },
+  {
+   "path": "meal/1002.webp",
+   "sha256": "a5a64823e4b2f2acb0fa3667a890d0622e79090db423206ac5bedc6e578d35cd"
+  },
+  {
+   "path": "meal/1003.webp",
+   "sha256": "5a097b9da21cd287a896ca9b5cf2b283d8805b488b839fd1244dfee7119e600f"
+  },
+  {
+   "path": "meal/1004.webp",
+   "sha256": "27e8c9bafa0a4a5bb8c4105dd5bcd61eaed3e06862ce60b567c4d705296be8df"
+  },
+  {
+   "path": "meal/1005.webp",
+   "sha256": "43ec8cb65c66cfc0eeb8013227bcef43b9d255eed8b1e02cbc1a605b7e0a6f62"
+  },
+  {
+   "path": "meal/1006.webp",
+   "sha256": "1f9f6942bfec6676c18541a16b3f6e777035b653663d517139c39a4f3209d60e"
+  },
+  {
+   "path": "meal/1007.webp",
+   "sha256": "82b5099891fa9caad85ca6dcda5ee6b1abc0717bfdeaf72f0964865827c1f282"
+  },
+  {
+   "path": "meal/1008.webp",
+   "sha256": "275f328841879377355314a3a93fd2dd9b328879e7da19966e3157b427b19dbc"
+  },
+  {
+   "path": "meal/1009.webp",
+   "sha256": "2d0c86825ee6c3fba29bd8b6617950ab6bb41e29de2920cd34ab57fb46a1dae0"
+  },
+  {
+   "path": "meal/1010.webp",
+   "sha256": "902076a5c3298e0b037017ec2d05fdaa35f73f8aae58a959ac7054ffb6ce50ac"
+  },
+  {
+   "path": "meal/1011.webp",
+   "sha256": "6514f49d8c3e5e5cd9d994bfdd46f7d945ed92028b62e722664e6d921d4bb1f0"
+  },
+  {
+   "path": "meal/1012.webp",
+   "sha256": "f6abf1c30e33e6345cc7e40e1371e6a4cdc4e4c597d5d926ed1b559acdbf01a9"
+  },
+  {
+   "path": "meal/1013.webp",
+   "sha256": "3deab3a42391d4dfb8c0a038eed46b536ef05d28072228cd8d0004adc1f303eb"
+  },
+  {
+   "path": "meal/1014.webp",
+   "sha256": "00ad2ad7c0f1d43486095d4682399a664ab29eff366ef55ffbd9fcfeaf76740d"
+  },
+  {
+   "path": "meal/1015.webp",
+   "sha256": "5cf9b008461dc67161a156002d5019a1885117233e934ab9dda64ddfccf1aa8f"
+  },
+  {
+   "path": "meal/1016.webp",
+   "sha256": "6a999b0bea37a6f0a85082e3325695bc26ae90ac54dcf19d2e4326ec924ba96b"
+  },
+  {
+   "path": "meal/1017.webp",
+   "sha256": "7351d3e64f7e7bb31afc347f050bc3d9856a64254efd4c27b34206b3eebd56c4"
+  },
+  {
+   "path": "meal/1018.webp",
+   "sha256": "580133d7e19105784c47c9b7caeef3f0cf9fcd520fc4f525ea2f849a7e3ba215"
+  },
+  {
+   "path": "meal/1019.webp",
+   "sha256": "087524aa4e9792518b59fd276a48bdb3fa72aab94987edb0db73e10127c696dd"
+  },
+  {
+   "path": "meal/1020.webp",
+   "sha256": "b466640fc2afe37306208df9929b908f05564dee611294aebe0d3ca4f1511223"
+  },
+  {
+   "path": "meal/1021.webp",
+   "sha256": "6b292c2cf639cd10b46b07142685e7101c3d891c209183fbe7b1b426e89936ab"
+  },
+  {
+   "path": "meal/1022.webp",
+   "sha256": "bdd3c1cf79f44637e9bea433d6bf8da40ba8dc57c8f444e1296e3e5fe9b0b658"
+  },
+  {
+   "path": "meal/1023.webp",
+   "sha256": "60e23b5611313a7a122157c62ed9475c91a1c6c671efacef393e88ac2eb3399f"
+  },
+  {
+   "path": "meal/1024.webp",
+   "sha256": "5fdf5479f9617aad602c40b0107ff639e08477c96e4b73ece74675d5838e5c5d"
+  },
+  {
+   "path": "meal/1025.webp",
+   "sha256": "e60f72066d10672aa559a8bd98d2688b572d56e62c158fa1de1470ad59791095"
+  },
+  {
+   "path": "meal/1026.webp",
+   "sha256": "08dda47bc246c38630134aec8f7797b6c7c02f4c432e6d1d3e1ead02f96550ba"
+  },
+  {
+   "path": "meal/2000.webp",
+   "sha256": "e480d1ff05c20d9e332418320b74c8a6dd697455e0a7d87beee65a3f43057af2"
+  },
+  {
+   "path": "meal/2001.webp",
+   "sha256": "f2b3aea5a7a6b92142c66f19232117ba9cb23b83a6797091507c3a4f9e052050"
+  },
+  {
+   "path": "meal/2002.webp",
+   "sha256": "c3a1f80d8623ac5f7ed3b31a412a73c0f32be8b4bb28286a49ce2df1563a9a98"
+  },
+  {
+   "path": "meal/2003.webp",
+   "sha256": "6a94797469632c76c5bd576fd63718902c282ff259e568d5a5c3703f6ccd5c79"
+  },
+  {
+   "path": "meal/2004.webp",
+   "sha256": "c5d6af47c776dc410ca8a23c44f492341ba51df4ac9474ffa6e2b1b2c5382354"
+  },
+  {
+   "path": "meal/2005.webp",
+   "sha256": "3298cddb2aa5d17faad5027fb0bfda203897784d1ccd876bcce9da03b26268df"
+  },
+  {
+   "path": "meal/2006.webp",
+   "sha256": "0d58fa630cf142a847d0b26bcd8b37556154da7e2f5558d180b4ce16efe83826"
+  },
+  {
+   "path": "meal/2007.webp",
+   "sha256": "ec690ec0fa1403b1b7ba35b6c895a4fd150f1ddffe47caf210ef9c13ac123267"
+  },
+  {
+   "path": "meal/2008.webp",
+   "sha256": "456fe5e4f8650d04a9170b19c0d888a47736e43ce9098c489f0a2abc82e0783a"
+  },
+  {
+   "path": "meal/2009.webp",
+   "sha256": "2bc8d5695ddfd12d89449bd7c712ee8adaeb2d189b324b15b1ae2bd17fb68af8"
+  },
+  {
+   "path": "meal/2010.webp",
+   "sha256": "56cad35b1b3be199074f4ec56d2affc4d098e09a10b1dd4612e82e631d10f6c7"
+  },
+  {
+   "path": "meal/2011.webp",
+   "sha256": "b1e66b87b039ec873b548e886c8294dd2dc50b9ab504d72d4d693085ad7f6f8f"
+  },
+  {
+   "path": "meal/2012.webp",
+   "sha256": "aa2240f2eec53676e2b052ffc8edb56d5a9d61ed3a91beaf506c86d6e286103f"
+  },
+  {
+   "path": "meal/2013.webp",
+   "sha256": "8395a25686336a76d61031f2c3118940af80c195754e5dc8864b0b3fa22f2c51"
+  },
+  {
+   "path": "meal/2014.webp",
+   "sha256": "0256ac9ca00db4f1887bb9bfb5f94f8489e57b49f3f15a149f36c35160e2ac11"
+  },
+  {
+   "path": "meal/2015.webp",
+   "sha256": "4814fd744d44c1627ff57f4ae0af3f05bb5892a92f963a8a14cc0301363e7ad4"
+  },
+  {
+   "path": "meal/2016.webp",
+   "sha256": "81b79015ad9f75369d00d4d1243b20d8c0ad3ff0103e623415a89063432b5028"
+  },
+  {
+   "path": "meal/2017.webp",
+   "sha256": "4c48d7c5db1f0074065fdccdf9be5dd1df5f7a7f74b3e0bb648553aec8cac527"
+  },
+  {
+   "path": "meal/2018.webp",
+   "sha256": "cec95979a44a87f9f109a3a0074de076a72733f27e498c0abd99ed13ddf62b1d"
+  },
+  {
+   "path": "meal/2019.webp",
+   "sha256": "1ac501e12490556c58bda575a11ab0eaa2e487df6be20dc225101b426c2ef235"
+  },
+  {
+   "path": "meal/2020.webp",
+   "sha256": "eee78832214bca7476e8b0365d25a8dd7c76107ca7c736ed7cf87bcae98fb603"
+  },
+  {
+   "path": "meal/2021.webp",
+   "sha256": "1c633ae31b8c160fad65e7316aac3243adc1762e0a6a7f9e9b520c44541a6d4a"
+  },
+  {
+   "path": "meal/2022.webp",
+   "sha256": "a175d1781b7b9c1465a5076237e2f950e5dc6c87b99cfebfc2f8f17bd7dae66e"
+  },
+  {
+   "path": "meal/2023.webp",
+   "sha256": "1ec2152657d3d4a9652eb68ecb152d71f5afebec39039e52dc3079814d60d0fb"
+  },
+  {
+   "path": "meal/2024.webp",
+   "sha256": "2a6c3e5ca1cba4b1d9906364d33ab9cf8a397b52c4670339ec6f8d2d08852c3c"
+  },
+  {
+   "path": "meal/2025.webp",
+   "sha256": "46a1f3b0d50e6143bb9365be99eff370c8884490b4b9bfba02c6d35ff34041d3"
+  },
+  {
+   "path": "meal/2026.webp",
+   "sha256": "3285a657beadb31a28d4bb93da3b4c7fbdc02f7c8391be8656bfdf83bc773d8d"
+  },
+  {
+   "path": "meal/2027.webp",
+   "sha256": "6a4c4f566882621810c45652cb0afee5acb3989af86affa76ac8033ade1557b0"
+  },
+  {
+   "path": "meal/3000.webp",
+   "sha256": "7ea02299847d4e51f8fbf09e69cd65365186f3d6e0dabceda46118c7a1f603c4"
+  },
+  {
+   "path": "meal/3001.webp",
+   "sha256": "36702d65cbc529703e0c1efbafde0ab734b05c456f919555b5221c755fbc9677"
+  },
+  {
+   "path": "meal/3002.webp",
+   "sha256": "725a5c62a293fd280fbb1997878a596f68d5bab804fbad919724c005fb52d903"
+  },
+  {
+   "path": "meal/3003.webp",
+   "sha256": "d24cf7bb185de23efb0628b5b96d1b1dda65d06d549953aec4a9aeec9bc5d91b"
+  },
+  {
+   "path": "meal/3004.webp",
+   "sha256": "cd74ee88f7247c77f411e7f8b7577ab6b485d31f4783e67542c69c439471b904"
+  },
+  {
+   "path": "meal/3005.webp",
+   "sha256": "334c7683985c9c4ab8e6667907b33ab36ac3362b442d0572a72b3bc9d2c126e5"
+  },
+  {
+   "path": "meal/3006.webp",
+   "sha256": "47b8a77586954d06889091355732aa9b84670c5486cc726c05fb0bf7e1d2494c"
+  },
+  {
+   "path": "meal/3007.webp",
+   "sha256": "089375871ce1d84d86982c7df2a55f5c8e04edf31e6b6c2b35213c8ef3c507cb"
+  },
+  {
+   "path": "meal/3008.webp",
+   "sha256": "15ea2912a2285395f2cf41998116e17f3d145977cb3c5c291354fbad397900d3"
+  },
+  {
+   "path": "meal/3009.webp",
+   "sha256": "151e00e8fdaa77ea8685d0b4d7f498e46809009523d7c85434f7afae00ee4fca"
+  },
+  {
+   "path": "meal/3010.webp",
+   "sha256": "5ee33844f74d730666d271f81b8a0e9b9799a4c9b1e6e29fa2ebd17c1a74e8d6"
+  },
+  {
+   "path": "meal/3011.webp",
+   "sha256": "641dd80037c4ec80230ff1a7ba2b3df18462b11df333004ffe34be53d229a7c1"
+  },
+  {
+   "path": "meal/3012.webp",
+   "sha256": "3379ab34ec503b2b929380146e8f245e77198ad1b61e80c12d898e613167247f"
+  },
+  {
+   "path": "meal/3013.webp",
+   "sha256": "3fd1d8ab5d801e91e6b1c8356ab5c22405cb3dfb956ea64c25d5a87a9349256a"
+  },
+  {
+   "path": "meal/3014.webp",
+   "sha256": "0fc3d7b06dd6db617f0ea83a119997b8aeda9cf217a859058d15b688cd9faad2"
+  },
+  {
+   "path": "meal/3015.webp",
+   "sha256": "d9c11800d9a499dd3644af269d151224642020687f112576e0c647e1a9eeba4f"
+  },
+  {
+   "path": "meal/3016.webp",
+   "sha256": "ea392db705f56eaa13aaf49f1aa13012e17231a98a39332a1796dbae6e5df929"
+  },
+  {
+   "path": "meal/3017.webp",
+   "sha256": "cc1657a701b29d23b2717b7972e6ea6782bfaaa0de513ce8c7fbab0404668a83"
+  },
+  {
+   "path": "meal/3018.webp",
+   "sha256": "e6a811528d00fc0c748f164cd0f6709586526649caacf5f54815dce6c408807f"
+  },
+  {
+   "path": "meal/3019.webp",
+   "sha256": "35817411fdd71fc3a0d14708141714184907ba49da253046a9b095f66c8532e0"
+  },
+  {
+   "path": "meal/3020.webp",
+   "sha256": "49bb7948f216936a813a7d1060d415f75338d9b210ef89d2513a0ea6d726db20"
+  },
+  {
+   "path": "meal/3021.webp",
+   "sha256": "c23fec891a93a6a30a2d2e58a45ed4ea13fc3a6d18e0b09c421158213a19aff9"
+  },
+  {
+   "path": "meal/3022.webp",
+   "sha256": "4a1d59d01b86b99f6e3eae83c15b3cb0ddf200ae339b41bd42bdcf972ed2dca9"
+  },
+  {
+   "path": "meal/3023.webp",
+   "sha256": "cc1b3c28949001be141722aac04f9792857ce5ec77a8e57cbae98a90199fd884"
+  },
+  {
+   "path": "meal/3024.webp",
+   "sha256": "bcee4a8564954e83d052e48b87b003085bbc4127b150a6ab4996f2b935756181"
+  },
+  {
+   "path": "meal/3025.webp",
+   "sha256": "504d1a67328f496c247aa902675d9a8a1d19e0ad3bb3e5583f783c0f46431785"
+  },
+  {
+   "path": "meal/3026.webp",
+   "sha256": "4759023324c948778d71d077942e5185bed101d5c1831c33c49a40e77fa3ed32"
+  },
+  {
+   "path": "meal/3027.webp",
+   "sha256": "3d77f8bcfbe8d34b3fdcf7fa6dce0f4cff98a969728d0ae96c0a7e0c12b68bd4"
+  },
+  {
+   "path": "meal/3028.webp",
+   "sha256": "46a3418999114ae868a14f22c9e4f3d6e9e293ce8927091d213fec7eeb8144ee"
+  },
+  {
+   "path": "pk-shiny/0001.webp",
+   "sha256": "9e6b9eaaeb6ae7905b3b46bcf08eb85f79c8e961bb0c47ec8cce36e371e2a984"
+  },
+  {
+   "path": "pk-shiny/0002.webp",
+   "sha256": "dccd726a2131f4d7f80db074ffb492161529fa4271d07d5ddf802560db2a2cb8"
+  },
+  {
+   "path": "pk-shiny/0003.webp",
+   "sha256": "09bda4f54a2f95cb91f16af1d00249e2a620736bf4d685e537857e88fc42f01b"
+  },
+  {
+   "path": "pk-shiny/0004.webp",
+   "sha256": "fab18e9aed45368ef564b304a0a9417804f943645f153a3e85b87deaf9cf1034"
+  },
+  {
+   "path": "pk-shiny/0005.webp",
+   "sha256": "19ab3bdc7985eaa818f50c5517605f04ccc30cc7e3c0db86df929dfa4bb8b434"
+  },
+  {
+   "path": "pk-shiny/0006.webp",
+   "sha256": "d774e0959e26035206b90272d6d336d3e4cb4cbfcec076e6dcc2c7b9fe81fbeb"
+  },
+  {
+   "path": "pk-shiny/0007.webp",
+   "sha256": "cff8c2fe01cc156f78d8966f654ca6ff502eaca5bf7b4f90566b6ad14bf59a7a"
+  },
+  {
+   "path": "pk-shiny/0008.webp",
+   "sha256": "10510562258fec8ed39132f7bee70e495e2b24b790a729f8ad71b994653a637a"
+  },
+  {
+   "path": "pk-shiny/0009.webp",
+   "sha256": "54fe8b51f1459218ed333424253181014464112255ba6bdc1ab1739cb8bbfba4"
+  },
+  {
+   "path": "pk-shiny/0010.webp",
+   "sha256": "8a1fc32c7b391c688df8c4e64a72cf093cb2a7f9c27ab30c0ed0b8423ba1b417"
+  },
+  {
+   "path": "pk-shiny/0011.webp",
+   "sha256": "106331d15f0df1ed899f7329883c56424492b270782f6ae667ba04c706a12da5"
+  },
+  {
+   "path": "pk-shiny/0012.webp",
+   "sha256": "18bdbb34e420c6c6681b6bd42fbe31ecac8c1659a7d8d4c645fcf5a7a65cdb33"
+  },
+  {
+   "path": "pk-shiny/0019.webp",
+   "sha256": "b7b9f023839d86ad96b86452e261f2bd5e972eb5c54f8ae4527dd3cfd58c0dcb"
+  },
+  {
+   "path": "pk-shiny/0020.webp",
+   "sha256": "c41cc5b77b61d273795a4c5ca86b555db09d229571bc9b605837fe906fc7c09e"
+  },
+  {
+   "path": "pk-shiny/0023.webp",
+   "sha256": "22a9b13157f38fa719c942c21484ad687a3949df0e319c94018617bb5ce05bf3"
+  },
+  {
+   "path": "pk-shiny/0024.webp",
+   "sha256": "48bd1f828ed3001db643f99712b5f68450bf47916769032b5ad43f42d3447892"
+  },
+  {
+   "path": "pk-shiny/0025.webp",
+   "sha256": "1ef06ffd72f10300237cf2a607c2fe461b81c8aee676dcf80a39beca955f255d"
+  },
+  {
+   "path": "pk-shiny/0026.webp",
+   "sha256": "7c70b0fd31ac478688aba6df1adeee0504c0cb20330d4a55bea4e61d4c65a999"
+  },
+  {
+   "path": "pk-shiny/0027.webp",
+   "sha256": "5c814074728cb835490e3309d6e1c4075f9567fdc73882fa28e53b6fec27785d"
+  },
+  {
+   "path": "pk-shiny/0028.webp",
+   "sha256": "b104be83d73f41c8d1b59aff1cb5c5e9fbdec6f450c0e62b04306328c2fc6e7f"
+  },
+  {
+   "path": "pk-shiny/0035.webp",
+   "sha256": "c2af638b9b89c6880e61a5cef84fe971265c22b62eaacaccfa08b2beec346f86"
+  },
+  {
+   "path": "pk-shiny/0036.webp",
+   "sha256": "a20830c1a58d9b01c84ce8ace1a1cb2e1fc79a96739c7c2e4fc7e4f45938946a"
+  },
+  {
+   "path": "pk-shiny/0037.webp",
+   "sha256": "60dc5b5bb56aab1f9a186ceea1a4806798a5c7ee64b7ab168297dcb38a76dea3"
+  },
+  {
+   "path": "pk-shiny/0038.webp",
+   "sha256": "3e5f3269f804a9635a1333fad921864ef1f4464c8651a754e1b6c0ee215147cd"
+  },
+  {
+   "path": "pk-shiny/0039.webp",
+   "sha256": "db5e018ec25c7832d1fd21ca2b467dbcab95bfbf7ca916982f72bef2cc21ac05"
+  },
+  {
+   "path": "pk-shiny/0040.webp",
+   "sha256": "dc5a89806dbcd850714132a6cb201c2bff8a5cd74f6190a030cc0902bee53b27"
+  },
+  {
+   "path": "pk-shiny/0050.webp",
+   "sha256": "6f8b2f7664c1b135c63ca03a8eb17f8221f4d71bbc3ed566cbf7b5480e5330ec"
+  },
+  {
+   "path": "pk-shiny/0051.webp",
+   "sha256": "be632cf5efdd8968d7e9cd4af7aff8180327cf61fca747ef2083bbf908dcc46c"
+  },
+  {
+   "path": "pk-shiny/0052.webp",
+   "sha256": "3e32c660bc0cb9682e095f22df453e33f26211eeb50afdab8a17b15fa46344e0"
+  },
+  {
+   "path": "pk-shiny/0053.webp",
+   "sha256": "23427c84be8e386747ad3ee167d04cdb5549dcda01c9d021e5e80f01b7a64a89"
+  },
+  {
+   "path": "pk-shiny/0054.webp",
+   "sha256": "7006bee882e8e04f68259d9668a4321960e81cbf572b6676920ca6a2772c233c"
+  },
+  {
+   "path": "pk-shiny/0055.webp",
+   "sha256": "21a00b8265bb26fc7fcbd072c131d3eb632e678800cf737df0cbdc266eb4c0ae"
+  },
+  {
+   "path": "pk-shiny/0056.webp",
+   "sha256": "01e2465431333f5418a75d742a6903a75a594ba110bd95e53735841ed4a353ca"
+  },
+  {
+   "path": "pk-shiny/0057.webp",
+   "sha256": "2e0b97b1b3b950107eb71c3e7330f71e69144290f9fdc2b71a3dc7edcaf6f1b9"
+  },
+  {
+   "path": "pk-shiny/0058.webp",
+   "sha256": "bc064f02093c79ad846ff6877210a0d3047c5d351b5353514fe36388d3969ff4"
+  },
+  {
+   "path": "pk-shiny/0059.webp",
+   "sha256": "0a7a2c53271ec325fa3291acd7e5e3a447d65415c0621483e4e816d504fde186"
+  },
+  {
+   "path": "pk-shiny/0069.webp",
+   "sha256": "20112ce6615de74c1a4faa043d66a23423d1c5bc7ca76cdb302ccb27c4b20692"
+  },
+  {
+   "path": "pk-shiny/0070.webp",
+   "sha256": "6d1a27ab8a1a0330c08fbf72375f15eae1eed93f1fcf1ab19dab44baf067eecf"
+  },
+  {
+   "path": "pk-shiny/0071.webp",
+   "sha256": "84bb42cda1c54c7e8bd235f75ec6594f5078e5f822759742a6a0d39ec03c8e42"
+  },
+  {
+   "path": "pk-shiny/0074.webp",
+   "sha256": "c0a1b502954f87de35cbfd53d20296406955a9100131df4024985f3c72344e24"
+  },
+  {
+   "path": "pk-shiny/0075.webp",
+   "sha256": "f58d08df72e36891ff222fa5b25265c1a6d6f721ae9ec76bc736568c380ebb51"
+  },
+  {
+   "path": "pk-shiny/0076.webp",
+   "sha256": "c601ace7fd0532b14c6197c9d3e9ae6a5fd039032c681798630e9f2286882ce6"
+  },
+  {
+   "path": "pk-shiny/0079.webp",
+   "sha256": "ec4fc5075a24c7411a2a1b34485b1745ddcac5baf4149c4a3955f672d5374ae8"
+  },
+  {
+   "path": "pk-shiny/0080.webp",
+   "sha256": "ab3316357a7353a26a2c0384beb708b37a098bffd55b7793ab88c5aae22cd1f9"
+  },
+  {
+   "path": "pk-shiny/0081.webp",
+   "sha256": "600f306f4a4a8f99add8b444f4f2b32e7e56d775f3d54e5558c6ffc9cb4cf3bf"
+  },
+  {
+   "path": "pk-shiny/0082.webp",
+   "sha256": "c8bb682a64242e9f3838d4811330ccb230b680fa76167ced51a6978dcd2203a5"
+  },
+  {
+   "path": "pk-shiny/0083.webp",
+   "sha256": "6b1d96cf2b94c7d8bc310a3a3d1faf852cd8f34cb3ae90d324c6fcb9f1db9b84"
+  },
+  {
+   "path": "pk-shiny/0084.webp",
+   "sha256": "9928d08eb2af13c6049d6e0405b7e9a12d47b46c1dd5d9bbbc9f60d77e8a0a4b"
+  },
+  {
+   "path": "pk-shiny/0085.webp",
+   "sha256": "6bf65a210fffa38eb82d62ddfbba0938f11437142c31ad791101868ffe167c7d"
+  },
+  {
+   "path": "pk-shiny/0092.webp",
+   "sha256": "ee5952a91186ba02b10b2737cfdd58667e777a58d513cf5a7cd61c3f3dfabda1"
+  },
+  {
+   "path": "pk-shiny/0093.webp",
+   "sha256": "51ea59d3d738bcc4990435d6239d82d185d8750fc99d1e681f22f79843e108bd"
+  },
+  {
+   "path": "pk-shiny/0094.webp",
+   "sha256": "d776bacd4cae357faf1abefcb099671ba6bb9ec23e242c433304f21a2de0aa96"
+  },
+  {
+   "path": "pk-shiny/0095.webp",
+   "sha256": "ca4f623d72319bf83c527805007a64a8abf6fb8351c9d66060a7c5acefbc78f3"
+  },
+  {
+   "path": "pk-shiny/0104.webp",
+   "sha256": "357f64e5f1fd97b5f0d29c5eebee9202dc71d1cfa0d15045d53150b88d9db49f"
+  },
+  {
+   "path": "pk-shiny/0105.webp",
+   "sha256": "31d04cd052da1aad4b36dd465dc943f4a740d0511086f54908080a23acacb5e9"
+  },
+  {
+   "path": "pk-shiny/0113.webp",
+   "sha256": "00c57b308fcf27daaaa225cdd14c495cabd864298eeb8d1931f990032bfad827"
+  },
+  {
+   "path": "pk-shiny/0115.webp",
+   "sha256": "f8903c996c0b5c00a839e67018d8879c21d07ea97e815cb40543daf933093186"
+  },
+  {
+   "path": "pk-shiny/0122.webp",
+   "sha256": "db74a6cd34443ffd63fb495af7b822107fdc84e7804fe98ee20f83016060ec07"
+  },
+  {
+   "path": "pk-shiny/0127.webp",
+   "sha256": "f6ff2f0f76684494643377b790a86ade74a15c666ddab797d12922270d72af9b"
+  },
+  {
+   "path": "pk-shiny/0132.webp",
+   "sha256": "e40880ae2d94b462372d599567347322215971977f161beefd89b740d27dac34"
+  },
+  {
+   "path": "pk-shiny/0133.webp",
+   "sha256": "f1b38b8af03f1b21e97d160c89004ce11ff29d4699e9caab149bfe917cd6ca66"
+  },
+  {
+   "path": "pk-shiny/0134.webp",
+   "sha256": "7cbc3944c8f23de4174fe523737dc3f42943ff0c20112117ae3c171e6238592f"
+  },
+  {
+   "path": "pk-shiny/0135.webp",
+   "sha256": "8134cc56159a5c15ce8019f51b4c11c6ca1bafdf2ab3f6f581aef5d83bd510dc"
+  },
+  {
+   "path": "pk-shiny/0136.webp",
+   "sha256": "a9a166f8fb5c0408bb48b4ceed1e8d4273060a02cd4ca84f9497f265c112581c"
+  },
+  {
+   "path": "pk-shiny/0147.webp",
+   "sha256": "3ad114ea93cda9c19083d7716d5970422100203b0ed285adcee98b83b2b7769a"
+  },
+  {
+   "path": "pk-shiny/0148.webp",
+   "sha256": "094f44448b761befd76a2a318ef3facb3c4253d5c1e3729d2b52b7a376c71f02"
+  },
+  {
+   "path": "pk-shiny/0149.webp",
+   "sha256": "c5458f5d4d7622db176494eb12a6a3442cb4c9ee74f5a349f1c63e36b78afeb7"
+  },
+  {
+   "path": "pk-shiny/0150.webp",
+   "sha256": "3c478c8b10e1cc6ac0aa6007729add4fb90c2118a54dfe88235bc602fa3acabd"
+  },
+  {
+   "path": "pk-shiny/0152.webp",
+   "sha256": "0fa75cbaabba1c9b0abdfc83998be428772afe12e880f49b71b0d6ed4a99412d"
+  },
+  {
+   "path": "pk-shiny/0153.webp",
+   "sha256": "c2bd7de13b4be96d7b092091c49525ba62333467b804910ab27757c02f12b939"
+  },
+  {
+   "path": "pk-shiny/0154.webp",
+   "sha256": "823fde018f72c5f5f877cb2d049d29d3a355be61bcb9a0cd58c86d8718e6baf3"
+  },
+  {
+   "path": "pk-shiny/0155.webp",
+   "sha256": "b6869b2bdaca4997b3a8dbfb2e1f392a91a8d7c60067ff914e5ce0b80bd69a5c"
+  },
+  {
+   "path": "pk-shiny/0156.webp",
+   "sha256": "544e1ac836a2524e0aaccd5496de20ce38fcd82525f601228bd9a5453f683206"
+  },
+  {
+   "path": "pk-shiny/0157.webp",
+   "sha256": "6f55647d50a4a94bd8981bc8a18b3dbf462cabb3bf9f501a723cd2e264d304b6"
+  },
+  {
+   "path": "pk-shiny/0158.webp",
+   "sha256": "261d7194ef01c7c0b5ae2728e05764e979fa708f9d0acf74a402a7f4e5aaffba"
+  },
+  {
+   "path": "pk-shiny/0159.webp",
+   "sha256": "90f8e32ff7385a0d21d1ef78eed329b0be431e182eac072cbf13798cd069e8b6"
+  },
+  {
+   "path": "pk-shiny/0160.webp",
+   "sha256": "bd43e22ee4abfb19a90b5182f968c4d1b9e74d5202f8e9d6a7ff28e0d7a20f58"
+  },
+  {
+   "path": "pk-shiny/0172.webp",
+   "sha256": "6ae0895e581f7617c0420c0bd4f35b8c486b6dde32682ca3344feb05c3232e19"
+  },
+  {
+   "path": "pk-shiny/0173.webp",
+   "sha256": "33ae7050d1cf5cc2dde4923467f732441887139788a98a5756f3b09eb12d6ffc"
+  },
+  {
+   "path": "pk-shiny/0174.webp",
+   "sha256": "434f65a57e335fb82c3a5d4729c4d17e60d9d77f7f0fe4a257d53ac4e64ade6a"
+  },
+  {
+   "path": "pk-shiny/0175.webp",
+   "sha256": "a949d44f97567b0bb69298f04bcc7c2836eb09dc5deabea328399c51427ad077"
+  },
+  {
+   "path": "pk-shiny/0176.webp",
+   "sha256": "fb1356d624b5f7e34bb62719143aaa33e628d1a126260570b6a30b9c6d5b9190"
+  },
+  {
+   "path": "pk-shiny/0177.webp",
+   "sha256": "0cf54a4c1dda3a1f1c4b92a358407f743129340bd16bb39be14694f5791533ab"
+  },
+  {
+   "path": "pk-shiny/0178.webp",
+   "sha256": "108b921e2c1d053b4cb15e4444d16ae53bba97452b0fb3adf89e63f1c7385830"
+  },
+  {
+   "path": "pk-shiny/0179.webp",
+   "sha256": "be9f2f5ad775c6c5fae88a022a2e84cacd1478826c1984f8c22c48c427d31afd"
+  },
+  {
+   "path": "pk-shiny/0180.webp",
+   "sha256": "7d9ea7a58479b872404f408ca82db72be694349c9535ce7573b5e220f7eb2262"
+  },
+  {
+   "path": "pk-shiny/0181.webp",
+   "sha256": "5c14cce23a27c4fe5a5eebb5b91d7a77930c1c8d3843ab13f7c543603fd2b5de"
+  },
+  {
+   "path": "pk-shiny/0185.webp",
+   "sha256": "3b2ed2e2b153404675dc038b2cc9b84754690abfc01e8961d724e42b63586cf4"
+  },
+  {
+   "path": "pk-shiny/0194.webp",
+   "sha256": "f8955bfd6b68607528f6e7e551e6d39b1b1e8eeff2c8baf12cec87587f5804f5"
+  },
+  {
+   "path": "pk-shiny/0195.webp",
+   "sha256": "a0b02745e6090ff404e5b99f5c885c6b6efd0c2d3c953748d7d1957b63b0a20f"
+  },
+  {
+   "path": "pk-shiny/0196.webp",
+   "sha256": "880007d08c87ef4ae91e39c3b392ded7611de1d86d1516db3b41a6d0ac9e6fe3"
+  },
+  {
+   "path": "pk-shiny/0197.webp",
+   "sha256": "72fb43c8fb1fa31dc60a02bd522eef73e9eb64132554655f6c536d58d249d5f4"
+  },
+  {
+   "path": "pk-shiny/0198.webp",
+   "sha256": "ad036e49dc15727a5fd5c053091435c4f1207de4eec941ca5377746fe77f04e6"
+  },
+  {
+   "path": "pk-shiny/0199.webp",
+   "sha256": "f90b1c4f8a7000f1113b08d3aef2d8d53ff37bcf37fb7141b052f9b16f99ec2b"
+  },
+  {
+   "path": "pk-shiny/0200.webp",
+   "sha256": "eeef5a86ce7907bf9ccb3b47a55d93f64314a5f34a83420d50441dd52507290c"
+  },
+  {
+   "path": "pk-shiny/0202.webp",
+   "sha256": "7f6ae714c0fcd1a30a3e2cb11ec4feed41b143ad46ca940becb98da02ca18f09"
+  },
+  {
+   "path": "pk-shiny/0208.webp",
+   "sha256": "ea1b54d8af5fef072e437ae9a2297530572908233ab8240170d1bfda5ad80f83"
+  },
+  {
+   "path": "pk-shiny/0213.webp",
+   "sha256": "bc3d6aa6b80b0645462dbda4dcce8fc6cd7cdcf12427a04929a07c9a5fe4f8cc"
+  },
+  {
+   "path": "pk-shiny/0214.webp",
+   "sha256": "439d7830a94f4adb40cd7b8d39ba029ba3c94ab263013acb05482d58fdb8054d"
+  },
+  {
+   "path": "pk-shiny/0215.webp",
+   "sha256": "3ddb802c245351cb57d5018aaf61a217bd605cb651847fa62a0e5118a8315cb1"
+  },
+  {
+   "path": "pk-shiny/0225.webp",
+   "sha256": "b6ad39ca37d226552672aac7fa34b86872cddd0a6c206b07392d8eb20b6cbd80"
+  },
+  {
+   "path": "pk-shiny/0228.webp",
+   "sha256": "051abf95f2ed2c0cfbc21ed57dfd886600ac1fbc879004211cc3d774ecefd31a"
+  },
+  {
+   "path": "pk-shiny/0229.webp",
+   "sha256": "25ffc18db1741b584ea9f48a22387e029140185012f523b0e4c741528e7160fe"
+  },
+  {
+   "path": "pk-shiny/0242.webp",
+   "sha256": "c8a0932536580b30327eb32ab39e6902cca032eca9ee3492157704e59dc2e2cb"
+  },
+  {
+   "path": "pk-shiny/0243.webp",
+   "sha256": "8a2581d26062fc95f889c3698f5422794c3e58253343e1dfc1c7b9c329bddc44"
+  },
+  {
+   "path": "pk-shiny/0244.webp",
+   "sha256": "2480b4c2a1e3b602e4b89bff260e68a07b123e2f1bc53c6448e4a212ee5473a1"
+  },
+  {
+   "path": "pk-shiny/0245.webp",
+   "sha256": "395ff46db7ca8088d547631621447478ced0dfff6c8612c0615df04d9070bf28"
+  },
+  {
+   "path": "pk-shiny/0246.webp",
+   "sha256": "781a7adb0f4979d50099fb33cb00f2c57b100d7606e7c7475584fff423ce3314"
+  },
+  {
+   "path": "pk-shiny/0247.webp",
+   "sha256": "b85d3147fa7810296fe8c9ca1c7e95c1642802ee9308f5c217e3b5b53216ddc2"
+  },
+  {
+   "path": "pk-shiny/0248.webp",
+   "sha256": "11cb1767a66f20c5fc9bd27385eeb18cde5739b6da6827df3286506be65e0e21"
+  },
+  {
+   "path": "pk-shiny/0252.webp",
+   "sha256": "419ae4d1f0073815a03c6ce1a38baff799b8cb747099a4293fbaefeb82aa5c54"
+  },
+  {
+   "path": "pk-shiny/0253.webp",
+   "sha256": "e8691c5145428b767695c1087eed6e6557e87268eedae4b07d4ca8e2256c2431"
+  },
+  {
+   "path": "pk-shiny/0254.webp",
+   "sha256": "35c1cd4fa58165cb88657121f30e1d716bbe6cc087348175019010d27fffca07"
+  },
+  {
+   "path": "pk-shiny/0255.webp",
+   "sha256": "69a6260cac943767b8c55c8b8b9c0bdcf786a2d64c236d448dd774272f31ffab"
+  },
+  {
+   "path": "pk-shiny/0256.webp",
+   "sha256": "387322b9793ef6b604056fcedd09bb55f172b18fe583b71d66e7e092fd94afe8"
+  },
+  {
+   "path": "pk-shiny/0257.webp",
+   "sha256": "a6420ee6ef267329e8ba3ce6448e601cf861ca8e52a13a88a7b880132f95e330"
+  },
+  {
+   "path": "pk-shiny/0258.webp",
+   "sha256": "16e2d0bd884013b6c549b74fce09348b2bd1942ec8502fde90f5a9c4a7754540"
+  },
+  {
+   "path": "pk-shiny/0259.webp",
+   "sha256": "7c693ad7a30a8b33062734753d2c6dd3da1b097815ecfcae19a35247322511ec"
+  },
+  {
+   "path": "pk-shiny/0260.webp",
+   "sha256": "6fd8806cd651fa96d82a021b44c4911fd009f9e739b05817cc4a17192ec7fc4e"
+  },
+  {
+   "path": "pk-shiny/0280.webp",
+   "sha256": "0979a5450e79517ef948a03a1a7a67fbc53517d261f1475815b7eca89834fd84"
+  },
+  {
+   "path": "pk-shiny/0281.webp",
+   "sha256": "97a9ad00abe0762e6c082bd93c27cae4f7039f5328ccaf954ca4e998a004dba3"
+  },
+  {
+   "path": "pk-shiny/0282.webp",
+   "sha256": "8c42480d82afd8e493d9ea7d9ee3dd274faa39a8fe24ec74237a5acf2d05a54c"
+  },
+  {
+   "path": "pk-shiny/0287.webp",
+   "sha256": "f837af3396d8e07161b3e4f7bd4f94c699c0ce76ba0f947342aeb68392483af4"
+  },
+  {
+   "path": "pk-shiny/0288.webp",
+   "sha256": "18f5d05cb99d121498898ff909433f705a1df28eda02e08349025386607f2af7"
+  },
+  {
+   "path": "pk-shiny/0289.webp",
+   "sha256": "cbcb7e84d4f8975785d1435c2f220a10a18a78a009ae92f80b7126c9e11e5067"
+  },
+  {
+   "path": "pk-shiny/0302.webp",
+   "sha256": "22f26b201056326f4c3adec6a82d7f6eb058870ec60ec7dc8c158cc5104e9a47"
+  },
+  {
+   "path": "pk-shiny/0303.webp",
+   "sha256": "d2cc62d4fb41f1c42c5b4d6b7eaeaf75da7f189884d8aa3de52cca8591c3393e"
+  },
+  {
+   "path": "pk-shiny/0304.webp",
+   "sha256": "d3416fc97894acc4c36ed14a33180ee6a5473d54837d55228aae84f5f391a27d"
+  },
+  {
+   "path": "pk-shiny/0305.webp",
+   "sha256": "8c0e36293f2546f2c641510c78642ca83ac5c4a749c45d3434a8ddd7fe708419"
+  },
+  {
+   "path": "pk-shiny/0306.webp",
+   "sha256": "f1aed34457eb0b70665e8522d0cc1adb2f10357f598126fcdacf69f7e91cffb2"
+  },
+  {
+   "path": "pk-shiny/0311.webp",
+   "sha256": "bb3856e87a7c9f6121d145df61ca49f6416e8a4c56cec5a35491b7ca90901040"
+  },
+  {
+   "path": "pk-shiny/0312.webp",
+   "sha256": "f6b4f9648b547515d6b6b1133337d44a240eafa952143e4fc76990d67f25126d"
+  },
+  {
+   "path": "pk-shiny/0316.webp",
+   "sha256": "ea4ac185a3add6303a7a8911cbc6103008c06dcd661504c3117cd32df854a84d"
+  },
+  {
+   "path": "pk-shiny/0317.webp",
+   "sha256": "31b4fc169032031a7140968920a88b731c547271d17fda6ee9cc18a80b5e2388"
+  },
+  {
+   "path": "pk-shiny/0328.webp",
+   "sha256": "9fefd04759e854ec8b7c2fc5a4a1473d509983a866951b4a41c8458353733c0b"
+  },
+  {
+   "path": "pk-shiny/0329.webp",
+   "sha256": "9bf65aecdef7aac1e2aad34edc27488889b46dd02beb42616837c9eeb1d17cbc"
+  },
+  {
+   "path": "pk-shiny/0330.webp",
+   "sha256": "138861897d1c374bbfd41186bb76d5b8825e0e034d4deff6ac73c0a465893cee"
+  },
+  {
+   "path": "pk-shiny/0333.webp",
+   "sha256": "dad884f16c91e7f941c25236b39272e2016e8a56fae11d5ecb11618616539148"
+  },
+  {
+   "path": "pk-shiny/0334.webp",
+   "sha256": "f82539e4a89374520e8bbe8050be5a892449e11750a6429b3002627f29c51b61"
+  },
+  {
+   "path": "pk-shiny/0353.webp",
+   "sha256": "e079d40dfee19a887e69f985484ccdcbc961b63874da40dff97349774633146b"
+  },
+  {
+   "path": "pk-shiny/0354.webp",
+   "sha256": "88b2d728e487ecde7543245368c6958c3c8ca9d5b3fdb19317babbf6fb2c5e43"
+  },
+  {
+   "path": "pk-shiny/0359.webp",
+   "sha256": "4f888ebb4ae0cba584e4623d69aff93b910bb042799201567434b5be184ac050"
+  },
+  {
+   "path": "pk-shiny/0360.webp",
+   "sha256": "6bd5c5d07849d91591ad8153d69108645709b4df8e35a63a0a42842cd8119780"
+  },
+  {
+   "path": "pk-shiny/0363.webp",
+   "sha256": "3432cb1567c8201b73bed63e47c18f6b90d4e59f30c079cfe9e11cb91db91d50"
+  },
+  {
+   "path": "pk-shiny/0364.webp",
+   "sha256": "57cd5fd648fd0169c009e92eda50a48db623d5e9b299828f30b0203858514db9"
+  },
+  {
+   "path": "pk-shiny/0365.webp",
+   "sha256": "f13422a0fdd89589b01e72522296604759e6751ada6fbaebb15d2be3d4393c86"
+  },
+  {
+   "path": "pk-shiny/0371.webp",
+   "sha256": "624e17426fabdfee15f138979fb164f5daca98f61a096a9aec800d899c669e01"
+  },
+  {
+   "path": "pk-shiny/0372.webp",
+   "sha256": "a51d0dfb53b41841914fafaaab51ea04979d43ed424a3b87564198b99fffe175"
+  },
+  {
+   "path": "pk-shiny/0373.webp",
+   "sha256": "3e82d3c9e65a66ae299c52b095c188060a52211d8a65f5de4628e43ca0b90a45"
+  },
+  {
+   "path": "pk-shiny/0380.webp",
+   "sha256": "7aabcd1f4c6b41b9eec43e23d8a595e518a6c1997f49f7098acf71a035ea504c"
+  },
+  {
+   "path": "pk-shiny/0381.webp",
+   "sha256": "0c0135ecb4585b73e8d4e042da8342dbd0d7c2bca11c2bd2de3b261a30dc46c9"
+  },
+  {
+   "path": "pk-shiny/0387.webp",
+   "sha256": "fb2febba3d8598468ac6e404ec067685e8882ec1236ac4b1f80e69a66688c139"
+  },
+  {
+   "path": "pk-shiny/0388.webp",
+   "sha256": "04ced938ba6b9c6dbd8c4f9a3cc01fcdcaf813c8eab2503ebed9c1bfff8ae404"
+  },
+  {
+   "path": "pk-shiny/0389.webp",
+   "sha256": "5869895fa13f00d7acf09b9cbb9d4143c4716dec6f0f9cc0034c3b604b4aab4e"
+  },
+  {
+   "path": "pk-shiny/0390.webp",
+   "sha256": "f41e75ee3dd1cf42f393203893d56bf2451b3eb9fce9ba16d2c3966e24c00183"
+  },
+  {
+   "path": "pk-shiny/0391.webp",
+   "sha256": "d4193d2a3e9a342f91494d20b3fdfbed5909e9dfd559dd0b309cfca872f7f933"
+  },
+  {
+   "path": "pk-shiny/0392.webp",
+   "sha256": "a7eb95727a285a5e46cca8e36d626d65dbc87c530abcddc3dd83b0ec686c485c"
+  },
+  {
+   "path": "pk-shiny/0393.webp",
+   "sha256": "9105d490c6d16daef25078a0eb55434af3373dc5e4b2aae784adcc48c3cbe7b3"
+  },
+  {
+   "path": "pk-shiny/0394.webp",
+   "sha256": "b032ef588255b5011d795dcbfd02cf2f1e21fc78f58617209ea6d4fa1ecbd9a4"
+  },
+  {
+   "path": "pk-shiny/0395.webp",
+   "sha256": "b9fac7779d1efff8264da872b369a48f5fec1e1fabbafe532486069eff504183"
+  },
+  {
+   "path": "pk-shiny/0403.webp",
+   "sha256": "eaefaaf3060334845f4ec2a88156e6e0357ffd4f4eadc5f865bea3721b20304a"
+  },
+  {
+   "path": "pk-shiny/0404.webp",
+   "sha256": "c72d00d33d7f6f7e78a00dce827d64129a67886a4e93770990c99f81441d9521"
+  },
+  {
+   "path": "pk-shiny/0405.webp",
+   "sha256": "fc7f7ee03bc8a026d5f37117dc629a6920ea5867b2c23f11671fc05715992b49"
+  },
+  {
+   "path": "pk-shiny/0425.webp",
+   "sha256": "f07eed1ef44806048fcbe750455034c12ed354b67a2f9c08d4497cd5c8315408"
+  },
+  {
+   "path": "pk-shiny/0426.webp",
+   "sha256": "5103292cf44eaf357a3d5d8821894843924fbf02eb998324958bad1eeaf41844"
+  },
+  {
+   "path": "pk-shiny/0429.webp",
+   "sha256": "d514c521e8ee3a305edb6b51aa2a7ac8ed17f50d54407871986642874fc27962"
+  },
+  {
+   "path": "pk-shiny/0430.webp",
+   "sha256": "db82659e5dc082315ce38028bc81c211f7cadffc65876ad59c6991c39b52a784"
+  },
+  {
+   "path": "pk-shiny/0438.webp",
+   "sha256": "2fd514fd657b6918e91a6603d890b47a0f6ffbda55b58f65684b72457a5591a2"
+  },
+  {
+   "path": "pk-shiny/0439.webp",
+   "sha256": "708a1559e0ac040de99fef85934bca352cf24edf04906d128ef840ea37426dcf"
+  },
+  {
+   "path": "pk-shiny/0440.webp",
+   "sha256": "7a0662b07bbeb4714bfffca55575f949487b9da87e5233fd899119e20725328e"
+  },
+  {
+   "path": "pk-shiny/0442.webp",
+   "sha256": "e81078155a6522a1e8de53bd9adde6d3f71c920e064b1d7ec095e90e21a349e9"
+  },
+  {
+   "path": "pk-shiny/0447.webp",
+   "sha256": "209cbf14327547411c90ef3b5c61b821a0686b522723069579e3a6ae6c083df1"
+  },
+  {
+   "path": "pk-shiny/0448.webp",
+   "sha256": "08fec225b32d10350a83f787abe748ba2a0e6ffa45e411011b17432a6b0cf97c"
+  },
+  {
+   "path": "pk-shiny/0453.webp",
+   "sha256": "bc5719516e7e4f10da99889ecda448d0a39a367f2470c114f38e209275d3010d"
+  },
+  {
+   "path": "pk-shiny/0454.webp",
+   "sha256": "bd2ac5f253b022119486a4eb21fbe70a546befada75d744569be4183a2a6c2d6"
+  },
+  {
+   "path": "pk-shiny/0459.webp",
+   "sha256": "9485a7bc03d77b3e08a55a79cd19bfb47c0d531871a6716e81e349aa034b7d6e"
+  },
+  {
+   "path": "pk-shiny/0460.webp",
+   "sha256": "1193448aac487b8581002e79c65c7081dbda5ff1cf47d44aa2fac50728150f07"
+  },
+  {
+   "path": "pk-shiny/0461.webp",
+   "sha256": "215417dbfa3075e3309757acc2c9fa9ce203ad5f2018fa237cc03d229ac3d339"
+  },
+  {
+   "path": "pk-shiny/0462.webp",
+   "sha256": "b54ce3a1ada400e0e5f6df3fb520a58616adc8b0faa4931b3b8bda5f5d4a8a07"
+  },
+  {
+   "path": "pk-shiny/0468.webp",
+   "sha256": "8f9ad5af3a4a3a71b3a5b49134b479dffbd57e019f8c34376020049b72f5f8f4"
+  },
+  {
+   "path": "pk-shiny/0470.webp",
+   "sha256": "5947f4c21c163ed22ab609adbf017733c1054d0f3f4d1ec3467a3a027027aef1"
+  },
+  {
+   "path": "pk-shiny/0471.webp",
+   "sha256": "b62e09b63697551fd783717054929a6b75cf5dbfb90dcbde2bdae608d71a98eb"
+  },
+  {
+   "path": "pk-shiny/0475.webp",
+   "sha256": "cf2b7a3251cd4b98e6f7c9166e8fc8369b28ce5e47de50768535f781f97e1748"
+  },
+  {
+   "path": "pk-shiny/0488.webp",
+   "sha256": "961e8062c1571180d3706892774d62533e7293c1147b944c0a65a1425e9cce97"
+  },
+  {
+   "path": "pk-shiny/0517.webp",
+   "sha256": "d11d886e837d12c71f850178dd51b1c0c59d600424de29fd1f08560f1be505ff"
+  },
+  {
+   "path": "pk-shiny/0518.webp",
+   "sha256": "72948ad4245e172011fc199888e33e4e0d4d4dc8e4a936aeb49feba7fbc5f788"
+  },
+  {
+   "path": "pk-shiny/0546.webp",
+   "sha256": "9fc10f1172916e597172cfc66e80bc61b1ef358534734535d53a29d1121663db"
+  },
+  {
+   "path": "pk-shiny/0547.webp",
+   "sha256": "3e5ffcf39880bb75d116e0eada4ccdbb9e0ee75b765c6fec580457d97d202bb2"
+  },
+  {
+   "path": "pk-shiny/0557.webp",
+   "sha256": "62ebc6efa14e5f971eea959443dcee9ef4e2fc5def8051df54cc1ae1e7be7c7d"
+  },
+  {
+   "path": "pk-shiny/0558.webp",
+   "sha256": "7644d071df041b6e632e758bf195ff428022933685ff217bd5e0730162d03f2b"
+  },
+  {
+   "path": "pk-shiny/0590.webp",
+   "sha256": "8ea516ec3dd0f3d91b1dc4251457e285d346855ceeb81e2cd72b0ee21668c707"
+  },
+  {
+   "path": "pk-shiny/0591.webp",
+   "sha256": "2ba4300d3c15fe5950895631bdfe951b5c3db8c50f95a59a6e7a033e0acccec7"
+  },
+  {
+   "path": "pk-shiny/0627.webp",
+   "sha256": "1866edc27c1acce5668d7ac26ac086f17142e1ab8aafb609a61bcfb62a37d7b1"
+  },
+  {
+   "path": "pk-shiny/0628.webp",
+   "sha256": "fba443fbea71a6b62326e4c4c7eb1f91d5fda537ab170d2e6325db64d3b7d3dc"
+  },
+  {
+   "path": "pk-shiny/0696.webp",
+   "sha256": "855f22e87827fbd840e94190522c954a5ee4b8f2b28e4f6cb77b0873c1aa9af0"
+  },
+  {
+   "path": "pk-shiny/0697.webp",
+   "sha256": "3289a25627db8c33e555ecdda0b09c1e07ff392772e7a85dcc8169ec3c92daed"
+  },
+  {
+   "path": "pk-shiny/0700.webp",
+   "sha256": "537a963794c9722652440df8954c11c0a520e4faf4fc957e1674c681c2034aa7"
+  },
+  {
+   "path": "pk-shiny/0701.webp",
+   "sha256": "179b8971747ccbbc0570ccc01bada1aae0b2428de3a506d4229a793b792f391d"
+  },
+  {
+   "path": "pk-shiny/0702.webp",
+   "sha256": "9c56ecd5d35094ff3adfa42dc22a95cd566e349380e3f4f524a7583d6394c30c"
+  },
+  {
+   "path": "pk-shiny/0710.webp",
+   "sha256": "6bf5438225febb14617502c402e1bf5242bb8445394b261108c189d69fffd3dc"
+  },
+  {
+   "path": "pk-shiny/0711.webp",
+   "sha256": "8ef6c8dfcdd706d282277c93054abd17e5f1f3f9c2d66db6b5c635cc2519e930"
+  },
+  {
+   "path": "pk-shiny/0714.webp",
+   "sha256": "8165a46659211fd6ce836dee62ca805447189ee74a3b821c300793639db05c16"
+  },
+  {
+   "path": "pk-shiny/0715.webp",
+   "sha256": "e0e744845b6e11106f9cc073b3c174558d6ef72e79e9c5f519c9144b24d35317"
+  },
+  {
+   "path": "pk-shiny/0736.webp",
+   "sha256": "4dc405e380de2f2a7a47bc96575714ef807d83482a26485b1d716f026eeb57d7"
+  },
+  {
+   "path": "pk-shiny/0737.webp",
+   "sha256": "2fa3d55c9888046cdcd4e588bc4f4546451416e7fa976e37a5bf5274098518f5"
+  },
+  {
+   "path": "pk-shiny/0738.webp",
+   "sha256": "d872f0629c347bc92ac9af036acd2b93bec7f004e447ef14372a956edfbd0803"
+  },
+  {
+   "path": "pk-shiny/0742.webp",
+   "sha256": "0d48ea58d39aa538a093a318415aecf7ed02d5175acd94462d892ad1b1f2d781"
+  },
+  {
+   "path": "pk-shiny/0743.webp",
+   "sha256": "9343583afe5c7d62f56faaab8a7f447306b214abe8bff90dd1c961ba7ce50128"
+  },
+  {
+   "path": "pk-shiny/0759.webp",
+   "sha256": "7944fb4c360df44f534d15a521a1127b63605fe7b4f85285ccf828827b7b5bae"
+  },
+  {
+   "path": "pk-shiny/0760.webp",
+   "sha256": "1aaaa870a4c0bd9191537bb183eeecf22261d7c521b7b10ee5c684c4cdadcac7"
+  },
+  {
+   "path": "pk-shiny/0764.webp",
+   "sha256": "1cffd9365d2771ae91d12aed1e2b294eff6943fe232caa43103fb3602b577dd7"
+  },
+  {
+   "path": "pk-shiny/0777.webp",
+   "sha256": "cc09fa46838c156c4e18da73a320e7cf2042df512137cecb0fb452157946f915"
+  },
+  {
+   "path": "pk-shiny/0778.webp",
+   "sha256": "5b802ddcec92e72ed04d7d366ec5332111b6709619a1a7a0bb14e77f3da8209e"
+  },
+  {
+   "path": "pk-shiny/0780.webp",
+   "sha256": "38d900b5081278d6010b759a18fb944aa8b1280dd41bd5c00cc58aae72341a7d"
+  },
+  {
+   "path": "pk-shiny/0845.webp",
+   "sha256": "65c3a740198392484bf8d4a4a3934b70b06a21ba33c51bf4ebd929d58f778579"
+  },
+  {
+   "path": "pk-shiny/0848.webp",
+   "sha256": "f6d867ab0404fa2853f39ea3fd524f1b0cccb96e252b50c841cbaf8bacd4a66b"
+  },
+  {
+   "path": "pk-shiny/0849_ToxtricityAmped.webp",
+   "sha256": "1cd2e38cc602a71fc066015a4730f7f284c409ba0c3fb75c2e4c7df9a008821b"
+  },
+  {
+   "path": "pk-shiny/0906.webp",
+   "sha256": "cf621d88712843e0fd5c7cdd7e53bd1fd3fe0a1667095905120a93ad8e380da4"
+  },
+  {
+   "path": "pk-shiny/0907.webp",
+   "sha256": "2e0250e7a3cda5ee02f80f1241ba618d4160a79060c5dc87a56602bbc4990f52"
+  },
+  {
+   "path": "pk-shiny/0908.webp",
+   "sha256": "7a0e4c0e1ad6f9bf571e03f12a0115c8b64e745f4db339506fafb3dc1f2359bd"
+  },
+  {
+   "path": "pk-shiny/0909.webp",
+   "sha256": "9ac872c7c434268c590db51f9b21a17afad766a47fc69d8b439299fb46ad854e"
+  },
+  {
+   "path": "pk-shiny/0910.webp",
+   "sha256": "881a60163cb33d9b759a8df2879884571118280c4b382a13b1bddb8a8229c1c8"
+  },
+  {
+   "path": "pk-shiny/0911.webp",
+   "sha256": "dd864f789861655d84c7f81ea139c5828cb33ae36b63bed474d9fc074cb81d5f"
+  },
+  {
+   "path": "pk-shiny/0912.webp",
+   "sha256": "e625de142830f67993558bf677974dba6988c1e5306e9de8f949d237b7452893"
+  },
+  {
+   "path": "pk-shiny/0913.webp",
+   "sha256": "0e8a9e8f8fb0e505b82052309f54387021240b4a7efc5ca1affa1f188fea3bca"
+  },
+  {
+   "path": "pk-shiny/0914.webp",
+   "sha256": "787c027ca15d2cecc1cb8dd6addd7c59193128a4313ea1a7890dd52d82155cdc"
+  },
+  {
+   "path": "pk-shiny/0921.webp",
+   "sha256": "5c8efc7dd32c5bb43e81b0e656fe1537546d8dcf5cfce88243f49588e3d2f69f"
+  },
+  {
+   "path": "pk-shiny/0922.webp",
+   "sha256": "7efe1c68bacc1f6d75d90d22e0c0ff8fab12f462e129a99a4e74918caf202ace"
+  },
+  {
+   "path": "pk-shiny/0923.webp",
+   "sha256": "195074a3e1218acddbb9f294dd7fc4618b2292ef90866ba9f072b3a9fa052e87"
+  },
+  {
+   "path": "pk-shiny/0957.webp",
+   "sha256": "1a1e8a9101a588ba9b399ccbe3cd58fe8282e9f80cbcb1ab86b2d8829413827c"
+  },
+  {
+   "path": "pk-shiny/0958.webp",
+   "sha256": "9840de385db24cd17aaf2c0962c1f9a2fcbdbeefab6de32c5bdae27adc5b2a8e"
+  },
+  {
+   "path": "pk-shiny/0959.webp",
+   "sha256": "48938ce3fa2580aebb81438dee7f9a9bfe7534029c7f4c8a834ff5aa59ea139e"
+  },
+  {
+   "path": "pk-shiny/0974.webp",
+   "sha256": "c015ed52bd92f0dad617f215c7e01ec2b2d8fc281656b1ce6d23b51202c61a65"
+  },
+  {
+   "path": "pk-shiny/0975.webp",
+   "sha256": "3d0e353f94081572e376085524f8447708fdfb21ab4bc9bb01fdda75475f4c40"
+  },
+  {
+   "path": "pk-shiny/0980.webp",
+   "sha256": "3d28367836a141e81914e1097b0e6e7bce108b894734cf1445933bba0de8a0c3"
+  },
+  {
+   "path": "pk-shiny/7006_VulpixAlola.webp",
+   "sha256": "96bc9163acdf76df6251b00006d87447228c65aafbb1387cb5186f0fdef2a603"
+  },
+  {
+   "path": "pk-shiny/7007_NinetalesAlola.webp",
+   "sha256": "7887c8bb22f3c96831dc3c8ab1be7fe7e3ce877c41a25862b8888293fd119bdb"
+  },
+  {
+   "path": "pk-shiny/7054_WooperPaldea.webp",
+   "sha256": "9e9ba247c25e8ef64174f95ef75af1547875cf5404df5afa025e7a76c2e7869f"
+  },
+  {
+   "path": "pk-shiny/8001_ToxtricityLowKey.webp",
+   "sha256": "779c06c001d3da35c0bea8069460c5e245f53ee5b076b4e8625f11fb30ab0d54"
+  },
+  {
+   "path": "pk-shiny/9001_PikachuHalloween.webp",
+   "sha256": "39d4eff2174c1520a8039e7c826de1e3b71f6bc45bc98d0dd6cddb7f321be86f"
+  },
+  {
+   "path": "pk-shiny/9002_PikachuHoliday.webp",
+   "sha256": "fd47768c58ead5e1bcda1075b9c2ac29ff1de849f594352cb5ae4089a50a9504"
+  },
+  {
+   "path": "pk-shiny/9004_EeveeHoliday.webp",
+   "sha256": "300484b7aeb4640eccc2d3ab0567ecb16cf9de81071a9e0f0cfb3639c314bc9b"
+  },
+  {
+   "path": "pk-shiny/9005_EeveeHalloween.webp",
+   "sha256": "7fc2427695da090c9554da89fdc0c75b9a10b382166491664b58cefb1153552d"
+  },
+  {
+   "path": "pk-shiny/9006_SphealHoliday.webp",
+   "sha256": "ebdc14e4166d8a0bb82880a44a0277088f6d374d05e2306ce031740d17118c53"
+  },
+  {
+   "path": "pk/0001.webp",
+   "sha256": "14464f0b976e79faa3fc721946435959520c24c7f62a8880ebaa9cc3f387b3df"
+  },
+  {
+   "path": "pk/0002.webp",
+   "sha256": "67e1d6e9978ab4a382bea4715f7e571236ae2846bbf5fcde88e7b9f3669ad797"
+  },
+  {
+   "path": "pk/0003.webp",
+   "sha256": "71611573384251802f1cf05dd1d230da029c0295339f93a6a75d8b62b6f9bff1"
+  },
+  {
+   "path": "pk/0004.webp",
+   "sha256": "bfc8965733d9649d33b91b6e6e88fb3d0eb851e9fbf290e01579f5ea9ab0387c"
+  },
+  {
+   "path": "pk/0005.webp",
+   "sha256": "01f1efd3c2da7d1eebfb456ae1daba57222e972d601997b15b39069a43827982"
+  },
+  {
+   "path": "pk/0006.webp",
+   "sha256": "3de5e0c6efb0ee02fd802ea3e7c61ca2aaccd05d1dff95f7c7e5f60b02434129"
+  },
+  {
+   "path": "pk/0007.webp",
+   "sha256": "4eec5795a9e4621adf17516997c38b5dfdfc0d9f217fd68880d68b3e2e957cab"
+  },
+  {
+   "path": "pk/0008.webp",
+   "sha256": "e10cc52d8e8d50daa73d9b837adbdfc3c2eea95264cbb7c99102f960ad82922c"
+  },
+  {
+   "path": "pk/0009.webp",
+   "sha256": "05979d0e226b9364ac5a5c5939d0014e714133e3c82bd7e7c178a47b04e22671"
+  },
+  {
+   "path": "pk/0010.webp",
+   "sha256": "1c6790cdb638740a2a5bb46a7381f6251aa5b47e51d090a45710ed52a43c065a"
+  },
+  {
+   "path": "pk/0011.webp",
+   "sha256": "c663810b6ea1216a8f090c8f1087c47f483819b764e3e8d71ee0a82b86697571"
+  },
+  {
+   "path": "pk/0012.webp",
+   "sha256": "392b14f06c0e743c931c6fd5e00ba04796dc5befad497df0fcbdd735a15e80e1"
+  },
+  {
+   "path": "pk/0019.webp",
+   "sha256": "788a081ac154599bede8cc60e6c9ca1d08d6099ae05ca9841f28d8feb9e3483b"
+  },
+  {
+   "path": "pk/0020.webp",
+   "sha256": "6f779684e6d25f757eb4166986650316d372508c6ac1c1eabea3db29a91bf710"
+  },
+  {
+   "path": "pk/0023.webp",
+   "sha256": "76c58307b9d68dcfe6c6401cdf6d5992d003755f97a384af4f2757de848dacc8"
+  },
+  {
+   "path": "pk/0024.webp",
+   "sha256": "70de99ba8c64989d87900b6c7914a1da38ab7ed351ee3d787b3bcacb1fc7b485"
+  },
+  {
+   "path": "pk/0025.webp",
+   "sha256": "9ff9a558d8546257f46b66c99bdeedd91237b94709f545f91a15191fd5afbefa"
+  },
+  {
+   "path": "pk/0026.webp",
+   "sha256": "c01c6cfb9fafb738395ec8cfca08710bb567cf215af72ad71f446d160ba74cb8"
+  },
+  {
+   "path": "pk/0027.webp",
+   "sha256": "c1a680a7c5ec8d9e3ba629a5a8996879d6384e7a28b3a679b3ad6bc161b43809"
+  },
+  {
+   "path": "pk/0028.webp",
+   "sha256": "1f1c2b39c81b21c817569a07ad0b29b0c19f0e25fce739a6e1785b9bbcee4296"
+  },
+  {
+   "path": "pk/0035.webp",
+   "sha256": "0b2849d89303d2a8b6e77a2658df500db1ebdfd2e6321021c9ef1b6670fdbee9"
+  },
+  {
+   "path": "pk/0036.webp",
+   "sha256": "4146ab4182544475c137eda8c76fb7ec82cf20ef8ca553a6a8a22d604bcc549f"
+  },
+  {
+   "path": "pk/0037.webp",
+   "sha256": "f95abe503ad8837b69ba4c451e1c388217224142b53dbae341c9665df01b178a"
+  },
+  {
+   "path": "pk/0038.webp",
+   "sha256": "8a8a494264bd7d7765c862a7f0385d745d4b54036255aded052ace0dcf318039"
+  },
+  {
+   "path": "pk/0039.webp",
+   "sha256": "8716b642aa5919a1165f4b63860d3a7077e6374c6bc3ec650ec194460471f348"
+  },
+  {
+   "path": "pk/0040.webp",
+   "sha256": "cad5380d8bcb5618c0388cc0827b26bd012987a91ba21f8c9918abb466653576"
+  },
+  {
+   "path": "pk/0050.webp",
+   "sha256": "71b09dd16fe306db85322eb0ee9711c1c210de32fb92da201a9c53c327d3c825"
+  },
+  {
+   "path": "pk/0051.webp",
+   "sha256": "33c2987384c96495dd9a31dd74a64fb88904ed645d381bf49ed2b98913945b8c"
+  },
+  {
+   "path": "pk/0052.webp",
+   "sha256": "57c5adabca73295f2b008a80319f76535e44a68103422929b517c958645d440b"
+  },
+  {
+   "path": "pk/0053.webp",
+   "sha256": "9facbdf69e84d86e3b7e92071dda940380bed39ac892ca5d8f70b42316c42875"
+  },
+  {
+   "path": "pk/0054.webp",
+   "sha256": "7d055a5edc4742a690675e6914cd48f019106bbbe78a4170f5ec84074a39eed4"
+  },
+  {
+   "path": "pk/0055.webp",
+   "sha256": "46d24d619363cdc4dd6f659670bf3c48dace2e51c35fdb7937281f12e74f6eae"
+  },
+  {
+   "path": "pk/0056.webp",
+   "sha256": "c1ed21ae5236a5efe90168908abf87c62ad5f49190177ea948ab1588ba5c69f4"
+  },
+  {
+   "path": "pk/0057.webp",
+   "sha256": "87c71ae2c5e0ef8628fb3cb70cc76628833be4ef07da3830681d02ebae9628da"
+  },
+  {
+   "path": "pk/0058.webp",
+   "sha256": "72d5954a7b84839e1d2f32265f270cbbdd28a34b314088c95034c4c88a3a40e6"
+  },
+  {
+   "path": "pk/0059.webp",
+   "sha256": "3ab129654bcbb85cf2bdcce5f033c047431d0c88a5492485dd804a3b3a4a1593"
+  },
+  {
+   "path": "pk/0069.webp",
+   "sha256": "e2e2d09d602302362114b19d1f0a2a19f86737e95d97a39fa5678844d562026a"
+  },
+  {
+   "path": "pk/0070.webp",
+   "sha256": "7f5acc490dcbddcaaab16223693c6683578e8d9dfec23b5292b191deb2f379b6"
+  },
+  {
+   "path": "pk/0071.webp",
+   "sha256": "f4556e49b41a8c020e58ddab8c90691e203e3be9c917c27a726a630ddbd41bd2"
+  },
+  {
+   "path": "pk/0074.webp",
+   "sha256": "97d33574fa27469dcae8a0a7d4384504e4cc840eef8cd816f1af75482985442e"
+  },
+  {
+   "path": "pk/0075.webp",
+   "sha256": "58e6e777bf810a5f4ff0fe08c029ea3a247afcedde5b4334c4dfaf0d6db36656"
+  },
+  {
+   "path": "pk/0076.webp",
+   "sha256": "f95fffe94216c82e8313dba4632436e0f3326e3730901daa8675cf83128f456c"
+  },
+  {
+   "path": "pk/0079.webp",
+   "sha256": "0ae65611c902085d6a3610c48d490fb0573a8fc62db98e2d2060fc64e4a0d5bb"
+  },
+  {
+   "path": "pk/0080.webp",
+   "sha256": "3b5c28f4dc446f3c2c889bb551e61e340c9f2452a619cb6b3c85a147604f944e"
+  },
+  {
+   "path": "pk/0081.webp",
+   "sha256": "1bcd6b836cb6518e9b509f1181610a3880b6e21e8b6fa60a3f8788434eddb48f"
+  },
+  {
+   "path": "pk/0082.webp",
+   "sha256": "3357040e0ca513f0cde3a40b9485978160f22fd7a2ade9fdbe672ae2c2d6b515"
+  },
+  {
+   "path": "pk/0083.webp",
+   "sha256": "899320af2b9f71c5b8dd23669aa4971e57d6bafbb92abcd064de689d02308a34"
+  },
+  {
+   "path": "pk/0084.webp",
+   "sha256": "6fdb2848288861821a957a6953f6bfc66500674e92e9431853f78f30dcf98e0b"
+  },
+  {
+   "path": "pk/0085.webp",
+   "sha256": "e902bdd61269340b522a9f27ebabe33c2a825c4100a5f9a6c20cab97574de9ca"
+  },
+  {
+   "path": "pk/0092.webp",
+   "sha256": "d2dc7838040caa34064583703153d2b59aad5ef86e61ee618cd679faf2dd7e07"
+  },
+  {
+   "path": "pk/0093.webp",
+   "sha256": "5c85e31c41f548eb9620fd4ee3103cbe32d5246cf75c040ad63df107d0fa8d82"
+  },
+  {
+   "path": "pk/0094.webp",
+   "sha256": "05cc89eecb122e2415a56c97b9149f64106103a40d16a8dc045cbe28eee86215"
+  },
+  {
+   "path": "pk/0095.webp",
+   "sha256": "a921a2a9f53ee56f1266d47f3048277e07eb3fb194eadc25767f5ded0a0cf6ee"
+  },
+  {
+   "path": "pk/0104.webp",
+   "sha256": "765a4296c022572fe55f9d6eda4c38d5862c4363e919ef3956f5bbf9822ec2a4"
+  },
+  {
+   "path": "pk/0105.webp",
+   "sha256": "bda73a2bccd53fb44018b18eba7c2a80c23bfb91e8bdcc31c23cbf58b33e3ee2"
+  },
+  {
+   "path": "pk/0113.webp",
+   "sha256": "be2ff20cba8b18b419ca944e10065029eec6c848e5455944de834cda332c6531"
+  },
+  {
+   "path": "pk/0115.webp",
+   "sha256": "c2e464d6dd22f1013d2652f7b59f39cbab428c91f1e9c61464684c0cd086d076"
+  },
+  {
+   "path": "pk/0122.webp",
+   "sha256": "2e23b7d6a0cbd480196bc5296b84f31eabb12c1c98178e662774662e0ca4f8d1"
+  },
+  {
+   "path": "pk/0127.webp",
+   "sha256": "3dcdac0f0deb076b93e350df4b2d1c14e462f0a9a70dd7de5e7d45c1b4e3a32f"
+  },
+  {
+   "path": "pk/0132.webp",
+   "sha256": "cc746f75d0d5e33b089c6f4119e8901bad45b881d4daf9278f7c1c7f89ab8734"
+  },
+  {
+   "path": "pk/0133.webp",
+   "sha256": "065b799e71aaf3ee05404f70a64ad6f761dd1a555d41f4ea77b2cb6e459fb1e1"
+  },
+  {
+   "path": "pk/0134.webp",
+   "sha256": "063a5f34be505ae8f7ab9bf156791b2a1f4cb43115f0e412ee2000f4d91244df"
+  },
+  {
+   "path": "pk/0135.webp",
+   "sha256": "f61e3f3f8e2efc8709de6b4ac199d9751c7260ae81146b564cb80af69655ba27"
+  },
+  {
+   "path": "pk/0136.webp",
+   "sha256": "184ec389538478abaa14267bf357b0095975e2375e4040dd404b6d61ba8fef25"
+  },
+  {
+   "path": "pk/0147.webp",
+   "sha256": "6d77fe42a48651b633f3850b7a4295ad6c46d9901fb05fe3982e60b0410c5834"
+  },
+  {
+   "path": "pk/0148.webp",
+   "sha256": "ad0176c7821ec18e67592ad3ddc28105fc6db239896be13316c8cbecd8efca78"
+  },
+  {
+   "path": "pk/0149.webp",
+   "sha256": "01f67cbca979eb0e6995b36c65a656f16c6f5ba5b4c0c9a73934fce243e58224"
+  },
+  {
+   "path": "pk/0150.webp",
+   "sha256": "b0f799e95eefdbda2662634db1d32429521c68495cb28ed79d1affc83d95da5e"
+  },
+  {
+   "path": "pk/0151.webp",
+   "sha256": "cbb136c12bc274b9cd7a18019156fb65a5f3b6fa6b979269afd79d9355c57815"
+  },
+  {
+   "path": "pk/0152.webp",
+   "sha256": "6903e74b1f8a969b0b43e4a987f8b5254888e763f17028fe666e3ebe2039a3ed"
+  },
+  {
+   "path": "pk/0153.webp",
+   "sha256": "54fea7bd9541a7ffd3bb492b77776e51b612aaf284be65f4544a541d6429ee33"
+  },
+  {
+   "path": "pk/0154.webp",
+   "sha256": "5f8b1c7dc3751b3a32025a7cf9bc5d226037eae42dd7bc2109d03689271d2597"
+  },
+  {
+   "path": "pk/0155.webp",
+   "sha256": "fd35f5d3250a01bdb647d90f03efa2c6c939a980223789be15824f64a6e9c9af"
+  },
+  {
+   "path": "pk/0156.webp",
+   "sha256": "7c88556b6512148b1c0909163f05f162d70ee3e493b5c6dffc317376f01c931f"
+  },
+  {
+   "path": "pk/0157.webp",
+   "sha256": "d03a145fc87ca9aa3e7b1bb8503f8bca1632b29ecf28827e049278542ba43ab4"
+  },
+  {
+   "path": "pk/0158.webp",
+   "sha256": "38240b1aaf99df961c18a4dfc420db2d20b51e10606bcef2f06a9f24526e6e7a"
+  },
+  {
+   "path": "pk/0159.webp",
+   "sha256": "8017a1ed3dd30ece20238b132b57b5ab16f9e0b818a77e0b1fec8c7d1bafa795"
+  },
+  {
+   "path": "pk/0160.webp",
+   "sha256": "a62cde4bcd045abdded81e54424ff74179c7d94c63ccf3c2852e5be7485d4407"
+  },
+  {
+   "path": "pk/0172.webp",
+   "sha256": "9705b29976c5452cc964b29e08eaa95169a2e9a28c05280a5c4f000b37f62da1"
+  },
+  {
+   "path": "pk/0173.webp",
+   "sha256": "536816ccf3b3b65bf589ed3da8151bed1afcd4049ed41962f3490ba476b6bbc6"
+  },
+  {
+   "path": "pk/0174.webp",
+   "sha256": "939718cdb8a3dd25948e2261c7f3af942cb6ffa6c5fd8905cfb7575903af2544"
+  },
+  {
+   "path": "pk/0175.webp",
+   "sha256": "f1eec4b2b4a187f0ce4bbf9b6f4b7ee0ee61628af385aba2898101a68bca333d"
+  },
+  {
+   "path": "pk/0176.webp",
+   "sha256": "5ed058eee74528957865eb5d7c4de4c8a4dcb2226f52123d0c09b597dca1e3e9"
+  },
+  {
+   "path": "pk/0177.webp",
+   "sha256": "14e3c6898c5b50daab9448d33f1f5234b7a58d5115ce209605ad7f0c146c345d"
+  },
+  {
+   "path": "pk/0178.webp",
+   "sha256": "b791bf03bb832908884f0ab497b02da17ca75481689586d96cd41917a7d70ee6"
+  },
+  {
+   "path": "pk/0179.webp",
+   "sha256": "4cedb6ec068a004ce034784fa231af26e253cdcdc78c540b9d95b05361241404"
+  },
+  {
+   "path": "pk/0180.webp",
+   "sha256": "d978cfea5074252d698c5b89f85b7d11e43f18d91e376d767da852e49d7ffe8d"
+  },
+  {
+   "path": "pk/0181.webp",
+   "sha256": "d7cdc628768b15d11a9a7b652a42bceef8af1a768730cb181b985450fd54e41c"
+  },
+  {
+   "path": "pk/0185.webp",
+   "sha256": "e109c1606699b3423f46441916ed406907db080fc5ba0f4f97778c27e0477566"
+  },
+  {
+   "path": "pk/0194.webp",
+   "sha256": "f72dc14d726b2a21ddd0ec651419d56cfbb8abac50806032f97552014f906785"
+  },
+  {
+   "path": "pk/0195.webp",
+   "sha256": "12ea2a200913a877ef23aeb1454cc501fe5ebff9d120a8f187074c45ea6c0540"
+  },
+  {
+   "path": "pk/0196.webp",
+   "sha256": "388519f987bd7bcc89b2d79c5fe7ddf16005d700af6bf08edc3b2a47561795bc"
+  },
+  {
+   "path": "pk/0197.webp",
+   "sha256": "6180bb6d784cb4f1061a153bd54a1e74be89753c7dc312a95d484bb0805dbca9"
+  },
+  {
+   "path": "pk/0198.webp",
+   "sha256": "cd65f0882e65da9dca8362b52a5ab1526d0df3c942966adab5c9298370e61036"
+  },
+  {
+   "path": "pk/0199.webp",
+   "sha256": "263dfa84784eaafd1c30508e8be4e2c98e4450a68fc0e182756a9992adb7421a"
+  },
+  {
+   "path": "pk/0200.webp",
+   "sha256": "6526522e81f5e26cf75b74fb946fe74c07229818a51536e33c9474856dafe0de"
+  },
+  {
+   "path": "pk/0202.webp",
+   "sha256": "d5b2c9043ff4ad73a2d5154cf85acc8b1232872a485abae73af71d0a566278b1"
+  },
+  {
+   "path": "pk/0208.webp",
+   "sha256": "f4b1ea603026fc2b17a7275620a69bd8584833699938346f6e98d9b3e53aacfc"
+  },
+  {
+   "path": "pk/0213.webp",
+   "sha256": "6809d9785af2da905b4292c1637e727554296486f9e0408645fc2268a981b993"
+  },
+  {
+   "path": "pk/0214.webp",
+   "sha256": "a4ca2cd88f991098a3636c7c9423b0606d4074176fb5ae58b6354cbe83cc5c33"
+  },
+  {
+   "path": "pk/0215.webp",
+   "sha256": "8f8e80d0529e3e7569770d64e54246641f33a8ff93112435ae0956e5b14bff07"
+  },
+  {
+   "path": "pk/0225.webp",
+   "sha256": "f5e3bf6277de06c8e1d4aad5db8df4447f13c2406dfa5c36b7146ae7808c793b"
+  },
+  {
+   "path": "pk/0228.webp",
+   "sha256": "e0060c15b9c24479bee242c1c6e2301ce5531e032198ea40d6fb8b23aab3651b"
+  },
+  {
+   "path": "pk/0229.webp",
+   "sha256": "be9b99ff890ff447f51b030c45b88193ef517483f543073ffbee4bd2ede61947"
+  },
+  {
+   "path": "pk/0242.webp",
+   "sha256": "ff346e163d3ee901b71eaf27b1fbfe0761dc0679d0cf9f038b4ba5a454a9d9fa"
+  },
+  {
+   "path": "pk/0243.webp",
+   "sha256": "67298ce2441a0998227b0142696392a32b218915415ad320ba8767da3b4a4550"
+  },
+  {
+   "path": "pk/0244.webp",
+   "sha256": "2820adaaa6ede513b6367cc4f146df9c182f3311ac6cdaaaeea514fba089b410"
+  },
+  {
+   "path": "pk/0245.webp",
+   "sha256": "45ca557e6050c7cf0a4c831dacc9f54173a7a2613f1b93e88c8d44bacff54366"
+  },
+  {
+   "path": "pk/0246.webp",
+   "sha256": "55cee51c1773d7b3e1b2f7776ee1ad25cf136106128744bae0a04eb5170ea9f0"
+  },
+  {
+   "path": "pk/0247.webp",
+   "sha256": "2e8c27f1dcb0862e4800bb73de4aeb2818ab8b66821d35e49a853cdcf9bc4d74"
+  },
+  {
+   "path": "pk/0248.webp",
+   "sha256": "fbf39440b70bf3e84ded1d9fdf6b0a90a81f13c777b44dcb6cd9aa4fc22d5d17"
+  },
+  {
+   "path": "pk/0252.webp",
+   "sha256": "40a7bc9fe3b2f2c384eddd52fddb1e579412c781f61b82a5c18258c5f49afa58"
+  },
+  {
+   "path": "pk/0253.webp",
+   "sha256": "0008c74db19db2936c5167e050883adb3e2543bc81be820bc8f9fedb85003123"
+  },
+  {
+   "path": "pk/0254.webp",
+   "sha256": "732e82605104292b1a06d3e9af4479d4136e3429ae328e1064dd2fe488ec8947"
+  },
+  {
+   "path": "pk/0255.webp",
+   "sha256": "73c321f88a91177ed8804eef1e77334a7fdecc883d2f8820f5cfd44879f44ff2"
+  },
+  {
+   "path": "pk/0256.webp",
+   "sha256": "80cd22f2f0e424e4345166a649bf8a05c0cf1f43f697a09f7fdf64750dc18386"
+  },
+  {
+   "path": "pk/0257.webp",
+   "sha256": "e4c60900631a7b2e78773a14b1af48259f98c919af020205478dc658c26a26ac"
+  },
+  {
+   "path": "pk/0258.webp",
+   "sha256": "68980141654c3138d75cedd19b76e1355fbb340957804ab93a32bd1490761a71"
+  },
+  {
+   "path": "pk/0259.webp",
+   "sha256": "4ca2f6e5cdac310f3f8a13d890be6d2d1975dad6f536e93d4522047a50116b7b"
+  },
+  {
+   "path": "pk/0260.webp",
+   "sha256": "176de6fc126a9f141164f616ac9d245aed50926835c1475a9733ba96cd205e7f"
+  },
+  {
+   "path": "pk/0280.webp",
+   "sha256": "7dddef296a70761d106517cea18d5c01c3c8fa8624badf2ee1a58aca9f055bff"
+  },
+  {
+   "path": "pk/0281.webp",
+   "sha256": "0afda0ad726402e55b1043cc0bf1c52006f87ac67dcb258932d673df3734f38d"
+  },
+  {
+   "path": "pk/0282.webp",
+   "sha256": "5ba041f95aa2ab6c193cbd7a50aec85d3f5d545dddcea422d3bee44e79bdfac3"
+  },
+  {
+   "path": "pk/0287.webp",
+   "sha256": "11abefab29b115fdf062153a53f87c8b836f92fead93a4dd19f69e4e469461b4"
+  },
+  {
+   "path": "pk/0288.webp",
+   "sha256": "8e6f8ee2e24b23216d0cd3e4195c75b25a8786308d2b1abf3aae383ab35d2f67"
+  },
+  {
+   "path": "pk/0289.webp",
+   "sha256": "983b9c3bec79230b4f6c7d4eff4b9459f914274023dacc7b9c647079dd638f25"
+  },
+  {
+   "path": "pk/0302.webp",
+   "sha256": "5881b4c32fbb0bb5b3eac342e87fd55d6b5da55067acbc5bc4f86cf7cad4ffff"
+  },
+  {
+   "path": "pk/0303.webp",
+   "sha256": "13ab3d2504b8a174ac386ee8bd638785b9a96336fb5dec39d79832a9181877e6"
+  },
+  {
+   "path": "pk/0304.webp",
+   "sha256": "8550fc3d45c2765ff62c1fbde8420a463695b3a4a6d6c38b6778131ff6bff0c9"
+  },
+  {
+   "path": "pk/0305.webp",
+   "sha256": "0f1544f339c96de127006b6523192e974e90ce34f064ebfb3155734a6b1eb494"
+  },
+  {
+   "path": "pk/0306.webp",
+   "sha256": "ca4a7df75cf1477edbdf5ad5b9f846dae42eddc5051cca7397370b0c65f0a89e"
+  },
+  {
+   "path": "pk/0311.webp",
+   "sha256": "1ad408ae31a015e064353e5daec0497305933ae020653accde3ccd4611d33e36"
+  },
+  {
+   "path": "pk/0312.webp",
+   "sha256": "8adaed3dceec51e50cbb55737d34757c3720a73a79e5440ec36322fa1448638c"
+  },
+  {
+   "path": "pk/0316.webp",
+   "sha256": "fce1e2e799ec8734fc0ca65b50d6dc3f0ea3a14b95915f22917278ca54aef92e"
+  },
+  {
+   "path": "pk/0317.webp",
+   "sha256": "d3e3f0c2fd2a9d51d6e0d5d32d775cd6cc631e2c4015322d0594100342689bc8"
+  },
+  {
+   "path": "pk/0328.webp",
+   "sha256": "df4ff48d27052d31ed123b149f801c03a72d05720b3c93175fa61a33e489f191"
+  },
+  {
+   "path": "pk/0329.webp",
+   "sha256": "79a17bd986fe34aeb534ff5c808de179f7f96ff22941986fa33b5167d078f8a7"
+  },
+  {
+   "path": "pk/0330.webp",
+   "sha256": "834b3a6c885d167ab0d32609fc16fa35cdb0a0de70a8375b934db69ec42b39ee"
+  },
+  {
+   "path": "pk/0333.webp",
+   "sha256": "6cd6c72530eb8a73e510e5edbf29188b1e7c1dfa3a5f1553dade56a1384a0211"
+  },
+  {
+   "path": "pk/0334.webp",
+   "sha256": "2236ca017f1b69c51b59cb4df325ab68c614adf3d7a4d6c7c6994dcb3a12a1f5"
+  },
+  {
+   "path": "pk/0353.webp",
+   "sha256": "370751b76e86e09c1c45c787b2456d9f646cf1512be04c06ecbcf6cead0f0568"
+  },
+  {
+   "path": "pk/0354.webp",
+   "sha256": "a325f16c03af4c86d2c3ada23368c5cb36c4b89d4e58d226f8ebab0b2bdd8830"
+  },
+  {
+   "path": "pk/0359.webp",
+   "sha256": "8f0f6930e3715f2bd7580198bec8eb9c4b5aa15712fc00cf06ff0555b9d39f00"
+  },
+  {
+   "path": "pk/0360.webp",
+   "sha256": "763209921e256000a57515a5528355d259e63bde69d82327ea891019b5850130"
+  },
+  {
+   "path": "pk/0363.webp",
+   "sha256": "7032b0df1d0276a6a419693f9e85e16bf5c5382773606dbbf681a78815c185b1"
+  },
+  {
+   "path": "pk/0364.webp",
+   "sha256": "a98df95bd24d9c89f7759334f76ce2e0b07fe65ced7f458cc616ae7abf98200f"
+  },
+  {
+   "path": "pk/0365.webp",
+   "sha256": "542ad7eccbf2ae68649c15bfa6768c7066c52742632f72f29fed7f6f5637ff80"
+  },
+  {
+   "path": "pk/0371.webp",
+   "sha256": "ea5c2c26bdea61106b1735e1b21dc7e2475eec184663c8341eba6a7e5ee846ce"
+  },
+  {
+   "path": "pk/0372.webp",
+   "sha256": "7a742dfa14719cf62d48209f1ba161745f42de2a1f18510cff6219eeb81f97c8"
+  },
+  {
+   "path": "pk/0373.webp",
+   "sha256": "823049af7dc051cf89e81f3b56461b397b026bb9ab75ef3f991d4004d4aacd58"
+  },
+  {
+   "path": "pk/0380.webp",
+   "sha256": "1c3e847739413d3e0f89cd448854a70de5105a7faaf016a52218bbb0bf8e1cc9"
+  },
+  {
+   "path": "pk/0381.webp",
+   "sha256": "fe027b790bb986a429a9fb3c2ce9a6fb42382e42aedb2d0cd9c1e8d0a2bf9be0"
+  },
+  {
+   "path": "pk/0387.webp",
+   "sha256": "8343f518b1da871d4194dbafbd76ea0c5f065078fcaeb1ee83f1e775d97b7170"
+  },
+  {
+   "path": "pk/0388.webp",
+   "sha256": "8545840aea1f94dba6b836229792e9e7d5d814f1c1c91b30f32b12f6dd869c6a"
+  },
+  {
+   "path": "pk/0389.webp",
+   "sha256": "1577eaa09717da74219b0c0efbf29fbfcc99ff9a15806a51ffabf159b876b206"
+  },
+  {
+   "path": "pk/0390.webp",
+   "sha256": "80d85cfedbcd897aa5b83507133b0380eb0e1a2b7cb5bdc717c3603c4dba0a6f"
+  },
+  {
+   "path": "pk/0391.webp",
+   "sha256": "5feb3728241d7608556fd48316b4a0008d12ccf802dd9b7705c45ce2377a21c9"
+  },
+  {
+   "path": "pk/0392.webp",
+   "sha256": "945171500b4f70d8130fb7048eee2eec341f31ebb2f7e5b62bb587597edeb327"
+  },
+  {
+   "path": "pk/0393.webp",
+   "sha256": "2ee0cfd73a78fd8ea1bc173630a537de9b1cc0aaa3adb05870dceaad6dca4552"
+  },
+  {
+   "path": "pk/0394.webp",
+   "sha256": "c353c380d47f854f316d4ddbd4d5963ce8e2e5765d373126b29b82c31d2f357c"
+  },
+  {
+   "path": "pk/0395.webp",
+   "sha256": "b2fbb9ac6ec0e0343c3e841859624f9bac8a22df0d817db379b0079ca7038b6c"
+  },
+  {
+   "path": "pk/0403.webp",
+   "sha256": "cfd55283919da8d4489be5d890d4c3f1310dde65bd6b4b67d719940323307549"
+  },
+  {
+   "path": "pk/0404.webp",
+   "sha256": "83dda493476a42adca685a55902b24ba35750516215f7f6b1a2d0674b3a5fb63"
+  },
+  {
+   "path": "pk/0405.webp",
+   "sha256": "166beaaf0b14cfa9e5f1a0101612f64b9483791e987eff47d6c1f1b7ddbee0fa"
+  },
+  {
+   "path": "pk/0425.webp",
+   "sha256": "ba32dc367e24b24bb1fd2b0ac08d53ffcc9fac0844c9eb2931bd362dc72ac638"
+  },
+  {
+   "path": "pk/0426.webp",
+   "sha256": "de564047b4eb958d10c103cf064be7416a99b0ebc4f49d1aa39df50a0c148755"
+  },
+  {
+   "path": "pk/0429.webp",
+   "sha256": "3fd3a967bd2cc2765f71c8b6dc81d7c36a57abd7a245f16087c99eff6a6fa298"
+  },
+  {
+   "path": "pk/0430.webp",
+   "sha256": "269ca22a5089bed7521f708bea41046978bd624faf0f91763e6da8c9acbd1ec1"
+  },
+  {
+   "path": "pk/0438.webp",
+   "sha256": "a84e220345e259e9762ecfe353ec324e5674eabfe7ebe7d27ebdbd034edee07c"
+  },
+  {
+   "path": "pk/0439.webp",
+   "sha256": "c23ccb4739e189d12f7a4e1a463ea4fa8280b813a92614cf25c8a8d1ca0af95e"
+  },
+  {
+   "path": "pk/0440.webp",
+   "sha256": "614a27f47c2583cd377346ec3122096f488ac2fdb48c719f93fa42b0b099306a"
+  },
+  {
+   "path": "pk/0442.webp",
+   "sha256": "6d7776184d9c806b071e976299f45d1b23698db2f66a8dcf8883819352513529"
+  },
+  {
+   "path": "pk/0447.webp",
+   "sha256": "318856460f15fbd8f66d856a4a6734ee2b5faeb6f09e70b123031d3439b699cc"
+  },
+  {
+   "path": "pk/0448.webp",
+   "sha256": "f6961624e35fdfd1c8bc63f3bcd833f6f1bfd19e345ba2191eed36b8c6cb0de4"
+  },
+  {
+   "path": "pk/0453.webp",
+   "sha256": "44efa9b96c83ed81be691557da40b0915116f3e2b44ade216b8af428e7f64af7"
+  },
+  {
+   "path": "pk/0454.webp",
+   "sha256": "bffc3b36e794885a55d02f52587c4e9236592d31e4004b2975247648d96ebfbe"
+  },
+  {
+   "path": "pk/0459.webp",
+   "sha256": "3906fcaf44f026f06fe97f0f9f86002811f11b63bc68e82aa1ca88436e43944d"
+  },
+  {
+   "path": "pk/0460.webp",
+   "sha256": "105cb71956ffa890fae17bf766539e3708505fe89baf752e836eb5a7bd777b5b"
+  },
+  {
+   "path": "pk/0461.webp",
+   "sha256": "13ce92899e326350302b5b183c6de6a96c524d0f48250e9a29e06fbddcfeae31"
+  },
+  {
+   "path": "pk/0462.webp",
+   "sha256": "69e53dc5f6064db77ea2ae6ffadf42fbad0da291c9931d94a81b70ba4d73f200"
+  },
+  {
+   "path": "pk/0468.webp",
+   "sha256": "fd4c00dcd5c76180031af0a640a235402081cc24b5615bdaabdbe46c4bb626c8"
+  },
+  {
+   "path": "pk/0470.webp",
+   "sha256": "1eaf2a086924f28f65176f2f601b75f517f70e32f9edd051b2cf84a62283f564"
+  },
+  {
+   "path": "pk/0471.webp",
+   "sha256": "bfae21e8638ad1a83035449fe7bba083bca03eadc932117c0596d808d5ded1e0"
+  },
+  {
+   "path": "pk/0475.webp",
+   "sha256": "546944b34e8be7ced9c414da34651263a08928b52387d3f60fc6638ab3410f22"
+  },
+  {
+   "path": "pk/0488.webp",
+   "sha256": "a301201b6e08cd493b42d43633cd2940542ce6b3fea54156108b8552212c1072"
+  },
+  {
+   "path": "pk/0491.webp",
+   "sha256": "d8448fcc72bc0c4b17a331b7325f39be4510e4331abccad693cf4792f4feeafd"
+  },
+  {
+   "path": "pk/0517.webp",
+   "sha256": "d70b71c261577a04fd98b043ee9e7c7d99259f38d1fb7ec4a5ac99959a7b321f"
+  },
+  {
+   "path": "pk/0518.webp",
+   "sha256": "a073352352f504f4cc72defae71c22b4022f2042cea07b56aa9327c1c655364a"
+  },
+  {
+   "path": "pk/0546.webp",
+   "sha256": "1559096d7fd3111a621530905229ff358120335d4728c664e9baede685476c78"
+  },
+  {
+   "path": "pk/0547.webp",
+   "sha256": "3ec7223860597e7614c3847b3aacf9212864b9014e2652a1f6f5799c476a6cd5"
+  },
+  {
+   "path": "pk/0557.webp",
+   "sha256": "202305dfd65482f9b8e59f228df3c8e88a0e41d97aeb3e715955d33d14769768"
+  },
+  {
+   "path": "pk/0558.webp",
+   "sha256": "89bc1b6bb2e659da43dbacb38a1a787d9aae12182c861d56240b2f16982dee1b"
+  },
+  {
+   "path": "pk/0590.webp",
+   "sha256": "4df67c749a938834c521469f926dfc27d4cc3f1392ff36f2a02747cc33e78beb"
+  },
+  {
+   "path": "pk/0591.webp",
+   "sha256": "5a3cc9c7d0c25a8d0cb6552fa76da2b238a1d8d66fc967e01ba0fcb4e4ec976b"
+  },
+  {
+   "path": "pk/0627.webp",
+   "sha256": "b6c5a1e8a5dc3e28387ebddf344c46d9b6c4be890462f33b7cec3959c9795291"
+  },
+  {
+   "path": "pk/0628.webp",
+   "sha256": "c8666a40727722c25092f3eee6bbd34135ce0017122997d1f7a061e89fdb9672"
+  },
+  {
+   "path": "pk/0696.webp",
+   "sha256": "3aa5c02bdd0e844f1db9aa53adf8ff4e4d2d322d60244a9caaa3fb91da99a145"
+  },
+  {
+   "path": "pk/0697.webp",
+   "sha256": "3423db8ace1d285d69fb7ccd67f9df7fed0aea606787aed81db269d57a271667"
+  },
+  {
+   "path": "pk/0700.webp",
+   "sha256": "2ce8d7980295b605d7094a8f08eea05fcf793aa4c2e4fcf27b669dfdb2556eaa"
+  },
+  {
+   "path": "pk/0701.webp",
+   "sha256": "fd0d21febc246f597f256ac9c9c185577d5a874ca32f516e2bbd5762547f00b2"
+  },
+  {
+   "path": "pk/0702.webp",
+   "sha256": "104f1603256f4737d67193c6ce1745ad6243ad06f942715f54598b2b7f92de0f"
+  },
+  {
+   "path": "pk/0710.webp",
+   "sha256": "3193bf4f5cbf271e32ddd3e5c994698e665222eed9f6789126c9690f65a89db8"
+  },
+  {
+   "path": "pk/0711.webp",
+   "sha256": "3ca118ba490480b3bc64f989e9716e9672ef650c1886997dce89a3740b386930"
+  },
+  {
+   "path": "pk/0714.webp",
+   "sha256": "7e8a829805c39aa093366f8d18d76869d5ba0d172ed64c61a58f5e98da9b6d0a"
+  },
+  {
+   "path": "pk/0715.webp",
+   "sha256": "21cc30e031e897ae6d3cd275a54f1ec600bc15e7b9444a2aa767b1b50930accb"
+  },
+  {
+   "path": "pk/0736.webp",
+   "sha256": "777284bf2ed163366726af87e31aa11b8f4b5bfa6106001cd6d192ad5d0f5018"
+  },
+  {
+   "path": "pk/0737.webp",
+   "sha256": "7c72d926ac5049d66fe0a7241f355e2d514ff4b291634c8ab4e3a2e265aa032e"
+  },
+  {
+   "path": "pk/0738.webp",
+   "sha256": "8a4cf37660279b26306eb2b8c28f7f08e6d24810bf259e34bc14ca48fa8001b6"
+  },
+  {
+   "path": "pk/0742.webp",
+   "sha256": "4f5dc5e81c93b10e569ded8d734ba4e1a89d17712b5cd51a2de5b9764a932566"
+  },
+  {
+   "path": "pk/0743.webp",
+   "sha256": "c37aba2979eba08d736961c89ee99aa058c5923ce6c0e0e279fb114c3ba4b0b5"
+  },
+  {
+   "path": "pk/0759.webp",
+   "sha256": "d4d1aa39099edc602925b86ff95a5f3b3a2831e495e9315f6d2cc406cc0a9d66"
+  },
+  {
+   "path": "pk/0760.webp",
+   "sha256": "1c67f83727695624169cec681ff958ddfcf92ffcfd6b234eb1b7adf2a9c5b549"
+  },
+  {
+   "path": "pk/0764.webp",
+   "sha256": "ad7ac7ea88d28d30fcacd511cadff6a3cb7f159c981b8d841313c0b1affe4407"
+  },
+  {
+   "path": "pk/0777.webp",
+   "sha256": "78534fd38d87418ef276517ec4f94ed2a890b76d6cb148f6898437643e4ec710"
+  },
+  {
+   "path": "pk/0778.webp",
+   "sha256": "5ea2e0813b6a78e4ece70df529ed384b5e87d888ecca7b4f845780bd12874e20"
+  },
+  {
+   "path": "pk/0780.webp",
+   "sha256": "3344ed20202dfc35e84063607cc34f38621e5469a05d3cc6bd4e548990564fe2"
+  },
+  {
+   "path": "pk/0845.webp",
+   "sha256": "9326220b7753b08d26f321ae705ea9b0148237d0691ae30338c72046aed00546"
+  },
+  {
+   "path": "pk/0848.webp",
+   "sha256": "0af1e7abcaef43f6b69e91732a3bde0b32f6fe33dab2b16001648c3218599130"
+  },
+  {
+   "path": "pk/0849_ToxtricityAmped.webp",
+   "sha256": "99606b7a3fbbff238dbd822fde1aae5ce35343b1cecac3135ebfa4e72f66730a"
+  },
+  {
+   "path": "pk/0906.webp",
+   "sha256": "7277880a64ab4c2b53424261757a80f4c82b0afe334dec9ed8ba92b1f6a8905a"
+  },
+  {
+   "path": "pk/0907.webp",
+   "sha256": "7ba5d1210745821ec2b24d07ce6dbee2bb4f83bb12709b87d26fda32f767644f"
+  },
+  {
+   "path": "pk/0908.webp",
+   "sha256": "57ceb95e2149258a0016dee528930b9b476eb4629800f7cf368b1cf0265f183b"
+  },
+  {
+   "path": "pk/0909.webp",
+   "sha256": "3a702cdf8427da700d88760b20a04528793d6e7b9307092df83c2891c53f9015"
+  },
+  {
+   "path": "pk/0910.webp",
+   "sha256": "4d69f5d4bb415aab1f667aef6142c2147c69af5a5e4824666689bb10da11a5d6"
+  },
+  {
+   "path": "pk/0911.webp",
+   "sha256": "1b7e7b2309311596ff216a2a20822fca5eec9ab89e727626f7a0dbdf4808eda6"
+  },
+  {
+   "path": "pk/0912.webp",
+   "sha256": "b4e2cf952e16cff7e8052c0a36af8164bd1cc7d5d9142769b12612f845afc147"
+  },
+  {
+   "path": "pk/0913.webp",
+   "sha256": "cdd90a566ae2ccf992ad8318053daa4e917dfcc6c67b9636f682666fc5229e04"
+  },
+  {
+   "path": "pk/0914.webp",
+   "sha256": "ca571e12d589834f4906b881038760919aedbda68cb6782cabecb51c39c3176b"
+  },
+  {
+   "path": "pk/0921.webp",
+   "sha256": "1ebe531e31e0663eab3d3aff689e229a1ba11f6e3dd3c306f9bdcd8ab4151645"
+  },
+  {
+   "path": "pk/0922.webp",
+   "sha256": "d48df3f369099e261984fbfd706a651c13725a246c5e45d78f9cd5419140f809"
+  },
+  {
+   "path": "pk/0923.webp",
+   "sha256": "3e53104b60b89dc0c13fe70edb9415814457ce72d3c3add94eed0e1aaf44c897"
+  },
+  {
+   "path": "pk/0957.webp",
+   "sha256": "627c5aa582a558425817ffbffd0468ca70c11b8c513d3462d046b8b43cefb387"
+  },
+  {
+   "path": "pk/0958.webp",
+   "sha256": "8a9dd9578b33b14dd1ccf6c4ae3781ce3cdf50a29f8a7010e2d55c541134e9bd"
+  },
+  {
+   "path": "pk/0959.webp",
+   "sha256": "0b9d5845bb58597228e48d099078504b0a3acca2825b260b2142637fa279bd3b"
+  },
+  {
+   "path": "pk/0974.webp",
+   "sha256": "ccf3ba1c7ae96e9ba2451fbc9bd22060a1aad8166469861144239b35186bb32d"
+  },
+  {
+   "path": "pk/0975.webp",
+   "sha256": "5e398c680f42e306d40148e7ea4d75c3c7f9fb8ceb87533b434597e772ad59b6"
+  },
+  {
+   "path": "pk/0980.webp",
+   "sha256": "cb858da962a5610dade7f90c6dd9571f6a8ebbd2a223d3230544634dcc4c97d8"
+  },
+  {
+   "path": "pk/7006_VulpixAlola.webp",
+   "sha256": "173796e7736812dc235a68efd48ccb3dc74302b14910b2d4878ebe2ec0b0fca1"
+  },
+  {
+   "path": "pk/7007_NinetalesAlola.webp",
+   "sha256": "8f0aab5977e8b50c7e76d13ac2c597534b37e7cf058094c242c04f3da531ab4b"
+  },
+  {
+   "path": "pk/7054_WooperPaldea.webp",
+   "sha256": "5318e3ad0b62731837deb01c0b6b61a6abafddcd14751e8b80be8a47814664c2"
+  },
+  {
+   "path": "pk/8001_ToxtricityLowKey.webp",
+   "sha256": "ef304c5769bc154b44f891a01df9834b9d5d3c76379d1a45e1f621fa8ea59ebc"
+  },
+  {
+   "path": "pk/9001_PikachuHalloween.webp",
+   "sha256": "df46669f504ab9cf7f5e7555d9ec2fa574e5b2999be5d360034f9bd2ad4064de"
+  },
+  {
+   "path": "pk/9002_PikachuHoliday.webp",
+   "sha256": "69531f3330cfea827ff89ae8735876f5c94bd28b50bb5b978e5004280d39f0ff"
+  },
+  {
+   "path": "pk/9004_EeveeHoliday.webp",
+   "sha256": "02cba783c4034abc713c1e5fc674ac2a26747433ae88039e3272a0524a3e7daa"
+  },
+  {
+   "path": "pk/9005_EeveeHalloween.webp",
+   "sha256": "555bc0f5fa5c0f49efe733cd4fd291e8ba83ed2bda7ac2545d71f0c3ac397d06"
+  },
+  {
+   "path": "pk/9006_SphealHoliday.webp",
+   "sha256": "f28cdff9c78ed3d2772580ae585d45e1de987b3e92413da8063de8d017e84359"
+  },
+  {
+   "path": "pk/9007_PikachuCaptain.webp",
+   "sha256": "ac92f6d9a51010b4502416b4ba248a6d8fb24e190e912766a793f7ffb8c9563d"
+  }
+ ],
+ "meal": {
+  "あくまのキッスフルーツオレ": "meal/3007.webp",
+  "あぶりテールカレー": "meal/1002.webp",
+  "あまいかおりチョコケーキ": "meal/3010.webp",
+  "あんみんトマトサラダ": "meal/2008.webp",
+  "いあいぎりすき焼きカレー": "meal/1021.webp",
+  "うるおいとうふサラダ": "meal/2005.webp",
+  "おいしいシッポロールケーキ": "meal/3028.webp",
+  "おおきいマラサダ": "meal/3015.webp",
+  "おちゃかいコーンスコーン": "meal/3018.webp",
+  "おやこあいカレー": "meal/1007.webp",
+  "かたやぶりコーンティラミス": "meal/3023.webp",
+  "からくちネギもりカレー": "meal/1005.webp",
+  "かるわざソイケーキ": "meal/3012.webp",
+  "くいしんぼうポテトサラダ": "meal/2004.webp",
+  "くさむすびサラダラップ": "meal/2027.webp",
+  "くだけるアボカドサラダ": "meal/2024.webp",
+  "ごちゃまぜカレー": "meal/1000.webp",
+  "ごちゃまぜサラダ": "meal/2000.webp",
+  "ごちゃまぜジュース": "meal/3000.webp",
+  "ごろごろねっとうサラダ": "meal/2026.webp",
+  "しんりょくアボカドグラタン": "meal/1023.webp",
+  "じならしワカモレチップス": "meal/2025.webp",
+  "じゅうなんコーンシチュー": "meal/1017.webp",
+  "じゅくせいスイートポテト": "meal/3001.webp",
+  "ぜったいねむりバターカレー": "meal/1004.webp",
+  "たんじゅんホワイトシチュー": "meal/1010.webp",
+  "だいばくはつポップコーン": "meal/3017.webp",
+  "ちからもちソイドーナッツ": "meal/3016.webp",
+  "とくせんリンゴカレー": "meal/1001.webp",
+  "とくせんリンゴサラダ": "meal/2012.webp",
+  "とくせんリンゴジュース": "meal/3003.webp",
+  "とけるオムカレー": "meal/1015.webp",
+  "とびはねるカレーうどん": "meal/1025.webp",
+  "なりきりバケッチャシチュー": "meal/1022.webp",
+  "ねがいごとアップルパイ": "meal/3008.webp",
+  "ねっぷうとうふサラダ": "meal/2016.webp",
+  "はなびらのまいチョコタルト": "meal/3019.webp",
+  "はなふぶきミモザサラダ": "meal/2022.webp",
+  "はやおきコーヒーゼリー": "meal/3021.webp",
+  "はりきりプロテインスムージー": "meal/3013.webp",
+  "ばかぢからワイルドサラダ": "meal/2006.webp",
+  "ひでりカツレツカレー": "meal/1014.webp",
+  "ひのこのジンジャーティー": "meal/3005.webp",
+  "ふくつのジンジャークッキー": "meal/3002.webp",
+  "ほっこりホワイトシチュー": "meal/1009.webp",
+  "まけんきコーヒーサラダ": "meal/2021.webp",
+  "みだれづきコーンサラダ": "meal/2019.webp",
+  "みつあつめチョコワッフル": "meal/3027.webp",
+  "めいそうスイートサラダ": "meal/2018.webp",
+  "めざめるパワーシチュー": "meal/1020.webp",
+  "めんえきねぎサラダ": "meal/2013.webp",
+  "ゆきかきシーザーサラダ": "meal/2003.webp",
+  "りんごさんヨーグルトサラダ": "meal/2023.webp",
+  "れんごくコーンキーマカレー": "meal/1018.webp",
+  "オーバーヒートサラダ": "meal/2011.webp",
+  "キノコのほうしカレー": "meal/1006.webp",
+  "キノコのほうしサラダ": "meal/2002.webp",
+  "クラフトサイコソーダ": "meal/3004.webp",
+  "クロスチョップドサラダ": "meal/2020.webp",
+  "グラスミキサースムージー": "meal/3026.webp",
+  "サンパワートマトカレー": "meal/1003.webp",
+  "スパークスパイスコーラ": "meal/3022.webp",
+  "タネばくだんナンカレー": "meal/1026.webp",
+  "ドオーのエクレア": "meal/3024.webp",
+  "ドキドキこわいかおパンケーキ": "meal/3025.webp",
+  "ニンジャカレー": "meal/1013.webp",
+  "ニンジャサラダ": "meal/2015.webp",
+  "ネロリのデトックスティー": "meal/3009.webp",
+  "ビルドアップマメカレー": "meal/1016.webp",
+  "ピヨピヨパンチ辛口カレー": "meal/1019.webp",
+  "フラワーギフトマカロン": "meal/3020.webp",
+  "プリンのプリンアラモード": "meal/3006.webp",
+  "ベイビィハニーカレー": "meal/1012.webp",
+  "マイペースやさいジュース": "meal/3014.webp",
+  "マメハムサラダ": "meal/2007.webp",
+  "マメバーグカレー": "meal/1011.webp",
+  "ムラっけチョコミートサラダ": "meal/2010.webp",
+  "メロメロりんごのチーズサラダ": "meal/2014.webp",
+  "モーモーカプレーゼ": "meal/2009.webp",
+  "モーモーホットミルク": "meal/3011.webp",
+  "ヤドンテールのペッパーサラダ": "meal/2001.webp",
+  "ワカクサカレーパン": "meal/1024.webp",
+  "ワカクササラダ": "meal/2017.webp",
+  "満腹チーズバーグカレー": "meal/1008.webp"
+ },
+ "meal_missing": [],
+ "missing": [],
+ "pokemon": {
+  "アゴジムシ": "pk/0736.webp",
+  "アチゲータ": "pk/0910.webp",
+  "アチャモ": "pk/0255.webp",
+  "アブソル": "pk/0359.webp",
+  "アブリボン": "pk/0743.webp",
+  "アブリー": "pk/0742.webp",
+  "アリゲイツ": "pk/0159.webp",
+  "アルクジラ": "pk/0974.webp",
+  "アーボ": "pk/0023.webp",
+  "アーボック": "pk/0024.webp",
+  "イシズマイ": "pk/0557.webp",
+  "イシツブテ": "pk/0074.webp",
+  "イワパレス": "pk/0558.webp",
+  "イワーク": "pk/0095.webp",
+  "イーブイ": "pk/0133.webp",
+  "イーブイ (ハロウィン)": "pk/9005_EeveeHalloween.webp",
+  "イーブイ (ホリデー)": "pk/9004_EeveeHoliday.webp",
+  "ウインディ": "pk/0059.webp",
+  "ウェルカモ": "pk/0913.webp",
+  "ウェーニバル": "pk/0914.webp",
+  "ウォーグル": "pk/0628.webp",
+  "ウソッキー": "pk/0185.webp",
+  "ウソハチ": "pk/0438.webp",
+  "ウッウ": "pk/0845.webp",
+  "ウツドン": "pk/0070.webp",
+  "ウツボット": "pk/0071.webp",
+  "ウパー": "pk/0194.webp",
+  "ウパー (パルデア)": "pk/7054_WooperPaldea.webp",
+  "エルフーン": "pk/0547.webp",
+  "エルレイド": "pk/0475.webp",
+  "エレズン": "pk/0848.webp",
+  "エンテイ": "pk/0244.webp",
+  "エンペルト": "pk/0395.webp",
+  "エーフィ": "pk/0196.webp",
+  "オコリザル": "pk/0057.webp",
+  "オンバット": "pk/0714.webp",
+  "オンバーン": "pk/0715.webp",
+  "オーダイル": "pk/0160.webp",
+  "カイリュー": "pk/0149.webp",
+  "カイロス": "pk/0127.webp",
+  "カゲボウズ": "pk/0353.webp",
+  "カヌチャン": "pk/0957.webp",
+  "カメックス": "pk/0009.webp",
+  "カメール": "pk/0008.webp",
+  "カモネギ": "pk/0083.webp",
+  "カラカラ": "pk/0104.webp",
+  "ガチゴラス": "pk/0697.webp",
+  "ガラガラ": "pk/0105.webp",
+  "ガルーラ": "pk/0115.webp",
+  "ガーディ": "pk/0058.webp",
+  "キテルグマ": "pk/0760.webp",
+  "キモリ": "pk/0252.webp",
+  "キャタピー": "pk/0010.webp",
+  "キュウコン": "pk/0038.webp",
+  "キュウコン (アローラ)": "pk/7007_NinetalesAlola.webp",
+  "キュワワー": "pk/0764.webp",
+  "キルリア": "pk/0281.webp",
+  "クチート": "pk/0303.webp",
+  "クレセリア": "pk/0488.webp",
+  "クワガノン": "pk/0738.webp",
+  "クワッス": "pk/0912.webp",
+  "グレイシア": "pk/0471.webp",
+  "グレッグル": "pk/0453.webp",
+  "ケッキング": "pk/0289.webp",
+  "ゲンガー": "pk/0094.webp",
+  "コイル": "pk/0081.webp",
+  "ココドラ": "pk/0304.webp",
+  "コダック": "pk/0054.webp",
+  "コドラ": "pk/0305.webp",
+  "コモルー": "pk/0372.webp",
+  "コラッタ": "pk/0019.webp",
+  "コリンク": "pk/0403.webp",
+  "ゴウカザル": "pk/0392.webp",
+  "ゴクリン": "pk/0316.webp",
+  "ゴルダック": "pk/0055.webp",
+  "ゴローニャ": "pk/0076.webp",
+  "ゴローン": "pk/0075.webp",
+  "ゴース": "pk/0092.webp",
+  "ゴースト": "pk/0093.webp",
+  "サナギラス": "pk/0247.webp",
+  "サンダース": "pk/0135.webp",
+  "サンド": "pk/0027.webp",
+  "サンドパン": "pk/0028.webp",
+  "サーナイト": "pk/0282.webp",
+  "シャワーズ": "pk/0134.webp",
+  "ジジーロン": "pk/0780.webp",
+  "ジバコイル": "pk/0462.webp",
+  "ジュカイン": "pk/0254.webp",
+  "ジュプトル": "pk/0253.webp",
+  "ジュペッタ": "pk/0354.webp",
+  "スイクン": "pk/0245.webp",
+  "ストリンダー (ハイ)": "pk/0849_ToxtricityAmped.webp",
+  "ストリンダー (ロー)": "pk/8001_ToxtricityLowKey.webp",
+  "ゼニガメ": "pk/0007.webp",
+  "ソーナノ": "pk/0360.webp",
+  "ソーナンス": "pk/0202.webp",
+  "タツベイ": "pk/0371.webp",
+  "タマゲタケ": "pk/0590.webp",
+  "タマザラシ": "pk/0363.webp",
+  "タマザラシ (ホリデー)": "pk/9006_SphealHoliday.webp",
+  "ダグトリオ": "pk/0051.webp",
+  "ダークライ": "pk/0491.webp",
+  "チコリータ": "pk/0152.webp",
+  "チゴラス": "pk/0696.webp",
+  "チルタリス": "pk/0334.webp",
+  "チルット": "pk/0333.webp",
+  "ツボツボ": "pk/0213.webp",
+  "ディグダ": "pk/0050.webp",
+  "デカヌチャン": "pk/0959.webp",
+  "デデンネ": "pk/0702.webp",
+  "デリバード": "pk/0225.webp",
+  "デルビル": "pk/0228.webp",
+  "デンヂムシ": "pk/0737.webp",
+  "デンリュウ": "pk/0181.webp",
+  "トゲキッス": "pk/0468.webp",
+  "トゲチック": "pk/0176.webp",
+  "トゲデマル": "pk/0777.webp",
+  "トゲピー": "pk/0175.webp",
+  "トドグラー": "pk/0364.webp",
+  "トドゼルガ": "pk/0365.webp",
+  "トランセル": "pk/0011.webp",
+  "ドオー": "pk/0980.webp",
+  "ドクロッグ": "pk/0454.webp",
+  "ドダイトス": "pk/0389.webp",
+  "ドンカラス": "pk/0430.webp",
+  "ドードリオ": "pk/0085.webp",
+  "ドードー": "pk/0084.webp",
+  "ナエトル": "pk/0387.webp",
+  "ナカヌチャン": "pk/0958.webp",
+  "ナックラー": "pk/0328.webp",
+  "ナマケロ": "pk/0287.webp",
+  "ニャオハ": "pk/0906.webp",
+  "ニャローテ": "pk/0907.webp",
+  "ニャース": "pk/0052.webp",
+  "ニューラ": "pk/0215.webp",
+  "ニンフィア": "pk/0700.webp",
+  "ヌイコグマ": "pk/0759.webp",
+  "ヌオー": "pk/0195.webp",
+  "ヌマクロー": "pk/0259.webp",
+  "ネイティ": "pk/0177.webp",
+  "ネイティオ": "pk/0178.webp",
+  "ハガネール": "pk/0208.webp",
+  "ハクリュー": "pk/0148.webp",
+  "ハピナス": "pk/0242.webp",
+  "ハヤシガメ": "pk/0388.webp",
+  "ハルクジラ": "pk/0975.webp",
+  "バクフーン": "pk/0157.webp",
+  "バケッチャ (おおだましゅ)": "pk/0710.webp",
+  "バケッチャ (こだましゅ)": "pk/0710.webp",
+  "バケッチャ (ちゅうだましゅ)": "pk/0710.webp",
+  "バケッチャ (ギガだましゅ)": "pk/0710.webp",
+  "バシャーモ": "pk/0257.webp",
+  "バタフリー": "pk/0012.webp",
+  "バリヤード": "pk/0122.webp",
+  "バンギラス": "pk/0248.webp",
+  "パモ": "pk/0921.webp",
+  "パモット": "pk/0922.webp",
+  "パンプジン (おおだましゅ)": "pk/0711.webp",
+  "パンプジン (こだましゅ)": "pk/0711.webp",
+  "パンプジン (ちゅうだましゅ)": "pk/0711.webp",
+  "パンプジン (ギガだましゅ)": "pk/0711.webp",
+  "パーモット": "pk/0923.webp",
+  "ヒコザル": "pk/0390.webp",
+  "ヒトカゲ": "pk/0004.webp",
+  "ヒノアラシ": "pk/0155.webp",
+  "ビブラーバ": "pk/0329.webp",
+  "ピィ": "pk/0173.webp",
+  "ピカチュウ": "pk/0025.webp",
+  "ピカチュウ (キャプテン)": "pk/9007_PikachuCaptain.webp",
+  "ピカチュウ (ハロウィン)": "pk/9001_PikachuHalloween.webp",
+  "ピカチュウ (ホリデー)": "pk/9002_PikachuHoliday.webp",
+  "ピクシー": "pk/0036.webp",
+  "ピチュー": "pk/0172.webp",
+  "ピッピ": "pk/0035.webp",
+  "ピンプク": "pk/0440.webp",
+  "フシギソウ": "pk/0002.webp",
+  "フシギダネ": "pk/0001.webp",
+  "フシギバナ": "pk/0003.webp",
+  "フライゴン": "pk/0330.webp",
+  "フワライド": "pk/0426.webp",
+  "フワンテ": "pk/0425.webp",
+  "ブラッキー": "pk/0197.webp",
+  "ブースター": "pk/0136.webp",
+  "プクリン": "pk/0040.webp",
+  "ププリン": "pk/0174.webp",
+  "プラスル": "pk/0311.webp",
+  "プリン": "pk/0039.webp",
+  "ヘラクロス": "pk/0214.webp",
+  "ヘルガー": "pk/0229.webp",
+  "ベイリーフ": "pk/0153.webp",
+  "ペルシアン": "pk/0053.webp",
+  "ホゲータ": "pk/0909.webp",
+  "ボスゴドラ": "pk/0306.webp",
+  "ボーマンダ": "pk/0373.webp",
+  "ポッタイシ": "pk/0394.webp",
+  "ポッチャマ": "pk/0393.webp",
+  "マイナン": "pk/0312.webp",
+  "マグマラシ": "pk/0156.webp",
+  "マスカーニャ": "pk/0908.webp",
+  "マダツボミ": "pk/0069.webp",
+  "マニューラ": "pk/0461.webp",
+  "マネネ": "pk/0439.webp",
+  "マルノーム": "pk/0317.webp",
+  "マンキー": "pk/0056.webp",
+  "ミカルゲ": "pk/0442.webp",
+  "ミズゴロウ": "pk/0258.webp",
+  "ミニリュウ": "pk/0147.webp",
+  "ミミッキュ": "pk/0778.webp",
+  "ミュウ": "pk/0151.webp",
+  "ミュウツー": "pk/0150.webp",
+  "ムウマ": "pk/0200.webp",
+  "ムウマージ": "pk/0429.webp",
+  "ムシャーナ": "pk/0518.webp",
+  "ムンナ": "pk/0517.webp",
+  "メガニウム": "pk/0154.webp",
+  "メタモン": "pk/0132.webp",
+  "メリープ": "pk/0179.webp",
+  "モウカザル": "pk/0391.webp",
+  "モココ": "pk/0180.webp",
+  "モロバレル": "pk/0591.webp",
+  "モンメン": "pk/0546.webp",
+  "ヤドキング": "pk/0199.webp",
+  "ヤドラン": "pk/0080.webp",
+  "ヤドン": "pk/0079.webp",
+  "ヤミカラス": "pk/0198.webp",
+  "ヤミラミ": "pk/0302.webp",
+  "ヤルキモノ": "pk/0288.webp",
+  "ユキカブリ": "pk/0459.webp",
+  "ユキノオー": "pk/0460.webp",
+  "ヨーギラス": "pk/0246.webp",
+  "ライコウ": "pk/0243.webp",
+  "ライチュウ": "pk/0026.webp",
+  "ラウドボーン": "pk/0911.webp",
+  "ラグラージ": "pk/0260.webp",
+  "ラッキー": "pk/0113.webp",
+  "ラッタ": "pk/0020.webp",
+  "ラティアス": "pk/0380.webp",
+  "ラティオス": "pk/0381.webp",
+  "ラルトス": "pk/0280.webp",
+  "リオル": "pk/0447.webp",
+  "リザード": "pk/0005.webp",
+  "リザードン": "pk/0006.webp",
+  "リーフィア": "pk/0470.webp",
+  "ルカリオ": "pk/0448.webp",
+  "ルクシオ": "pk/0404.webp",
+  "ルチャブル": "pk/0701.webp",
+  "レアコイル": "pk/0082.webp",
+  "レントラー": "pk/0405.webp",
+  "ロコン": "pk/0037.webp",
+  "ロコン (アローラ)": "pk/7006_VulpixAlola.webp",
+  "ワカシャモ": "pk/0256.webp",
+  "ワシボン": "pk/0627.webp",
+  "ワニノコ": "pk/0158.webp"
+ },
+ "sheet": {},
+ "shiny": {
+  "アゴジムシ": "pk-shiny/0736.webp",
+  "アチゲータ": "pk-shiny/0910.webp",
+  "アチャモ": "pk-shiny/0255.webp",
+  "アブソル": "pk-shiny/0359.webp",
+  "アブリボン": "pk-shiny/0743.webp",
+  "アブリー": "pk-shiny/0742.webp",
+  "アリゲイツ": "pk-shiny/0159.webp",
+  "アルクジラ": "pk-shiny/0974.webp",
+  "アーボ": "pk-shiny/0023.webp",
+  "アーボック": "pk-shiny/0024.webp",
+  "イシズマイ": "pk-shiny/0557.webp",
+  "イシツブテ": "pk-shiny/0074.webp",
+  "イワパレス": "pk-shiny/0558.webp",
+  "イワーク": "pk-shiny/0095.webp",
+  "イーブイ": "pk-shiny/0133.webp",
+  "イーブイ (ハロウィン)": "pk-shiny/9005_EeveeHalloween.webp",
+  "イーブイ (ホリデー)": "pk-shiny/9004_EeveeHoliday.webp",
+  "ウインディ": "pk-shiny/0059.webp",
+  "ウェルカモ": "pk-shiny/0913.webp",
+  "ウェーニバル": "pk-shiny/0914.webp",
+  "ウォーグル": "pk-shiny/0628.webp",
+  "ウソッキー": "pk-shiny/0185.webp",
+  "ウソハチ": "pk-shiny/0438.webp",
+  "ウッウ": "pk-shiny/0845.webp",
+  "ウツドン": "pk-shiny/0070.webp",
+  "ウツボット": "pk-shiny/0071.webp",
+  "ウパー": "pk-shiny/0194.webp",
+  "ウパー (パルデア)": "pk-shiny/7054_WooperPaldea.webp",
+  "エルフーン": "pk-shiny/0547.webp",
+  "エルレイド": "pk-shiny/0475.webp",
+  "エレズン": "pk-shiny/0848.webp",
+  "エンテイ": "pk-shiny/0244.webp",
+  "エンペルト": "pk-shiny/0395.webp",
+  "エーフィ": "pk-shiny/0196.webp",
+  "オコリザル": "pk-shiny/0057.webp",
+  "オンバット": "pk-shiny/0714.webp",
+  "オンバーン": "pk-shiny/0715.webp",
+  "オーダイル": "pk-shiny/0160.webp",
+  "カイリュー": "pk-shiny/0149.webp",
+  "カイロス": "pk-shiny/0127.webp",
+  "カゲボウズ": "pk-shiny/0353.webp",
+  "カヌチャン": "pk-shiny/0957.webp",
+  "カメックス": "pk-shiny/0009.webp",
+  "カメール": "pk-shiny/0008.webp",
+  "カモネギ": "pk-shiny/0083.webp",
+  "カラカラ": "pk-shiny/0104.webp",
+  "ガチゴラス": "pk-shiny/0697.webp",
+  "ガラガラ": "pk-shiny/0105.webp",
+  "ガルーラ": "pk-shiny/0115.webp",
+  "ガーディ": "pk-shiny/0058.webp",
+  "キテルグマ": "pk-shiny/0760.webp",
+  "キモリ": "pk-shiny/0252.webp",
+  "キャタピー": "pk-shiny/0010.webp",
+  "キュウコン": "pk-shiny/0038.webp",
+  "キュウコン (アローラ)": "pk-shiny/7007_NinetalesAlola.webp",
+  "キュワワー": "pk-shiny/0764.webp",
+  "キルリア": "pk-shiny/0281.webp",
+  "クチート": "pk-shiny/0303.webp",
+  "クレセリア": "pk-shiny/0488.webp",
+  "クワガノン": "pk-shiny/0738.webp",
+  "クワッス": "pk-shiny/0912.webp",
+  "グレイシア": "pk-shiny/0471.webp",
+  "グレッグル": "pk-shiny/0453.webp",
+  "ケッキング": "pk-shiny/0289.webp",
+  "ゲンガー": "pk-shiny/0094.webp",
+  "コイル": "pk-shiny/0081.webp",
+  "ココドラ": "pk-shiny/0304.webp",
+  "コダック": "pk-shiny/0054.webp",
+  "コドラ": "pk-shiny/0305.webp",
+  "コモルー": "pk-shiny/0372.webp",
+  "コラッタ": "pk-shiny/0019.webp",
+  "コリンク": "pk-shiny/0403.webp",
+  "ゴウカザル": "pk-shiny/0392.webp",
+  "ゴクリン": "pk-shiny/0316.webp",
+  "ゴルダック": "pk-shiny/0055.webp",
+  "ゴローニャ": "pk-shiny/0076.webp",
+  "ゴローン": "pk-shiny/0075.webp",
+  "ゴース": "pk-shiny/0092.webp",
+  "ゴースト": "pk-shiny/0093.webp",
+  "サナギラス": "pk-shiny/0247.webp",
+  "サンダース": "pk-shiny/0135.webp",
+  "サンド": "pk-shiny/0027.webp",
+  "サンドパン": "pk-shiny/0028.webp",
+  "サーナイト": "pk-shiny/0282.webp",
+  "シャワーズ": "pk-shiny/0134.webp",
+  "ジジーロン": "pk-shiny/0780.webp",
+  "ジバコイル": "pk-shiny/0462.webp",
+  "ジュカイン": "pk-shiny/0254.webp",
+  "ジュプトル": "pk-shiny/0253.webp",
+  "ジュペッタ": "pk-shiny/0354.webp",
+  "スイクン": "pk-shiny/0245.webp",
+  "ストリンダー (ハイ)": "pk-shiny/0849_ToxtricityAmped.webp",
+  "ストリンダー (ロー)": "pk-shiny/8001_ToxtricityLowKey.webp",
+  "ゼニガメ": "pk-shiny/0007.webp",
+  "ソーナノ": "pk-shiny/0360.webp",
+  "ソーナンス": "pk-shiny/0202.webp",
+  "タツベイ": "pk-shiny/0371.webp",
+  "タマゲタケ": "pk-shiny/0590.webp",
+  "タマザラシ": "pk-shiny/0363.webp",
+  "タマザラシ (ホリデー)": "pk-shiny/9006_SphealHoliday.webp",
+  "ダグトリオ": "pk-shiny/0051.webp",
+  "チコリータ": "pk-shiny/0152.webp",
+  "チゴラス": "pk-shiny/0696.webp",
+  "チルタリス": "pk-shiny/0334.webp",
+  "チルット": "pk-shiny/0333.webp",
+  "ツボツボ": "pk-shiny/0213.webp",
+  "ディグダ": "pk-shiny/0050.webp",
+  "デカヌチャン": "pk-shiny/0959.webp",
+  "デデンネ": "pk-shiny/0702.webp",
+  "デリバード": "pk-shiny/0225.webp",
+  "デルビル": "pk-shiny/0228.webp",
+  "デンヂムシ": "pk-shiny/0737.webp",
+  "デンリュウ": "pk-shiny/0181.webp",
+  "トゲキッス": "pk-shiny/0468.webp",
+  "トゲチック": "pk-shiny/0176.webp",
+  "トゲデマル": "pk-shiny/0777.webp",
+  "トゲピー": "pk-shiny/0175.webp",
+  "トドグラー": "pk-shiny/0364.webp",
+  "トドゼルガ": "pk-shiny/0365.webp",
+  "トランセル": "pk-shiny/0011.webp",
+  "ドオー": "pk-shiny/0980.webp",
+  "ドクロッグ": "pk-shiny/0454.webp",
+  "ドダイトス": "pk-shiny/0389.webp",
+  "ドンカラス": "pk-shiny/0430.webp",
+  "ドードリオ": "pk-shiny/0085.webp",
+  "ドードー": "pk-shiny/0084.webp",
+  "ナエトル": "pk-shiny/0387.webp",
+  "ナカヌチャン": "pk-shiny/0958.webp",
+  "ナックラー": "pk-shiny/0328.webp",
+  "ナマケロ": "pk-shiny/0287.webp",
+  "ニャオハ": "pk-shiny/0906.webp",
+  "ニャローテ": "pk-shiny/0907.webp",
+  "ニャース": "pk-shiny/0052.webp",
+  "ニューラ": "pk-shiny/0215.webp",
+  "ニンフィア": "pk-shiny/0700.webp",
+  "ヌイコグマ": "pk-shiny/0759.webp",
+  "ヌオー": "pk-shiny/0195.webp",
+  "ヌマクロー": "pk-shiny/0259.webp",
+  "ネイティ": "pk-shiny/0177.webp",
+  "ネイティオ": "pk-shiny/0178.webp",
+  "ハガネール": "pk-shiny/0208.webp",
+  "ハクリュー": "pk-shiny/0148.webp",
+  "ハピナス": "pk-shiny/0242.webp",
+  "ハヤシガメ": "pk-shiny/0388.webp",
+  "ハルクジラ": "pk-shiny/0975.webp",
+  "バクフーン": "pk-shiny/0157.webp",
+  "バケッチャ (おおだましゅ)": "pk-shiny/0710.webp",
+  "バケッチャ (こだましゅ)": "pk-shiny/0710.webp",
+  "バケッチャ (ちゅうだましゅ)": "pk-shiny/0710.webp",
+  "バケッチャ (ギガだましゅ)": "pk-shiny/0710.webp",
+  "バシャーモ": "pk-shiny/0257.webp",
+  "バタフリー": "pk-shiny/0012.webp",
+  "バリヤード": "pk-shiny/0122.webp",
+  "バンギラス": "pk-shiny/0248.webp",
+  "パモ": "pk-shiny/0921.webp",
+  "パモット": "pk-shiny/0922.webp",
+  "パンプジン (おおだましゅ)": "pk-shiny/0711.webp",
+  "パンプジン (こだましゅ)": "pk-shiny/0711.webp",
+  "パンプジン (ちゅうだましゅ)": "pk-shiny/0711.webp",
+  "パンプジン (ギガだましゅ)": "pk-shiny/0711.webp",
+  "パーモット": "pk-shiny/0923.webp",
+  "ヒコザル": "pk-shiny/0390.webp",
+  "ヒトカゲ": "pk-shiny/0004.webp",
+  "ヒノアラシ": "pk-shiny/0155.webp",
+  "ビブラーバ": "pk-shiny/0329.webp",
+  "ピィ": "pk-shiny/0173.webp",
+  "ピカチュウ": "pk-shiny/0025.webp",
+  "ピカチュウ (ハロウィン)": "pk-shiny/9001_PikachuHalloween.webp",
+  "ピカチュウ (ホリデー)": "pk-shiny/9002_PikachuHoliday.webp",
+  "ピクシー": "pk-shiny/0036.webp",
+  "ピチュー": "pk-shiny/0172.webp",
+  "ピッピ": "pk-shiny/0035.webp",
+  "ピンプク": "pk-shiny/0440.webp",
+  "フシギソウ": "pk-shiny/0002.webp",
+  "フシギダネ": "pk-shiny/0001.webp",
+  "フシギバナ": "pk-shiny/0003.webp",
+  "フライゴン": "pk-shiny/0330.webp",
+  "フワライド": "pk-shiny/0426.webp",
+  "フワンテ": "pk-shiny/0425.webp",
+  "ブラッキー": "pk-shiny/0197.webp",
+  "ブースター": "pk-shiny/0136.webp",
+  "プクリン": "pk-shiny/0040.webp",
+  "ププリン": "pk-shiny/0174.webp",
+  "プラスル": "pk-shiny/0311.webp",
+  "プリン": "pk-shiny/0039.webp",
+  "ヘラクロス": "pk-shiny/0214.webp",
+  "ヘルガー": "pk-shiny/0229.webp",
+  "ベイリーフ": "pk-shiny/0153.webp",
+  "ペルシアン": "pk-shiny/0053.webp",
+  "ホゲータ": "pk-shiny/0909.webp",
+  "ボスゴドラ": "pk-shiny/0306.webp",
+  "ボーマンダ": "pk-shiny/0373.webp",
+  "ポッタイシ": "pk-shiny/0394.webp",
+  "ポッチャマ": "pk-shiny/0393.webp",
+  "マイナン": "pk-shiny/0312.webp",
+  "マグマラシ": "pk-shiny/0156.webp",
+  "マスカーニャ": "pk-shiny/0908.webp",
+  "マダツボミ": "pk-shiny/0069.webp",
+  "マニューラ": "pk-shiny/0461.webp",
+  "マネネ": "pk-shiny/0439.webp",
+  "マルノーム": "pk-shiny/0317.webp",
+  "マンキー": "pk-shiny/0056.webp",
+  "ミカルゲ": "pk-shiny/0442.webp",
+  "ミズゴロウ": "pk-shiny/0258.webp",
+  "ミニリュウ": "pk-shiny/0147.webp",
+  "ミミッキュ": "pk-shiny/0778.webp",
+  "ミュウツー": "pk-shiny/0150.webp",
+  "ムウマ": "pk-shiny/0200.webp",
+  "ムウマージ": "pk-shiny/0429.webp",
+  "ムシャーナ": "pk-shiny/0518.webp",
+  "ムンナ": "pk-shiny/0517.webp",
+  "メガニウム": "pk-shiny/0154.webp",
+  "メタモン": "pk-shiny/0132.webp",
+  "メリープ": "pk-shiny/0179.webp",
+  "モウカザル": "pk-shiny/0391.webp",
+  "モココ": "pk-shiny/0180.webp",
+  "モロバレル": "pk-shiny/0591.webp",
+  "モンメン": "pk-shiny/0546.webp",
+  "ヤドキング": "pk-shiny/0199.webp",
+  "ヤドラン": "pk-shiny/0080.webp",
+  "ヤドン": "pk-shiny/0079.webp",
+  "ヤミカラス": "pk-shiny/0198.webp",
+  "ヤミラミ": "pk-shiny/0302.webp",
+  "ヤルキモノ": "pk-shiny/0288.webp",
+  "ユキカブリ": "pk-shiny/0459.webp",
+  "ユキノオー": "pk-shiny/0460.webp",
+  "ヨーギラス": "pk-shiny/0246.webp",
+  "ライコウ": "pk-shiny/0243.webp",
+  "ライチュウ": "pk-shiny/0026.webp",
+  "ラウドボーン": "pk-shiny/0911.webp",
+  "ラグラージ": "pk-shiny/0260.webp",
+  "ラッキー": "pk-shiny/0113.webp",
+  "ラッタ": "pk-shiny/0020.webp",
+  "ラティアス": "pk-shiny/0380.webp",
+  "ラティオス": "pk-shiny/0381.webp",
+  "ラルトス": "pk-shiny/0280.webp",
+  "リオル": "pk-shiny/0447.webp",
+  "リザード": "pk-shiny/0005.webp",
+  "リザードン": "pk-shiny/0006.webp",
+  "リーフィア": "pk-shiny/0470.webp",
+  "ルカリオ": "pk-shiny/0448.webp",
+  "ルクシオ": "pk-shiny/0404.webp",
+  "ルチャブル": "pk-shiny/0701.webp",
+  "レアコイル": "pk-shiny/0082.webp",
+  "レントラー": "pk-shiny/0405.webp",
+  "ロコン": "pk-shiny/0037.webp",
+  "ロコン (アローラ)": "pk-shiny/7006_VulpixAlola.webp",
+  "ワカシャモ": "pk-shiny/0256.webp",
+  "ワシボン": "pk-shiny/0627.webp",
+  "ワニノコ": "pk-shiny/0158.webp"
+ },
+ "skill": {
+  "おてつだいサポート": "skill/helper-support.webp",
+  "おてつだいブースト": "skill/helper-boost.webp",
+  "きのみゾーン": "skill/berry-zone.webp",
+  "きのみバースト": "skill/berry-burst.webp",
+  "げんきエール": "skill/cheer.webp",
+  "げんきオール": "skill/energy-all.webp",
+  "げんきチャージ": "skill/charge-energy.webp",
+  "ゆびをふる": "skill/metronome.webp",
+  "ゆめのかけらゲット": "skill/dream-shard.webp",
+  "エナジーチャージ": "skill/charge-strength.webp",
+  "オールマイティー": "skill/versatile.webp",
+  "スキルコピー": "skill/skill-copy.webp",
+  "料理アシスト": "skill/cooking-assist.webp",
+  "料理アドバンス": "skill/cooking-advance.webp",
+  "料理チャンス": "skill/tasty-chance.webp",
+  "料理パワーアップ": "skill/cooking-powerup.webp",
+  "食材ゲット": "skill/ingredient-magnet.webp",
+  "食材セレクト": "skill/ingredient-draw.webp"
+ },
+ "svg_names": {
+  "skill": [
+   "berry-burst",
+   "berry-zone",
+   "charge-energy",
+   "charge-strength",
+   "cheer",
+   "cooking-advance",
+   "cooking-assist",
+   "cooking-powerup",
+   "dream-shard",
+   "energy-all",
+   "helper-boost",
+   "helper-support",
+   "ingredient-draw",
+   "ingredient-magnet",
+   "metronome",
+   "skill-copy",
+   "tasty-chance",
+   "versatile"
+  ],
+  "type": [
+   "bug",
+   "dark",
+   "dragon",
+   "electric",
+   "fairy",
+   "fighting",
+   "fire",
+   "flying",
+   "ghost",
+   "grass",
+   "ground",
+   "ice",
+   "normal",
+   "poison",
+   "psychic",
+   "rock",
+   "steel",
+   "water"
+  ]
+ }
+}

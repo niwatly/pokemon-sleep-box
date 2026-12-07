@@ -1,0 +1,1816 @@
+{
+ "count": 84,
+ "meals": [
+  {
+   "id": 1025,
+   "category": "curry",
+   "name": "とびはねるカレーうどん",
+   "short": "カレーうどん",
+   "total": 112,
+   "energy_lv1": 25539,
+   "bonus": "+78%",
+   "ingredients": [
+    {
+     "key": "ginger",
+     "count": 39
+    },
+    {
+     "key": "mushroom",
+     "count": 31
+    },
+    {
+     "key": "herb",
+     "count": 22
+    },
+    {
+     "key": "sausage",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": 1023,
+   "category": "curry",
+   "name": "しんりょくアボカドグラタン",
+   "short": "アボカドグラタン",
+   "total": 115,
+   "energy_lv1": 24802,
+   "bonus": "+78%",
+   "ingredients": [
+    {
+     "key": "avocado",
+     "count": 22
+    },
+    {
+     "key": "potato",
+     "count": 20
+    },
+    {
+     "key": "milk",
+     "count": 41
+    },
+    {
+     "key": "oil",
+     "count": 32
+    }
+   ]
+  },
+  {
+   "id": 1021,
+   "category": "curry",
+   "name": "いあいぎりすき焼きカレー",
+   "short": "すき焼きカレー",
+   "total": 101,
+   "energy_lv1": 20655,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "leek",
+     "count": 27
+    },
+    {
+     "key": "sausage",
+     "count": 26
+    },
+    {
+     "key": "honey",
+     "count": 26
+    },
+    {
+     "key": "egg",
+     "count": 22
+    }
+   ]
+  },
+  {
+   "id": 1020,
+   "category": "curry",
+   "name": "めざめるパワーシチュー",
+   "short": "パワーシチュー",
+   "total": 92,
+   "energy_lv1": 19061,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "soy",
+     "count": 28
+    },
+    {
+     "key": "tomato",
+     "count": 25
+    },
+    {
+     "key": "mushroom",
+     "count": 23
+    },
+    {
+     "key": "coffee",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "id": 1022,
+   "category": "curry",
+   "name": "なりきりバケッチャシチュー",
+   "short": "バケッチャシチュー",
+   "total": 69,
+   "energy_lv1": 15621,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "pumpkin",
+     "count": 10
+    },
+    {
+     "key": "sausage",
+     "count": 16
+    },
+    {
+     "key": "potato",
+     "count": 18
+    },
+    {
+     "key": "mushroom",
+     "count": 25
+    }
+   ]
+  },
+  {
+   "id": 1018,
+   "category": "curry",
+   "name": "れんごくコーンキーマカレー",
+   "short": "キーマカレー",
+   "total": 77,
+   "energy_lv1": 13690,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "herb",
+     "count": 27
+    },
+    {
+     "key": "sausage",
+     "count": 24
+    },
+    {
+     "key": "corn",
+     "count": 14
+    },
+    {
+     "key": "ginger",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 1024,
+   "category": "curry",
+   "name": "ワカクサカレーパン",
+   "short": "カレーパン",
+   "total": 63,
+   "energy_lv1": 10945,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "ginger",
+     "count": 20
+    },
+    {
+     "key": "herb",
+     "count": 20
+    },
+    {
+     "key": "soy",
+     "count": 8
+    },
+    {
+     "key": "oil",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": 1013,
+   "category": "curry",
+   "name": "ニンジャカレー",
+   "short": "ニンジャカレー",
+   "total": 50,
+   "energy_lv1": 9445,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "soy",
+     "count": 24
+    },
+    {
+     "key": "sausage",
+     "count": 9
+    },
+    {
+     "key": "leek",
+     "count": 12
+    },
+    {
+     "key": "mushroom",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": 1004,
+   "category": "curry",
+   "name": "ぜったいねむりバターカレー",
+   "short": "バターカレー",
+   "total": 55,
+   "energy_lv1": 9010,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "potato",
+     "count": 18
+    },
+    {
+     "key": "tomato",
+     "count": 15
+    },
+    {
+     "key": "cacao",
+     "count": 12
+    },
+    {
+     "key": "milk",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": 1026,
+   "category": "curry",
+   "name": "タネばくだんナンカレー",
+   "short": "ナンカレー",
+   "total": 39,
+   "energy_lv1": 7950,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "nuts",
+     "count": 15
+    },
+    {
+     "key": "pumpkin",
+     "count": 12
+    },
+    {
+     "key": "corn",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 1002,
+   "category": "curry",
+   "name": "あぶりテールカレー",
+   "total": 33,
+   "energy_lv1": 7483,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "tail",
+     "count": 8
+    },
+    {
+     "key": "herb",
+     "count": 25
+    }
+   ]
+  },
+  {
+   "id": 1005,
+   "category": "curry",
+   "name": "からくちネギもりカレー",
+   "total": 32,
+   "energy_lv1": 5900,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "leek",
+     "count": 14
+    },
+    {
+     "key": "ginger",
+     "count": 10
+    },
+    {
+     "key": "herb",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 1019,
+   "category": "curry",
+   "name": "ピヨピヨパンチ辛口カレー",
+   "total": 33,
+   "energy_lv1": 5702,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "coffee",
+     "count": 11
+    },
+    {
+     "key": "herb",
+     "count": 11
+    },
+    {
+     "key": "honey",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "id": 1017,
+   "category": "curry",
+   "name": "じゅうなんコーンシチュー",
+   "total": 30,
+   "energy_lv1": 4670,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "corn",
+     "count": 14
+    },
+    {
+     "key": "milk",
+     "count": 8
+    },
+    {
+     "key": "potato",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 1007,
+   "category": "curry",
+   "name": "おやこあいカレー",
+   "total": 35,
+   "energy_lv1": 4523,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 12
+    },
+    {
+     "key": "apple",
+     "count": 11
+    },
+    {
+     "key": "egg",
+     "count": 8
+    },
+    {
+     "key": "potato",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": 1006,
+   "category": "curry",
+   "name": "キノコのほうしカレー",
+   "total": 23,
+   "energy_lv1": 4162,
+   "bonus": "+20%",
+   "ingredients": [
+    {
+     "key": "mushroom",
+     "count": 14
+    },
+    {
+     "key": "potato",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 1016,
+   "category": "curry",
+   "name": "ビルドアップマメカレー",
+   "total": 26,
+   "energy_lv1": 3372,
+   "bonus": "+21%",
+   "ingredients": [
+    {
+     "key": "soy",
+     "count": 12
+    },
+    {
+     "key": "sausage",
+     "count": 6
+    },
+    {
+     "key": "herb",
+     "count": 4
+    },
+    {
+     "key": "egg",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": 1009,
+   "category": "curry",
+   "name": "ほっこりホワイトシチュー",
+   "total": 22,
+   "energy_lv1": 3181,
+   "bonus": "+20%",
+   "ingredients": [
+    {
+     "key": "milk",
+     "count": 10
+    },
+    {
+     "key": "potato",
+     "count": 8
+    },
+    {
+     "key": "mushroom",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": 1015,
+   "category": "curry",
+   "name": "とけるオムカレー",
+   "total": 16,
+   "energy_lv1": 2150,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "egg",
+     "count": 10
+    },
+    {
+     "key": "tomato",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": 1003,
+   "category": "curry",
+   "name": "サンパワートマトカレー",
+   "total": 15,
+   "energy_lv1": 2078,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "tomato",
+     "count": 10
+    },
+    {
+     "key": "herb",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": 1014,
+   "category": "curry",
+   "name": "ひでりカツレツカレー",
+   "total": 15,
+   "energy_lv1": 1942,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "sausage",
+     "count": 10
+    },
+    {
+     "key": "oil",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": 1008,
+   "category": "curry",
+   "name": "満腹チーズバーグカレー",
+   "total": 16,
+   "energy_lv1": 1910,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "milk",
+     "count": 8
+    },
+    {
+     "key": "sausage",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 1011,
+   "category": "curry",
+   "name": "マメバーグカレー",
+   "total": 7,
+   "energy_lv1": 856,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "sausage",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 1012,
+   "category": "curry",
+   "name": "ベイビィハニーカレー",
+   "total": 7,
+   "energy_lv1": 839,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 1010,
+   "category": "curry",
+   "name": "たんじゅんホワイトシチュー",
+   "total": 7,
+   "energy_lv1": 814,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "milk",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 1001,
+   "category": "curry",
+   "name": "とくせんリンゴカレー",
+   "total": 7,
+   "energy_lv1": 748,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 1000,
+   "category": "curry",
+   "name": "ごちゃまぜカレー",
+   "total": 0,
+   "energy_lv1": 0,
+   "bonus": "+0%",
+   "ingredients": []
+  },
+  {
+   "id": 2027,
+   "category": "salad",
+   "name": "くさむすびサラダラップ",
+   "short": "サラダラップ",
+   "total": 121,
+   "energy_lv1": 26350,
+   "bonus": "+82%",
+   "ingredients": [
+    {
+     "key": "nuts",
+     "count": 30
+    },
+    {
+     "key": "avocado",
+     "count": 22
+    },
+    {
+     "key": "ginger",
+     "count": 36
+    },
+    {
+     "key": "tomato",
+     "count": 33
+    }
+   ]
+  },
+  {
+   "id": 2026,
+   "category": "salad",
+   "name": "ごろごろねっとうサラダ",
+   "short": "ねっとうサラダ",
+   "total": 95,
+   "energy_lv1": 25356,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "pumpkin",
+     "count": 20
+    },
+    {
+     "key": "potato",
+     "count": 30
+    },
+    {
+     "key": "corn",
+     "count": 18
+    },
+    {
+     "key": "mushroom",
+     "count": 27
+    }
+   ]
+  },
+  {
+   "id": 2025,
+   "category": "salad",
+   "name": "じならしワカモレチップス",
+   "short": "ワカモレチップス",
+   "total": 105,
+   "energy_lv1": 25162,
+   "bonus": "+78%",
+   "ingredients": [
+    {
+     "key": "avocado",
+     "count": 28
+    },
+    {
+     "key": "corn",
+     "count": 25
+    },
+    {
+     "key": "herb",
+     "count": 30
+    },
+    {
+     "key": "soy",
+     "count": 22
+    }
+   ]
+  },
+  {
+   "id": 2021,
+   "category": "salad",
+   "name": "まけんきコーヒーサラダ",
+   "short": "コーヒーサラダ",
+   "total": 100,
+   "energy_lv1": 20218,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "coffee",
+     "count": 28
+    },
+    {
+     "key": "sausage",
+     "count": 28
+    },
+    {
+     "key": "oil",
+     "count": 22
+    },
+    {
+     "key": "potato",
+     "count": 22
+    }
+   ]
+  },
+  {
+   "id": 2023,
+   "category": "salad",
+   "name": "りんごさんヨーグルトサラダ",
+   "short": "ヨーグルトサラダ",
+   "total": 104,
+   "energy_lv1": 19293,
+   "bonus": "+78%",
+   "ingredients": [
+    {
+     "key": "egg",
+     "count": 35
+    },
+    {
+     "key": "apple",
+     "count": 28
+    },
+    {
+     "key": "tomato",
+     "count": 23
+    },
+    {
+     "key": "milk",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "id": 2022,
+   "category": "salad",
+   "name": "はなふぶきミモザサラダ",
+   "short": "ミモザサラダ",
+   "total": 69,
+   "energy_lv1": 11881,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "egg",
+     "count": 25
+    },
+    {
+     "key": "oil",
+     "count": 17
+    },
+    {
+     "key": "potato",
+     "count": 15
+    },
+    {
+     "key": "sausage",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 2015,
+   "category": "salad",
+   "name": "ニンジャサラダ",
+   "short": "ニンジャサラダ",
+   "total": 57,
+   "energy_lv1": 11659,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "leek",
+     "count": 15
+    },
+    {
+     "key": "soy",
+     "count": 19
+    },
+    {
+     "key": "mushroom",
+     "count": 12
+    },
+    {
+     "key": "ginger",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "id": 2017,
+   "category": "salad",
+   "name": "ワカクササラダ",
+   "short": "ワカクササラダ",
+   "total": 62,
+   "energy_lv1": 11393,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "oil",
+     "count": 22
+    },
+    {
+     "key": "corn",
+     "count": 17
+    },
+    {
+     "key": "tomato",
+     "count": 14
+    },
+    {
+     "key": "potato",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 2020,
+   "category": "salad",
+   "name": "クロスチョップドサラダ",
+   "short": "チョップドサラダ",
+   "total": 56,
+   "energy_lv1": 8755,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "egg",
+     "count": 20
+    },
+    {
+     "key": "sausage",
+     "count": 15
+    },
+    {
+     "key": "corn",
+     "count": 11
+    },
+    {
+     "key": "tomato",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": 2001,
+   "category": "salad",
+   "name": "ヤドンテールのペッパーサラダ",
+   "short": "ペッパーサラダ",
+   "total": 35,
+   "energy_lv1": 8169,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "tail",
+     "count": 10
+    },
+    {
+     "key": "herb",
+     "count": 10
+    },
+    {
+     "key": "oil",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": 2018,
+   "category": "salad",
+   "name": "めいそうスイートサラダ",
+   "total": 49,
+   "energy_lv1": 7675,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 21
+    },
+    {
+     "key": "honey",
+     "count": 16
+    },
+    {
+     "key": "corn",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 2024,
+   "category": "salad",
+   "name": "くだけるアボカドサラダ",
+   "total": 42,
+   "energy_lv1": 7125,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "avocado",
+     "count": 14
+    },
+    {
+     "key": "soy",
+     "count": 18
+    },
+    {
+     "key": "oil",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": 2002,
+   "category": "salad",
+   "name": "キノコのほうしサラダ",
+   "total": 33,
+   "energy_lv1": 5859,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "mushroom",
+     "count": 17
+    },
+    {
+     "key": "tomato",
+     "count": 8
+    },
+    {
+     "key": "oil",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 2011,
+   "category": "salad",
+   "name": "オーバーヒートサラダ",
+   "total": 35,
+   "energy_lv1": 5225,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "herb",
+     "count": 17
+    },
+    {
+     "key": "ginger",
+     "count": 10
+    },
+    {
+     "key": "tomato",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 2004,
+   "category": "salad",
+   "name": "くいしんぼうポテトサラダ",
+   "total": 36,
+   "energy_lv1": 5040,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "potato",
+     "count": 14
+    },
+    {
+     "key": "egg",
+     "count": 9
+    },
+    {
+     "key": "sausage",
+     "count": 7
+    },
+    {
+     "key": "apple",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": 2010,
+   "category": "salad",
+   "name": "ムラっけチョコミートサラダ",
+   "total": 23,
+   "energy_lv1": 3665,
+   "bonus": "+21%",
+   "ingredients": [
+    {
+     "key": "cacao",
+     "count": 14
+    },
+    {
+     "key": "sausage",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 2005,
+   "category": "salad",
+   "name": "うるおいとうふサラダ",
+   "total": 24,
+   "energy_lv1": 3113,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "soy",
+     "count": 15
+    },
+    {
+     "key": "tomato",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 2006,
+   "category": "salad",
+   "name": "ばかぢからワイルドサラダ",
+   "total": 23,
+   "energy_lv1": 3046,
+   "bonus": "+20%",
+   "ingredients": [
+    {
+     "key": "sausage",
+     "count": 9
+    },
+    {
+     "key": "ginger",
+     "count": 6
+    },
+    {
+     "key": "egg",
+     "count": 5
+    },
+    {
+     "key": "potato",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": 2009,
+   "category": "salad",
+   "name": "モーモーカプレーゼ",
+   "total": 23,
+   "energy_lv1": 2942,
+   "bonus": "+21%",
+   "ingredients": [
+    {
+     "key": "milk",
+     "count": 12
+    },
+    {
+     "key": "tomato",
+     "count": 6
+    },
+    {
+     "key": "oil",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": 2013,
+   "category": "salad",
+   "name": "めんえきねぎサラダ",
+   "total": 15,
+   "energy_lv1": 2845,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "leek",
+     "count": 10
+    },
+    {
+     "key": "ginger",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": 2019,
+   "category": "salad",
+   "name": "みだれづきコーンサラダ",
+   "total": 17,
+   "energy_lv1": 2785,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "corn",
+     "count": 9
+    },
+    {
+     "key": "oil",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 2014,
+   "category": "salad",
+   "name": "メロメロりんごのチーズサラダ",
+   "total": 23,
+   "energy_lv1": 2655,
+   "bonus": "+21%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 15
+    },
+    {
+     "key": "milk",
+     "count": 5
+    },
+    {
+     "key": "oil",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": 2016,
+   "category": "salad",
+   "name": "ねっぷうとうふサラダ",
+   "total": 16,
+   "energy_lv1": 2114,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "soy",
+     "count": 10
+    },
+    {
+     "key": "herb",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": 2003,
+   "category": "salad",
+   "name": "ゆきかきシーザーサラダ",
+   "total": 16,
+   "energy_lv1": 1898,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "milk",
+     "count": 10
+    },
+    {
+     "key": "sausage",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": 2008,
+   "category": "salad",
+   "name": "あんみんトマトサラダ",
+   "total": 8,
+   "energy_lv1": 1045,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "tomato",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 2007,
+   "category": "salad",
+   "name": "マメハムサラダ",
+   "total": 8,
+   "energy_lv1": 978,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "sausage",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 2012,
+   "category": "salad",
+   "name": "とくせんリンゴサラダ",
+   "total": 8,
+   "energy_lv1": 855,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 2000,
+   "category": "salad",
+   "name": "ごちゃまぜサラダ",
+   "total": 0,
+   "energy_lv1": 0,
+   "bonus": "+0%",
+   "ingredients": []
+  },
+  {
+   "id": 3027,
+   "category": "dessert",
+   "name": "みつあつめチョコワッフル",
+   "short": "チョコワッフル",
+   "total": 115,
+   "energy_lv1": 25484,
+   "bonus": "+78%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 38
+    },
+    {
+     "key": "corn",
+     "count": 28
+    },
+    {
+     "key": "oil",
+     "count": 28
+    },
+    {
+     "key": "cacao",
+     "count": 21
+    }
+   ]
+  },
+  {
+   "id": 3025,
+   "category": "dessert",
+   "name": "ドキドキこわいかおパンケーキ",
+   "short": "パンケーキ",
+   "total": 103,
+   "energy_lv1": 24354,
+   "bonus": "+78%",
+   "ingredients": [
+    {
+     "key": "pumpkin",
+     "count": 18
+    },
+    {
+     "key": "egg",
+     "count": 24
+    },
+    {
+     "key": "honey",
+     "count": 32
+    },
+    {
+     "key": "tomato",
+     "count": 29
+    }
+   ]
+  },
+  {
+   "id": 3024,
+   "category": "dessert",
+   "name": "ドオーのエクレア",
+   "short": "エクレア",
+   "total": 102,
+   "energy_lv1": 20885,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "cacao",
+     "count": 30
+    },
+    {
+     "key": "milk",
+     "count": 26
+    },
+    {
+     "key": "coffee",
+     "count": 24
+    },
+    {
+     "key": "honey",
+     "count": 22
+    }
+   ]
+  },
+  {
+   "id": 3028,
+   "category": "dessert",
+   "name": "おいしいシッポロールケーキ",
+   "short": "ロールケーキ",
+   "total": 91,
+   "energy_lv1": 19846,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "nuts",
+     "count": 26
+    },
+    {
+     "key": "tail",
+     "count": 10
+    },
+    {
+     "key": "soy",
+     "count": 22
+    },
+    {
+     "key": "egg",
+     "count": 33
+    }
+   ]
+  },
+  {
+   "id": 3022,
+   "category": "dessert",
+   "name": "スパークスパイスコーラ",
+   "short": "スパイスコーラ",
+   "total": 87,
+   "energy_lv1": 17494,
+   "bonus": "+61%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 35
+    },
+    {
+     "key": "ginger",
+     "count": 20
+    },
+    {
+     "key": "leek",
+     "count": 20
+    },
+    {
+     "key": "coffee",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 3020,
+   "category": "dessert",
+   "name": "フラワーギフトマカロン",
+   "short": "マカロン",
+   "total": 77,
+   "energy_lv1": 13834,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "cacao",
+     "count": 25
+    },
+    {
+     "key": "egg",
+     "count": 25
+    },
+    {
+     "key": "honey",
+     "count": 17
+    },
+    {
+     "key": "milk",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": 3018,
+   "category": "dessert",
+   "name": "おちゃかいコーンスコーン",
+   "short": "コーンスコーン",
+   "total": 67,
+   "energy_lv1": 10925,
+   "bonus": "+48%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 20
+    },
+    {
+     "key": "ginger",
+     "count": 20
+    },
+    {
+     "key": "corn",
+     "count": 18
+    },
+    {
+     "key": "milk",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 3026,
+   "category": "dessert",
+   "name": "グラスミキサースムージー",
+   "short": "スムージー",
+   "total": 48,
+   "energy_lv1": 8165,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "avocado",
+     "count": 18
+    },
+    {
+     "key": "tomato",
+     "count": 16
+    },
+    {
+     "key": "milk",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "id": 3006,
+   "category": "dessert",
+   "name": "プリンのプリンアラモード",
+   "short": "プリンアラモード",
+   "total": 55,
+   "energy_lv1": 7594,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 20
+    },
+    {
+     "key": "egg",
+     "count": 15
+    },
+    {
+     "key": "milk",
+     "count": 10
+    },
+    {
+     "key": "apple",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": 3023,
+   "category": "dessert",
+   "name": "かたやぶりコーンティラミス",
+   "short": "コーンティラミス",
+   "total": 40,
+   "energy_lv1": 7125,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "coffee",
+     "count": 14
+    },
+    {
+     "key": "corn",
+     "count": 14
+    },
+    {
+     "key": "milk",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 3021,
+   "category": "dessert",
+   "name": "はやおきコーヒーゼリー",
+   "total": 42,
+   "energy_lv1": 6793,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "coffee",
+     "count": 16
+    },
+    {
+     "key": "milk",
+     "count": 14
+    },
+    {
+     "key": "honey",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "id": 3017,
+   "category": "dessert",
+   "name": "だいばくはつポップコーン",
+   "total": 36,
+   "energy_lv1": 6048,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "corn",
+     "count": 15
+    },
+    {
+     "key": "oil",
+     "count": 14
+    },
+    {
+     "key": "milk",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3016,
+   "category": "dessert",
+   "name": "ちからもちソイドーナッツ",
+   "total": 35,
+   "energy_lv1": 5547,
+   "bonus": "+35%",
+   "ingredients": [
+    {
+     "key": "oil",
+     "count": 12
+    },
+    {
+     "key": "soy",
+     "count": 16
+    },
+    {
+     "key": "cacao",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3009,
+   "category": "dessert",
+   "name": "ネロリのデトックスティー",
+   "total": 35,
+   "energy_lv1": 5065,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "ginger",
+     "count": 11
+    },
+    {
+     "key": "apple",
+     "count": 15
+    },
+    {
+     "key": "mushroom",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 3002,
+   "category": "dessert",
+   "name": "ふくつのジンジャークッキー",
+   "total": 35,
+   "energy_lv1": 4921,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 14
+    },
+    {
+     "key": "ginger",
+     "count": 12
+    },
+    {
+     "key": "cacao",
+     "count": 5
+    },
+    {
+     "key": "egg",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": 3007,
+   "category": "dessert",
+   "name": "あくまのキッスフルーツオレ",
+   "total": 35,
+   "energy_lv1": 4734,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 11
+    },
+    {
+     "key": "milk",
+     "count": 9
+    },
+    {
+     "key": "honey",
+     "count": 7
+    },
+    {
+     "key": "cacao",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 3010,
+   "category": "dessert",
+   "name": "あまいかおりチョコケーキ",
+   "total": 24,
+   "energy_lv1": 3378,
+   "bonus": "+21%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 9
+    },
+    {
+     "key": "cacao",
+     "count": 8
+    },
+    {
+     "key": "milk",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3019,
+   "category": "dessert",
+   "name": "はなびらのまいチョコタルト",
+   "total": 22,
+   "energy_lv1": 3314,
+   "bonus": "+25%",
+   "ingredients": [
+    {
+     "key": "cacao",
+     "count": 11
+    },
+    {
+     "key": "apple",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "id": 3013,
+   "category": "dessert",
+   "name": "はりきりプロテインスムージー",
+   "total": 23,
+   "energy_lv1": 3263,
+   "bonus": "+20%",
+   "ingredients": [
+    {
+     "key": "soy",
+     "count": 15
+    },
+    {
+     "key": "cacao",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 3015,
+   "category": "dessert",
+   "name": "おおきいマラサダ",
+   "total": 23,
+   "energy_lv1": 3015,
+   "bonus": "+21%",
+   "ingredients": [
+    {
+     "key": "oil",
+     "count": 10
+    },
+    {
+     "key": "milk",
+     "count": 7
+    },
+    {
+     "key": "honey",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": 3012,
+   "category": "dessert",
+   "name": "かるわざソイケーキ",
+   "total": 15,
+   "energy_lv1": 1924,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "egg",
+     "count": 8
+    },
+    {
+     "key": "soy",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3014,
+   "category": "dessert",
+   "name": "マイペースやさいジュース",
+   "total": 16,
+   "energy_lv1": 1924,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "tomato",
+     "count": 9
+    },
+    {
+     "key": "apple",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3005,
+   "category": "dessert",
+   "name": "ひのこのジンジャーティー",
+   "total": 16,
+   "energy_lv1": 1913,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "ginger",
+     "count": 9
+    },
+    {
+     "key": "apple",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3001,
+   "category": "dessert",
+   "name": "じゅくせいスイートポテト",
+   "total": 14,
+   "energy_lv1": 1907,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "potato",
+     "count": 9
+    },
+    {
+     "key": "milk",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": 3008,
+   "category": "dessert",
+   "name": "ねがいごとアップルパイ",
+   "total": 16,
+   "energy_lv1": 1748,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 12
+    },
+    {
+     "key": "milk",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": 3004,
+   "category": "dessert",
+   "name": "クラフトサイコソーダ",
+   "total": 9,
+   "energy_lv1": 1079,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "honey",
+     "count": 9
+    }
+   ]
+  },
+  {
+   "id": 3003,
+   "category": "dessert",
+   "name": "とくせんリンゴジュース",
+   "total": 8,
+   "energy_lv1": 855,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "apple",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": 3011,
+   "category": "dessert",
+   "name": "モーモーホットミルク",
+   "total": 7,
+   "energy_lv1": 814,
+   "bonus": "+19%",
+   "ingredients": [
+    {
+     "key": "milk",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": 3000,
+   "category": "dessert",
+   "name": "ごちゃまぜジュース",
+   "total": 0,
+   "energy_lv1": 0,
+   "bonus": "+0%",
+   "ingredients": []
+  }
+ ]
+}

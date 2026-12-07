@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+.cache/
+test/.dist/
+dist.tmp/
+dist.old/
+test/.dist.tmp/
+test/.dist.old/
+user/
+# ゲームの絵は repository に置かない（build が scripts/fetch-img.mjs で配信から取って開く）
+public/img/*/
+public/img/svg.json

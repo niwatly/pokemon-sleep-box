@@ -1,0 +1,6 @@
+{
+ "schema_version": 3,
+ "updated_at": "2026-11-29",
+ "notes": "ユーザーの手持ち個体DB。正本はゲーム画面。レベルアップ等の変更は上書き。source=game_screenshot はゲーム画面で確認済み、source=raenonx はRaenonXのボックス登録値（2026-10-11取込、未確認）。食材・ポケモン名のキーはnitoyonのデータ(src/data/pokemon.json)の英語名。exp_to_next はゲーム画面の「あとEXP」。sleep_together_tier_hours はRaenonXの区分（0/200/500/1000/2000時間以上）。main_skill.level が null は未確認。main_skill.name は種族の既定スキル（RaenonX未登録のため）。",
+ "pokemon": []
+}

@@ -1,0 +1,53 @@
+/* 1 枚目の一覧（src/box/app/10-list.js）と図鑑（34-dex.js）：頭の段、取り消しの行、グリッドとタイル（list と list item）、隅の印（tag）、削除待ちのタイル */
+/* 一覧の頭の段：区切りのボタンを左、右に動画で一括更新（歯車は 2026-11-14 にパンくずの帯へ移した） */
+.lhead { display: flex; align-items: center; gap: var(--space-2); min-height: var(--touch); }
+.lhead .count { flex: 1; min-width: 0; }
+/* 反映待ちの一括登録の取り消し（10-list.js の bulkUndoRow。2026-11-11 利用者）：中立の注意書き（ds.css の .note.neutral）。置き場の下の隙間だけ */
+.note.undo { margin-bottom: var(--space-2); }
+.empty .btn1 { justify-self: start; }
+.lhead button:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+
+/* 一覧：グリッド */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.tile { --cut: var(--surface); position: relative; container-type: inline-size; display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 6px 4px; border: 0; border-radius: var(--radius-surface); background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.tile:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.tile[aria-current="true"] { --cut: var(--act-soft); box-shadow: inset 0 0 0 1px var(--act); background: var(--act-soft); } /* いま見ている 1 つ（list item）：1px の --act の枠と淡い藍の面（2026-11-30 backlog 34 周 2。前は 2px） */
+/* 未確認の個体は絵を薄くする（opacity）。薄くした絵は重なりの順で上に描かれるので、アイコンと札を前に出す */
+.tile .ty { position: absolute; z-index: 1; top: 5px; left: 5px; width: 16px; height: 16px; } /* タイプのアイコン（16px。2026-11-30 前は 20px） */
+.tile .pk { width: 60px; height: 60px; }
+.tile.unv .pk.ok { opacity: var(--dim); }
+/* 絵が届くまでは、空の札と同じ灰色の丸（.pkw）。届いたら丸を消しながら絵を --duration で薄く現す（2026-11-06）。届いていた絵（.now）は動かさない */
+.tile .pkw { display: block; width: 60px; height: 60px; border-radius: 50%; background: var(--tint); transition: background-color var(--duration) ease-out; }
+.tile .pkw.ok { background-color: transparent; }
+.tile .pk { display: block; opacity: 0; transition: opacity var(--duration) ease-out; }
+.tile .pk.ok { opacity: 1; }
+.tile .pkw.now, .tile .pk.now { transition: none; }
+.tile.skel { cursor: default; }
+.tile.skel .pk { display: block; border-radius: 50%; background: var(--tint); }
+.tile.skel .lvb, .tile.skel .nm { visibility: hidden; }
+html[data-state="loading"] .list-pane > .build { visibility: hidden; }
+/* 絵の下の Lv。押せない要素なので塗りを付けない（2026-11-05 利用者「レベル表記だけ浮いてる」。前は --ink の塗りの札）。絵と重なる所は --surface の縁取りで読む */
+.lvb { color: var(--ink); font-size: var(--text-s); font-weight: var(--weight-bold); line-height: 13px; font-variant-numeric: tabular-nums; margin: 2px 0 -2px; paint-order: stroke fill; -webkit-text-stroke: 3px var(--surface); }
+.tile .nm { display: block; width: 100%; font-size: clamp(8px, calc(100cqi / var(--w, 1) * .96), 12px); font-weight: var(--weight-medium); line-height: 1.4; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .mks { position: absolute; z-index: 1; top: 5px; right: 5px; display: flex; gap: 2px; }
+/* 隅の印（反映待ち、削除待ち、計算できない、図鑑の体数）は tag（src/ds.css の .tag。高さ 20px、アイコン 16px）。絵に重なるので 2px の切り欠き（2026-11-30 backlog 34 周 2。前は .mk の 3 形） */
+.tile .mks .tag { box-shadow: 0 0 0 2px var(--cut); }
+/* 削除待ちの個体（48-remove.js）：絵と名前を薄くし、「削除待ち」の札（候補の札と同じ形） */
+.tile.rmv .pk, .tile.rmv .nm, .tile.rmv .lvb { opacity: var(--dim); }
+/* 育成候補（35-cand.js。見本 docs/mock/02-03/ の 3 回目）。区切りのボタン（seg2）はデザインシステムの部品（src/box/ds.css）。
+   一覧の頭の段と比較の面と一括登録の区分、食材活用の頭の段で使う */
+.lhead .sp { flex: 1; }
+/* 図鑑（34-dex.js の dexView。2026-11-19 backlog 12）：タイプの見出しの下に 5 列。絵は 48px。手持ちの無い系統は押せないので面を付けず、点線の枠と白黒で薄い絵 */
+/* 一覧の段の見出し（2026-11-22 backlog 17：レギュラーと図鑑を 1 本の一覧に）。右に件数。section の間の余白は ds.css の .sh が持つ（2026-12-02） */
+#list .gh { margin-top: var(--space-2); }
+.grid.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.grid.c5 .tile { padding: 6px 2px 4px; }
+.grid.c5 .pkw, .grid.c5 .pk { width: 48px; height: 48px; }
+.grid.c5 .tile .nm { line-height: 17px; } /* 名前の大きさが幅で縮んでも、タイルの高さを 77px にそろえる */
+.tile.off { background: none; outline: var(--hairline) dashed var(--line); outline-offset: -1px; cursor: default; }
+.tile.off .pk { filter: grayscale(1); opacity: var(--dim); }
+.tile.off .pk.ok { opacity: var(--dim); }
+.tile.off .nm { color: var(--ink3); font-weight: var(--weight-regular); }
+/* 色違いのアイコン（16px。src/box/ident.css の .sx。2026-12-04 backlog 21）：ゲームのボックスの光る星に合わせ、色違いの個体のタイルの右上。ほかの印の左に並べ、絵に重なるので 2px の切り欠き */
+.tile .mks { align-items: center; }
+.tile .mks .sx { border-radius: 50%; box-shadow: 0 0 0 2px var(--cut); }

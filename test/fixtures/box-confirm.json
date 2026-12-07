@@ -1,0 +1,3131 @@
+{
+ "schema_version": 3,
+ "updated_at": "2026-11-03",
+ "notes": "確認画面の撮影の場面（S120〜S127、S150、S151、S179）専用のボックス（2026-11-21 backlog 07）。読み取りの答え（test/fixtures/bulk-confirm.json、S127 の前回の読み取りの記録、S150・S151・S179 の答え）と組で、照合の結果（新規、既存、要選択、似た個体）を決める。読み取りの個体と同じ系統の個体と、ニックネームが読み取りと同じ個体だけを、読み取りを撮った頃（2026-11-11）の値で残した（45 体）。照合の振り分けそのものは test/judge.test.mjs が場合ごとに確かめるので、ここは確認画面の見え方のための入力。読み取りの答えを替えるときは、このボックスも合わせて作り直す",
+ "pokemon": [
+  {
+   "id": "p001",
+   "nickname": "ふるた",
+   "species_ja": "パーモット",
+   "species_key": "Pawmot",
+   "level": 70,
+   "specialty": "スキル",
+   "nature": "おとなしい",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "リサーチEXPボーナス"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "食材確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "cacao",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "cacao",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "cacao",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "げんきオールS",
+    "level": 6
+   },
+   "sleep_together_minutes": 68055,
+   "screen": {
+    "helping_time": "34:28",
+    "carry_limit": 34,
+    "berry_count": 1,
+    "sp": 7506
+   },
+   "recorded_at": "2026-11-08",
+   "exp_to_next": 0,
+   "exp_type": 600,
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-10",
+   "raenonx_uuid_prefix": "7b9f07d5",
+   "candy": 122,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p002",
+   "nickname": "らちこ",
+   "species_ja": "ミュウ",
+   "species_key": "Mew",
+   "level": 51,
+   "specialty": "オール",
+   "nature": "きまぐれ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "egg",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "herb",
+     "count": 4
+    },
+    {
+     "slot_level": 60,
+     "key": null,
+     "count": null
+    }
+   ],
+   "main_skill": {
+    "name": "オールマイティー（げんきチャージS）",
+    "level": 8,
+    "versatile_skill": "げんきチャージS"
+   },
+   "sleep_together_minutes": 34945,
+   "screen": {
+    "helping_time": "37:29",
+    "carry_limit": 39,
+    "berry_count": 2,
+    "sp": 6336,
+    "main_skill_text": "おてつだいチームのポケモンのげんきを18回復する 追加で、チームのポケモン1匹のアメをゲットする"
+   },
+   "recorded_at": "2026-11-08",
+   "exp_to_next": 1846,
+   "exp_type": 1320,
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-18",
+   "raenonx_uuid_prefix": "3e8f000d",
+   "note": "オールマイティーが指しているスキルは main_skill.versatile_skill に記録（ゲーム画面の表示「オールマイティー（げんきオールS）」。2026-10-11 ユーザー指定の例外項目） 2026-10-12 ゲーム画面で更新: Lv38→50、Lv50枠 食材確率アップS→最大所持数アップM（ひらめきのたねで変化。ユーザー回答）。ニックネームは数字部分を除いて「らちこ」で登録（2026-10-12 ユーザー指示。画面の表示は「らちこ 994」、2026-10-10は「らちこ 026」）。出会った日 2026-03-10・ウノハナ雪原 2026-10-18 ゲーム画面で更新: メインスキルLv6→8（オールマイティー（げんきオールS）のまま。画面の効果文は「げんきを18回復・アメ1匹分」でLv6と同じ表記）、あとEXP 2986→1714（Lv50のまま）、一緒に眠った時間 365時間18分→423時間55分（おやすみリボン段階1のまま）、SP 5041→6336。画面照合: おてつだい時間37分29秒・最大所持数39・きのみ2個で一致 2026-10-21 ゲーム画面（上半分のみ）で更新: あとEXP 1714→1189（Lv50のまま）。画面照合: おてつだい時間37分29秒・きのみ2個で一致（下半分は未提供） 2026-10-25 ユーザー申告: ひらめきのたねで習得したげんきチャージSに、オールマイティーの指す先を変更（メインスキルLv8のまま）。ゲーム画面では未確認。screen.main_skill_text はげんきオールS時点の表記のまま。習得済みはゆびをふる・げんきオールS・げんきチャージSの3つ",
+   "candy": 142,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p003",
+   "nickname": "れちこ",
+   "species_ja": "フシギソウ",
+   "species_key": "Ivysaur",
+   "level": 67,
+   "specialty": "食材",
+   "nature": "やんちゃ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキルレベルアップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "honey",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "honey",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "honey",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": 3
+   },
+   "sleep_together_minutes": 106782,
+   "screen": {
+    "helping_time": "35:06",
+    "carry_limit": 25,
+    "berry_count": 1,
+    "sp": 5094
+   },
+   "recorded_at": "2026-11-08",
+   "exp_to_next": 20,
+   "exp_type": 600,
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-21",
+   "raenonx_uuid_prefix": "daf6f565",
+   "note": "2026-10-13 ゲーム画面で更新: あとEXP 1784→1642、一緒に眠った時間 1643時間8分→1652時間15分（おやすみリボン段階3のまま）。出会った日 2025-09-23、ワカクサ本島 EX。画面照合: おてつだい時間35分6秒・最大所持数25・きのみ1個で一致 2026-10-21 ゲーム画面で更新: あとEXP 1642→1330、一緒に眠った時間 1652時間15分→1673時間11分（おやすみリボン段階3のまま）。Lv・サブスキル・食材・スキルLvは変わらず。画面照合: おてつだい時間35分6秒・最大所持数25・きのみ1個で一致",
+   "candy": 448,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p004",
+   "nickname": "ぺっの",
+   "species_ja": "ジュカイン",
+   "species_key": "Sceptile",
+   "level": 68,
+   "specialty": "スキル",
+   "nature": "おとなしい",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 80,
+     "name": "食材確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "egg",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "egg",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "leek",
+     "count": 2
+    }
+   ],
+   "main_skill": {
+    "name": "きのみバースト",
+    "level": 6
+   },
+   "sleep_together_minutes": 30882,
+   "screen": {
+    "helping_time": "28:32",
+    "carry_limit": 28,
+    "berry_count": 2,
+    "sp": 6688
+   },
+   "recorded_at": "2026-11-08",
+   "exp_to_next": 647,
+   "exp_type": 600,
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-10",
+   "raenonx_uuid_prefix": "ed688df2",
+   "note": "2026-10-19 ゲーム画面（上半分のみ）で更新: Lv67→68、あとEXP 1139→2701、SP 6574→6688。画面照合: おてつだい時間28分32秒・きのみ2個で一致（最大所持数・サブスキル・一緒に眠った時間は下半分が未提供のため未確認。screen.carry_limit は計算値28のまま）。手持ちのアメ148個（DBには持たない） 2026-10-21 ゲーム画面（上半分のみ）で更新: あとEXP 2701→2545（Lv68のまま）。画面照合: おてつだい時間28分32秒・きのみ2個で一致",
+   "candy": 232,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p005",
+   "nickname": "むりた",
+   "species_ja": "バタフリー",
+   "species_key": "Butterfree",
+   "level": 65,
+   "specialty": "きのみ",
+   "nature": "ずぶとい",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "おてつだいスピードS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "honey",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "soy",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": 3
+   },
+   "sleep_together_minutes": 46335,
+   "screen": {
+    "helping_time": "33:35",
+    "carry_limit": 34,
+    "berry_count": 3,
+    "sp": 4740
+   },
+   "recorded_at": "2026-11-08",
+   "exp_to_next": 2441,
+   "exp_type": 600,
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-10",
+   "raenonx_uuid_prefix": "890414ed",
+   "candy": 766,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p006",
+   "nickname": "らもた",
+   "label": "らもた",
+   "species_ja": "リザードン",
+   "species_key": "Charizard",
+   "level": 61,
+   "specialty": "食材",
+   "nature": "せっかち",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "sausage",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "sausage",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "ginger",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": 3
+   },
+   "sleep_together_minutes": 21437,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 2344,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "34be5716",
+   "shiny": false,
+   "note": null,
+   "candy": 477,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p007",
+   "nickname": "にもた",
+   "label": "にもた",
+   "species_ja": "カメックス",
+   "species_key": "Blastoise",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "やんちゃ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキルレベルアップS"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "milk",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "cacao",
+     "count": 3
+    },
+    {
+     "slot_level": 60,
+     "key": "cacao",
+     "count": 5
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 1000,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "ba69a986",
+   "shiny": true,
+   "note": null,
+   "candy": 747,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p008",
+   "nickname": "ぴちの",
+   "label": "ぴちの",
+   "species_ja": "カメックス",
+   "species_key": "Blastoise",
+   "level": 30,
+   "specialty": "食材",
+   "nature": "きまぐれ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": null
+    },
+    {
+     "unlock_level": 70,
+     "name": null
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "milk",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "milk",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "milk",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "7d045751",
+   "shiny": false,
+   "note": null,
+   "candy": 747,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p010",
+   "nickname": "ぴもの",
+   "label": "ぴもの",
+   "species_ja": "ピカチュウ",
+   "species_key": "Pikachu",
+   "level": 67,
+   "specialty": "きのみ",
+   "nature": "うっかりや",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 50,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "apple",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "ginger",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "apple",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS",
+    "level": 2
+   },
+   "sleep_together_minutes": 97154,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 2243,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "37:06",
+    "carry_limit": 28,
+    "berry_count": 3,
+    "sp": 4885,
+    "main_skill_text": "カビゴンのエナジーを569増やす"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-21",
+   "raenonx_uuid_prefix": "b3da4e35",
+   "shiny": false,
+   "note": "同じ図鑑番号の候補 ['Pikachu', 'Pikachu (Holiday)', 'Pikachu (Halloween)', 'Pikachu (Captain)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-21 ゲーム画面で確認（出会った日 2024-04-06、ワカクサ本島。通常フォルム）。RaenonXとの差: Lv66→67、一緒に眠った時間 区分1000時間以上→実際は1574時間40分（おやすみリボン段階3）。スキルLv2。せいかく・サブスキル・食材は一致。画面照合: おてつだい時間37分6秒・最大所持数28・きのみ3個で一致",
+   "candy": 1331,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p011",
+   "nickname": "にるた",
+   "label": "にるた",
+   "species_ja": "ライチュウ",
+   "species_key": "Raichu",
+   "level": 65,
+   "specialty": "きのみ",
+   "nature": "いじっぱり",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 80,
+     "name": "リサーチEXPボーナス"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "apple",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "ginger",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "egg",
+     "count": 3
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS",
+    "level": 3
+   },
+   "sleep_together_minutes": 145725,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": 1022,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "5602ef3e",
+   "shiny": false,
+   "note": null,
+   "candy": 1331,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p014",
+   "nickname": "きるぽ",
+   "label": "きるぽ",
+   "species_ja": "キュウコン",
+   "species_key": "Ninetales",
+   "level": 66,
+   "specialty": "きのみ",
+   "nature": "しんちょう",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "おてつだいボーナス"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "soy",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "corn",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "corn",
+     "count": 3
+    }
+   ],
+   "main_skill": {
+    "name": "げんきエールS",
+    "level": 6
+   },
+   "sleep_together_minutes": 166110,
+   "sleep_together_tier_hours": 1000,
+   "exp_to_next": 2857,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "b3980bb4",
+   "shiny": false,
+   "note": "同じ図鑑番号の候補 ['Ninetales', 'Ninetales (Alola)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない）",
+   "candy": 1891,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p017",
+   "nickname": "にるこ",
+   "label": "にるこ",
+   "species_ja": "ウインディ",
+   "species_key": "Arcanine",
+   "level": 65,
+   "specialty": "スキル",
+   "nature": "せっかち",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "食材確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "げんき回復ボーナス"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "herb",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "herb",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "milk",
+     "count": 5
+    }
+   ],
+   "main_skill": {
+    "name": "おてつだいサポートS",
+    "level": 5
+   },
+   "sleep_together_minutes": 134579,
+   "sleep_together_tier_hours": 2000,
+   "exp_to_next": 2274,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "26748f1c",
+   "shiny": false,
+   "note": "2026-10-24 ユーザー回答: メインスキルLv5",
+   "candy": 481,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p019",
+   "nickname": "ふちぽ",
+   "label": "ふちぽ",
+   "species_ja": "ゴローニャ",
+   "species_key": "Golem",
+   "level": 52,
+   "specialty": "食材",
+   "nature": "さみしがり",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "soy",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "soy",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": 3
+   },
+   "sleep_together_minutes": 12998,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1514,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "38:49",
+    "carry_limit": 45,
+    "berry_count": 1,
+    "sp": 2737,
+    "main_skill_text": "カビゴンのエナジーを393~1,570増やす"
+   },
+   "recorded_at": "2026-10-28T22:39",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-28",
+   "raenonx_uuid_prefix": "529010db",
+   "shiny": true,
+   "note": "2026-10-28 ゲーム画面で確認（出会った日 2024-09-27、トープ洞窟。画面のスキル名は「エナジーチャージS」で効果文はランダム版の393~1,570）。RaenonXとの差: Lv70・80枠 未登録→スキル確率アップS・最大所持数アップS、一緒に眠った時間 区分0時間→実際は216時間38分（おやすみリボン段階1）。スキルLv3、あとEXP1,514。せいかく・Lv50までのサブスキル・食材は一致。手持ちのアメ（イシツブテ）782個。画面照合: おてつだい時間38分49秒・最大所持数45・きのみ1個で一致",
+   "candy": 782,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p020",
+   "nickname": "らもぽ",
+   "label": "らもぽ",
+   "species_ja": "ゴローニャ",
+   "species_key": "Golem",
+   "level": 50,
+   "specialty": "食材",
+   "nature": "のんき",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "soy",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "potato",
+     "count": 4
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "6d0a3bfa",
+   "shiny": false,
+   "note": null,
+   "candy": 782,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p021",
+   "nickname": "へちの",
+   "label": "へちの",
+   "species_ja": "ゴローニャ",
+   "species_key": "Golem",
+   "level": 50,
+   "specialty": "食材",
+   "nature": "おっとり",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップS"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 70,
+     "name": null
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "soy",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "soy",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "4dea23c3",
+   "shiny": false,
+   "note": null,
+   "candy": 782,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p023",
+   "nickname": "くりの",
+   "label": "くりの",
+   "species_ja": "イワーク",
+   "species_key": "Onix",
+   "level": 53,
+   "specialty": "きのみ",
+   "nature": "むじゃき",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 25,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "食材確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "tomato",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "sausage",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "2cd2fe59",
+   "shiny": false,
+   "note": null,
+   "candy": 414,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p024",
+   "nickname": "むちり",
+   "label": "むちり",
+   "species_ja": "ガラガラ",
+   "species_key": "Marowak",
+   "level": 51,
+   "specialty": "きのみ",
+   "nature": "さみしがり",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": null
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "ginger",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "cacao",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "ginger",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "3873a11a",
+   "shiny": false,
+   "note": null,
+   "candy": 339,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p039",
+   "nickname": "ろっぽ",
+   "label": "ろっぽ",
+   "species_ja": "カイリュー",
+   "species_key": "Dragonite",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "ひかえめ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "herb",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "herb",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "herb",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": 3
+   },
+   "sleep_together_minutes": 56938,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": 2278,
+   "exp_type": 900,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "54447360",
+   "shiny": false,
+   "note": null,
+   "candy": 172,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p040",
+   "nickname": "ろちり",
+   "label": "ろちり",
+   "species_ja": "カイリュー",
+   "species_key": "Dragonite",
+   "level": 30,
+   "specialty": "食材",
+   "nature": "がんばりや",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキルレベルアップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "herb",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "corn",
+     "count": 4
+    },
+    {
+     "slot_level": 60,
+     "key": "herb",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": 1
+   },
+   "sleep_together_minutes": 0,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1094,
+   "exp_type": 900,
+   "screen": {
+    "helping_time": "40:49",
+    "carry_limit": 30,
+    "berry_count": 1,
+    "sp": 1779,
+    "main_skill_text": "自分のげんきを12回復する"
+   },
+   "recorded_at": "2026-10-26T04:14",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-26",
+   "raenonx_uuid_prefix": "e690a1e8",
+   "shiny": false,
+   "note": "2026-10-26 ゲーム画面で確認（ニックネームなし→「ろちり」。出会った日 2026-03-06、ラピスラズリ湖畔）。種族はカイリューで正しい（Lv30、画面の姿）。RaenonXとの差: せいかく 未登録→がんばりや（もともと補正なし）、Lv50・70・80枠 未登録→最大所持数アップM・スキルレベルアップS・最大所持数アップS、一緒に眠った時間0分。スキルLv1、あとEXP1094。手持ちのアメ（ミニリュウ）168個。画面照合: おてつだい時間40分49秒・最大所持数30・きのみ1個で一致",
+   "candy": 172,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p042",
+   "nickname": "らちり",
+   "label": "らちり",
+   "species_ja": "メガニウム",
+   "species_key": "Meganium",
+   "level": 69,
+   "specialty": "きのみ",
+   "nature": "ようき",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "おてつだいスピードM"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "cacao",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "cacao",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "honey",
+     "count": 5
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": 3
+   },
+   "sleep_together_minutes": 34833,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 2683,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "40:52",
+    "carry_limit": 49,
+    "berry_count": 3,
+    "sp": 4958,
+    "main_skill_text": "カビゴンのエナジーを393~1,570増やす"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-12",
+   "raenonx_uuid_prefix": "b8457318",
+   "shiny": false,
+   "note": "2026-10-12 ゲーム画面で確認（ニックネームを「らちり」から「むもた」に更新し、呼び名に「らちり」を残す。出会った日 2025-01-15、ラピスラズリ湖畔）。RaenonXとの差: 一緒に眠った時間 区分0時間→実際は454時間39分（おやすみリボン段階1）。あとEXPは2026-10-11のユーザー申告1983から743に（レベルはLv63のまま）。せいかく・サブスキル・食材は一致。画面照合: おてつだい時間40分52秒・最大所持数49・きのみ3個で一致 2026-10-12 ユーザー申告「今あるアメ全部使った」（手持ち430個、ブーストなし）でLv63・あと743→Lv67・あと275に更新（growth.py の level_by_candy で計算。ゲーム画面では未確認。screen はLv63時点の値）",
+   "aliases": [
+    "らちり"
+   ],
+   "candy": 92,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p043",
+   "nickname": "ぷっの",
+   "label": "ぷっの",
+   "species_ja": "バクフーン",
+   "species_key": "Typhlosion",
+   "level": 62,
+   "specialty": "きのみ",
+   "nature": "やんちゃ",
+   "subskills": [
+    {
+     "name": "リサーチEXPボーナス",
+     "unlock_level": 10
+    },
+    {
+     "name": "きのみの数S",
+     "unlock_level": 25
+    },
+    {
+     "name": "最大所持数アップS",
+     "unlock_level": 50
+    },
+    {
+     "name": "スキル確率アップS",
+     "unlock_level": 70
+    },
+    {
+     "name": "スキルレベルアップS",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "ginger",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "ginger",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "ginger",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": 3
+   },
+   "sleep_together_minutes": 136652,
+   "sleep_together_tier_hours": 1000,
+   "exp_to_next": 2059,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "bf8d8ac1",
+   "shiny": false,
+   "note": null,
+   "candy": 1311,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p046",
+   "nickname": "ぬもこ",
+   "label": "ぬもこ",
+   "species_ja": "ヌオー",
+   "species_key": "Quagsire",
+   "level": 62,
+   "specialty": "食材",
+   "nature": "ひかえめ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "mushroom",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "mushroom",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": 2
+   },
+   "sleep_together_minutes": 38691,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1897,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "53:28",
+    "carry_limit": 42,
+    "berry_count": 1,
+    "sp": 4639,
+    "main_skill_text": "自分のげんきを16回復する"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-30",
+   "raenonx_uuid_prefix": "8cd4af09",
+   "shiny": true,
+   "note": "2026-10-30 ゲーム画面で確認（出会った日 2024-11-28、ゴールド旧発電所）。RaenonXとの差: Lv61→62、Lv50枠 最大所持数アップM→L、Lv70枠 おてつだいスピードM→S、Lv80枠 スキル確率アップM→S、一緒に眠った時間 区分500時間以上→実際は628時間0分（おやすみリボン段階2のまま）。スキルLv2、あとEXP2,144。せいかく・Lv25までのサブスキル・食材は一致。手持ちのアメ（ウパー）545個。画面照合: おてつだい時間53分28秒・最大所持数42・きのみ1個で一致",
+   "candy": 568,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p047",
+   "nickname": "くもこ",
+   "label": "くもこ",
+   "species_ja": "ハガネール",
+   "species_key": "Steelix",
+   "level": 65,
+   "specialty": "きのみ",
+   "nature": "ゆうかん",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードS"
+    },
+    {
+     "unlock_level": 70,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "tomato",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "sausage",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "tomato",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "食材ゲットS",
+    "level": 7
+   },
+   "sleep_together_minutes": 172038,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 2996,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "bdd14540",
+   "shiny": false,
+   "note": null,
+   "candy": 415,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p048",
+   "nickname": "ぱちこ",
+   "label": "ぱちこ",
+   "species_ja": "ツボツボ",
+   "species_key": "Shuckle",
+   "level": 50,
+   "specialty": "スキル",
+   "nature": "れいせい",
+   "subskills": [
+    {
+     "name": "スキル確率アップM",
+     "unlock_level": 10
+    },
+    {
+     "name": "スキル確率アップS",
+     "unlock_level": 25
+    },
+    {
+     "name": "おてつだいスピードM",
+     "unlock_level": 50
+    },
+    {
+     "name": "最大所持数アップS",
+     "unlock_level": 70
+    },
+    {
+     "name": "スキルレベルアップS",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "oil",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "oil",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "coffee",
+     "count": 3
+    }
+   ],
+   "main_skill": {
+    "name": "きのみジュース (げんきオールS)",
+    "level": 6
+   },
+   "sleep_together_minutes": 7466,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 336,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "053904a0",
+   "shiny": false,
+   "note": null,
+   "candy": 124,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p050",
+   "nickname": "にりこ",
+   "label": "にりこ",
+   "species_ja": "ライコウ",
+   "species_key": "Raikou",
+   "level": 61,
+   "specialty": "スキル",
+   "nature": "きまぐれ",
+   "subskills": [
+    {
+     "name": "スキル確率アップM",
+     "unlock_level": 10
+    },
+    {
+     "name": "最大所持数アップL",
+     "unlock_level": 25
+    },
+    {
+     "name": "おてつだいスピードM",
+     "unlock_level": 50
+    },
+    {
+     "name": "スキルレベルアップS",
+     "unlock_level": 70
+    },
+    {
+     "name": "食材確率アップS",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "sausage",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "herb",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "leek",
+     "count": 2
+    }
+   ],
+   "main_skill": {
+    "name": "おてつだいブースト",
+    "level": 6
+   },
+   "sleep_together_minutes": 123801,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": 182,
+   "exp_type": 1080,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "f7a219a0",
+   "shiny": false,
+   "note": "2026-10-24 ユーザー回答: メインスキルLv6、せいかくは無補正（ミント使用など）",
+   "candy": 106,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p051",
+   "nickname": "ぱるの",
+   "label": "ぱるの",
+   "species_ja": "エンテイ",
+   "species_key": "Entei",
+   "level": 60,
+   "specialty": "スキル",
+   "nature": "なまいき",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 80,
+     "name": "おてつだいスピードS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "oil",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 3
+    }
+   ],
+   "main_skill": {
+    "name": "おてつだいブースト",
+    "level": 6
+   },
+   "sleep_together_minutes": 167374,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1248,
+   "exp_type": 1080,
+   "screen": {
+    "helping_time": "35:16",
+    "carry_limit": 45,
+    "berry_count": 1,
+    "sp": 6888,
+    "main_skill_text": "チームのポケモン全員のおてつだいが5回分すぐに完了する 特定の条件を満たすとさらに効果アップ"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-28",
+   "raenonx_uuid_prefix": "f35d01a9",
+   "shiny": false,
+   "note": "2026-10-24 ユーザー回答: メインスキルLv6 2026-10-28 ゲーム画面で確認（出会った日 2024-08-26、トープ洞窟。画面のスキル名は「おてつだいブースト(ほのお)」）。RaenonXとの差: Lv10枠 最大所持数アップM→L、Lv70・80枠 未登録→睡眠EXPボーナス・おてつだいスピードS、一緒に眠った時間 区分1000時間以上→実際は2769時間36分（おやすみリボン段階4）。スキルLv6、あとEXP1,423。手持ちのアメ97個。画面照合: おてつだい時間35分16秒・最大所持数45・きのみ1個で一致",
+   "candy": 103,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p053",
+   "nickname": "にった",
+   "label": "にった",
+   "species_ja": "バンギラス",
+   "species_key": "Tyranitar",
+   "level": 50,
+   "specialty": "食材",
+   "nature": "うっかりや",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキル確率アップM"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "ginger",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "ginger",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "ginger",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": 3
+   },
+   "sleep_together_minutes": 3649,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1922,
+   "exp_type": 900,
+   "screen": {
+    "helping_time": "40:35",
+    "carry_limit": 35,
+    "berry_count": 1,
+    "sp": 3416,
+    "main_skill_text": "自分のげんきを21回復する"
+   },
+   "recorded_at": "2026-10-26T04:11",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-26",
+   "raenonx_uuid_prefix": "7282b1db",
+   "shiny": false,
+   "note": "2026-10-26 ゲーム画面で確認（出会った日 2024-12-22、トープ洞窟）。RaenonXとの差: Lv50枠 最大所持数アップM→S、Lv70枠・Lv80枠 未登録→スキル確率アップS・スキル確率アップM、一緒に眠った時間 区分0時間→実際は60時間49分。スキルLv3、あとEXP1922は一致。手持ちのアメ801個。画面照合: おてつだい時間40分35秒・最大所持数35・きのみ1個で一致",
+   "candy": 828,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p054",
+   "nickname": "きもの",
+   "label": "きもの",
+   "species_ja": "バシャーモ",
+   "species_key": "Blaziken",
+   "level": 67,
+   "specialty": "きのみ",
+   "nature": "きまぐれ",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキル確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "mushroom",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "soy",
+     "count": 4
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": 3
+   },
+   "sleep_together_minutes": 4373,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 2885,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "32:20",
+    "carry_limit": 32,
+    "berry_count": 3,
+    "sp": 5977,
+    "main_skill_text": "自分のげんきを21回復する"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-11-03",
+   "raenonx_uuid_prefix": "bd9f6b7c",
+   "shiny": false,
+   "note": null,
+   "candy": 122,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p055",
+   "nickname": "ぷるの",
+   "label": "ぷるの",
+   "species_ja": "ラグラージ",
+   "species_key": "Swampert",
+   "level": 70,
+   "specialty": "きのみ",
+   "nature": "いじっぱり",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 80,
+     "name": "食材確率アップM"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "corn",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "corn",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "milk",
+     "count": 5
+    }
+   ],
+   "main_skill": {
+    "name": "料理チャンスS",
+    "level": 6
+   },
+   "sleep_together_minutes": 36259,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 0,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "31:07",
+    "carry_limit": 33,
+    "berry_count": 3,
+    "sp": 8391,
+    "main_skill_text": "料理の大成功確率が10%上がる"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-11",
+   "raenonx_uuid_prefix": "8242dbe9",
+   "shiny": false,
+   "note": "2026-10-11 ゲーム画面で確認（出会った日 2025-09-19、ワカクサ本島 EX）。RaenonXとの差: Lv80枠 未登録→食材確率アップM、一緒に眠った時間 区分0時間→実際は594時間57分（おやすみリボン段階2）。画面のおてつだい時間31分7秒は、補正倍率を小数第4位で切り捨てる式で一致（それまでのPjの式では31分8秒。2026-10-11 式を改めた）",
+   "candy": 213,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p060",
+   "nickname": "れもぽ",
+   "label": "れもぽ",
+   "species_ja": "フライゴン",
+   "species_key": "Flygon",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "やんちゃ",
+   "subskills": [
+    {
+     "name": "スキル確率アップS",
+     "unlock_level": 10
+    },
+    {
+     "name": "おてつだいスピードM",
+     "unlock_level": 25
+    },
+    {
+     "name": "食材確率アップM",
+     "unlock_level": 50
+    },
+    {
+     "name": "最大所持数アップS",
+     "unlock_level": 70
+    },
+    {
+     "name": "睡眠EXPボーナス",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "avocado",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "avocado",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "avocado",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS",
+    "level": 2
+   },
+   "sleep_together_minutes": 7786,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 2637,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "c1e879d8",
+   "shiny": false,
+   "note": null,
+   "candy": 336,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p061",
+   "nickname": "くちた",
+   "label": "くちた",
+   "species_ja": "ジュペッタ",
+   "species_key": "Banette",
+   "level": 60,
+   "specialty": "きのみ",
+   "nature": "おだやか",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": null
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "oil",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "ginger",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "mushroom",
+     "count": 3
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "557ac7d5",
+   "shiny": false,
+   "note": null,
+   "candy": 97,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p063",
+   "nickname": "ぷちる",
+   "label": "ぷちる",
+   "species_ja": "ボーマンダ",
+   "species_key": "Salamence",
+   "level": 60,
+   "specialty": "きのみ",
+   "nature": "のうてんき",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "リサーチEXPボーナス"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップL"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "potato",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "ginger",
+     "count": 3
+    },
+    {
+     "slot_level": 60,
+     "key": "potato",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "料理パワーアップS",
+    "level": 3
+   },
+   "sleep_together_minutes": 21424,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 3322,
+   "exp_type": 900,
+   "screen": {
+    "helping_time": "35:23",
+    "carry_limit": 33,
+    "berry_count": 3,
+    "sp": 5843,
+    "main_skill_text": "次回の料理でなべの容量を12個増やす"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-26",
+   "raenonx_uuid_prefix": "60b146fb",
+   "shiny": false,
+   "note": "2026-10-26 ゲーム画面で確認（ニックネームを「ぷちる」から「きった」に更新し、呼び名に「ぷちる」を残す。出会った日 2026-05-31、アンバー渓谷）。RaenonXとの差: Lv58→60、Lv70枠・Lv80枠 未登録→リサーチEXPボーナス・最大所持数アップL、一緒に眠った時間 区分0時間→実際は357時間4分（おやすみリボン段階1）。スキルLv3。せいかく・Lv50までのサブスキル・食材は一致。画面照合: おてつだい時間35分23秒・最大所持数33・きのみ3個で一致",
+   "aliases": [
+    "ぷちる"
+   ],
+   "candy": 601,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p064",
+   "nickname": "ふりぽ",
+   "label": "ふりぽ",
+   "species_ja": "ラティアス",
+   "species_key": "Latias",
+   "level": 37,
+   "specialty": "スキル",
+   "nature": "ゆうかん",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 70,
+     "name": "食材確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "おてつだいスピードS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "tomato",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "pumpkin",
+     "count": 2
+    }
+   ],
+   "main_skill": {
+    "name": "いやしのはどう (げんきエールS)",
+    "level": 6
+   },
+   "sleep_together_minutes": 15247,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1342,
+   "exp_type": 1080,
+   "screen": {
+    "helping_time": "38:58",
+    "carry_limit": 26,
+    "berry_count": 1,
+    "sp": 5440,
+    "main_skill_text": "ランダムでチームのポケモン2匹のげんきを22回復し、おてつだいを4回分すぐに完了させる 特定の条件を満たすとさらに効果アップ"
+   },
+   "recorded_at": "2026-10-26T04:11",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-26",
+   "raenonx_uuid_prefix": "71d5c83a",
+   "shiny": false,
+   "note": "2026-10-26 ゲーム画面で確認（ニックネームを「ふりぽ」から「ぬちぽ」に更新し、呼び名に「ふりぽ」を残す。出会った日 2026-04-12、アンバー渓谷）。RaenonXとの差: Lv10枠 最大所持数アップM→S、Lv70枠・Lv80枠 未登録→食材確率アップS・おてつだいスピードS、一緒に眠った時間 区分0時間→実際は254時間7分（おやすみリボン段階1）。スキルLv6、あとEXP1342は一致。手持ちのアメ927個。画面照合: おてつだい時間38分58秒・最大所持数26・きのみ1個で一致",
+   "aliases": [
+    "ふりぽ"
+   ],
+   "candy": 927,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p065",
+   "nickname": "れるり",
+   "label": "れるり",
+   "species_ja": "ラティオス",
+   "species_key": "Latios",
+   "level": 50,
+   "specialty": "スキル",
+   "nature": "しんちょう",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキルレベルアップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "tomato",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "egg",
+     "count": 3
+    }
+   ],
+   "main_skill": {
+    "name": "りゅうせいぐん (きのみバースト)",
+    "level": 6
+   },
+   "sleep_together_minutes": 8247,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 2260,
+   "exp_type": 1080,
+   "screen": {
+    "helping_time": "36:11",
+    "carry_limit": 19,
+    "berry_count": 1,
+    "sp": 6194,
+    "main_skill_text": "自分とチームのきのみを獲得する 特定の条件を満たすとさらに効果アップ"
+   },
+   "recorded_at": "2026-10-13T00:19",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-13",
+   "raenonx_uuid_prefix": "34767109",
+   "shiny": false,
+   "note": "2026-10-13 ゲーム画面で確認（ニックネームを「れるり」から「ぴりぽ」に更新し、呼び名に「れるり」を残す。出会った日 2026-06-22、ワカクサ本島 EX）。RaenonXとの差: Lv10枠とLv25枠が逆（スキル確率アップM↔おてつだいスピードM）、Lv70枠・Lv80枠 未登録→スキルレベルアップS・最大所持数アップS、一緒に眠った時間 区分1000時間以上→実際は137時間27分（おやすみリボンなし）。スキルLv6",
+   "aliases": [
+    "れるり"
+   ],
+   "candy": 522,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p067",
+   "nickname": "へもた",
+   "label": "へもた",
+   "species_ja": "レントラー",
+   "species_key": "Luxray",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "うっかりや",
+   "subskills": [
+    {
+     "name": "食材確率アップM",
+     "unlock_level": 10
+    },
+    {
+     "name": "最大所持数アップM",
+     "unlock_level": 25
+    },
+    {
+     "name": "おてつだいスピードM",
+     "unlock_level": 50
+    },
+    {
+     "name": "スキル確率アップM",
+     "unlock_level": 70
+    },
+    {
+     "name": "最大所持数アップL",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "oil",
+     "count": 4
+    },
+    {
+     "slot_level": 60,
+     "key": "oil",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "料理パワーアップS",
+    "level": 3
+   },
+   "sleep_together_minutes": 46242,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": 1625,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "31466a03",
+   "shiny": false,
+   "note": null,
+   "candy": 82,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p068",
+   "nickname": null,
+   "label": "レントラー（ニックネームなし・RaenonX #67）",
+   "species_ja": "レントラー",
+   "species_key": "Luxray",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "うっかりや",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "スキルレベルアップS"
+    },
+    {
+     "unlock_level": 25,
+     "name": "食材確率アップS"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": null
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "tomato",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "tomato",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "coffee",
+     "count": 5
+    }
+   ],
+   "main_skill": {
+    "name": "料理パワーアップS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": null,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "399dc12c",
+   "shiny": false,
+   "note": null,
+   "candy": 82,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p071",
+   "nickname": "くちり",
+   "label": "くちり",
+   "species_ja": "ルカリオ",
+   "species_key": "Lucario",
+   "level": 60,
+   "specialty": "スキル",
+   "nature": "しんちょう",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 25,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "最大所持数アップL"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "oil",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "oil",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "potato",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "はどうだん (ゆめのかけらゲットS)",
+    "level": 8
+   },
+   "sleep_together_minutes": 34326,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 2621,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "00311ed7",
+   "shiny": false,
+   "note": null,
+   "candy": 120,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p079",
+   "nickname": "ぱちの",
+   "label": "ぱちの",
+   "species_ja": "ウォーグル",
+   "species_key": "Braviary",
+   "level": 55,
+   "specialty": "スキル",
+   "nature": "のんき",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "睡眠EXPボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 50,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 80,
+     "name": "スキルレベルアップM"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "sausage",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "sausage",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "sausage",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "きのみバースト",
+    "level": 6
+   },
+   "sleep_together_minutes": 37341,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 1225,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "35:45",
+    "carry_limit": 26,
+    "berry_count": 2,
+    "sp": 5427,
+    "main_skill_text": "きのみを30個獲得し、さらにチーム内のポケモンのきのみも5個ずつ獲得する"
+   },
+   "recorded_at": "2026-11-08",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-26",
+   "raenonx_uuid_prefix": "9ef01f30",
+   "shiny": true,
+   "note": "2026-10-11 ユーザー回答でせいかくは無補正 2026-10-21 ゲーム画面で確認（ニックネームを「ぱちの」から「ぱっの」に更新し、呼び名に「ぱちの」を残す。出会った日 2026-03-12、ウノハナ雪原）。せいかくは「のんき」にまっしろミント使用（画面の表示「せいかくによる特徴なし」、葉のマーク）で無補正のまま。RaenonXとの差: Lv53→54、Lv10枠とLv25枠が逆（きのみの数S↔睡眠EXPボーナス）、Lv80枠 未登録→スキルレベルアップM、一緒に眠った時間 区分0時間→実際は559時間16分（おやすみリボン段階2）。スキルLv6。画面照合: おてつだい時間35分45秒・最大所持数26・きのみ2個で一致 2026-10-26 ゲーム画面で更新: あとEXP 950→652（Lv54のまま）、一緒に眠った時間 559時間16分→579時間11分（おやすみリボン段階2のまま）。SP・サブスキル・食材・スキルLvは変わらず。画面照合: おてつだい時間35分45秒・最大所持数26・きのみ2個で一致",
+   "aliases": [
+    "ぱちの"
+   ],
+   "candy": 875,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p080",
+   "nickname": "ろもぽ",
+   "label": "ろもぽ",
+   "species_ja": "デデンネ",
+   "species_key": "Dedenne",
+   "level": 55,
+   "specialty": "スキル",
+   "nature": "無補正",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "スキル確率アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "最大所持数アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "最大所持数アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "食材確率アップS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "apple",
+     "count": 1
+    },
+    {
+     "slot_level": 30,
+     "key": "cacao",
+     "count": 1
+    },
+    {
+     "slot_level": 60,
+     "key": "cacao",
+     "count": 2
+    }
+   ],
+   "main_skill": {
+    "name": "料理チャンスS",
+    "level": 6
+   },
+   "sleep_together_minutes": 57549,
+   "sleep_together_tier_hours": null,
+   "exp_to_next": 772,
+   "exp_type": 600,
+   "screen": {
+    "helping_time": "31:57",
+    "carry_limit": 34,
+    "berry_count": 1,
+    "sp": 4157,
+    "main_skill_text": "料理の大成功確率が10%上がる"
+   },
+   "recorded_at": "2026-10-11",
+   "source": "game_screenshot",
+   "verified": true,
+   "verified_at": "2026-10-11",
+   "raenonx_uuid_prefix": "cfaab8cd",
+   "shiny": false,
+   "note": "2026-10-11 ゲーム画面で確認。せいかくは「おくびょう」にまっしろミント使用（画面の表示「せいかくによる特徴なし」、葉のマーク）。補正がすべて消えるので無補正として登録。出会った日 2025-02-26、ゴールド旧発電所。RaenonXとの差: せいかく てれや→おくびょう（ミントで無補正）、Lv10枠とLv25枠が逆（スキル確率アップM↔おてつだいスピードM）、Lv70枠 未登録→最大所持数アップS、Lv80枠 未登録→食材確率アップS",
+   "candy": 386,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p081",
+   "nickname": "らるり",
+   "label": "らるり",
+   "species_ja": "クワガノン",
+   "species_key": "Vikavolt",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "うっかりや",
+   "subskills": [
+    {
+     "name": "おてつだいボーナス",
+     "unlock_level": 10
+    },
+    {
+     "name": "食材確率アップS",
+     "unlock_level": 25
+    },
+    {
+     "name": "食材確率アップM",
+     "unlock_level": 50
+    },
+    {
+     "name": "睡眠EXPボーナス",
+     "unlock_level": 70
+    },
+    {
+     "name": "最大所持数アップM",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "coffee",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "mushroom",
+     "count": 4
+    },
+    {
+     "slot_level": 60,
+     "key": "coffee",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS",
+    "level": 3
+   },
+   "sleep_together_minutes": 16128,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 409,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "85096090",
+   "shiny": false,
+   "note": null,
+   "candy": 390,
+   "candy_recorded_at": "2026-11-08"
+  },
+  {
+   "id": "p082",
+   "nickname": "れりぽ",
+   "label": "れりぽ",
+   "species_ja": "キテルグマ",
+   "species_key": "Bewear",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "ゆうかん",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "最大所持数アップM"
+    },
+    {
+     "unlock_level": 50,
+     "name": "きのみの数S"
+    },
+    {
+     "unlock_level": 70,
+     "name": "スキル確率アップS"
+    },
+    {
+     "unlock_level": 80,
+     "name": "おてつだいスピードS"
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "corn",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "corn",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "corn",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージS (ランダム)",
+    "level": 2
+   },
+   "sleep_together_minutes": 49925,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": 148,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "8d30ff0c",
+   "shiny": false,
+   "note": null,
+   "candy": 256,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p089",
+   "nickname": "みるり",
+   "label": "みるり",
+   "species_ja": "マスカーニャ",
+   "species_key": "Meowscarada",
+   "level": 63,
+   "specialty": "食材",
+   "nature": "ひかえめ",
+   "subskills": [
+    {
+     "name": "睡眠EXPボーナス",
+     "unlock_level": 10
+    },
+    {
+     "name": "最大所持数アップL",
+     "unlock_level": 25
+    },
+    {
+     "name": "食材確率アップM",
+     "unlock_level": 50
+    },
+    {
+     "name": "おてつだいスピードS",
+     "unlock_level": 70
+    },
+    {
+     "name": "おてつだいボーナス",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "potato",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "milk",
+     "count": 6
+    },
+    {
+     "slot_level": 60,
+     "key": "potato",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "料理パワーアップS",
+    "level": 3
+   },
+   "sleep_together_minutes": 43718,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 983,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "92acf7e3",
+   "shiny": false,
+   "note": null,
+   "candy": 1120,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p092",
+   "nickname": "れもり",
+   "label": "れもり",
+   "species_ja": "ウェーニバル",
+   "species_key": "Quaquaval",
+   "level": 60,
+   "specialty": "食材",
+   "nature": "のんき",
+   "subskills": [
+    {
+     "name": "おてつだいボーナス",
+     "unlock_level": 10
+    },
+    {
+     "name": "げんき回復ボーナス",
+     "unlock_level": 25
+    },
+    {
+     "name": "食材確率アップM",
+     "unlock_level": 50
+    },
+    {
+     "name": "おてつだいスピードS",
+     "unlock_level": 70
+    },
+    {
+     "name": "スキル確率アップM",
+     "unlock_level": 80
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "soy",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "leek",
+     "count": 2
+    },
+    {
+     "slot_level": 60,
+     "key": "leek",
+     "count": 4
+    }
+   ],
+   "main_skill": {
+    "name": "エナジーチャージM",
+    "level": 3
+   },
+   "sleep_together_minutes": 23383,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 1739,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-11-08",
+   "source": "raenonx",
+   "verified": true,
+   "verified_at": "2026-11-08",
+   "raenonx_uuid_prefix": "cc6dd6ce",
+   "shiny": false,
+   "note": null,
+   "candy": 946,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p093",
+   "nickname": "きっの",
+   "label": "きっの",
+   "species_ja": "ハルクジラ",
+   "species_key": "Cetitan",
+   "level": 51,
+   "specialty": "食材",
+   "nature": "おっとり",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいスピードM"
+    },
+    {
+     "unlock_level": 25,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": null
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "potato",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "potato",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "potato",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 0,
+   "exp_to_next": 1474,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "ef1e6311",
+   "shiny": false,
+   "note": null,
+   "candy": 171,
+   "candy_recorded_at": "2026-11-06"
+  },
+  {
+   "id": "p094",
+   "nickname": "らるた",
+   "label": "らるた",
+   "species_ja": "ドオー",
+   "species_key": "Clodsire",
+   "level": 50,
+   "specialty": "食材",
+   "nature": "うっかりや",
+   "subskills": [
+    {
+     "unlock_level": 10,
+     "name": "おてつだいボーナス"
+    },
+    {
+     "unlock_level": 25,
+     "name": "ゆめのかけらボーナス"
+    },
+    {
+     "unlock_level": 50,
+     "name": "食材確率アップM"
+    },
+    {
+     "unlock_level": 70,
+     "name": "最大所持数アップL"
+    },
+    {
+     "unlock_level": 80,
+     "name": null
+    }
+   ],
+   "ingredients": [
+    {
+     "slot_level": 1,
+     "key": "cacao",
+     "count": 2
+    },
+    {
+     "slot_level": 30,
+     "key": "cacao",
+     "count": 5
+    },
+    {
+     "slot_level": 60,
+     "key": "coffee",
+     "count": 7
+    }
+   ],
+   "main_skill": {
+    "name": "げんきチャージS",
+    "level": null
+   },
+   "sleep_together_minutes": null,
+   "sleep_together_tier_hours": 500,
+   "exp_to_next": 273,
+   "exp_type": 600,
+   "screen": null,
+   "recorded_at": "2026-10-11",
+   "source": "raenonx",
+   "verified": false,
+   "verified_at": null,
+   "raenonx_uuid_prefix": "d22d8b2f",
+   "shiny": false,
+   "note": null,
+   "candy": 568,
+   "candy_recorded_at": "2026-11-06"
+  }
+ ]
+}

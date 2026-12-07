@@ -1,0 +1,37 @@
+# 基準画像を CI（ubuntu）で撮り直し、ブランチ golden/<run の番号> に commit して push する（手で起動する）。
+# 基準画像の正本は CI で撮ったもの（クラウドのセッションとは文字の描き方が違い、画素が合わない）。
+# 見た目を意図して変えたときに起動し、できたブランチを作業のブランチに取り込む（git fetch origin golden/<番号> して merge）。
+name: shoot-update
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 撮るブランチ
+        required: true
+        default: main
+permissions:
+  contents: read
+jobs:
+  shoot:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: rm -rf test/golden/linux && npm run shoot:update -- --trace off
+      - name: golden/<番号> に push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "golden/${GITHUB_RUN_NUMBER}"
+          git add -A test/golden
+          git commit -m "基準画像を CI で撮り直す（${{ inputs.ref }}）" || echo "差分なし"
+          git push origin "golden/${GITHUB_RUN_NUMBER}"

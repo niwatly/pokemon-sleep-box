@@ -1,0 +1,112 @@
+/* 個人アプリ共通デザインのトークン。正本は design-system.md の「トークン」節で、値を変えるときは両方を直す。
+   Artifact のページの <style> の先頭にそのまま貼る。テーマの切り替えは Artifact の閲覧画面の規約（:root、prefers-color-scheme、data-theme）に従う */
+:root {
+  /* 中立：面と文字の強弱 */
+  --bg: #F4F3F0;
+  --surface: #FFFFFF;
+  --ink: #1B1C1F;
+  --ink2: #4A4D54;
+  --ink3: #6B6E75;
+  --line: #CFD2D6;
+  --tint: #ECEDF0;
+  /* 操作できる、選ばれている */
+  --act: #3A4FB5;
+  --on-act: #FFFFFF;
+  --act-soft: #E8EBF8;
+  /* 状態 */
+  --warn: #9A4A06;
+  --warn-soft: #FBEBDD;
+  --err: #B3261E;
+  --err-soft: #FBE4E1;
+  --ok: #24693F;
+  --ok-soft: #E1F2E7;
+  /* 分類（アプリが割り当てる） */
+  --cat1: #0E7F94;
+  --cat2: #B0367B;
+  --cat3: #8C6F07;
+  --cat4: #7A45C8;
+  /* 文字 */
+  --font: "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
+  --text-l: 18px; /* 項目の見出しの名前（一覧から開いた 1 つの項目の頭）。面の頭の見出しはパンくずが兼ねる */
+  --text-m: 15px;
+  --text-s: 13px;
+  --text-xs: 12px; /* tag と分類の札、値の並びの名前（値の上に添える名前を並べた細い帯）だけ（押せる chip は --text-s） */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  /* 余白、角、線、動き、大きさ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-part: 10px;
+  --radius-surface: 12px;
+  --radius-round: 999px;
+  --hairline: 1px;
+  /* 影：重なる面（説明の吹き出し、ダイアログ、メニュー、選ぶ画面、表の上に重ねる札）と下から出る面だけ。ライトとダークで同じ */
+  --shadow: 0 6px 18px rgb(0 0 0 / .18);
+  --duration: 200ms;
+  --dim: .45;
+  --touch: 44px;
+  --control: 48px;
+  --row: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121316;
+    --surface: #1C1E22;
+    --ink: #EEEFF1;
+    --ink2: #C2C5CB;
+    --ink3: #9A9DA7;
+    --line: #41454D;
+    --tint: #2E3239;
+    --act: #8FA0F0;
+    --on-act: #121630;
+    --act-soft: #232A45;
+    --warn: #FFA45C;
+    --warn-soft: #3A2A1C;
+    --err: #FF8A80;
+    --err-soft: #3B2221;
+    --ok: #6FD39A;
+    --ok-soft: #1E3328;
+    --cat1: #3CC3D6;
+    --cat2: #F07AB8;
+    --cat3: #C9A93A;
+    --cat4: #B48CF5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121316;
+  --surface: #1C1E22;
+  --ink: #EEEFF1;
+  --ink2: #C2C5CB;
+  --ink3: #9A9DA7;
+  --line: #41454D;
+  --tint: #2E3239;
+  --act: #8FA0F0;
+  --on-act: #121630;
+  --act-soft: #232A45;
+  --warn: #FFA45C;
+  --warn-soft: #3A2A1C;
+  --err: #FF8A80;
+  --err-soft: #3B2221;
+  --ok: #6FD39A;
+  --ok-soft: #1E3328;
+  --cat1: #3CC3D6;
+  --cat2: #F07AB8;
+  --cat3: #C9A93A;
+  --cat4: #B48CF5;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-m);
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

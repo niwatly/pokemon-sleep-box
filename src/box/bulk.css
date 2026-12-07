@@ -1,0 +1,149 @@
+/* 一括登録の面（47-bulk.js）の CSS。見本 docs/design-stage/11-bulk-confirm/src.html から写し、選び方をすべて .bu の中に閉じた。
+   ボックスと食材活用と同じ名前は持たず、ここだけの名前には bu- を付ける（2026-11-30 backlog 33 の CSS の整理 段 2。test/css-names.test.mjs）。この CSS は外に効かない */
+.bu button:focus-visible, .bu summary:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.bu .picks { display: grid; gap: var(--space-2); } /* 最初の段の「動画を選ぶ」（主）と「スクリーンショットを選ぶ」（副）を縦に並べる（2026-11-16 backlog 01） */
+.bu .how { display: grid; gap: var(--space-3); }
+.bu .how li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+.bu .how .pic { display: block; position: relative; width: 72px; height: 128px; background: var(--ink); padding: 4px; box-sizing: border-box; }
+.bu .how .pic::before { position: absolute; top: -6px; left: -6px; z-index: 2; }
+.bu .bu-scr { display: block; width: 100%; height: 100%; background: var(--bg); overflow: hidden; position: relative; }
+.bu .strip { display: flex; height: 100%; }
+.bu .pg { flex: 0 0 100%; height: 100%; box-sizing: border-box; display: grid; grid-template-rows: auto auto 1fr; gap: 4px; padding: 6px 5px; position: relative; }
+.bu .pg .av { display: block; width: 26px; height: 26px; border-radius: 50%; justify-self: center; }
+.bu .pg .bu-ln { display: block; height: 4px; border-radius: 2px; background: var(--line); }
+.bu .pg .bu-ln.s { width: 60%; justify-self: center; }
+.bu .pg .bu-pl { display: grid; gap: 3px; align-content: start; }
+.bu .pg .bu-pl i { display: block; height: 7px; border-radius: 4px; background: var(--grade3); }
+.bu .pg.bu-c1 .av { background: var(--cat1); }
+.bu .pg.bu-c2 .av { background: var(--cat2); }
+.bu .pg.bu-c3 .av { background: var(--cat3); }
+.bu .pg.bu-c4 .av { background: var(--cat4); }
+.bu .pg .bu-num { position: absolute; top: 3px; right: 4px; font-size: 9px; color: var(--ink3); }
+.bu .bu-tall { display: grid; grid-template-rows: 100% 100%; height: 100%; }
+.bu .finger { display: block; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--act) 55%, transparent); z-index: 1; }
+.bu .a1 .strip { animation: bu-swipeL 4.8s infinite; }
+@keyframes bu-swipeL { 0%, 18% { transform: translateX(0); } 25%, 43% { transform: translateX(-100%); } 50%, 68% { transform: translateX(-200%); } 75%, 93% { transform: translateX(-300%); } 100% { transform: translateX(-300%); } }
+.bu .a1 .finger { top: 58%; animation: bu-fingerL 1.2s infinite; }
+@keyframes bu-fingerL { 0%, 55% { left: 70%; opacity: 0; } 60% { opacity: 1; left: 70%; } 85% { left: 15%; opacity: 1; } 100% { left: 15%; opacity: 0; } }
+.bu .a2 .bu-tall { animation: bu-scrollD 3.6s infinite; }
+@keyframes bu-scrollD { 0%, 25% { transform: translateY(0); } 50%, 90% { transform: translateY(-100%); } 100% { transform: translateY(-100%); } }
+.bu .a2 .finger { left: 45%; animation: bu-fingerU 3.6s infinite; }
+@keyframes bu-fingerU { 0%, 22% { top: 75%; opacity: 0; } 26% { top: 75%; opacity: 1; } 48% { top: 25%; opacity: 1; } 52%, 100% { top: 25%; opacity: 0; } }
+.bu .a3 .strip { animation: bu-swipeR 4.8s infinite; transform: translateX(-300%); }
+@keyframes bu-swipeR { 0%, 18% { transform: translateX(-300%); } 25%, 43% { transform: translateX(-200%); } 50%, 68% { transform: translateX(-100%); } 75%, 93% { transform: translateX(0); } 100% { transform: translateX(0); } }
+.bu .a3 .finger { top: 58%; animation: bu-fingerR 1.2s infinite; }
+@keyframes bu-fingerR { 0%, 55% { left: 15%; opacity: 0; } 60% { opacity: 1; left: 15%; } 85% { left: 70%; opacity: 1; } 100% { left: 70%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bu .how .pic * { animation: none !important; } .bu .a3 .strip { transform: translateX(-300%); } .bu .finger { display: none; } }
+.bu .how span { font-size: var(--text-s); color: var(--ink2); }
+.bu .prog { display: grid; gap: var(--space-3); }
+.bu .prog .kv .wait > span { color: var(--ink3); } /* まだの段は名前も値も薄く */
+.bu .prog .pbar { margin-top: 4px; } /* 進みの棒は部品の .pbar（4px。2026-12-02 backlog 34 周 6 の問い 5。前は 6px の .bu-bar） */
+.bu .bu-num { font-variant-numeric: tabular-nums; }
+/* 知らせは部品の注意書き .note（2026-12-02 backlog 34 周 6 の問い 1、2。前は .bu-warn）。読み直しは注意書きの右端の文字だけのボタン（2026-12-03） */
+.bu .bu-go { display: grid; gap: var(--space-2); }
+.bu .bu-go > .btn1 { width: 100%; }
+
+.bu section.bu-grp { display: grid; gap: var(--space-2); }
+/* 見出し（section の見出し .sh。新規、更新、スキップと、右端に「N 体（内訳）」。2026-12-02 問い 3、4。前は組の見出し .gh）は、一覧を送っても面の上端に残す（2026-11-08 利用者「スティッキーで固定したい」）。
+   下の行が地の上を流れるので、地の色で塗る。面の上の内側の余白（--space-3）の分だけ上に貼り付け、そこを見出しの上の内側の余白（--space-4）の地で埋める（下の行がのぞかない。
+   2026-12-01 利用者「sticky header の上の余白が裏まで見えちゃうのダサい」）。
+   デザインシステムの例外（design-system-app.md の「section の見出し」）：塗るための内側の余白を外の余白で打ち消す。上の外の余白は .sh と同じ計算（--space-5 から入れ物の隙間 --gap を引く）から
+   内側の余白を引いたもので、前の中身との間は pane と同じ --space-5（24px）。内側の余白（16px）はその 24px より小さいので、貼り付かない間に前の組の card を覆わない */
+.bu section.bu-grp > h2:first-child { position: sticky; top: calc(-1 * var(--space-3)); z-index: 2; background: var(--bg); padding: var(--space-4) 0 var(--space-2); margin: calc(var(--space-5) - var(--gap) - var(--space-4)) 0 calc(-1 * var(--space-2)); }
+.bu .bu-card { background: var(--surface); border-radius: var(--radius-surface); padding: var(--space-3); display: grid; gap: var(--space-3); min-width: 0; }
+.bu .noimg { width: 56px; height: 56px; border-radius: var(--radius-round); background: var(--tint); object-fit: contain; display: block; }
+/* 照合が絞れなかった個体（要選択）：候補と「新規」から 1 つを選ぶ（排他。選んだものは --act-soft の面と --act の枠、太字。2026-11-09） */
+.bu .same { background: var(--surface); border-radius: var(--radius-surface); }
+.bu .same .bu-row + .bu-row { border-top: var(--hairline) solid var(--tint); }
+.bu .same .bu-row { display: grid; grid-template-columns: 28px auto minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; padding: 4px var(--space-3); min-height: 36px; font-size: var(--text-s); }
+.bu .same .bu-row > img, .bu .same .bu-row > .noimg { width: 28px; height: 28px; }
+.bu .same .bu-row .why2 { color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* スキップの個体を画像で読み直す（個別登録。2026-11-09） */
+.bu .same .bu-row .shot { min-height: var(--touch); padding: 0 var(--space-3); font-size: var(--text-s); }
+/* 「原因 → 結果」の文は、ボタンと並ぶ行では切らずに折り返す（2026-11-09。375px で末尾が「…」になった） */
+.bu .same .bu-row:has(.shot) .why2 { white-space: normal; overflow: visible; }
+/* スキップの行：どの個体かの 2 行（比較の面の行と同じ形。2026-11-21 利用者）と、その下にスキップの理由 */
+.bu .same .bu-row.bu-sk { grid-template-columns: 32px minmax(0, 1fr) auto; padding: var(--space-2) var(--space-3); }
+.bu .bu-row.bu-sk .bu-tx { display: grid; min-width: 0; line-height: 1.35; gap: 4px; }
+.bu .bu-row.bu-sk .why2 { font-size: var(--text-s); }
+
+.bu .dock { position: sticky; bottom: 0; z-index: 6; background: var(--bg); border-top: var(--hairline) solid var(--line); padding-left: max(var(--space-4), var(--sa-l)); padding-right: max(var(--space-4), var(--sa-r)); padding-block: var(--space-2) calc(var(--space-2) + var(--sa-b)); transform: translateY(100%); opacity: 0; visibility: hidden; transition: transform var(--duration) ease-out, opacity var(--duration), visibility 0s linear var(--duration); }
+.bu .dock.show { transform: none; opacity: 1; visibility: visible; transition: transform var(--duration) ease-out, opacity var(--duration), visibility 0s; }
+
+.bu .bu-go .bu-row { margin-top: calc(var(--space-2) * -1); }
+.bu .dock .bu-go .bu-row { justify-content: flex-end; margin-top: calc(var(--space-2) * -1); }
+@media (prefers-reduced-motion: reduce) { .bu .dock, .bu .dock.show { transition: none; } }
+.bu .dock .bu-go > .btn1 { width: 100%; }
+/* ボックスの面の中に置くための足し（ボックスの CSS はここに効かないので、土台をここで持つ） */
+.bu { --sa-b: env(safe-area-inset-bottom, 0px); display: grid; --gap: var(--space-4); gap: var(--gap); grid-template-columns: minmax(0, 1fr); min-width: 0; font-size: var(--text-m); line-height: 1.55; color: var(--ink); }
+:where(.bu) button { font: inherit; cursor: pointer; } /* 素通しは強さ 0 の囲いで、部品の土台（src/box/ds.css）の形に負けるように */
+.bu button:disabled { opacity: var(--dim); cursor: default; }
+.bu button:focus-visible, .bu a:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
+.bu h2 { margin: 0; }
+.bu .noimg { display: block; }
+/* 面がすでに左右の余白を持つので、帯は面の内側いっぱいに置く */
+.bu .dock { margin-inline: calc(-1 * max(var(--space-4), var(--sa-l))) calc(-1 * max(var(--space-4), var(--sa-r))); padding-inline: max(var(--space-4), var(--sa-l)) max(var(--space-4), var(--sa-r)); }
+.bu { --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); }
+.bu > :nth-last-child(2) { margin-bottom: var(--space-3); } /* 帯の前の中身と面の下の間（面の下の余白は帯が持つ） */
+.bu .bu-mk { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: var(--radius-round); background: var(--tint); color: var(--ink2); vertical-align: middle; } .bu .bu-mk svg { display: block; width: 16px; height: 16px; } /* 文の中の反映待ちの印：一覧の隅の tag と同じ 20px の丸に 16px のアイコン（2026-11-30。前は 16px） */
+/* レビューで直した所（2026-11-07）：図の中の番号は飾りなので出さない、角はトークン、札の頭の Lv は 13px、ダイアログの縁 */
+.bu .pg .bu-num { display: none; }
+.bu .how .pic { border-radius: var(--radius-surface); }
+.bu .bu-scr { border-radius: var(--radius-part); }
+/* iPhone の Claude アプリの閲覧画面の中では、下のセーフエリア（env(safe-area-inset-bottom)）が 0 で渡り、帯のボタンがホームのバーと重なった（2026-11-08 利用者の画面）。
+   指で触る端末では、セーフエリアが 0 でも下に 20px を足す */
+@media (hover: none) and (pointer: coarse) { .bu .dock { padding-bottom: calc(var(--space-2) + max(var(--sa-b), 20px)); } }
+.bu .note .url { user-select: all; overflow-wrap: anywhere; }
+
+
+/* 確認画面の見直し（2026-11-11 利用者。見本 docs/mock/01-confirm/ の 2 回目）
+   確かめる段のカード：ボックスの個体と動画の個体を左右に並べ、違う所だけ（重複をまとめる画面の型）。狭い幅（360px 未満）では上下 */
+.bu .plain { margin: 0; font-size: var(--text-s); color: var(--ink2); padding: 0; } /* 地の上の文は見出しと同じ左端（2026-12-01 周 3 の見直し。前は 4px 内側） */
+.bu .plain b { color: var(--ink); }
+/* 違う所ごとに採る値（ボックス｜読んだ値）と、同じ個体｜別の個体：segmented chip（src/ds.css の .seg2）を幅いっぱいに。必ず 1 つを選んでいる組（2026-11-30 backlog 34 周 2。前は離れた 2 つの枠 .pv と角の小さい四角の .seg3） */
+.bu .bu-seg { display: flex; width: 100%; min-width: 0; }
+.bu .bu-seg button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bu .chk > .btnt { justify-self: start; margin: calc(-1 * var(--space-2)) 0 calc(-1 * var(--space-2)) calc(-1 * var(--space-2)); font-size: var(--text-s); }
+/* まとめて受け入れる段：見出しの下に内訳の 1 行と 1 体ずつの行 */
+.bu .lst { display: grid; gap: var(--space-2); } /* 組は card に入れない：説明の文は面の外、白い面（.same）は行だけの list（2026-12-01 周 3） */
+.bu .lst > .same { border-radius: var(--radius-surface); }
+/* サブスキルの札は 1 行（2026-11-11 利用者「二行になってる」。頭の Lv はやめた） */
+/* 鍵の枠も食材の絵と数を薄く出す（2026-11-11 利用者「未開放の時も検出でき食材種別は示して」） */
+
+/* 新規・更新の 1 体の行（47-bulk.js の buNewRow、buUpdRow。2026-11-30 利用者。docs/notes/ds-bulk-row.md の 3 回目）：組の面（.same）の中の一覧の行。カードにしない。
+   頭は個体の行の見出し（identRowHead。src/box/ident.css の .idh）。新規は頭全体がボタンで、右端に開閉の印（デザインシステムの .disc）。開いた頭は貼り付かない。
+   頭の下の段に変わる所（更新）と区切りのボタン（右寄せ。新規の山の印とは段が違う）。区切りのボタンは頭のボタン（開く範囲）の外 */
+.bu .bu-r + .bu-r { border-top: var(--hairline) solid var(--tint); }
+.bu .bu-rh { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: var(--space-3); align-items: center; width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-surface); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bu .bu-rh:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+.bu .bu-rh0 { padding: var(--space-2) var(--space-3) 0; }
+.bu .bu-ft { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-3) var(--space-1); }
+.bu .bu-rn > .bu-ft { margin-top: -6px; }
+.bu .bu-ft .seg2 { margin-left: auto; }
+.bu .bu-rs { flex: 1; min-width: 0; font-size: var(--text-s); color: var(--ink3); line-height: 1.4; overflow-wrap: anywhere; }
+.bu .bu-rb { overflow: hidden; padding: var(--space-2) var(--space-3) var(--space-3); }
+/* 除外した行：個体の見出し、変わる所、開いた中身を 45% に薄める。区切りのボタン（「除外」を選んでいる）は薄めない */
+.bu .pg .bu-pl i.bu-g1 { background: var(--grade1); }
+.bu .pg .bu-pl i.bu-g2 { background: var(--grade2); }
+.bu .bu-r.bu-off .idh, .bu .bu-r.bu-off .bu-rs, .bu .bu-r.bu-off .bu-rb { opacity: var(--dim); }
+/* 確かめる段のカードの、選んだ候補の違う所（押せない文。2026-12-01） */
+/* 確認が必要な行（2026-12-01 見本）：右に「除外」「確定」、開いた中身は候補の行とボックス・動画の個体の比べ */
+.bu .bu-rk > .opts { display: grid; gap: var(--space-2); padding: 0 var(--space-3) var(--space-3); }
+.bu .bu-rk .bu-o { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control); padding: 0 var(--space-3); font-size: var(--text-s); }
+.bu .bu-rk .bu-pic { position: relative; flex: none; }
+.bu .bu-rk .bu-pic img, .bu .bu-rk .bu-pic .noimg { display: block; width: 28px; height: 28px; }
+.bu .bu-rk .bu-o .bu-lv { margin-left: auto; color: var(--ink2); }
+/* 更新のダイアログ：今（下の層）に更新した後（上の層）を重ねる。上の層は違う所だけを見せ、少し下から滑り込ませる。下の層の違う所は同時に薄く消す（変わる所だけが切り替わって見える） */
+.bu .cdlg.bu-pv > div { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.bu .bu-pvc, .bu .bu-pvs { display: grid; }
+.bu .bu-pvc > *, .bu .bu-pvs > * { grid-area: 1 / 1; }
+.bu .bu-pvc > .bu-cv { visibility: hidden; pointer-events: none; }
+.bu .bu-pvc > .bu-cv .bu-dx { visibility: visible; animation: bu-in 2s linear infinite; }
+.bu .bu-pvc > .bu-cb .bu-dx, .bu .bu-pvs > .a { animation: bu-out 2s linear infinite; }
+.bu .bu-pvs > .b { animation: bu-in 2s linear infinite; }
+.bu .bu-pvs { font-size: var(--text-s); font-weight: var(--weight-bold); color: var(--ink2); }
+/* 2 秒で 1 回り：今を 0.6 秒見せ、更新した後を 0.2 秒（--duration）で滑り込ませて 1.2 秒見せ、今へは動かさずに戻る（2026-12-01 利用者「上書き後から前に戻るときはアニメーション不要」「全体的にもう少し早く」） */
+@keyframes bu-in { 0%, 30% { opacity: 0; transform: translateY(8px); animation-timing-function: ease-out; } 40%, 100% { opacity: 1; transform: none; } }
+@keyframes bu-out { 0%, 30% { opacity: 1; } 40%, 100% { opacity: 0; } }
+.bu .bu-pvc .bu-dx { box-shadow: 0 0 0 2px var(--ink); border-radius: var(--radius-part); }
+@media (prefers-reduced-motion: reduce) { .bu .bu-pvc > .bu-cv .bu-dx, .bu .bu-pvs > .b { animation: none; opacity: 1; } .bu .bu-pvc > .bu-cb .bu-dx, .bu .bu-pvs > .a { animation: none; opacity: 0; } }

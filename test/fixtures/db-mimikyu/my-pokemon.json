@@ -1,0 +1,72 @@
+{
+ "schema_version": 3,
+ "updated_at": "2026-01-01",
+ "notes": "ばけのかわ（ミミッキュ）の試験の架空の個体",
+ "pokemon": [
+  {
+   "candy": 100,
+   "candy_recorded_at": "2026-01-01",
+   "exp_to_next": 600,
+   "exp_type": 600,
+   "id": "nmwq5a0fv2w",
+   "ingredients": [
+    {
+     "count": 1,
+     "key": "apple",
+     "slot_level": 1
+    },
+    {
+     "count": 2,
+     "key": "apple",
+     "slot_level": 30
+    },
+    {
+     "count": 2,
+     "key": "mushroom",
+     "slot_level": 60
+    }
+   ],
+   "level": 24,
+   "main_skill": {
+    "level": 1,
+    "name": "ばけのかわ (きのみバースト)"
+   },
+   "nature": "やんちゃ",
+   "nickname": "N900",
+   "recorded_at": "2026-01-01",
+   "screen": {
+    "sp": 945
+   },
+   "sleep_together_minutes": 0,
+   "source": "video",
+   "specialty": "スキル",
+   "species_ja": "ミミッキュ",
+   "species_key": "Mimikyu",
+   "status": "candidate",
+   "subskills": [
+    {
+     "name": "おてつだいスピードM",
+     "unlock_level": 10
+    },
+    {
+     "name": "おてつだいスピードS",
+     "unlock_level": 25
+    },
+    {
+     "name": "スキル確率アップS",
+     "unlock_level": 50
+    },
+    {
+     "name": "食材確率アップS",
+     "unlock_level": 70
+    },
+    {
+     "name": "食材確率アップM",
+     "unlock_level": 80
+    }
+   ],
+   "verified": true,
+   "verified_at": "2026-11-21"
+  }
+ ]
+}

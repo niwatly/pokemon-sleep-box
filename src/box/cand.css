@@ -1,0 +1,60 @@
+/* 比較の面（src/box/app/35-cand.js。#cand）：視点の表、読み込みの札、collapsing tile の置き場の上書き */
+/* 比較の面（35-cand.js。視点の表。2026-11-20 利用者が見本 docs/mock/02-forms/ の i を「おもろいな。使ってみたいからボックスに入れて」）。
+   面そのものは送らず、上に 1 行の比較の条件と時間帯、下に個体の表（縦に送るのはこの表だけ）。
+   高さは面の高さ（画面 − パンくずの帯 − 上下の余白）。比較の条件を開いている間だけ、高さを中身に任せて面ごと縦に送る */
+#cand .cw { display: flex; flex-direction: column; gap: 6px; --sumh: 44px; } /* 面全体の 1 本のスクロール（2026-11-29 collapsing toolbar。前は表だけを中で送っていた） */
+#cand .cw > * { flex: none; }
+/* 個体の表：列の頭（5 つの産量の絵。押したものが視点）は表の上に貼り付く。視点の列だけ広がり（2.8fr と 1fr）、数を太字で大きく、下に列ごとにそろえた棒。
+   ほかの列は数だけ（地は 1 色。2026-12-02 backlog 34 周 5 の問い 6 で値の濃淡をやめた）。列の幅と棒は 300ms で動かす（35-cand.js の CAND_MOVE。--duration の例外） */
+.cvt { display: grid; border-radius: var(--radius-surface); background: var(--surface); overflow: hidden; }
+.cvr { padding-bottom: var(--space-2); border-top: var(--hairline) solid var(--tint); }
+.cvt > .cvr:first-child { border-top: 0; }
+.cvr.na, .cvr.oth { padding-bottom: 0; }
+.cvr[aria-current="true"] { --idcut: var(--act-soft); background: var(--act-soft); box-shadow: inset 0 0 0 1px var(--act); } /* いま見ている 1 つ（list item）：1px の枠で行全体を囲む（2026-11-30 backlog 34 周 2。利用者「左辺だけ色を塗って表現するの辞めたい」。前は左の 2px の線） */
+.cvn { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto var(--touch); align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 4px 0 4px var(--space-2); box-sizing: border-box; }
+.cvr:not(.na, .oth) .cvn { grid-template-columns: minmax(0, 1fr) auto var(--touch); padding: 0; }
+/* 高さは前の行の上の段と同じ（「⋮」の 44px と上下 4px）。絵と個体の情報（名前、Lv、せいかく、食材の並び）を 1 つのボタンにする（押すとおてつだい。2026-12-02 利用者「遷移する領域、画像だけじゃなくステータスも含めた領域にしたい」）。
+   順位と「⋮」は外。押した見え方は一覧の行と同じく、端末の灰色の四角を消し、指で触る端末では押している間だけ --tint。フォーカスはキーボードで来たときだけ内側 2px の枠 */
+.cvp { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; gap: var(--space-2); min-width: 0; min-height: calc(var(--touch) + 8px); padding: 4px 0 4px var(--space-2); margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cvp:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; border-radius: var(--radius-part); }
+@media (hover: none) { .cvp:active { background: var(--tint); } }
+.cvr.na .cvn { grid-template-columns: minmax(0, 1fr) var(--touch); padding-left: 0; }
+.cvr.na .cvp { min-height: var(--touch); padding-block: 0; } /* 計算できない行の押せる範囲（絵と文）。高さは前のまま 44px */
+.cvr.na .cvn, .cvr.oth .cvn { padding-block: 0; } /* 2 行の文字を持たない行は前のまま 44px */
+.cvr.oth .cvn { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+.cvo { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); height: var(--touch); padding: 0 var(--space-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cvo:disabled { cursor: default; } /* 「〜で比べる」は奥へ進む印の小さい形（src/ds.css の .drill.sm。2026-12-02 問い 8） */
+.cvo:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; border-radius: var(--radius-part); }
+.cpk { width: 32px; height: 32px; } .cpk.unv { opacity: var(--dim); } .cvr.na .cpk, .cvr.na .idpk { opacity: var(--dim); }
+.cvr .tx { display: grid; min-width: 0; overflow: hidden; }
+.cvr .tx b { line-height: 19px; font-weight: var(--weight-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvr .tx small { line-height: 17px; font-size: var(--text-s); color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvr .tx small.why { color: var(--warn); }
+.cvn .rk { font-size: var(--text-s); color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cvc { display: grid; gap: 2px; padding: 0 6px; transition: grid-template-columns var(--duration) ease-out; }
+.cvv { position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr); grid-template-rows: 22px 6px; column-gap: 2px; row-gap: 3px; align-items: center; min-width: 0; min-height: var(--touch); padding: 4px; box-sizing: border-box; border: 0; border-radius: 6px; font: inherit; color: inherit; text-align: left; cursor: pointer; background: var(--bg); } /* 地は 1 色（2026-12-02 利用者「選抜の升目の色、今あんまり活用できてない。なんかカラフルだーってくらい」。前は値の割合の藍の濃淡） */
+.cvv .ci { display: grid; place-items: center; width: 16px; height: 16px; } .cvv .ci img { width: 16px !important; height: 16px !important; } /* アイコン（16px。2026-12-01 前は 18px） */
+.cvv i { grid-column: 1 / -1; }
+/* 視点でない升目は、絵の下に数（幅が狭いので縦に積む）。視点の升目は絵と数を横に、下に棒 */
+.cvv:not(.on) { grid-template-columns: minmax(0, 1fr); grid-template-rows: 18px 20px; justify-items: center; row-gap: 2px; }
+.cvv:not(.on) b { text-align: center; }
+.cvv:not(.on) i { display: none; }
+.cvv:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+/* 計算の間は表を薄くして、押した条件がまだ反映されていないことを示す */
+#cand .clst { transition: opacity var(--duration); } #cand .clst.calc { opacity: .35; pointer-events: none; transition-delay: 150ms; } /* 薄めるのも札と同じく 150ms 待ってから（すぐ終わる計算では出さない） */
+/* 読み込みの札：表の上の真ん中に重ねる（後ろを暗くしない小さな札。押せない。2026-11-20 利用者「適切にローディング表示したい。overlay がいいかね」）。
+   文と進みの棒（部品の .pbar）だけで回る印は持たず、150ms 待ってから出す（2026-12-02 backlog 34 周 6 の問い 5）。影は重なる面の --shadow（問い 6） */
+.ccov { position: fixed; transform: translate(-50%, -50%); z-index: 3; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-surface); background: var(--surface); border: var(--hairline) solid var(--line); box-shadow: var(--shadow); font-size: var(--text-s); color: var(--ink2); white-space: nowrap; pointer-events: none; animation: ccin var(--duration) ease-out 150ms both; }
+.ccov b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .ccov { animation: none; } #cand .clst.calc { transition: none; } }
+.cvv b { text-align: right; line-height: 20px; font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink2); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.cvv.z b { color: var(--ink3); }
+.cvv i { display: block; height: 6px; border-radius: 3px; background: var(--act); transition: width var(--duration) ease-out; }
+/* 視点の升目の選んでいる印は、太字で大きい数だけ（2026-12-04 周 9 の 9。前は --act-soft の面と --act の枠で、行のいま見ている枠と重なって 2 重に見えた） */
+.cvv.on b { color: var(--ink); font-weight: var(--weight-bold); font-size: var(--text-m); }
+@media (prefers-reduced-motion: reduce) { .cvc, .cvv i { transition: none; } }
+#cand .cw { gap: 0; } #cand .ct-body { margin-bottom: 6px; }
+html.shoot .ct-head, html.shoot .ct-body.ct-det { position: relative; top: auto; } /* 撮るときは面のスクロールを外して 1 本に並べるので、貼り付くとページ全体の上に重なる */
+#cand .ct-body .ccard { border-radius: 0 0 var(--radius-surface) var(--radius-surface); }
+#cand .cbands { margin-block: 0 6px; } /* 時間帯の切り替えは貼り付けず、表と一緒に流れる（2026-11-29 利用者「共通コンポーネントからみると、起床中睡眠中の固定が異分子なはず。一旦これは固定対象から外してもいいよ」） */
+@keyframes ccin { from { opacity: 0; } }

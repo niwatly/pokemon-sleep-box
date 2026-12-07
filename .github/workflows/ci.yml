@@ -1,0 +1,96 @@
+# 検査（設計書 12 章）。Pull Request で回し、job はすべて main の必須の検査にする。
+# 利用者のリポジトリ（テンプレートから作ったもの）では回さない（private の Actions の無料枠を使わない。user/ があるのが正しい）。
+# upstream も private なので、月の無料枠（2,000 分）に収める（2026-12-06 持ち主「無料の範囲で使いたい」）：
+#  - main への push では回さない。Pull Request の検査は main と合わせた形（merge の ref）で回るので、main に入った後の検査と同じものを見ている
+#  - build が変わったファイルを見て、要らない検査をとばす。とばした job は「skipped」になり、必須の検査は通った扱いになる（merge は止まらない）
+#      shoot：表示に効くファイル（SHOOT の一覧）が 1 つも変わっていなければとばす
+#      test：文書だけ（DOCS の一覧）の変更ならとばす
+#  - 全部を回したいときは、Actions の ci を手で起動する（workflow_dispatch）
+name: ci
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.repository == 'niwatly/pokemon-sleep-box'
+    runs-on: ubuntu-24.04
+    outputs:
+      test: ${{ steps.changes.outputs.test }}
+      shoot: ${{ steps.changes.outputs.shoot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 変わったファイルから、回す検査を決める
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          # 表示に効くファイル（build:fixed と撮影の試験が読むもの）。足りないと見た目の崩れを見逃すので、迷ったら足す
+          SHOOT: '^(src/|calc/|data/|public/|user\.example/|scripts/build[^/]*\.mjs$|scripts/lib/|test/app\.spec\.mjs$|test/lib/|test/fixtures/|test/golden/|test/[^/]*\.json$|test/mock-[^/]*\.js$|playwright\.config\.mjs$|package(-lock)?\.json$|apps\.json$|\.github/workflows/ci\.yml$)'
+          # 試験が読まない文書（試験が読む文書（.claude/rules/、docs/writeback-runbook.md など）は入れない）
+          DOCS: '^(README\.md|CONTRIBUTING\.md|CLAUDE\.md|LICENSE|docs/backlog\.md|docs/releases/.*|\.github/ISSUE_TEMPLATE/.*)$'
+        run: |
+          if [ -z "$PR" ]; then echo "test=true" >> "$GITHUB_OUTPUT"; echo "shoot=true" >> "$GITHUB_OUTPUT"; echo "手で起動したので全部を回す"; exit 0; fi
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          echo "$files"
+          if [ -z "$files" ]; then echo "test=true" >> "$GITHUB_OUTPUT"; echo "shoot=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if echo "$files" | grep -qE "$SHOOT"; then shoot=true; else shoot=false; fi
+          if echo "$files" | grep -qvE "$DOCS"; then test=true; else test=false; fi
+          echo "test=$test" >> "$GITHUB_OUTPUT"; echo "shoot=$shoot" >> "$GITHUB_OUTPUT"
+          echo "test=$test shoot=$shoot"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 空の user.example/ から build（テンプレートから作った直後の形）
+        run: |
+          test ! -e user
+          npm run build
+          test -s dist/box/index.html
+      - name: upstream の決まり（個体のデータ、禁止語、絵の一覧、512 ファイル、外部の URL）
+        env:
+          CI: "1"
+          FORBIDDEN_WORDS: ${{ secrets.FORBIDDEN_WORDS }}
+        run: node scripts/lint-upstream.mjs --dist
+  test:
+    needs: build
+    if: github.repository == 'niwatly/pokemon-sleep-box' && needs.build.outputs.test == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: 速い組（node --test、名前の解析など）
+        run: npm test
+      - name: 計算の基準値
+        run: npm run calc && npm run test:calc
+  shoot:
+    needs: build
+    if: github.repository == 'niwatly/pokemon-sleep-box' && needs.build.outputs.shoot == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: 表示の回帰（架空の固定データで全場面を撮って基準画像と比べる）
+        run: npm run shoot -- --trace off
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shoot-diff
+          path: test-results/
+          retention-days: 7

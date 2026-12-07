@@ -1,0 +1,690 @@
+<title>部品のカタログ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<!-- @tokens -->
+<!-- @ds-css -->
+<!-- @box-css -->
+<!-- @bulk-css -->
+<!-- @info-css -->
+<!-- @catalog-themes -->
+<style>
+/* 部品のカタログ（2026-11-29 backlog 33 の段 5b）。デザインシステム（.claude/rules/design-system.md）の部品を、ボックスと同じ class と同じ CSS で並べる。
+   部品の見た目の CSS はここに書かない（build がデザインシステムの部品の土台（テンプレートの src/ds.css とこのアプリの src/ds-app.css）、ボックスの面ごとの CSS（scripts/lib/box-css.mjs。2026-11-30 に src/box.html の <style> から分けた）、src/box/bulk.css、src/box/info.css をそのまま入れる）。
+   ここにあるのはカタログの並べ方だけ。色の値は書かず、トークンを使う。
+   ライトとダークの列（.cat-light、.cat-dark）は、build が src/tokens.css の :root と :root[data-theme="dark"] の値をその class に写して作る（<!-- @catalog-themes -->）。
+   フォーカスの見え方は、build が部品の CSS の :focus-visible に .cat-fv を足すので、.cat-fv を付けた要素に出る */
+.cat { padding: var(--space-4) max(var(--space-4), var(--sa-l)) var(--space-6) max(var(--space-4), var(--sa-r)); display: grid; gap: var(--space-6); max-width: 1120px; }
+.cat-top { display: grid; gap: var(--space-2); }
+.cat-top p { margin: 0; font-size: var(--text-s); color: var(--ink2); }
+.cat-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-s); }
+.cat-toc a { color: var(--act); }
+.cat-group { display: grid; gap: var(--space-5); }
+.cat-group > h2 { border-bottom: var(--hairline) solid var(--line); padding-bottom: var(--space-2); }
+.cat-item { display: grid; gap: var(--space-2); scroll-margin-top: var(--space-4); }
+.cat-item > h3 { margin: 0; font-size: var(--text-m); font-weight: var(--weight-bold); display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+.cat-item > h3 small { font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink3); }
+.cat-when { margin: 0; font-size: var(--text-s); color: var(--ink2); }
+.cat-impl { margin: 0; font-size: var(--text-s); color: var(--ink3); }
+.cat-impl code { font-size: var(--text-s); color: var(--ink2); }
+.cat-none { margin: 0; padding: var(--space-3); border: var(--hairline) dashed var(--line); border-radius: var(--radius-surface); font-size: var(--text-s); color: var(--ink3); }
+/* ライトとダークを並べる（狭い幅では上下、720px 以上で左右） */
+.cat-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 720px) { .cat-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.cat-light, .cat-dark { background: var(--bg); color: var(--ink); border: var(--hairline) solid var(--line); border-radius: var(--radius-surface); padding: var(--space-3); min-width: 0; display: grid; gap: var(--space-3); align-content: start; font-size: var(--text-m); }
+.cat-cap { font-size: var(--text-xs); color: var(--ink3); }
+/* 状態ごとの見本：名前（押せる、選ばれた、押せない、フォーカス）と実物 */
+.cat-sts { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); align-items: flex-start; }
+.cat-st { display: grid; gap: var(--space-1); justify-items: start; min-width: 0; }
+.cat-st > .cat-cap { justify-self: start; }
+.cat-wide { width: 100%; }
+.cat-wide > .cat-st { width: 100%; justify-items: stretch; }
+/* 重なる部品（menu、popover、dialog、snackbar、bottom app bar、loading の札）の舞台。contain: layout で position: fixed の基準をこの箱にする。
+   transform（前は translateZ(0)）にしない：箱が別の層（コンポジターの層）になり、書体が後から届くと、半透明の暗い面の下の文字の描き直しが撮るたびに揺れた（2026-11-29 backlog 07） */
+.cat-stage { position: relative; contain: layout paint; overflow: hidden; height: 220px; border-radius: var(--radius-part); background: var(--bg); border: var(--hairline) solid var(--line); }
+.cat-stage.tall { height: 260px; }
+.cat-stage.menu { height: 290px; }
+/* collapsing tile の頭の行は、上に 16px、下に 8px の地の板を敷く（src/ds.css の .ct-head::before）。見本の名前に重ならないよう、その分を空ける */
+.cat-ct { padding: var(--space-4) 0 var(--space-2); }
+.cat-stage .cat-under { padding: var(--space-3); font-size: var(--text-s); color: var(--ink2); }
+.cat-scroll { overflow: hidden; border-radius: var(--radius-part); }
+/* stacked list item の見本の行の中身（行の中身は使う側が持つ。ここは見本の並べ方だけ）：絵（✓ を右下に置くので position: relative）、名前と補足、右に値 */
+.cat-sli { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: var(--space-2); align-items: center; min-height: 56px; padding: 6px var(--space-3) 6px var(--space-2); box-sizing: border-box; }
+.cat-sli > i { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--tint); box-shadow: inset 0 0 0 2px var(--c, var(--line)); display: grid; place-items: center; font-style: normal; font-size: var(--text-s); font-weight: var(--weight-bold); color: var(--ink2); }
+.cat-sli > i.c1 { --c: var(--cat1); } .cat-sli > i.c2 { --c: var(--cat2); } .cat-sli > i.c3 { --c: var(--cat3); }
+.cat-sli > span { display: grid; min-width: 0; } .cat-sli > span small { font-size: var(--text-s); color: var(--ink3); }
+.cat-sli > b { font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+.cat-slis { display: grid; gap: var(--space-3); width: 100%; max-width: 420px; }
+.cat-slis > .cat-st { justify-items: stretch; }
+/* トークンの見本 */
+.cat-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-2); }
+.cat-sw > div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--space-2); align-items: center; font-size: var(--text-xs); color: var(--ink2); }
+.cat-sw i { grid-row: span 2; width: 28px; height: 28px; border-radius: var(--radius-part); border: var(--hairline) solid var(--line); }
+.cat-sw b { font-weight: var(--weight-medium); color: var(--ink); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; }
+.cat-sw span { font-variant-numeric: tabular-nums; }
+.cat-rows { display: grid; gap: var(--space-2); }
+.cat-rows > div { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.cat-rows code { flex: none; width: 180px; font-size: var(--text-xs); color: var(--ink2); }
+.cat-bar { height: 12px; background: var(--act); border-radius: 2px; }
+.cat-box { width: 56px; height: 40px; background: var(--surface); border: var(--hairline) solid var(--line); }
+.cat-sq { flex: none; background: var(--tint); border: var(--hairline) dashed var(--ink3); }
+.cat-disc { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-3); border: 0; background: var(--surface); border-radius: var(--radius-part); color: var(--ink); font: inherit; }
+</style>
+<main class="cat">
+  <header class="cat-top">
+    <h1>部品のカタログ</h1>
+    <p>デザインシステム（.claude/rules/design-system.md）の部品とトークンを、ボックスと同じ class と CSS で並べたもの。各部品は、名前、いつ使うか、実装（class と CSS のファイル）、実物（左がライト、右がダーク）、状態（押せる、選ばれた、押せない、フォーカス）の順。表にあって実装の無い部品は「未実装」と書く。</p>
+    <nav class="cat-toc" aria-label="目次"><a href="#tokens">トークン</a><a href="#g-bar">top app bar</a><a href="#g-head">見出し</a><a href="#g-btn">button</a><a href="#g-sel">選ぶ部品</a><a href="#g-chip">chip</a><a href="#g-list">list と card</a><a href="#g-state">状態を示す部品</a><a href="#g-over">overlay</a><a href="#g-none">未実装</a></nav>
+  </header>
+
+  <section class="cat-group" id="tokens">
+    <h2>トークン</h2>
+    <article class="cat-item">
+      <h3>色 <small>src/tokens.css。値は列のテーマで読んだもの</small></h3>
+      <div class="cat-demo">
+        <div class="cat-sw" data-swatch="--bg --surface --tint --line --ink --ink2 --ink3 --act --on-act --act-soft --warn --warn-soft --err --err-soft --ok --ok-soft --cat1 --cat2 --cat3 --cat4 --grade1 --grade2 --grade3"></div>
+      </div>
+    </article>
+    <article class="cat-item">
+      <h3>文字 <small>--font、--text-*、--weight-*</small></h3>
+      <div class="cat-demo">
+        <div class="cat-rows">
+          <div><code>--text-l 18px</code><span style="font-size: var(--text-l); font-weight: var(--weight-bold)">項目の見出しの名前</span></div>
+          <div><code>--text-m 15px</code><span style="font-size: var(--text-m)">本文、ボタン</span></div>
+          <div><code>--text-s 13px</code><span style="font-size: var(--text-s)">補足、見出しの単位</span></div>
+          <div><code>--text-xs 12px</code><span style="font-size: var(--text-xs)">tag、とくいの札、値の並びの名前</span></div>
+          <div><code>--weight-regular 400</code><span style="font-weight: var(--weight-regular)">ふつう</span></div>
+          <div><code>--weight-medium 500</code><span style="font-weight: var(--weight-medium)">一覧の名前</span></div>
+          <div><code>--weight-bold 700</code><span style="font-weight: var(--weight-bold)">見出し、選択中、主なボタン</span></div>
+          <div><code>--ink / --ink2 / --ink3</code><span style="color: var(--ink)">本文</span><span style="color: var(--ink2)">補足</span><span style="color: var(--ink3)">目立たせない値</span></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item">
+      <h3>余白、角、線、動き、大きさ <small>--space-*、--radius-*、--hairline、--shadow、--duration、--dim、--touch、--control、--row</small></h3>
+      <div class="cat-demo">
+        <div class="cat-rows">
+          <div><code>--space-1 4px</code><span class="cat-bar" style="width: var(--space-1)"></span></div>
+          <div><code>--space-2 8px</code><span class="cat-bar" style="width: var(--space-2)"></span></div>
+          <div><code>--space-3 12px</code><span class="cat-bar" style="width: var(--space-3)"></span></div>
+          <div><code>--space-4 16px</code><span class="cat-bar" style="width: var(--space-4)"></span></div>
+          <div><code>--space-5 24px</code><span class="cat-bar" style="width: var(--space-5)"></span></div>
+          <div><code>--space-6 32px</code><span class="cat-bar" style="width: var(--space-6)"></span></div>
+          <div><code>--radius-part 10px</code><span class="cat-box" style="border-radius: var(--radius-part)"></span></div>
+          <div><code>--radius-surface 12px</code><span class="cat-box" style="border-radius: var(--radius-surface)"></span></div>
+          <div><code>--radius-round 999px</code><span class="cat-box" style="border-radius: var(--radius-round)"></span></div>
+          <div><code>--hairline 1px</code><span class="cat-box" style="height: 0; border-width: var(--hairline) 0 0"></span></div>
+          <div><code>--shadow 0 6px 18px 18%</code><span class="cat-box" style="border-radius: var(--radius-surface); box-shadow: var(--shadow)"></span></div>
+          <div><code>--touch 44px</code><span class="cat-sq" style="width: var(--touch); height: var(--touch)"></span></div>
+          <div><code>--control 48px</code><span class="cat-sq" style="width: var(--control); height: var(--control)"></span></div>
+          <div><code>--row 64px</code><span class="cat-sq" style="width: var(--row); height: var(--row)"></span></div>
+          <div><code>--duration 200ms</code><span style="font-size: var(--text-s); color: var(--ink2)">動きの長さ（例外は作業の画面のフェードスルー 90ms＋210ms）</span></div>
+          <div><code>--dim .45</code><span style="font-size: var(--text-s); color: var(--ink2)">薄めて状態を示す 1 つの値（押せない、まだ確かめていない、使えない、無い）</span></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-bar">
+    <h2>top app bar</h2>
+    <article class="cat-item" data-ds="top app bar と breadcrumbs">
+      <h3>top app bar と breadcrumbs <small>パンくずの帯</small></h3>
+      <p class="cat-when">app の上端の 1 本。見えている一番右の pane までの道筋と、右端にページ全体のメニューの入口（歯車）。720px 未満で 4 つ以上は途中を「…」にたたむ。</p>
+      <p class="cat-impl"><code>.topbar</code> <code>.crumbs</code> <code>.crumbs .more</code> <code>.topbar .gear</code> <code>.gear .dot</code> — src/box/backup.css、src/ds.css（中身は src/box/app/70-actions.js の renderCrumbs と renderGear）</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">1 枚目だけ</span><div class="topbar"><nav class="crumbs" aria-label="現在地"><b aria-current="page">ボックス</b></nav><button type="button" class="gear" aria-haspopup="menu" aria-expanded="false" aria-label="設定"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
+          <div class="cat-st"><span class="cat-cap">道筋と「…」、歯車に知らせの点、歯車を開いている</span><div class="topbar"><nav class="crumbs" aria-label="現在地"><button type="button">ボックス</button><span aria-hidden="true">›</span><button type="button" class="more" aria-label="レギュラー選抜 › くちり">…</button><span aria-hidden="true">›</span><b aria-current="page">育成計画</b></nav><button type="button" class="gear" aria-haspopup="menu" aria-expanded="true" aria-label="設定（保存できなかった変更があります）"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><i class="dot"></i></button></div></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス（手前の pane の名前）</span><div class="topbar"><nav class="crumbs" aria-label="現在地"><button type="button" class="cat-fv">ボックス</button><span aria-hidden="true">›</span><b aria-current="page">くちり</b></nav></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="dialog header">
+      <h3>dialog header <small>作業の画面の頭</small></h3>
+      <p class="cat-when">full-screen dialog（作業の画面）を開いている間の top app bar。作業の名前と「終了」だけ。地は --surface。</p>
+      <p class="cat-impl"><code>.whead</code> <code>.endb</code> — src/ds.css（<code>html[data-work]</code> のときだけ出る。ここでは出した状態を style で置いた）</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">押せる</span><div class="topbar" style="background: var(--surface)"><div class="whead" style="opacity: 1; visibility: visible"><b>ボックス更新</b><button type="button" class="endb">終了</button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><div class="topbar" style="background: var(--surface)"><div class="whead" style="opacity: 1; visibility: visible"><b>バックアップ</b><button type="button" class="endb cat-fv">終了</button></div></div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-head">
+    <h2>見出し</h2>
+    <article class="cat-item" data-ds="画面の見出し">
+      <h3>画面の見出し</h3>
+      <p class="cat-when">面の頭の見出しはパンくずが兼ねる。項目の頭（個体の見出し）は、ニックネームを --text-l の太字。産量の数も --text-l で、名前より大きくしない。</p>
+      <p class="cat-impl"><code>.idhx .nm .idn</code> — src/box/ident.css。産量の数は <code>.yv > b</code> — src/box/detail.css</p>
+      <div class="cat-demo"><div class="cat-sts cat-wide"><div class="cat-st"><span class="cat-cap">名前と数の大きさ</span><div><span style="font-size: var(--text-l); font-weight: var(--weight-bold)">ふるた</span>　<span style="font-size: var(--text-l); font-weight: var(--weight-bold)">12.5</span></div></div></div></div>
+    </article>
+    <article class="cat-item" data-ds="section の見出し">
+      <h3>section の見出し</h3>
+      <p class="cat-when">pane と作業の画面の section の頭。いつも card の外。右端に件数か、section に効く操作を 1 つ。「?」は見出しの文字のすぐ右。余白は見出しが持つ（上に 24px、入れ物の最初の子では 0。入れ物で包んだ section も 2 つ目からは 24px で、入れ物を並べる隙間は --gap に書いて引く。見出しと中身の間は見出しの高さの中だけ）。</p>
+      <p class="cat-impl"><code>.sh</code>（<code>.sh > small</code>、<code>.sh > .end</code>）— src/ds.css。<code>.sech</code>（src/box/app/20-detail.js の sech）は src/box/detail.css。作業の画面は <code>.wsec</code> — src/ds-app.css。一括更新の貼り付き（地を塗る内側の余白を外の余白で打ち消す例外）は src/box/bulk.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">件数と、下の card、次の section（入れ物で包み、入れ物を並べる隙間 8px を --gap に書く）</span><div style="display: grid; --gap: var(--space-2); gap: var(--gap)"><section class="wsec"><h2 class="sh">設定のしかた</h2><div class="panel"><p class="muted" style="margin: 0">中身</p></div></section><section class="wsec"><h2 class="sh">新規<small>7 体（育成候補 5 / レギュラー 2）</small></h2><div class="panel"><p class="muted" style="margin: 0">中身</p></div></section></div></div>
+          <div class="cat-st"><span class="cat-cap">「?」と chip</span><div class="sh"><h3>おてつだい能力<button class="qb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button></h3><span class="end"><button class="tchip" type="button" aria-pressed="false">いいキャンプチケット</button></span></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="組の見出し">
+      <h3>組の見出し</h3>
+      <p class="cat-when">section の中の組の頭。押せない。左に組の絵（アイコン。16px）、右端に件数。誤りかもしれないことを知らせる組は注意の形。</p>
+      <p class="cat-impl"><code>.gh</code> <code>.gh.warn</code> — src/ds.css、src/box/detail.css、src/box/list.css、src/box/bulk.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">絵と件数</span><div class="gh"><img src="img/type/normal.webp?v=__IMG_V__" alt="">ノーマル<small>3／9</small></div></div>
+          <div class="cat-st"><span class="cat-cap">文字だけ</span><h4 class="gh">環境・イベント</h4></div>
+          <div class="cat-st"><span class="cat-cap">件数</span><p class="gh">計算できない<small>1 体</small></p></div>
+          <div class="cat-st"><span class="cat-cap">注意の形</span><p class="gh warn">ボックスに似ている個体がいます</p></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="名前と値の並び">
+      <h3>名前と値の並び <small>左に名前、右に値</small></h3>
+      <p class="cat-when">名前と値の組を縦に並べる押せない並び。名前は --ink2、値は --ink。名前の列は一番長い名前の幅。状態の色は値にだけ。バックアップの状態の下の行と、一括更新の読み取りの段。</p>
+      <p class="cat-impl"><code>.kv</code> <code>.k</code> <code>.v</code>（状態の色 <code>.v.warn</code>、<code>.v.ok</code>）— src/ds.css。置き場は <code>.bk .kv</code> — src/box/backup.css、<code>.bu .prog .kv</code> — src/box/bulk.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">ふつう</span><div class="kv"><span class="k">反映待ち</span><span class="v">なし</span><span class="k">前回</span><span class="v">11月8日 9:03</span></div></div>
+          <div class="cat-st"><span class="cat-cap">状態の色</span><div class="kv"><span class="k">前回</span><span class="v warn">11月8日 9:03（失敗）</span><span class="k">切り出し</span><span class="v ok">済み（24 枚）</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cat-item" data-ds="番号つきの手順">
+      <h3>番号つきの手順 <small>番号の丸と見出しと説明</small></h3>
+      <p class="cat-when">順に行う操作を縦に並べる押せない並び。番号の丸は 22px の --ink2 の地に --surface の数。丸を置く所と手順の間は置き場が決める。</p>
+      <p class="cat-impl"><code>.steps</code> <code>.stepno</code> <code>.stx</code> — src/ds.css。置き場はバックアップの設定のしかた <code>.bk .steps</code>（src/box/backup.css）、一括更新の撮り方 <code>.bu .how</code>（src/box/bulk.css）</p>
+      <div class="cat-demo">
+        <ol class="steps" style="display:grid;gap:16px">
+          <li style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start"><span class="stepno"></span><div class="stx"><b>設定の画面を開く</b><span>右上の歯車から開きます。</span></div></li>
+          <li style="display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start"><span class="stepno"></span><div class="stx"><b>名前を入れる</b><span>何でもかまいません。</span></div></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="cat-item" data-ds="値の並び">
+      <h3>値の並び <small>名前の下に値</small></h3>
+      <p class="cat-when">名前の下に値を置いた組を横に等分して並べ、真ん中にそろえる。名前は --text-xs。値は参考の値（13px の 500）と結果の値（--text-m の太字）。注意の色は結果の値にだけ（不足は --warn、届くときは --ok）。</p>
+      <p class="cat-impl"><code>.vals</code> <code>.val</code> <code>b.res</code>（注意の色 <code>b.res.warn</code>、<code>b.res.ok</code>）— src/ds.css。置き場はステータスの帯 <code>.slim</code> — src/box/detail.css、レベリングの <code>.lvbody .vrow</code> — src/box/app/30-growth.js、個体情報の <code>.ims</code> — src/box/app/55-info.js、一括更新の集計 — src/box/app/47-bulk.js</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">参考の値（ステータスの帯）</span><div class="slim vals"><span class="val"><small>おてつだい時間</small><b>45:12</b></span><span class="val"><small>最大所持数</small><b>17</b></span><span class="val"><small>食材確率</small><b>21.3%</b></span><span class="val"><small>スキル確率</small><b>4.1%</b></span></div></div>
+          <div class="cat-st"><span class="cat-cap">結果の値（到達レベル）</span><div class="vals"><span class="val"><small>到達レベル</small><b class="res">Lv48</b></span><span class="val"><small>アメの不足</small><b class="res warn">120</b></span><span class="val"><small>使うゆめのかけら</small><b class="res">34,200</b></span></div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-btn">
+    <h2>button</h2>
+    <article class="cat-item" data-ds="ボタン（主）">
+      <h3>button（主） <small>ボタン</small></h3>
+      <p class="cat-when">1 画面に 1 つ。--act の塗り、--on-act の文字、太字、高さ --control。</p>
+      <p class="cat-impl"><code>.btn1</code> — src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">主</span><button type="button" class="btn1">更新する</button></div>
+          <div class="cat-st"><span class="cat-cap">主・押せない</span><button type="button" class="btn1" disabled>更新する</button></div>
+          <div class="cat-st"><span class="cat-cap">主・フォーカス</span><button type="button" class="btn1 cat-fv">更新する</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="ボタン（副）">
+      <h3>button（副）</h3>
+      <p class="cat-when">--surface の面と --line の枠。</p>
+      <p class="cat-impl"><code>.btn2</code> — src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">副</span><button type="button" class="btn2">やめる</button></div>
+          <div class="cat-st"><span class="cat-cap">副・押せない</span><button type="button" class="btn2" disabled>やめる</button></div>
+          <div class="cat-st"><span class="cat-cap">副・フォーカス</span><button type="button" class="btn2 cat-fv">やめる</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="ボタン（文字だけ）">
+      <h3>button（文字だけ）</h3>
+      <p class="cat-when">枠なし、--ink2 の文字に下線。</p>
+      <p class="cat-impl"><code>.btnt</code> — src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">文字だけ</span><button type="button" class="btnt">すべて表示</button></div>
+          <div class="cat-st"><span class="cat-cap">文字だけ・押せない</span><button type="button" class="btnt" disabled>すべて表示</button></div>
+          <div class="cat-st"><span class="cat-cap">文字だけ・フォーカス</span><button type="button" class="btnt cat-fv">すべて表示</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="ボタン（危険）">
+      <h3>button（危険）</h3>
+      <p class="cat-when">副のボタンの文字を --err に。押した後にページ内で確かめる。実装は確かめのダイアログの中（.cdlg .btn2.danger）と menu の項目（.cmenu button.danger）だけ。</p>
+      <p class="cat-impl"><code>.cdlg .btn2.danger</code> — src/ds.css。<code>.cmenu button.danger</code> — src/box/backup.css、src/box/bulk.css、src/ds.css。実物は下の「dialog」と「menu」</p>
+    </article>
+    <article class="cat-item" data-ds="icon button">
+      <h3>icon button <small>「?」、「⋮」、歯車</small></h3>
+      <p class="cat-when">「?」は説明の吹き出しを開く 16px の丸、「⋮」は menu の入口、歯車は top app bar の右端の menu の入口。押せる大きさは --touch。開いている間は --act。</p>
+      <p class="cat-impl"><code>.qb</code> — src/ds.css。<code>.kebab</code>、<code>.topbar .gear</code> — src/box/detail.css、src/ds.css、src/box/growth.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">「?」</span><button class="qb" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button></div>
+          <div class="cat-st"><span class="cat-cap">「?」開いている</span><button class="qb" type="button" aria-haspopup="dialog" aria-expanded="true" aria-label="計算の前提"></button></div>
+          <div class="cat-st"><span class="cat-cap">「?」フォーカス</span><button class="qb cat-fv" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button></div>
+          <div class="cat-st"><span class="cat-cap">「⋮」</span><button type="button" class="kebab" aria-haspopup="menu" aria-expanded="false" aria-label="操作"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg></button></div>
+          <div class="cat-st"><span class="cat-cap">「⋮」開いている</span><button type="button" class="kebab" aria-haspopup="menu" aria-expanded="true" aria-label="操作"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg></button></div>
+          <div class="cat-st"><span class="cat-cap">「⋮」フォーカス</span><button type="button" class="kebab cat-fv" aria-haspopup="menu" aria-expanded="false" aria-label="操作"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg></button></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="開閉の印">
+      <h3>開閉の印</h3>
+      <p class="cat-when">その場で中身が開閉する所の印。16px・線 2px の山、--ink3。開いている間は上向き。押すのは行や頭の全体。</p>
+      <p class="cat-impl"><code>.disc</code> — src/ds.css。一括更新の新規の行は src/box/app/47-bulk.js。例外のおてつだいの値の下の山は src/box/detail.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">閉じている</span><button type="button" class="cat-disc" aria-expanded="false">中身を開く<span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></button></div>
+          <div class="cat-st"><span class="cat-cap">開いている</span><button type="button" class="cat-disc" aria-expanded="true">中身を閉じる<span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></button></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="奥へ進む印">
+      <h3>disclosure <small>奥へ進む印</small></h3>
+      <p class="cat-when">次の pane（3 枚目など）へ進む入口。--act の太字で行き先の名前と「›」。塗りや枠は付けない。</p>
+      <p class="cat-impl"><code>.drill</code> <code>.drill.off</code> <code>.drill.sm</code> — src/box/base.css、src/box/detail.css、src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">押せる</span><button class="drill" type="button">育成計画</button></div>
+          <div class="cat-st"><span class="cat-cap">押せない</span><span class="drill off">食材活用</span></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><button class="drill cat-fv" type="button">確率分布</button></div>
+          <div class="cat-st"><span class="cat-cap">小さい形</span><button class="drill sm" type="button">レントラーで比べる</button></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-sel">
+    <h2>選ぶ部品</h2>
+    <article class="cat-item" data-ds="segmented chip">
+      <h3>segmented chip <small>前の区切りのボタン</small></h3>
+      <p class="cat-when">つながった組から必ず 1 つを選ぶ（選んでいる所をもう一度押しても外れない）。選んでいる所は --act-soft の面と --act の枠、太字。計算レベル、食材活用の料理の区分・ボックス｜図鑑・とくい、一括更新の区分・新規・更新の行の扱い。</p>
+      <p class="cat-impl"><code>.seg2</code>（<code>button.on</code>）— src/ds.css。置き場の上書きは src/box/base.css、src/box/detail.css、src/box/bulk.css（<code>.bu-seg</code>）、src/ds.css と src/uc5/style.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">選ばれた（Lv70）と押せない（Lv80）</span><span class="seg2" role="radiogroup" aria-label="計算レベル"><button type="button" role="radio" aria-checked="false">Lv30</button><button type="button" role="radio" aria-checked="false">Lv50</button><button type="button" role="radio" class="on" aria-checked="true">Lv70</button><button type="button" role="radio" aria-checked="false" disabled>Lv80</button></span></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><span class="seg2" role="radiogroup" aria-label="並べ方"><button type="button" role="radio" class="on" aria-checked="true">SP 順</button><button type="button" role="radio" class="cat-fv" aria-checked="false">図鑑順</button></span></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="slider">
+      <h3>slider <small>スライダー</small></h3>
+      <p class="cat-when">指を置いたまま値を動かす。それで変わる値の下に、組の中の 1 行として置く。時間の長さは「15.5h」。見た目はブラウザの既定（CSS を付けていない）。計算の既定の値（中立）と違うときは、名前と値が --act（仮定の印）。</p>
+      <p class="cat-impl"><code>.ywork.slider</code> の中の <code>input[type=range]</code> と <code>output</code>、仮定の印 <code>output.chg</code> と名前の <code>.pl.chg</code> — src/box/detail.css。条件の組の左の列の名前 <code>.cl.chg</code> — src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">押せる</span><label class="ywork slider"><span class="pl">稼働時間</span><input type="range" min="60" max="1080" step="30" value="930" aria-label="起床中の稼働時間"><output>15.5h</output></label></div>
+          <div class="cat-st"><span class="cat-cap">仮定を置いた</span><label class="ywork slider"><span class="pl chg">稼働時間</span><input type="range" min="60" max="1080" step="30" value="720" aria-label="起床中の稼働時間"><output class="chg">12.0h</output></label></div>
+          <div class="cat-st"><span class="cat-cap">押せない</span><label class="ywork slider"><span class="pl">稼働時間</span><input type="range" min="60" max="1080" step="30" value="420" disabled aria-label="起床中の稼働時間"><output>7.0h</output></label></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><label class="ywork slider"><span class="pl">稼働時間</span><input class="cat-fv" type="range" min="60" max="720" step="30" value="510" aria-label="睡眠中の稼働時間"><output>8.5h</output></label></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-chip">
+    <h2>chip</h2>
+    <article class="cat-item" data-ds="toggle chip">
+      <h3>toggle chip <small>前の filter chip</small></h3>
+      <p class="cat-when">押すとほかと関係なく独立にオンとオフが替わる chip。条件が並ぶ所に使う。オンの印は ✓（塗った箱）だけで、枠と面は替えない。仮定を置いたとき（中立のオフと違う）だけ名前が --act（仮定の印）。使う余地が無いときは --dim。オンのまま押せないもの（真っ白ミントを使った個体）も同じ 45%。</p>
+      <p class="cat-impl"><code>button.tchip[aria-pressed]</code>（並びは <code>.tchips</code>）、仮定の印 <code>.chg</code> — src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">オフ</span><button type="button" class="tchip" aria-pressed="false">銀種</button></div>
+          <div class="cat-st"><span class="cat-cap">オン（選ばれた）</span><button type="button" class="tchip" aria-pressed="true">金種</button></div>
+          <div class="cat-st"><span class="cat-cap">押せない</span><button type="button" class="tchip" aria-pressed="false" disabled>金種</button></div>
+          <div class="cat-st"><span class="cat-cap">仮定を置いた（オン）</span><button type="button" class="tchip chg" aria-pressed="true">いいキャンプチケット</button></div>
+          <div class="cat-st"><span class="cat-cap">オンのまま押せない</span><button type="button" class="tchip" aria-pressed="true" disabled aria-label="真っ白ミント（使用済み）">真っ白ミント</button></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><button type="button" class="tchip cat-fv" aria-pressed="false">いいキャンプチケット</button></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="choice chip">
+      <h3>choice chip</h3>
+      <p class="cat-when">離れた並びから 1 つまで選ぶ。選んでいる所をもう一度押すと外れて全体に戻る。選んでいる 1 つは --act-soft の面と --act の枠、太字（✓ は付けない）。ボックスでは時間帯の切り替え（選ばなければ 1 日）。</p>
+      <p class="cat-impl"><code>button.chc[aria-pressed]</code> — src/ds.css。時間帯の並びは <code>.ybands</code>、昼夜のアイコンは <code>.sun</code>、<code>.moon</code> — src/ds-app.css、src/box/detail.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">1 つを選んでいる（起床中）</span><div class="ybands" role="group" aria-label="時間帯"><button type="button" class="chc" data-band="aw" aria-pressed="true"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>起床中 <small>68回</small></button><button type="button" class="chc" data-band="sl" aria-pressed="false"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.2A7 7 0 1 0 14.8 11 5.6 5.6 0 0 1 10.6 1.2z"/></svg>睡眠中 <small>31回</small></button></div></div>
+          <div class="cat-st"><span class="cat-cap">どれも選ばない（1 日）</span><div class="ybands" role="group" aria-label="時間帯"><button type="button" class="chc" data-band="aw" aria-pressed="false"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>起床中 <small>68回</small></button><button type="button" class="chc" data-band="sl" aria-pressed="false"><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.2A7 7 0 1 0 14.8 11 5.6 5.6 0 0 1 10.6 1.2z"/></svg>睡眠中 <small>31回</small></button></div></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><div class="ybands" role="group" aria-label="時間帯"><button type="button" class="chc cat-fv" data-band="aw" aria-pressed="false"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>起床中 <small>68回</small></button></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="dropdown chip">
+      <h3>dropdown chip</h3>
+      <p class="cat-when">多い選択肢や飛び飛びの値から 1 つ。名前の右に今の値（太字。仮定を置いたとき（中立の「なし」と違う）は名前と値が --act）、右端に ▾。chip のどこを押しても、そばにメニューの形の選ぶ画面が開く（端末の選ぶ画面は使わない）。今の値の行は淡い藍の面と藍の枠、選べない値は薄い文字。</p>
+      <p class="cat-impl"><code>label.tchip.sel</code> の中の <code>select</code> と <code>.sv</code>、開いている間は <code>.open</code>、仮定の印 <code>.chg</code>、選ぶ画面は <code>.ddm</code>（<code>.ddm-opt</code>、後ろは <code>.ddm-bg</code>）— src/ds.css。動きと置き方は src/lib/dropdown.js（<code>dropdownChip</code>。src/box/app/20-detail.js が付ける。ここでは動かさない）。test/dropdown.test.mjs</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">押せる</span><label class="tchip sel">眠った時間<b class="sv">なし</b><select aria-label="一緒に眠った時間"><option selected>なし（66h）</option><option>500h</option><option>1000h</option></select></label></div>
+          <div class="cat-st"><span class="cat-cap">仮定を置いた</span><label class="tchip sel chg">眠った時間<b class="sv">2000h</b><select aria-label="一緒に眠った時間"><option>なし（66h）</option><option>500h</option><option selected>2000h</option></select></label></div>
+          <div class="cat-st"><span class="cat-cap">押せない</span><span class="tchip sel" aria-disabled="true">進化<b class="sv">なし</b></span></div>
+          <div class="cat-st"><span class="cat-cap">開いた形</span><div><span class="tchip sel open">眠った時間<b class="sv">なし</b></span><div class="ddm" role="listbox" aria-label="一緒に眠った時間" style="position: static; margin-top: 4px; width: 200px; animation: none;"><button type="button" class="ddm-opt" role="option" aria-selected="true">なし（66h）</button><button type="button" class="ddm-opt" role="option" aria-selected="false">500h</button><button type="button" class="ddm-opt" role="option" aria-disabled="true">1000h（選べない）</button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><label class="tchip sel">せいかく<b class="sv">いじっぱり</b><select class="cat-fv" aria-label="せいかく"><option selected>いじっぱり</option></select></label></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="increment chip">
+      <h3>increment chip <small>前の counter chip</small></h3>
+      <p class="cat-when">数を 1 ずつ増減する。左半分で −、右半分で ＋。条件の組で仮定を置いたときは名前と値が --act（ボックスでは条件の組の外の育成計画だけに置くので、今は使っていない）。− と ＋ は --ink2 の線。藍は押している間だけ、押した側の丸い面（普段は面が無い）。下限で −、上限で ＋ は --dim に薄めて押せない。</p>
+      <p class="cat-impl"><code>.cchip</code>（<code>.cchip .ci</code>、<code>.cchip .nm</code>）、仮定の印 <code>.cchip.chg</code> — src/box/cand.css、src/ds.css、src/box/ident.css、src/box/list.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">普段</span><span class="cchip" role="group" aria-label="週数"><button type="button" aria-label="週数を減らす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><span class="nm">週数 <b>2週</b></span><button type="button" aria-label="週数を増やす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div>
+          <div class="cat-st"><span class="cat-cap">押している間（＋）</span><span class="cchip" role="group" aria-label="週数"><button type="button" aria-label="週数を減らす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><span class="nm">週数 <b>3週</b></span><button type="button" aria-label="週数を増やす" style="background: var(--act-soft)"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div>
+          <div class="cat-st"><span class="cat-cap">下限（− が押せない）</span><span class="cchip" role="group" aria-label="リラチケ"><button type="button" aria-label="リラチケを減らす" disabled><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><span class="nm">リラチケ <b>0枚</b></span><button type="button" aria-label="リラチケを増やす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス（＋）</span><span class="cchip" role="group" aria-label="週数"><button type="button" aria-label="週数を減らす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><span class="nm">週数 <b>1週</b></span><button type="button" class="cat-fv" aria-label="週数を増やす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="chip のアイコン">
+      <h3>chip のアイコン</h3>
+      <p class="cat-when">名前の左に 16px のアイコン（色と形で何の選びかを補う）。必ず名前を添える。ボックスでは時間帯の切り替え（起床中は太陽、睡眠中は月。色はグラフの時間帯の色）。実物は上の choice chip。</p>
+      <p class="cat-impl"><code>.ybands .chc .sun</code>、<code>.ybands .chc .moon</code> — src/box/detail.css、src/ds-app.css</p>
+    </article>
+    <article class="cat-item" data-ds="chip の中の部品">
+      <h3>chip の中の部品</h3>
+      <p class="cat-when">押せる chip は左端と右端にアイコンの場所（16px、線の太さ 2px、地なし）。名前と値は真ん中。文字の行の高さは 20px で、アイコンと文字の縦の中心を chip の真ん中にそろえる。実物は上の toggle・choice・dropdown・increment chip。値を替えても chip の幅を変えない：値の入れ物（<code>.stk</code>）に今の値とほかに取りうる値を重ね、一番長い値の幅を取る。下の 2 つずつは値だけが違い、幅は同じ。</p>
+      <p class="cat-impl"><code>button.tchip::after</code>、<code>.tchip.sel::after</code>、<code>.cchip .ci</code>、幅を変えない値の入れ物 <code>.stk</code> — src/box/base.css、src/box/cand.css、src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">increment chip（上限 12）</span><div class="tchips"><span class="cchip" role="group" aria-label="週数"><button type="button" aria-label="週数を減らす" disabled><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><span class="nm">週数 <b class="stk"><span>0週</span><span aria-hidden="true">12週</span></b></span><button type="button" aria-label="週数を増やす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div></div>
+          <div class="cat-st"><span class="cat-cap">同じ chip の上限の値</span><div class="tchips"><span class="cchip" role="group" aria-label="週数"><button type="button" aria-label="週数を減らす"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><span class="nm">週数 <b class="stk"><span>12週</span></b></span><button type="button" aria-label="週数を増やす" disabled><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button></span></div></div>
+          <div class="cat-st"><span class="cat-cap">dropdown chip</span><div class="tchips"><label class="tchip sel">期間<b class="sv stk"><span>30日</span><span aria-hidden="true">90日</span><span aria-hidden="true">1年以上</span></b><select aria-label="期間"><option>30日</option></select></label></div></div>
+          <div class="cat-st"><span class="cat-cap">同じ chip の一番長い値</span><div class="tchips"><label class="tchip sel">期間<b class="sv stk"><span>1年以上</span><span aria-hidden="true">30日</span><span aria-hidden="true">90日</span></b><select aria-label="期間"><option>1年以上</option></select></label></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="chip の押した見え方とフォーカス">
+      <h3>chip の押した見え方とフォーカス</h3>
+      <p class="cat-when">押している間だけ chip の形のまま --tint。フォーカスの枠はキーボードで来たときだけ。実物は上の toggle・choice・dropdown・increment chip の「フォーカス」（押している間の見え方は指で触る端末だけで出る）。</p>
+      <p class="cat-impl"><code>-webkit-tap-highlight-color</code> と <code>@media (hover: none)</code> の <code>:active</code>、<code>:focus-visible</code> — src/box/base.css、src/ds.css</p>
+    </article>
+    <article class="cat-item" data-ds="tag">
+      <h3>tag <small>前の分類の札と badge。押せない札</small></h3>
+      <p class="cat-when">値・分類・状態・数を示す押せない札。1 つの大きさ（高さ 20px、12px の文字、アイコン 16px）。枠を持たず地と文字だけ。藍も ✓ も持たない。強めは --ink の太字、空は点線。絵に重ねるときは 2px の切り欠き。とくいの札（分類）は決まった色の地に白い太字。</p>
+      <p class="cat-impl"><code>.tag</code>（<code>.str</code>、<code>.none</code>、<code>.warn</code>、<code>.ic</code>）— src/ds.css。タイルの隅 <code>.tile .mks .tag</code> — src/box/list.css。とくいの札 <code>.sptag .sptag-&lt;種類&gt;</code> — src/ds-app.css、src/box/ident.css。個体情報の項目名 <code>.info .ipill</code> — src/box/info.css。食材活用の <code>.uc5 .vit</code>、<code>.vsv</code>、<code>.uc5-rk</code> — src/uc5/style.css。一括更新の <code>.bu-mk</code> — src/box/bulk.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">値・強め・空</span><span style="display: flex; gap: 6px"><span class="tag">10/18</span><span class="tag str">10/10</span><span class="tag none">0/25</span></span></div>
+          <div class="cat-st"><span class="cat-cap">状態（反映待ち、計算できない）</span><span style="display: flex; gap: 6px"><span class="tag ic" role="img" aria-label="反映待ち"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor"/><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></span><span class="tag warn ic" role="img" aria-label="計算できない">!</span></span></div>
+          <div class="cat-st"><span class="cat-cap">分類（とくい）</span><span><span class="sptag sptag-Berries"><span class="vh">とくい </span>きのみ</span> <span class="sptag sptag-Ingredients"><span class="vh">とくい </span>食材</span> <span class="sptag sptag-Skills"><span class="vh">とくい </span>スキル</span> <span class="sptag sptag-All"><span class="vh">とくい </span>オール</span></span></div>
+          <div class="cat-st"><span class="cat-cap">list item の隅（数、計算できない）</span><div class="grid" style="width: 180px; grid-template-columns: repeat(2, minmax(0, 1fr))"><button class="tile" type="button" aria-current="false"><span class="pkw ok now"><img class="pk ok now" src="img/pk/0025.webp?v=__IMG_V__" alt=""></span><span class="tag">5体</span><span class="lvb">Lv32</span><span class="nm" style="--w: 3"><span>ぱった</span></span></button><button class="tile" type="button" aria-current="false"><span class="pkw ok now"><img class="pk ok now" src="img/pk/0448.webp?v=__IMG_V__" alt=""></span><span class="mks"><span class="tag warn ic" role="img" aria-label="計算できない">!</span></span><span class="lvb">Lv60</span><span class="nm" style="--w: 2"><span>くちり</span></span></button></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="アイコン">
+      <h3>icon <small>アイコン</small></h3>
+      <p class="cat-when">形そのもので意味を伝える押せない印。16px の 1 つ。枠も地も持たず、藍を使わない。レギュラーの ★（形は丸に ★）、金のサブスキルの一文字、タイプの絵、食材の並び。</p>
+      <p class="cat-impl"><code>.idreg</code>、<code>.idgi</code>、<code>.idig img</code> — src/box/ident.css。性別と色違い <code>.sx</code> — src/ds-app.css。タイプ <code>.tile .ty</code> — src/box/list.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">レギュラーの ★（絵に重ねる）</span><span class="idpb"><img class="idpk" src="img/pk/0025.webp?v=__IMG_V__" alt=""><span class="idreg" aria-hidden="true">★</span></span></div>
+          <div class="cat-st"><span class="cat-cap">金のサブスキル</span><span class="idgo"><span class="idgi" role="img" aria-label="おてつだいボーナス"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><text x="8" y="11.6" text-anchor="middle">手</text></svg></span><span class="idgi" role="img" aria-label="睡眠EXPボーナス"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><text x="8" y="11.6" text-anchor="middle">眠</text></svg></span></span></div>
+          <div class="cat-st"><span class="cat-cap">タイプ</span><img src="img/type/electric.webp?v=__IMG_V__" alt="でんき" width="16" height="16"></div>
+          <div class="cat-st"><span class="cat-cap">性別と色違い（ゲームの丸の形）</span><span style="display:inline-flex;gap:4px"><svg class="sx sx-m" viewBox="0 0 64 64" role="img" aria-label="オス"><circle class="bg" cx="32" cy="32" r="29"/><g class="gl"><circle cx="27" cy="37" r="9.5"/><path d="M34 30 L44 20 M35 20 H44 V29"/></g></svg><svg class="sx sx-f" viewBox="0 0 64 64" role="img" aria-label="メス"><circle class="bg" cx="32" cy="32" r="29"/><g class="gl"><circle cx="32" cy="25" r="9"/><path d="M32 34 V48 M25 42 H39"/></g></svg><svg class="sx sx-s" viewBox="0 0 64 64" role="img" aria-label="色違い"><circle class="bg" cx="32" cy="32" r="29"/><g class="gs"><path d="M25 22 Q27 35 38 37 Q27 39 25 52 Q23 39 12 37 Q23 35 25 22Z"/><path d="M42 13 Q43 21 50 22 Q43 23 42 31 Q41 23 34 22 Q41 21 42 13Z"/></g></svg></span></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="等級の札">
+      <h3>tag <small>等級の札（ゲームの写し。tag の例外）</small></h3>
+      <p class="cat-when">ゲームの等級（金・銀・白）を、ゲームで見慣れた形で。地は --grade1〜3、文字は --ink。まだ開いていない枠は地を --dim に薄め文字は --ink3、空の枠は点線。</p>
+      <p class="cat-impl"><code>.info .isbt.g1〜g3</code>、<code>.ilock</code>、<code>.g0</code> — src/box/info.css。一括更新の <code>.bu-g&lt;n&gt;</code> — src/box/bulk.css</p>
+      <div class="cat-demo">
+        <div class="info"><div class="cat-sts">
+          <div class="cat-st"><span class="cat-cap">金</span><div class="isbt g1">スキル確率アップM</div></div>
+          <div class="cat-st"><span class="cat-cap">銀</span><div class="isbt g2">食材確率アップS</div></div>
+          <div class="cat-st"><span class="cat-cap">白</span><div class="isbt g3">最大所持数アップS</div></div>
+          <div class="cat-st"><span class="cat-cap">まだ開いていない</span><div class="isbt g1 ilock">きのみの数S<span class="ilk">Lv75</span></div></div>
+          <div class="cat-st"><span class="cat-cap">空</span><div class="isbt g0">未登録</div></div>
+        </div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-list">
+    <h2>list と card</h2>
+    <article class="cat-item" data-ds="一覧">
+      <h3>list <small>一覧</small></h3>
+      <p class="cat-when">縦の並びもグリッドも list。ボックスの一覧は 4 列のタイル。実物は下の「list item」。角の丸い面に行を並べるとき（レギュラー選抜の比較の表）は面に .rowset を付け、端の行が面の角を受け継ぐ（いま見ている枠が面の角で切れない）。</p>
+      <p class="cat-impl"><code>.grid</code>、端の行の角 <code>.rowset</code>（比較の表 <code>.cvt</code>）— src/box/backup.css、src/box/base.css、src/ds.css、src/box/list.css、src/box/uc5.css。食材活用は <code>.uc5 .uc5-row</code> の並び（src/uc5/style.css。このカタログには載せない）</p>
+    </article>
+    <article class="cat-item" data-ds="divider">
+      <h3>divider</h3>
+      <p class="cat-when">1px の区切りの線。面の中の区切りは --tint、帯の縁と押せる面の枠は --line。まっすぐで角を持たない。</p>
+      <p class="cat-none">未実装</p>
+    </article>
+    <article class="cat-item" data-ds="一覧の行">
+      <h3>list item <small>一覧の行、タイル</small></h3>
+      <p class="cat-when">高さ --touch 以上（2 段の行は中身で決まる）。右端の印は奥へ進む行だけ。タイル（カードの形）は名前を絵の下に小さく置く。いま見ている 1 つ（詳細に出している個体）は 1px の --act の枠と --act-soft の面で、枠は行の形（角と端）に沿う。絵が届くまでは灰色の丸。</p>
+      <p class="cat-impl"><code>.tile</code>（いま見ている 1 つは <code>aria-current="true"</code>、未確認は <code>.unv</code>、読み込み中は <code>.skel</code>）— src/box/backup.css、src/box/base.css、src/ds.css、src/box/list.css、src/box/uc5.css。比較の行 <code>.cvr[aria-current]</code> — src/box/cand.css。食材活用の行とカードは <code>.uc5 .uc5-row.cur</code>、<code>.crow.cur</code>、チームにいる個体の三角は <code>.crow.inteam::before</code>（src/uc5/style.css。このカタログには載せない）</p>
+      <div class="cat-demo">
+        <div class="grid">
+          <button class="tile" type="button" aria-current="false"><img class="ty" src="img/type/fighting.webp?v=__IMG_V__" alt="かくとう"><span class="pkw ok now"><img class="pk ok now" src="img/pk/0448.webp?v=__IMG_V__" alt=""></span><span class="lvb">Lv60</span><span class="nm" style="--w: 2"><span>くちり</span></span></button>
+          <button class="tile" type="button" aria-current="true"><img class="ty" src="img/type/electric.webp?v=__IMG_V__" alt="でんき"><span class="pkw ok now"><img class="pk ok now" src="img/pk/0025.webp?v=__IMG_V__" alt=""></span><span class="lvb">Lv32</span><span class="nm" style="--w: 3"><span>ぱった</span></span></button>
+          <button class="tile unv" type="button" aria-current="false"><img class="ty" src="img/type/electric.webp?v=__IMG_V__" alt="でんき"><span class="pkw ok now"><img class="pk ok now" src="img/pk/0025.webp?v=__IMG_V__" alt=""></span><span class="lvb">Lv10</span><span class="nm" style="--w: 3"><span>未確認</span></span></button>
+          <button class="tile cat-fv" type="button" aria-current="false"><span class="pkw ok now"><img class="pk ok now" src="img/pk/0448.webp?v=__IMG_V__" alt=""></span><span class="lvb">Lv45</span><span class="nm" style="--w: 4"><span>フォーカス</span></span></button>
+          <div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div>
+        </div>
+        <p class="cat-cap">左から：押せる、選ばれた、未確認（絵を薄く）、フォーカス、読み込み中</p>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="stacked list item">
+      <h3>stacked list item <small>重ねた一覧の行</small></h3>
+      <p class="cat-when">同じまとまりの候補が重なって 1 行に入った一覧の行。代表を押すと選ぶ・外す。右端の入口（山と +N）を押すと開き、1 つ選ぶとそれが代表になって閉じる（選ばずに閉じる道は無い）。候補が 1 つなら入口を出さない。行の中身は使う側が持つ。</p>
+      <p class="cat-impl"><code>.sli</code>（<code>.on</code>、<code>.open</code>）、<code>.sli-row</code>、<code>.sli-main</code>、<code>.sli-more</code>（<code>.sli-ic</code>）、<code>.sli-opts</code>、<code>.sli-opt</code>、✓ は <code>.sli-ck</code> — src/ds.css。動きと HTML は src/lib/stacked-item.js（<code>stackedItem</code>、<code>stackedItemHtml</code>、<code>stackedItemCheck</code>。ここでは動かさない）。食材活用の同じ食材の型の行は <code>.uc5 .crow.sli</code>（チームにいる型の組は左上のチームの色の三角。地の上なので枠なし）— src/uc5/style.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide"><div class="cat-slis">
+          <div class="cat-st"><span class="cat-cap">閉じ・選んでいない</span><div class="sli" data-sli data-sli-rep="0"><div class="sli-row"><button type="button" class="sli-main" data-sli-i="0" aria-pressed="false" aria-label="赤いマグ 1,240"><span class="cat-sli"><i class="c1" aria-hidden="true">赤<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>赤いマグ<small>陶器・大</small></span><b>1,240</b></span></button><button type="button" class="sli-more" aria-expanded="false" aria-label="同じ形の色違いのほか 2 を開く"><span class="sli-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg><small>+2</small></span></button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">閉じ・選んでいる</span><div class="sli on" data-sli data-sli-rep="0"><div class="sli-row"><button type="button" class="sli-main" data-sli-i="0" aria-pressed="true" aria-label="赤いマグ 1,240"><span class="cat-sli"><i class="c1" aria-hidden="true">赤<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>赤いマグ<small>陶器・大</small></span><b>1,240</b></span></button><button type="button" class="sli-more" aria-expanded="false" aria-label="同じ形の色違いのほか 2 を開く"><span class="sli-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg><small>+2</small></span></button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">開いている（代表を選んでいる）</span><div class="sli on open" data-sli data-sli-rep="0"><div class="sli-row solo"><button type="button" class="sli-main" data-sli-i="0" aria-label="赤いマグ 1,240（代表）を選ぶ"><span class="cat-sli"><i class="c1" aria-hidden="true">赤<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>赤いマグ<small>陶器・大</small></span><b>1,240</b></span></button></div><div class="sli-opts"><button type="button" class="sli-opt" data-sli-i="1" aria-label="青いマグ 1,180を選ぶ"><span class="cat-sli"><i class="c2" aria-hidden="true">青<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>青いマグ<small>陶器・大</small></span><b>1,180</b></span></button><button type="button" class="sli-opt" data-sli-i="2" aria-label="黄色いマグ 960を選ぶ"><span class="cat-sli"><i class="c3" aria-hidden="true">黄<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>黄色いマグ<small>陶器・大</small></span><b>960</b></span></button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">候補が 1 つ（入口を出さない）</span><div class="sli" data-sli data-sli-rep="0"><div class="sli-row solo"><button type="button" class="sli-main" data-sli-i="0" aria-pressed="false" aria-label="黄色いマグ 960"><span class="cat-sli"><i class="c3" aria-hidden="true">黄<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>黄色いマグ<small>陶器・大</small></span><b>960</b></span></button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス（入口）</span><div class="sli" data-sli data-sli-rep="0"><div class="sli-row"><button type="button" class="sli-main" data-sli-i="0" aria-pressed="false" aria-label="赤いマグ 1,240"><span class="cat-sli"><i class="c1" aria-hidden="true">赤<i class="sli-ck" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4.5 8.2l2.3 2.3 4.7-4.9"/></svg></i></i><span>赤いマグ<small>陶器・大</small></span><b>1,240</b></span></button><button type="button" class="sli-more cat-fv" aria-expanded="false" aria-label="同じ形の色違いのほか 2 を開く"><span class="sli-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg><small>+2</small></span></button></div></div></div>
+        </div></div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="card">
+      <h3>card</h3>
+      <p class="cat-when">独立した 1 まとまりを囲む面。--surface、角 --radius-surface。背景のためだけには使わない。実物は下の「条件の組」。</p>
+      <p class="cat-impl"><code>.ccard</code> — src/box/cand.css、src/ds.css。作業の画面の面は <code>.panel</code> — src/ds-app.css。一括更新の 1 体は <code>.bu .bu-card</code> — src/box/bulk.css</p>
+    </article>
+    <article class="cat-item" data-ds="条件の組">
+      <h3>条件の組</h3>
+      <p class="cat-when">条件のまとまり全体を 1 枚の card で囲む。組の名前は左の列（一番長い名前の幅、2 行まで）、右に chip を折り返して並べる（組の見出しの行は置かない）。slider は同じ列に名前を置いた 1 行。中立と違う値に仮定の印（--act）。仮定をすべて外して中立に戻すアイコンは section の見出しの右端（おてつだい）か、最後の chip の行の右端（選抜の collapsing tile の本体）。中立のままなら押せない。</p>
+      <p class="cat-impl">card は <code>.ccard</code>、組の並びは <code>.cgrid</code>（左の列の名前 <code>.cl</code>、<code>.cl.row</code>、chip の並び <code>.tchips</code>）、戻す <code>.creset</code> — src/ds.css。稼働時間の行の中身は <code>.cgrid &gt; .ywork</code>、レベリングの設定（睡眠、おひるね島）も <code>.cgrid</code>。2 つの中身を重ねる <code>.lvsw</code> — src/box/detail.css</p>
+      <div class="cat-demo">
+        <div class="ccard"><div class="cgrid">
+          <span class="cl">育成<br>ﾌﾞｰｽﾄ</span><div class="tchips" role="group" aria-label="育成ブースト"><label class="tchip sel chg">進化<b class="sv">レントラー</b><select aria-label="進化"><option>なし</option><option selected>レントラー</option></select></label><button type="button" class="tchip chg" aria-pressed="true">銀種</button><button type="button" class="tchip" aria-pressed="false">金種</button><label class="tchip sel">眠った時間<b class="sv">なし</b><select aria-label="一緒に眠った時間"><option selected>なし</option></select></label></div>
+          <span class="cl">環境</span><div class="tchips" role="group" aria-label="環境"><button type="button" class="tchip" aria-pressed="false">いいキャンプチケット</button><label class="tchip sel">おてつだいスピードダウン<b class="sv">なし</b><select aria-label="おてつだいスピードダウン"><option selected>なし</option></select></label><button type="button" class="creset" aria-label="仮定をすべて外す"></button></div>
+          <span class="cl row chg">稼働</span><label class="ywork slider"><input type="range" min="60" max="1080" step="30" value="720" aria-label="起床中の稼働時間"><output class="chg">12.0h</output></label>
+        </div></div>
+        <div class="cat-sts"><div class="cat-st"><span class="cat-cap">戻す：中立のまま（押せない）</span><button type="button" class="creset" disabled aria-label="仮定をすべて外す"></button></div><div class="cat-st"><span class="cat-cap">戻す：フォーカス</span><button type="button" class="creset cat-fv" aria-label="仮定をすべて外す"></button></div></div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="collapsing tile">
+      <h3>collapsing tile</h3>
+      <p class="cat-when">長い表の上の条件の card。頭の行は上に貼り付き、表を送ると本体が頭の行の下へくぐって閉じ、頭の行に要約が出る。頭の行を押すと開閉する。</p>
+      <p class="cat-impl"><code>.ct-head</code> <code>.ct-hb</code> <code>.ct-body</code>（閉じた頭は <code>.shut</code>、途中は <code>.ct-part</code>、表の途中で開いたときは <code>.ct-det</code>）— src/ds.css。動きと HTML は src/lib/collapse.js（ここでは動かさない）</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">開いている</span><div class="cat-ct"><div class="ct-head"><button type="button" class="ct-hb" aria-expanded="true" aria-label="比較の条件"><span class="ct-t"><span class="ct-open">比較の条件</span><span class="ct-shut">Lv70 / ドンカラス / 銀種</span></span><span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></button></div><section class="ct-body" aria-label="比較の条件"><div class="ccard" style="border-radius: 0 0 var(--radius-surface) var(--radius-surface)"><span class="tchips"><button type="button" class="tchip chg" aria-pressed="true">銀種</button><button type="button" class="tchip" aria-pressed="false">金種</button></span></div></section></div></div>
+          <div class="cat-st"><span class="cat-cap">閉じている（要約）</span><div class="cat-ct"><div class="ct-head shut ct-part"><button type="button" class="ct-hb" aria-expanded="false" aria-label="比較の条件（Lv70 / ドンカラス / 銀種）"><span class="ct-t"><span class="ct-open">比較の条件</span><span class="ct-shut">Lv70 / ドンカラス / 銀種</span></span><span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">フォーカス</span><div class="cat-ct"><div class="ct-head shut ct-part"><button type="button" class="ct-hb cat-fv" aria-expanded="false" aria-label="比較の条件"><span class="ct-t"><span class="ct-open">比較の条件</span><span class="ct-shut">Lv70 / ドンカラス / 銀種</span></span><span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></button></div></div></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-state">
+    <h2>状態を示す部品</h2>
+    <article class="cat-item" data-ds="注意書き">
+      <h3>banner <small>注意書き</small></h3>
+      <p class="cat-when">面の中に置く知らせの面。注意（--warn-soft。続けられるが確かめてほしいこと。書き込めない、止まったなどの失敗の知らせも）と中立（--tint。削除待ち、反映まで取り消せる、など）の 2 色。左にアイコン、見出しは無くてよい、右端にボタン 1 つまで。</p>
+      <p class="cat-impl"><code>.note</code>、<code>.note.neutral</code>（中は <code>b</code>、<code>p</code>、<code>button</code>）— src/ds.css。一覧の取り消しの置き場 <code>.note.undo</code> — src/box/list.css。一括更新の URL の行は <code>.bu .note .url</code> — src/box/bulk.css</p>
+      <div class="cat-demo">
+        <p class="note">せいかくが未登録です。せいかくは EXP に効くので、登録してから計算します</p>
+        <div class="note"><b>書き込めませんでした</b><p>通信が切れました。もう一度押してください。</p></div>
+        <div class="note neutral"><b>削除待ち</b><p>バックアップに反映されると、ボックスから消えます。</p><button type="button" class="btnt">削除を取り消す</button></div>
+        <div class="note neutral"><p>一括登録（新規 7 / 更新 6）は、9 時の反映まで取り消せます</p><button type="button" class="btnt">取り消す</button></div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="空の画面">
+      <h3>empty state <small>空の画面</small></h3>
+      <p class="cat-when">点線の枠に、見出し、説明、ボタン 1 つまで（データなしは主のボタン、ほかは副のボタン）。「データなし」「サインインしていない」「読み込み失敗」「この画面では使えない」の 4 種。</p>
+      <p class="cat-impl"><code>.empty</code>（読み込み失敗は <code>.empty.err</code>）— src/ds.css（置き場は src/box/list.css）。食材活用の空の枠 <code>.uc5 .uc5-empty</code> は空の画面ではない（src/uc5/style.css）</p>
+      <div class="cat-demo">
+        <div class="empty"><b>データなし</b><p>ゲームのポケモンの詳細の画面を画面収録すると、手持ちをまとめて登録できます。</p><button type="button" class="btn1">ボックス更新</button></div>
+        <div class="empty"><b>サインインしていない</b><p>手持ちの個体はオーナーにだけ見えます。Claude にサインインして開いてください。</p></div>
+        <div class="empty err"><b>読み込み失敗</b><p>ボックスを読めませんでした。少し待ってから開き直してください。</p><button type="button" class="btn2">もう一度読む</button></div>
+        <div class="empty"><b>この画面では確かめられません</b><p>この画面からは予定のタスクの一覧を読めません。</p></div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="loading">
+      <h3>loading <small>読み込みの札</small></h3>
+      <p class="cat-when">計算や読み込みを待つ間の印。pane の中身の代わりに出す文（150ms 待ってから薄く出す）、進みの棒（4px、--tint の上に --ink3）、表の上に重ねる小さな札（150ms 待ってから出す。回る印なし。後ろを暗くしない）。</p>
+      <p class="cat-impl"><code>.loading</code>（src/box/app/70-actions.js の loading）、進みの棒 <code>.pbar</code>、<code>.ccov</code>（src/box/app/35-cand.js）— src/box/cand.css、src/ds.css、src/box/uc5.css</p>
+      <div class="cat-demo">
+        <p class="loading" role="status">計算中…</p>
+        <div class="pbar"><i style="width: 40%"></i></div>
+        <div class="cat-stage" style="height: 120px"><div class="cat-under">表の上に重ねる札</div><div class="ccov" role="status" style="left: 50%; top: 60%"><span>計算しています <b>12</b>／40 体</span><div class="pbar"><i style="width: 30%"></i></div></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-over">
+    <h2>overlay</h2>
+    <article class="cat-item" data-ds="メニュー">
+      <h3>menu <small>メニュー</small></h3>
+      <p class="cat-when">目立たせなくてよい操作（4 つまで）。「⋮」か歯車のそばに出す。重なる面の影（--shadow）。後ろは暗くしない。危険な操作は --err。項目に知らせの点（--warn）と状態の文を添えられる。</p>
+      <p class="cat-impl"><code>.cmenu</code>（<code>button.danger</code>、<code>.dot</code>、<code>small</code>）— src/ds.css。開く処理は src/box/app/36-menu.js の openCMenu</p>
+      <div class="cat-demo">
+        <div class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem">バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
+        <p class="cat-cap">2 つ目の項目がフォーカス</p>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="説明の吹き出し">
+      <h3>popover <small>説明の吹き出し</small></h3>
+      <p class="cat-when">「?」を押すとそばに出る説明。後ろを黒の 50% で暗くし、どこを押しても閉じる。中は見出しと箇条。操作は置かない。</p>
+      <p class="cat-impl"><code>.pop</code> <code>.popbg</code> — src/box/detail.css、src/ds.css、src/box/growth.css（開く処理は src/box/app/00-base.js の openPop）。「?」は <code>.qb</code>（src/ds.css）</p>
+      <div class="cat-demo">
+        <div class="cat-stage tall"><div class="cat-under"><div class="sh"><h3>おてつだい<button class="qb" type="button" aria-haspopup="dialog" aria-expanded="true" aria-label="計算の前提"></button></h3></div></div><div class="popbg"></div><div class="pop" role="dialog" aria-label="計算の前提" style="top: 56px; left: 16px"><b>計算の前提</b><ul><li>スキル天井込で計算</li><li>起床中はおてつだいの度に回収する仮定で計算</li></ul></div></div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="計算の前提">
+      <h3>計算の前提</h3>
+      <p class="cat-when">計算を見せる面の上の方の「?」から、説明の吹き出しで出す。見出しは「計算の前提」、中はその画面に固有の条件の箇条。実物は上の「popover」。</p>
+      <p class="cat-impl">「?」は <code>.qb[data-pre]</code> — src/ds.css。吹き出しは <code>.pop</code>（src/box/detail.css、src/ds.css、src/box/growth.css）</p>
+    </article>
+    <article class="cat-item" data-ds="確かめのダイアログ">
+      <h3>dialog <small>確かめのダイアログ</small></h3>
+      <p class="cat-when">操作が済んだ直後に 1 回だけ出す画面の中央の面。後ろはページ全体を黒の 50% で暗くし、中のボタンでだけ閉じる。ボタンは 2 つまで（主な方を右）。</p>
+      <p class="cat-impl"><code>.cdlg</code>（<code>.cdlg .row</code>）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js。更新のダイアログは <code>.cdlg.bu-pv</code> — src/box/bulk.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">操作の後</span><div class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="更新しました"><div><h2>更新しました</h2><p>新規 <b>5</b> 体と更新 <b>13</b> 体をボックスに反映しました。</p><div class="row"><button type="button" class="btn1">閉じる</button></div></div></div></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="確認">
+      <h3>確認 <small>危険な操作の前の dialog</small></h3>
+      <p class="cat-when">削除などの前に、ページ内に出す（Artifact では confirm() が使えない）。確かめのダイアログと同じ形で、危険な側のボタンは --err の文字。</p>
+      <p class="cat-impl">「確かめのダイアログ」と同じ <code>.cdlg</code>、<code>.cdlg .btn2.danger</code> — src/ds.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">危険な操作の確認（フォーカスは安全な側）</span><div class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="ボックスから外しますか"><div><h2>ボックスから外しますか</h2><p>くちりをボックスから外します。バックアップに反映されると消えます。</p><div class="row"><button type="button" class="btn2 cat-fv">やめる</button><button type="button" class="btn2 danger">ボックスから外す</button></div></div></div></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="通知">
+      <h3>snackbar <small>通知</small></h3>
+      <p class="cat-when">操作の結果を短く知らせる。--ink の面に --bg の文字、角 --radius-surface、影なし。取り消せる操作には「取り消す」を添える。</p>
+      <p class="cat-impl"><code>.toast</code> — src/ds.css（出す処理は src/box/app/00-base.js の toast）。取り消しつきは <code>.toast.ctoast</code> — src/ds.css、src/box/info.css</p>
+      <div class="cat-demo">
+        <div class="cat-sts cat-wide">
+          <div class="cat-st"><span class="cat-cap">文だけ</span><div class="cat-stage" style="height: 100px"><div class="toast" role="status">保存しました</div></div></div>
+          <div class="cat-st"><span class="cat-cap">取り消しつき</span><div class="cat-stage" style="height: 100px"><div class="toast ctoast" role="status"><span>くちりをレギュラーにしました</span><button type="button">取り消す</button></div></div></div>
+        </div>
+      </div>
+    </article>
+    <article class="cat-item" data-ds="下に貼り付く操作の帯">
+      <h3>bottom app bar <small>下に貼り付く操作の帯</small></h3>
+      <p class="cat-when">pane の主なボタンが画面の外に出たときだけ、同じ操作を pane の下に出す帯。地は --bg、上の縁は 1px の --line だけ。</p>
+      <p class="cat-impl"><code>.bu .dock</code>（出ているときは <code>.show</code>）— src/box/bulk.css、src/ds.css。出し入れは src/box/app/47-bulk.js。一括更新（<code>.bu</code>）の中だけにある</p>
+      <div class="cat-demo">
+        <div class="cat-stage" style="height: 140px"><div class="bu" style="height: 100%; grid-template-rows: 1fr auto; gap: 0"><div class="cat-under">長い一覧の途中</div><div class="dock show"><div class="bu-in"><div class="bu-go"><button type="button" class="btn1">更新する</button></div></div></div></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cat-group" id="g-none">
+    <h2>未実装</h2>
+    <article class="cat-item" data-ds="入力欄">
+      <h3>text field <small>入力欄</small></h3>
+      <p class="cat-when">高さ --control、--line の枠。フォーカスで --act の 2px の枠。エラーは --err の枠と下の文言。</p>
+      <p class="cat-none">未実装（文字を入れる所が無い）</p>
+    </article>
+    <article class="cat-item" data-ds="タブ">
+      <h3>tabs <small>タブ</small></h3>
+      <p class="cat-when">つながった区切り。選択中は太字と --act の下線。高さ --touch。</p>
+      <p class="cat-none">未実装</p>
+    </article>
+    <article class="cat-item" data-ds="凡例">
+      <h3>legend <small>凡例</small></h3>
+      <p class="cat-when">分類色の丸と名前。</p>
+      <p class="cat-none">未実装（<code>.legend</code> の規則は無い）</p>
+    </article>
+    <article class="cat-item" data-ds="下から出る面">
+      <h3>bottom sheet <small>下から出る面</small></h3>
+      <p class="cat-when">角は上だけ --radius-surface、重なる面の影（--shadow）。host（Claude の閲覧画面）の中では使わない。</p>
+      <p class="cat-none">未実装</p>
+    </article>
+  </section>
+</main>
+<script>
+// カタログの見本を、ライトとダークの 2 列に並べる（同じ HTML を写す）。ボックスの JS は使わない
+{
+  for (const d of document.querySelectorAll(".cat-demo")) {
+    const pair = document.createElement("div");
+    pair.className = "cat-pair";
+    const light = document.createElement("div"), dark = document.createElement("div");
+    light.className = "cat-light"; dark.className = "cat-dark";
+    light.innerHTML = '<span class="cat-cap">ライト</span>'; dark.innerHTML = '<span class="cat-cap">ダーク</span>';
+    light.append(...d.childNodes);
+    for (const n of light.childNodes) if (n.nodeType === 1 && !n.classList.contains("cat-cap")) dark.append(n.cloneNode(true));
+    dark.inert = true; // 押せる部品を 2 つずつ持たない（ダークの列は見るだけ）
+    pair.append(light, dark);
+    d.replaceWith(pair);
+  }
+  // 色の見本：トークンの名前と、その列のテーマで読んだ値
+  for (const sw of document.querySelectorAll("[data-swatch]")) {
+    const cs = getComputedStyle(sw);
+    sw.innerHTML = sw.dataset.swatch.split(" ").map((t) => `<div><i style="background: var(${t})"></i><b>${t}</b><span>${cs.getPropertyValue(t).trim()}</span></div>`).join("");
+  }
+  // 描き終えたことを知らせる（撮影は html[data-state] と html[data-busy] を待つ。CLAUDE.md「守ること」）：レイアウトを決めて書体の読み込みを始めさせ、
+  //  書体（文字の範囲ごとのファイル）、絵、終わりのある動きが済み、2 コマ描いてから ready にする。前は描いた直後に ready にし、
+  //  全場面を撮る負荷の下で書体が遅れて届くと、popover の暗い面の下の見出しが 1 回目だけ違って撮れた（2026-11-29 backlog 07 の S188）
+  const d = document.documentElement;
+  d.dataset.busy = "catalog";
+  const frame = () => new Promise((ok) => requestAnimationFrame(() => ok()));
+  (async () => {
+    void document.body.offsetHeight;
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+    await Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})));
+    await document.fonts.ready;
+    await frame(); await frame();
+    d.dataset.state = "ready";
+    if (d.dataset.busy === "catalog") delete d.dataset.busy;
+  })();
+}
+</script>

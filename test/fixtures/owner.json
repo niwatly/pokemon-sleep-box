@@ -1,0 +1,5 @@
+{
+ "notes": "撮影（npm run build:fixed）が使う、固定の持ち主の設定。owner.json と同じ形。撮影の場面（test/scenes.json）の偽の予定のタスクの 1 行目は、ここの task_mark（場面には __OWNER_TASK_MARK__ と書き、test/app.spec.mjs が置き換える）。fork した人は書き換えない（自分の値は owner.json に書く。docs/fork.md）",
+ "repository": "example/sleepbox",
+ "task_mark": "[書き戻し example/sleepbox]"
+}

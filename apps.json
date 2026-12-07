@@ -1,0 +1,44 @@
+{
+ "box": {
+  "title": "ボックス",
+  "url": "",
+  "icon": "Box",
+  "css": [
+   "base",
+   "backup",
+   "list",
+   "cand",
+   "detail",
+   "growth",
+   "uc5",
+   "skill",
+   "bulk",
+   "info",
+   "ident"
+  ],
+  "capabilities": {
+   "db": {},
+   "user": {},
+   "sample": {
+    "images": true
+   },
+   "mcp": {
+    "servers": [
+     {
+      "server": "Claude Code Remote",
+      "tools": [
+       "list_triggers"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "catalog": {
+  "title": "部品のカタログ",
+  "url": "",
+  "icon": "Palette",
+  "public": false,
+  "catalog": true
+ }
+}
