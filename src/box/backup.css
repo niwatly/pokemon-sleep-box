@@ -31,3 +31,7 @@
 :where(.bk) button { font: inherit; cursor: pointer; } /* 素通しは強さ 0 の囲いで、部品の土台（src/box/ds.css）の形に負けるように */
 .bk button:focus-visible, .bk a:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .bk .kv .v .ln { display: block; } /* 名前と値の並びは部品の .kv */
+
+/* ライセンス（作業の画面。46-license.js）：面の中の文は余白を持たず、面の隙間で離す */
+.lic .panel p { margin: 0; font-size: var(--text-m); }
+.lic .panel p.muted { font-size: var(--text-s); }

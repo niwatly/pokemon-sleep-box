@@ -59,7 +59,7 @@
 1. `user/owner.json` の `url` に `box` があるかで分ける
    - あって、`git status --porcelain user/` が空：セットアップは済んでいる。進まずに、利用者に何をしたいかを聞き直す（ボックスが開かないなら[新しい Artifact に公開する](#新しい-artifact-に公開する)）
    - あって、`user/` に commit していない変更がある：前のセットアップが公開の後で止まっている。2 を行ってから、10 から続ける
-   - 無い：2 へ
+   - 無い：README の「始め方」の最初の段落（ゲームのデータと絵を自分の Artifact に写すこと、自分の責任で非商用に限ること）を利用者に示す。承知したと言われたら 2 へ、言われなければ止める
 2. `git remote get-url origin` の出力の末尾から `<owner>/<name>` を取る（末尾の `.git` は外す）
 3. `npm ci` を実行する。Playwright のブラウザは入れない（クラウドの環境に備え付けがある）
 4. `node scripts/user.mjs setup --repo <owner>/<name>` を実行する。`user/` が無ければ雛形から作り、build する。前からある `user/` はそのまま使う

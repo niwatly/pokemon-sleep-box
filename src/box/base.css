@@ -56,7 +56,7 @@ html[data-flow="candd"] .growth-pane { order: 2; }
 .work { position: fixed; z-index: 2; left: 0; right: 0; top: calc(var(--sa-t) + var(--touch)); height: calc(var(--app-h) - var(--touch)); background: var(--bg); }
 .wpane { height: 100%; overflow-y: auto; box-sizing: border-box; overscroll-behavior-y: contain;
   padding-left: max(var(--space-4), var(--sa-l)); padding-right: max(var(--space-4), var(--sa-r)); padding-block: var(--space-3) var(--space-3); }
-.work:not([data-w="bulk"]) .bulk-pane, .work:not([data-w="backup"]) .backup-pane { display: none; }
+.work:not([data-w="bulk"]) .bulk-pane, .work:not([data-w="backup"]) .backup-pane, .work:not([data-w="license"]) .license-pane { display: none; }
 .panes { transition: opacity 210ms ease-out 90ms, visibility 0s; }
 html[data-work] .panes { opacity: 0; visibility: hidden; transition: opacity 90ms ease-in, visibility 0s linear 90ms; }
 .work { opacity: 0; transform: translateY(8px); visibility: hidden; transition: opacity 90ms ease-in, transform 90ms ease-in, visibility 0s linear 90ms; }

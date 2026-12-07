@@ -155,14 +155,14 @@ addEventListener("popstate", (ev) => {
 });
 
 // ── 作業の画面──
-//  一括更新（個別登録を含む）とバックアップは、横並びの面を丸ごと置き換える 1 枚（#work）で開く。開いている間は html[data-work] に作業の名前。
+//  一括更新（個別登録を含む）、バックアップ、ライセンスは、横並びの面を丸ごと置き換える 1 枚（#work）で開く。開いている間は html[data-work] に作業の名前。
 //  入口は帯の歯車のメニューだけ。開いている間は帯（パンくず）と歯車を出さず、頭に作業の名前と右に「終了」だけ（作業から作業へは行かない）。
 //  閉じ方は「終了」と端末の「戻る」。開くと履歴の項目を 1 つだけ積み（中の段は積まない）、「戻る」はその項目を外して閉じる。
 //  一括更新の読み取り中と確かめる段では、閉じる前に確認（続ける／中断する。デザインシステムの「確認」）。中断しても読み取りと結果は消さず、
 //   歯車のメニューに「読み取り中」「確かめ待ち」を出し、開き直すと続きから。動画を選ぶ前、書き終えた後、バックアップは確かめない。
 //  閉じると、開く前の面、個体、面ごとの縦の位置に戻す（開くときに navSnap で控え、閉じるときに navApply。書き終えた値で描き直すため）。
 //  横並びの面は開いている間も隠すだけ（box.html の .work。切り替わりはフェードスルー）
-const WORKS = { bulk: "ボックス更新", backup: "バックアップ設定" };
+const WORKS = { bulk: "ボックス更新", backup: "バックアップ設定", license: "ライセンス" };
 const NAV_WORK = "boxWork";
 let workOpen = null, workSaved = null;
 const workEl = $("work");
@@ -182,7 +182,7 @@ function openWork(name, { instant = false } = {}) {
   panes.inert = true; workEl.inert = false; $("whead").inert = false; $("crumbs").inert = true; $("gear").inert = true;
   // 履歴：作業の画面の項目を 1 つだけ積む（同じタブの読み込み直しで、もう積んであればそのまま）
   if (navReady && !(history.state && history.state[NAV_WORK])) { try { history.pushState({ [NAV_HIST]: navDepth, [NAV_WORK]: name }, ""); } catch (e) { /* 積めなければ「戻る」で閉じるだけ */ } }
-  if (name === "bulk") openBulk(); else openBackup();
+  if (name === "bulk") openBulk(); else if (name === "license") openLicense(); else openBackup();
   navSave();
 }
 // 閉じる。popped は「戻る」で項目がもう外れているとき（外さない）。silent は履歴を触らない
