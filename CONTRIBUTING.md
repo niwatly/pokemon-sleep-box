@@ -14,8 +14,9 @@ upstream（このリポジトリ、niwatly/pokemon-sleep-box）の main で版�
 |---|---|---|
 | main への直の push を ruleset が止める | リポジトリの Settings の Rules | 1 |
 | 取り込みは squash merge だけで、Pull Request の題が main の commit の題になる | リポジトリの Settings の General | 4、5 |
-| 検査（test、build、撮影の試験の shoot）は Pull Request で回る。変わったファイルを見て、表示に効くファイルが無ければ shoot を、文書だけなら test をとばし、とばした検査は通った扱いになる。全部を回すときは ci を手で起動する | `.github/workflows/ci.yml` | 5 |
-| `VERSION` を上げた Pull Request が main に入ると、tag `v<版>` と GitHub Release ができる | `.github/workflows/release.yml` | 7〜16 |
+| 検査（test、build、撮影の試験の shoot）は Pull Request で回り、変わったファイルに効かない検査はとばして通った扱いにする | `.github/workflows/ci.yml` | 5 |
+| Actions の予算は $0 で、その月の分数を使い切ると検査が回らない | アカウントの Settings の Billing | 5 |
+| `VERSION` を上げた Pull Request が main に入ると、tag `v<版>` と GitHub Release ができる | `.github/workflows/release.yml` | 6〜17 |
 | ボックスは `user/owner.json` の `channel` で取る版を決める。`channel` が無いときと `release` は出した版だけを、`test` は試す版も取る | `scripts/user.mjs` の `latest` | 9〜12 |
 
 ## ブランチと Pull Request の規則
@@ -26,7 +27,7 @@ main だけを長く持ち、変更はどれも短いブランチから Pull Req
 2. develop や release のブランチを作らない
 3. ブランチの名前は、Claude が `claude/<話題>`、開発者が `<GitHub の名前>/<話題>`（例 `alice/fix-tile`）。話題は英小文字、数字、ハイフンで書く
 4. Pull Request の題は日本語で、利用者か開発者から見て何が変わるかを書く
-5. 検査が通った Pull Request は、作った人が squash merge してよい（Claude が作ったものは Claude が merge してよい）
+5. 検査が通った Pull Request は、作った人が squash merge してよい（Claude が作ったものは Claude が merge してよい）。データの形、規則、手順書を変えるものは、merge の前に開発者にレビューを頼んでよい
 6. 版を上げる Pull Request のほかは `VERSION` を変えない
 
 ## 版の規則
@@ -52,19 +53,14 @@ main だけを長く持ち、変更はどれも短いブランチから Pull Req
 
 変更履歴は Release の本文になり、アップデートのときに Claude が利用者に伝える要点にもなる。
 
-14. MINOR を上げる Pull Request で `docs/releases/v<版>.md` を書く。前の MINOR から取り込んだ変更をすべて含める
+14. MINOR を上げる Pull Request で `docs/releases/v<版>.md` を書く。前の MINOR から取り込んだ変更のうち、利用者から見て変わるものをすべて含める
 15. 利用者から見て変わること（できるようになったこと、直ったこと、見た目）だけを書く。試験や文書だけの変更は書かない
 16. 最後の行に、個体のデータの形が変わるかを「個体のデータの形は変わっていません」か「個体のデータの形が変わりました」で書く
 17. PATCH には変更履歴を書かない（Release の本文は GitHub が自動で作る）
 
 ## 基準画像の撮り直し
 
-基準画像（`test/golden/linux/`）は、CI と同じ環境で撮るため、Actions の `shoot-update`（`.github/workflows/shoot-update.yml`）で撮り直す（CLAUDE.md の規則 13、14）。
-
-1. Actions の `shoot-update` を、「撮るブランチ」に作業のブランチを入れて手で起動する
-2. できたブランチ `golden/<番号>` を `git fetch origin golden/<番号>` して、作業のブランチに merge する。衝突したら開発者に聞く
-
-手元の `npm run shoot:update` で撮った画像は commit しない。
+基準画像（`test/golden/linux/`）は CI で撮ったものが正なので（CLAUDE.md の基準画像の規則）、Actions の `shoot-update`（`.github/workflows/shoot-update.yml`）で撮り直し、手元の `npm run shoot:update` で撮った画像は commit しない。`shoot-update` は「撮るブランチ」に作業のブランチを入れて手で起動し、できたブランチ `golden/<番号>` を作業のブランチに merge する。衝突したら開発者に聞く。
 
 ## ゲームの絵の配信
 
@@ -76,13 +72,12 @@ main だけを長く持ち、変更はどれも短いブランチから Pull Req
 
 ## 境界と例外
 
-試す版と、版を上げる前の main の変更は、規則 12 の外にある。検査が回らない月は、規則 5 の外にある。
+試す版と、版を上げる前の main の変更は規則 12 の外にあり、検査が回らない月は規則 5 の外にある。
 
 - 試す版では、個体のデータの形が変わってもよい（届くのは開発者のボックスだけ）。そのときは、次の MINOR の変更履歴の最後の行に書く
 - 版を上げるまで main の変更はどのボックスにも届かないので、届く前の変更は何度入れ直してもよい
-- 見てほしい変更（データの形、規則、手順書を変えるもの）は、規則 5 の前に開発者にレビューを頼んでよい
-- Actions の予算は $0 で、その月の分数を使い切ると検査が回らず、Pull Request を merge できない。job が始まらずに止まり、アカウントの Billing の画面で Actions の分数を使い切っていれば、これに当たる
-- 検査が回らない月は、開発者が Settings の Rules で main の ruleset から必須の検査（test、build、shoot）を外す。Claude は外さない。外している間は、merge の前に、作った人が手元で `npm test`、`npm run calc && npm run test:calc`、`npm run build`、`node scripts/lint-upstream.mjs --dist` を通す。shoot は手元では基準画像と画素が合わないので、見た目を変える Pull Request は次の月まで待つ。月が替わったら、開発者が必須の検査を戻す
+- 検査が回らない月は、job が始まらずに止まり、アカウントの Billing の画面で Actions の分数を使い切っている
+- 検査が回らない月は、開発者が Settings の Rules で main の ruleset から必須の検査（test、build、shoot）を外す。Claude は外さない。外している間は、merge の前に、作った人が手元で `npm test`、`npm run calc && npm run test:calc`、`npm run build`、`node scripts/lint-upstream.mjs --dist` を通す。shoot は手元では基準画像と画素が合わないので、見た目を変える Pull Request は次の月まで待つ。手元で通したコマンドは Pull Request の本文に書く。月が替わったら、開発者が必須の検査を戻す
 
 ## 未決
 

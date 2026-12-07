@@ -1,5 +1,5 @@
 {
- "notes": "書き戻しの、このアプリの差し込み部分。手順書 docs/writeback-runbook.md（どのアプリでも同じ）がこれを読む。db は apps.json のキー（その Artifact の DB の changes を読む）。prepare は確かめの前に撃つ準備、verify は順に撃って 1 つでも通らなければ止める確かめ（正本のデータで壊れないかの健全性。回帰の正解（基準画像、基準値）は撮り直さない。2026-11-21 backlog 07 の 6）、commit は書き戻しの commit に入れるパス、apps は公開し直す候補のアプリ（apps.json のキー）。prepare は空（2026-11-30 旧系統の UC5 のページの写しを作るのをやめた。利用者「Aで」）。毎朝の書き戻しの予定のタスクの指示の文の 1 行目は、持ち主の設定 owner.json の task_mark（[書き戻し <owner>/<repository>] の形。ページのバックアップの面はこの印でタスクを見分ける。手順書はテンプレートのもので、owner.json を名指さない。2026-11-30 取り込み直し）",
+ "notes": "書き戻しの、このアプリの差し込み部分。手順書 docs/writeback-runbook.md がこれを読む。db は apps.json のキー（その Artifact の DB の changes を読む）。prepare は確かめの前に実行する準備、verify は順に実行して 1 つでも通らなければ止める確かめ（正本のデータで壊れないかの健全性。回帰の正解（基準画像、基準値）は撮り直さない）、commit は書き戻しの commit に入れるパス、apps は公開し直す候補のアプリ（apps.json のキー）。毎朝の書き戻しの予定のタスクの指示の文の 1 行目は、user/owner.json の task_mark（[書き戻し <owner>/<repository>] の形。ページのバックアップの画面はこの印でタスクを見分ける）",
  "db": "box",
  "prepare": [],
  "verify": [

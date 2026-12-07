@@ -54,7 +54,7 @@ jobs:
           test ! -e user
           npm run build
           test -s dist/box/index.html
-      # merge の前に配信の側を整える Pull Request（VERSION、scripts/fetch-img.mjs、public/img/index.json を変える。CONTRIBUTING.md の付録）だけ：配信から絵を取れるか。
+      # merge の前に配信の側を整える Pull Request（VERSION、scripts/fetch-img.mjs、public/img/index.json を変える。CONTRIBUTING.md の「ゲームの絵の配信」）だけ：配信から絵を取れるか。
       # 利用者の build は tag からも、テンプレート（main）からも撃つので、取れないまま merge すると利用者のボックスが絵なしになる。
       # 落ちたら配信の側を整えてから、この job を撃ち直す
       - name: 配信から絵を取れるか
