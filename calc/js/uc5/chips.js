@@ -1,4 +1,4 @@
-// UC5 チーム計算: 料理チップ（と料理の一覧）の値と並び。正本（2026-10-26 ユーザー判断: JS を正本として code/ に置く）
+// UC5 チーム計算: 料理チップ（と料理の一覧）の値と並び。正本
 // 出どころ: uc5 R9 の app.js（lookOne, railRows の値の部分, renderSheet の並び）。式は変えていない
 // 指標＝料理エナジー/日（組めば）＝ 料理のエナジー × min(16h ÷ 先読みのそろう時刻, 3)
 //  先読みのそろう時刻: 今のチームの空いた枠をボックスで最善に埋めたとき、料理1回分がそろう時刻（rank.js の bestVec、lookPool 'box'。サポート一覧の「最後まで」と同じ）
@@ -17,7 +17,7 @@
   function lookOne(w, m, ids) {
     const now = meal_.tcOf(w, ids, m);
     let tc = now;
-    // 残りの枠をボックスで最善に埋めた組（rank.js の bestVec。候補ごとの一覧は作らず組だけを回す。2026-10-26 速くした）
+    // 残りの枠をボックスで最善に埋めた組
     if (ids.length < 5) { const v = rank_.bestVec({ M: w.M, own: w.own, box: w.box, dex: w.dex, meal: m, team: ids, k: 5 - ids.length, lookPool: 'box' }); if (v[0] < tc) tc = v[0]; }
     const ok = tc <= H + 1e-9;
     return { tc, now, ok, nowOk: now <= H + 1e-9, pot: ok ? m.energy * Math.min(H / tc, 3) : 0 };
@@ -36,13 +36,13 @@
     if (!o.ace) return w.M.meals.filter((m) => inF(m) && (!cur || m.id !== cur.id)).map((m) => ({ m, e: m.energy, cls: 'z' })).sort((a, b) => b.e - a.e);
     const L = o.L; if (!L) return null;
     const ids = o.ids;
-    // 今のチームが持ってくる食材（スキルの分も含む）を1つ以上使う料理だけ（2026-10-26 ユーザー。先読みだけだとエースに関係なく同じ料理が並ぶため）。ほかの料理は「一覧」から選ぶ
+    // 今のチームが持ってくる食材（スキルの分も含む）を1つ以上使う料理だけ。ほかの料理は「一覧」から選ぶ
     const r0 = w.M.rateOf(ids), uses = (m) => Object.keys(m.need).some((k) => (r0[k] || 0) > 0);
     const pool = w.M.meals.filter((m) => inF(m) && (!cur || m.id !== cur.id) && uses(m));
     const rows = pool.filter((m) => L.get(m.id).ok).map((m) => { const x = L.get(m.id); return { m, e: x.pot, tc: x.tc, cls: x.nowOk ? '' : 'z' }; })
       .sort((a, b) => (Math.abs(b.e - a.e) > 0.5 ? b.e - a.e : a.tc - b.tc));
     if (rows.length) return rows;
-    // 16hでそろう料理が1つもないとき（5体そろえた後など）: チームの食材を使う料理を、今のチームの回分の順に灰で（値＝料理のエナジー×回分。2026-10-26 ユーザー）
+    // 16hでそろう料理が1つもないとき（5体そろえた後など）: チームの食材を使う料理を、今のチームの回分の順に灰で
     const A = meal_.day(w, ids);
     return pool.map((m) => ({ m, e: m.energy * Math.min(meal_.servings(w, m, A), 3), cls: 'z' })).filter((r) => r.e > 0.5).sort((a, b) => b.e - a.e);
   }

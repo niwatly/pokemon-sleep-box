@@ -104,7 +104,7 @@
 8. 7 の出力の `overwritten` にファイルがあれば、利用者が手で変えたそのファイルが新しい版のものに置き換わったことを、ファイルの名前と一緒に伝える
 9. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
 10. [同じ Artifact を更新する](#同じ-artifact-を更新する)を行う
-11. 利用者に、前の版（7 の出力の `from`）、新しい版（`to`）、変わったことを伝える。変わったことは `docs/releases/<新しい版>.md` にあり、このファイルが無い版（試す版）は GitHub の upstream の Release に書いてある。7 の build の出力に「絵：…取れなかった」があれば、セットアップの 13 の絵のことも伝える
+11. 利用者に、前の版（7 の出力の `from`）、新しい版（`to`）、変わったことを伝える。変わったことは GitHub の upstream の Release（`https://api.github.com/repos/niwatly/pokemon-sleep-box/releases/tags/<新しい版>` の `body`）に書いてある。7 の build の出力に「絵：…取れなかった」があれば、セットアップの 13 の絵のことも伝える
 
 ## 新しい Artifact に公開する
 

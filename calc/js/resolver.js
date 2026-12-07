@@ -14,9 +14,9 @@ import { skillJa } from "./skill-ja.js";
 export const SPECIALTY_JA = { Berries: "きのみ", Ingredients: "食材", Skills: "スキル", All: "オール" };
 
 export const LEVEL_MAX = 70; // 想定Lvの上限。UC3・growth の上限（Ver.3.6.0、wiki「育成/レベル」）と、計算を照合した範囲に合わせる
-export const LEVEL_MAX_BEYOND = 80; // 上限の外を仮定で比べるときの上限（2026-11-27 利用者「レベル80もほしい」「仮定って意味で合ってる」。ボックスのレギュラー選抜）。おてつだいの速さの式をそのまま伸ばし、Lv80 のサブスキルの枠が開く
+export const LEVEL_MAX_BEYOND = 80; // 上限の外を仮定で比べるときの上限。おてつだいの速さの式をそのまま伸ばし、Lv80 のサブスキルの枠が開く
 
-// 銀種（サブスキルのたね）で上がる先（wiki「どうぐ/サブスキルのたね」「サブスキル」。取得 2026-10-11。spec/growth-items.md）
+// 銀種（サブスキルのたね）で上がる先
 export const SEED_UPGRADES = {
   "スキルレベルアップS": "スキルレベルアップM", "スキル確率アップS": "スキル確率アップM",
   "おてつだいスピードS": "おてつだいスピードM", "食材確率アップS": "食材確率アップM",
@@ -24,12 +24,11 @@ export const SEED_UPGRADES = {
 };
 export const SKILL_LEVEL_SUBS = { "スキルレベルアップS": 1, "スキルレベルアップM": 2 };
 export const SKILL_LEVEL_CHECKED_MAX = 6; // 全スキルの最大Lvは6以上（wiki「メインスキル」）
-// メインスキルの系統ごとの最大Lv（docs/spec/main-skill-effects.md「スキルの最大 Lv」。出典：nitoyon の MainSkill.ts の getMaxSkillLevel と
-// RaenonX の mainskill/info の maxLevel が全部一致。取得 2026-11-29）。系統は括弧の中（例「ナイトメア (エナジーチャージM)」）か外の名前から末尾の S/M/L を外して引く。
-// 2026-11-29 利用者「サポートのレベル7、今調べて修正してほしい」：おてつだいサポートS などが表に無く Lv6 で打ち切っていたので、全系統を書いた。
+// メインスキルの系統ごとの最大Lv。系統は括弧の中（例「ナイトメア (エナジーチャージM)」）か外の名前から末尾の S/M/L を外して引く。
+// おてつだいサポートS などが表に無く Lv6 で打ち切っていたので、全系統を書いた。
 // 載っていない系統（新しいスキル）は、どのスキルも届く Lv6 で打ち切る（実際の最大より低いことはあっても高くはならない）。
 // 効果量の表（uc1.js の MAIN_SKILLS、uc5data.js の EXTRA_HELPFUL など）の長さとそろうことを test/skill-max.test.mjs が確かめる。
-// 進化とスキルレベルアップで上限を超える分は打ち切る（2026-11-03 利用者「上限を超えた分は打ち切られる」）
+// 進化とスキルレベルアップで上限を超える分は打ち切る
 export const SKILL_MAX_LEVEL = {
   "オールマイティー": 8, "ゆめのかけらゲット": 8,
   "食材ゲット": 7, "食材セレクト": 7, "料理アシスト": 7, "料理アドバンス": 7, "おてつだいサポート": 7, "エナジーチャージ": 7,
@@ -52,7 +51,7 @@ export function skillMaxLevel(name) {
   return k ? SKILL_MAX_LEVEL[k] : SKILL_LEVEL_CHECKED_MAX;
 }
 
-export const SUBSKILL_UNLOCKS = [10, 25, 50, 70, 80]; // サブスキルの枠の開放 Lv（docs/spec/individual-stats.md、docs/uc/uc2-my-pokemon-db.md）
+export const SUBSKILL_UNLOCKS = [10, 25, 50, 70, 80]; // サブスキルの枠の開放 Lv
 /** 足りないサブスキルの枠を未登録（name: null）で補い、開放 Lv の順に並べる（枠がそろっていれば中身も並びもそのまま）。
  *  補うのは、枠が 1 つも無いとき（読み取りで書かなかった）は 5 枠すべて、それ以外は書いた枠の最も高い開放 Lv までの抜け。
  *  5 枠ある行は開放 Lv が違っても（Lv75・100 の古い形。撮影の S51・S52 の個体）そのまま、Lv50 までの 3 枠だけの行も Lv70・80 の枠は補わない（前と同じ） */
@@ -142,7 +141,6 @@ export function silverSeedsFull(subskills, level) {
     return a.length - b.length;
   });
   // 最終形が複数でも、開放済みの枠の名前の組（順を問わない）と開いていない枠が同じなら、効き目は同じなので最初の 1 つにする
-  //  （2026-11-21 メタモン：スキル確率アップS が Lv50 と Lv70 に 2 つあり、Lv70 ではどちらが M に上がっても同じ）
   const same = (t) => JSON.stringify([unlocked.map((i) => t[i]).sort(cmpStr), t.map((n, i) => (unlocked.includes(i) ? null : n))]);
   if (ends.size !== 1 && new Set(sorted.map(same)).size !== 1) {
     throw new ResolveError(`銀種フルの最終形が1通りに決まらない: ${pyRepr(sorted.map((t) => ({ tuple: t })))}`);
@@ -151,14 +149,14 @@ export function silverSeedsFull(subskills, level) {
   return subskills.map((s, i) => ({ ...s, name: final[i] }));
 }
 
-// seeds（2026-11-05、ボックスの育成計画のスイッチ。JS だけ）: { silver: 銀種をフルに使う（既定）, gold: 金種＝メインスキルのたねでスキル Lv を最大まで（既定は使わない）,
-//  always: Lv も進化も変えないときも、たねを当てる（2026-11-20 backlog 15。Lv70 に届いた個体の育成の条件、今の Lv の方が高い子の比較の条件） }。
+// seeds: { silver: 銀種をフルに使う（既定）, gold: 金種＝メインスキルのたねでスキル Lv を最大まで（既定は使わない）,
+//  always: Lv も進化も変えないときも、たねを当てる }。
 //  既定のままなら Python（calc/py）と同じ
 export function resolveFrom(db, sp, evo, ref, assumedLevel = null, evolveTo = null, seeds = {}) {
   const p = findRecord(db, ref);
   const rec = structuredClone(p);
-  // サブスキルは 5 枠（開放 Lv10/25/50/70/80。docs/uc/uc2-my-pokemon-db.md「未登録・空欄は null」）。読み取りで枠ごと書かなかった個体（subskills が [] など）は、
-  //  足りない枠を未登録（null）として補う。補わないと、開いている枠が無いものとして黙って計算し、想定Lvの未登録の止めにも掛からない（2026-11-29 backlog 33 の段 10）
+  // サブスキルは 5 枠。読み取りで枠ごと書かなかった個体（subskills が [] など）は、
+  //  足りない枠を未登録（null）として補う。補わないと、開いている枠が無いものとして黙って計算し、想定Lvの未登録の止めにも掛からない
   rec.subskills = fillSubskillSlots(rec.subskills);
   const base = _species(sp, p.species_key);
   const name = p.nickname || get(p, "label") || p.species_ja;
@@ -195,7 +193,7 @@ export function evoNexts(evoMap) {
   const keys = Object.keys(evoMap);
   return (k) => get(evoMap[k], "to") ?? keys.filter((x) => evoMap[x].family === evoMap[k].family && evoMap[x].stage === evoMap[k].stage + 1);
 }
-// key から進化でたどれる種族（reach。JSON のキー順）と、行き先の関数（nexts）。ボックスの進化の選び肢（src/box/app/25-premise.js の evoReach）も同じものを使う（2026-11-29 backlog 33 の段 6）
+// key から進化でたどれる種族（reach。JSON のキー順）と、行き先の関数（nexts）。ボックスの進化の選び肢（src/box/app/25-premise.js の evoReach）も同じものを使う
 export function evoReachKeys(evoMap, key) {
   const nexts = evoNexts(evoMap), seen = new Set(), stack = [key];
   while (stack.length) for (const k of nexts(stack.pop())) if (!seen.has(k)) { seen.add(k); stack.push(k); }
@@ -249,7 +247,7 @@ function _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, { silver
     nEvo = b.stage - a.stage;
     if (nw.skill !== old.skill) {
       // 進化で既定のメインスキルが変わる（イーブイ、ムウマ、エレズン、ラルトス→エルレイドなど）：日本語名に移し、スキル Lv は引き継ぐ（進化の +1 は下で足す）。
-      // 個体の今のスキルが種族の既定と違う（日本語名が合わない）ときは、どれに変わるか分からないので止める（2026-11-15）
+      // 個体の今のスキルが種族の既定と違う（日本語名が合わない）ときは、どれに変わるか分からないので止める
       const fromJa = skillJa(old.skill), toJa = skillJa(nw.skill);
       if (rmSp(get(r.record.main_skill, "name")) !== rmSp(fromJa)) {
         throw new ResolveError(`進化で既定のメインスキルが変わる（${fromJa}→${toJa}）が、個体のスキル（${pyStr(get(r.record.main_skill, "name"))}）が種族の既定と違うので止める`);
@@ -269,11 +267,11 @@ function _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, { silver
   const blank = [
     ...rec.subskills.filter((s) => s.name == null && lv >= s.unlock_level).map((s) => `サブスキルLv${s.unlock_level}枠`),
     // 種族データで候補が unknown の枠（幻のポケモンの、ゲームが決めていない枠）は欠けではないので止めない。
-    // ゲームでは、その枠は無い扱いで、中身の決まった枠だけで等しく選ばれる（2026-11-07 利用者）。計算は中身の決まった枠だけで割るので、そのままで合う
+    // ゲームでは、その枠は無い扱いで、中身の決まった枠だけで等しく選ばれる。計算は中身の決まった枠だけで割るので、そのままで合う
     ...rec.ingredients.filter((i) => i.key == null && lv >= i.slot_level && !unknownSlot(nw, i.slot_level)).map((i) => `食材Lv${i.slot_level}枠`),
   ];
   // 幻のポケモン（種族データの食材の候補に unknown がある。N1 の書き方）のサブスキルは、捕まえたときではなく、ひらめきのたねを使ったときに 1 つずつ決まる。
-  //  空の枠は欠けではなく仕様どおりなので、未登録と分けて止める（2026-11-22 利用者。docs/spec/individual-stats.md「幻のポケモン」。calc/py と同じ）
+  //  空の枠は欠けではなく仕様どおりなので、未登録と分けて止める
   if (blank.length && [1, 30, 60].some((l) => unknownSlot(nw, l))) {
     throw new ResolveError(`想定Lv${lv}で開く${blank.join("・")}は、ひらめきのたねで決まる枠で、まだ決まっていない（幻のポケモン）`);
   }
@@ -284,7 +282,7 @@ function _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, { silver
   const subs = silver ? silverSeedsFull(rec.subskills, lv) : rec.subskills.map((s) => ({ ...s }));
 
   // メインスキルLv（spec/growth-items.md）: 進化1回で+1。メインスキルのたねは使わない。
-  // スキルレベルアップの分はゲーム画面のLvに含まれる扱い（N1と同じ。2026-10-11 ユーザー判断）なので、
+  // スキルレベルアップの分はゲーム画面のLvに含まれる扱いなので、
   // 想定Lvで有効になる分（開放・銀種での強化）と、今有効な分の差を足す
   const sk = rec.main_skill;
   const slUp = (names, atLv) => pySum(names

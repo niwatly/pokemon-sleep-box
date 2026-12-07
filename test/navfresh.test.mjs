@@ -1,4 +1,4 @@
-// 続きから開くかの決まり（src/box/app/04-navfresh.js の navFresh）を試す（2026-11-22 利用者「直前まで使っていたなら、その続きから開く」）。
+// 続きから開くかの決まり（src/box/app/04-navfresh.js の navFresh）を試す。
 //   npm run test:navfresh
 import { test } from "node:test";
 import assert from "node:assert/strict";

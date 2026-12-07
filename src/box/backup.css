@@ -1,5 +1,5 @@
 /* バックアップの面（src/box/app/45-backup.js）。.bk の中だけに効く */
-/* バックアップの面（45-backup.js。見本 docs/design-stage/12-backup/ から写した。.bk の中だけに効く） */
+/* バックアップの面 */
 .bk .btn2 { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .bk .state { display: grid; gap: var(--space-2); }
 .bk .state .st { display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--weight-bold); }
@@ -24,10 +24,10 @@
 .bk .scr .bgrp { border: var(--hairline) solid var(--line); border-radius: var(--radius-part); padding: var(--space-2); display: grid; gap: var(--space-2); }
 .bk .paste { display: grid; gap: var(--space-2); }
 .bk .paste pre { justify-self: stretch; }
-.bk .paste pre { margin: 0; font-family: var(--font); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-s); padding: 0; color: var(--ink); } /* card の中に面を重ねない（2026-12-01 利用者「おけ」。前は --bg の面）。どこまでが貼る文かは下の「文をコピー」が示す */
+.bk .paste pre { margin: 0; font-family: var(--font); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--text-s); padding: 0; color: var(--ink); } /* card の中に面を重ねない。どこまでが貼る文かは下の「文をコピー」が示す */
 .bk .paste .row { display: flex; gap: var(--space-2); align-items: center; }
 .bk, .bk .panel { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .bk { font-size: var(--text-m); line-height: 1.55; }
 :where(.bk) button { font: inherit; cursor: pointer; } /* 素通しは強さ 0 の囲いで、部品の土台（src/box/ds.css）の形に負けるように */
 .bk button:focus-visible, .bk a:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
-.bk .kv .v .ln { display: block; } /* 名前と値の並びは部品の .kv（2026-12-03 backlog 34 周 7 の問い 1。前は .bkv で名前が --ink3、行の間 2px） */
+.bk .kv .v .ln { display: block; } /* 名前と値の並びは部品の .kv */

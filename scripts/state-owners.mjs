@@ -1,8 +1,7 @@
 // 状態の持ち主：つないだページの JS（src/box/app/*.js）の最上段の let と var のうち、宣言したファイル（持ち主）の外で書き換えられる名前を数える。
 //   node scripts/state-owners.mjs          # 持ち主の外の書き換えを、名前ごとにファイルと行で出す。1 つでもあれば 1 で終わる
 // 書き換えは、名前そのものへの代入（=、+= など）、++／--、分割代入、for of の左。名前の先のプロパティを書く（data.db = …）のは数えない
-// （持ち主の関数を通すのは名前の束縛だけにする。2026-11-30 状態の持ち主。docs/decisions.md）。
-// 持ち主の外から書くときは、持ち主のファイルに置いた関数（setX など）を呼ぶ。試験は test/state-owners.test.mjs
+// // 持ち主の外から書くときは、持ち主のファイルに置いた関数（setX など）を呼ぶ。試験は test/state-owners.test.mjs
 // 解析は scripts/lint-names.mjs と同じ playwright に同梱の babel（つなぎ方も build と同じ名前の順）
 import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";

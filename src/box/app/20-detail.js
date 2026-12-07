@@ -1,9 +1,9 @@
 // ボックス 20-detail.js：2 枚目のおてつだい（simulate の覚え、起床中と睡眠中の札、おてつだい能力）。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
-// 同じ module の top-level の名前として、ファイルをまたいで見える（2026-11-05 面ごとに分けた。docs/design.md「ボックスの面の区画」）
+// 同じ module の top-level の名前として、ファイルをまたいで見える
 // simulate の結果は (個体, 計算レベル, キャンチケ, 起床中か睡眠中か, 分) で 1 つに決まるので、Map に覚えて
 // おてつだいの札（uc1Values）、1日のおてつだい（helpDay）、確率分布（distAt）で使い回す。条件が変われば鍵が変わるので
-// 消さなくてよく、個体のデータを読み直したとき（clearMemos）だけ消す（2026-11-04 点検：同じ計算を 2 回ずつ回していた）
+// 消さなくてよく、個体のデータを読み直したとき（clearMemos）だけ消す
 const simMemo = new Map();
 function sim(id, lv, mode, min) {
   const key = `${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
@@ -14,14 +14,13 @@ function sim(id, lv, mode, min) {
   return simMemo.get(key);
 }
 
-// 睡眠中の食材の札の下の注記：満杯になる時刻から、いつのまに育成になる（2026-11-06 利用者のコメント「睡眠中のスキルと同じような感じで、〇〇からいつの間に育成、と書きたい」「食材表記の方の話ね」）。
+// 睡眠中の食材の札の下の注記：満杯になる時刻から、いつのまに育成になる。
 // 時刻は simulate の full_time_expected_sec（満杯になる時刻の期待値。区間内に満杯になる場合に限った値）。満杯になる確率が（整数の % で）100% に届かなければ確率を添え、1% 未満なら書かない。
 // 起床中には出さない（起床中はすぐ回収する前提で、満杯にならない）。
 // 稼働のスライダーを動かしても睡眠中のカードの高さが変わらないよう、いちばん長い睡眠（12h）で満杯になる個体は、満杯にならない間も 1 行分を取っておく（中は見せない）
-// いつのまに育成になる時刻（睡眠の結果 a から。満杯になる確率が 1% 未満なら null）。確率は書かない（2026-11-23 利用者のコメント「なる確率は削除で」）
+// いつのまに育成になる時刻（睡眠の結果 a から。満杯になる確率が 1% 未満なら null）。確率は書かない
 const sneakyAt = (a) => ((a.full_prob ?? 0) >= 0.01 && a.full_time_expected_sec != null ? hm(a.full_time_expected_sec / 60) : null);
 // 睡眠の印（三日月）。睡眠の結果から出す値に付け、時間帯の選び方によらず睡眠のことだと分かるようにする
-//  （2026-11-23 利用者のコメント「いつノマに育成の表示は今睡眠中を選択してることが前提なってるからそこの違和感も揃えたい（テキストの調整以外で）」）
 const MOON = `<svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.2A7 7 0 1 0 14.8 11 5.6 5.6 0 0 1 10.6 1.2z"/></svg>`;
 
 function skillCtx(id) {
@@ -30,17 +29,17 @@ function skillCtx(id) {
   const skillName = vt ? `オールマイティー（${vt}）` : ms.name;
   const [kind, per] = U.skillItems(skillName, ms.level);
   const ingKeys = [...new Set(ind.ingredients.filter((g) => g.key && ind.level >= g.slot_level).map((g) => g.key))];
-  return { ind, kind, per, skillName, lv: ms.level, ingKeys, berryIcon: (px) => berryImg({ species_ja: ind.base?.name_ja ?? rows.find((r) => r.p.id === id).p.species_ja }, px) }; // 進化でタイプが変われば、進化後のきのみ（2026-11-28 利用者「進化でタイプが変わるケースを考慮できてない？」）
+  return { ind, kind, per, skillName, lv: ms.level, ingKeys, berryIcon: (px) => berryImg({ species_ja: ind.base?.name_ja ?? rows.find((r) => r.p.id === id).p.species_ja }, px) }; // 進化でタイプが変われば、進化後のきのみ
 }
 
-// ── おてつだい結果（2026-11-23 backlog 25。見本 docs/mock/25-summary/pane.html）──
+// ── おてつだい結果──
 //  1 枚のカードに、選んだ時間帯（1 日｜起床中｜睡眠中）に持ってくるもの：きのみ・食材・スキルの 3 つの枠。食材は 1 つの枠に、一番多いものを 1 行目に大きく、
-//  ほかを 2 行目に 2 列で小さく（利用者「1番数持ってくるやつを一行目、それ以外を二行目」）。スキルで持ってくる分は実際のきのみと食材に足し込んである
-//  （30-growth.js の helpSum。設計書「持ってくるものに足すメインスキル」）。数の下の名前は付けない（利用者「カテゴリ説明を削除」）。
-//  条件（時間帯、稼働、いいキャンプチケット、銀種ブースト・金種ブースト、眠った時間）はカードの下（利用者「産量のパラメーたはさんりょうかーどの下に」）
+//  ほかを 2 行目に 2 列で小さく。スキルで持ってくる分は実際のきのみと食材に足し込んである
+//  数の下の名前は付けない。
+//  条件（時間帯、稼働、いいキャンプチケット、銀種ブースト・金種ブースト、眠った時間）はカードの下
 const fmtQ = (v, d = 1) => (v < 0.05 ? "—" : v >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, d)); // 0 は「—」。100 以上は小数を落とす
 const fmtS = (v) => (v < 0.005 ? "—" : v >= 10 ? P.pyFixed(v, 1) : P.pyFixed(v, 2));
-// ゆめのかけらを持ってくるスキル（2026-11-25 利用者のコメント「トクテイノポケモンにかぎり夢かけの量を4つ目の数値として入れたいかも」、対象は 2026-11-27「夢掛けゲットと強運かな」）：
+// ゆめのかけらを持ってくるスキル：
 //  スキル Lv ごとの 1 回の量（出典：nitoyon/pokesleep-tool の src/util/MainSkill.ts。getSkillValue と getSkillSubValue）。
 //  ランダムは期待値。きょううんは、かけらが ×1 で出る確率 0.112 と ×5 で出る確率 0.028 を掛けた期待値（0.112 + 0.028 × 5 = 0.252）
 const DS_PER = {
@@ -50,10 +49,10 @@ const DS_PER = {
   "Ingredient Draw S (Super Luck)": [500, 720, 1030, 1440, 2000, 2800, 4000].map((x) => x * 0.252),
 };
 const dsPer = (ctx) => DS_PER[ctx.ind.base.skill]?.[Math.max(1, ctx.lv ?? 1) - 1] ?? null;
-// ── おてつだいの面（2026-11-28 backlog 28。見本 docs/mock/28-redesign/ の案 X。設計書「おてつだい（2 枚目の面）」）──
+// ── おてつだいの面──
 //  上から、個体の頭 → ステータスの帯 → 産量 → 条件 → 育成計画の入口（条件 → 能力値 → 結果の真ん中を見せる。操作は変わる値の下）
 const SUN = `<svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>`;
-// ステータスの帯（利用者「ステータスはもっとスリム化して産量より上に置きたいな」）：計算レベルと条件での値。計算レベルを選んでいて今より良くなる値に ↑
+// ステータスの帯：計算レベルと条件での値。計算レベルを選んでいて今より良くなる値に ↑
 function statsStrip(id) {
   let d, n = null;
   try { d = loadInd(id)[0].derived(); if (cond(id).lv != null) n = loadInd(id, null)[0].derived(); } catch (e) { return ""; }
@@ -62,7 +61,7 @@ function statsStrip(id) {
     ["食材確率", pct(d.ing_rate), n && d.ing_rate > n.ing_rate + 1e-9], ["スキル確率", pct(d.skill_rate), n && d.skill_rate > n.skill_rate + 1e-9]];
   return `<div class="slim vals" role="group" aria-label="ステータス">${it.map(([k, v, b], i) => `<span class="val"><small>${k}</small><b data-v="st${i}">${v}${up(b)}</b></span>`).join("")}</div>`; // 値の並び（参考の値。src/ds.css の .vals）
 }
-// 産量の値の列：きのみ、食材（全種類の合計。利用者「いったん食材数の合計にして、内訳の表示は別で考えた方がスムーズかも」）、スキル、ゆめのかけら（持ってくるスキルだけ）
+// 産量の値の列：きのみ、食材、スキル、ゆめのかけら（持ってくるスキルだけ）
 function yieldCols(id) {
   const c = cond(id), H = helpBands(id, c.lv), p = rows.find((r) => r.p.id === id).p, ctx = skillCtx(id), ds = dsPer(ctx);
   const kinds = Object.entries(H.day.byKind).filter(([, v]) => v >= 0.05).sort((x, y) => y[1] - x[1]).map(([k]) => k);
@@ -75,9 +74,8 @@ function yieldCols(id) {
   ];
   return { H, cols, kinds };
 }
-// 数の行（稼働のスライダーで差し替える所。data-res）：値（見出しは 2026-11-28 にやめた）。値の下に起床中と睡眠中の割合の 2 色の帯。
-//  詳細のある指標（食材、スキル）は押せるボタンで、数と帯の下に「▾」。押すと値の行の下に詳細が開く（2026-11-28 利用者「産量の指標には、それぞれに詳細があること、
-//  タップすればそれがわかることをUIで表現したい」「最初は閉じておく」。見本 docs/mock/28-stack/ の 4 回目に「いいね」）。きのみ・ゆめのかけらは今は詳細なし
+// 数の行（稼働のスライダーで差し替える所。data-res）：値。値の下に起床中と睡眠中の割合の 2 色の帯。
+//  詳細のある指標（食材、スキル）は押せるボタンで、数と帯の下に「▾」。押すと値の行の下に詳細が開く。きのみ・ゆめのかけらは今は詳細なし
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 function resultCells(id) {
   const { H, cols } = yieldCols(id), h = H[BAND];
@@ -88,17 +86,16 @@ function resultCells(id) {
     return det ? `<button type="button" class="yv" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
       : `<span class="yv" role="group" aria-label="${o.label}">${inner}<span class="nochev"></span></span>`;
   };
-  // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右（resultView。2026-11-28 利用者「ここの見出し削除した上で、
-  //  産量+起床中睡眠中の切り替え領域の上下の余白を増やし、レイアウトとしての強調度をあげたいな」「お手伝い回数をどこに置くかが課題だろうか」、見本 docs/mock/28-yld/ の「案Cがいいな」）
+  // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
 // 詳細（data-res2。稼働のスライダーで一緒に差し替える）：
-//  高さは中身によらず同じ（2026-11-28 利用者「詳細カードの高さは内容によらず固定したい」「もう少し高さを抑えたい」）：1 行目に見出しと右に入口（または睡眠中のいつのまに育成）、2 行目に中身
-//  食材：種類ごとの数。睡眠中はいつのまに育成、起床中は「食材活用 ›」（利用者「起床中であれば食材活用に進むことができる」）。食材が 1 種類の個体も押せる（食材活用の入口がここだけなので）
-//  スキル：発動回数の分布を、回数の少ない方から積み上げた帯（回数が多いほど濃い。10% 以上の所に「N回 xx%」）。起床中は「確率分布 ›」（利用者「スキルの詳細から分布に飛べるようにする」）
-// 睡眠中のいつのまに育成（食材とスキルのどちらの詳細にも出す。2026-11-28 利用者「これスキルの詳細の方にもほしい」）
+//  高さは中身によらず同じ：1 行目に見出しと右に入口（または睡眠中のいつのまに育成）、2 行目に中身
+//  食材：種類ごとの数。睡眠中はいつのまに育成、起床中は「食材活用 ›」。食材が 1 種類の個体も押せる（食材活用の入口がここだけなので）
+//  スキル：発動回数の分布を、回数の少ない方から積み上げた帯（回数が多いほど濃い。10% 以上の所に「N回 xx%」）。起床中は「確率分布 ›」
+// 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span>`; };
 function detailBody(id) {
   if (!DET) return "";
@@ -115,9 +112,8 @@ function detailBody(id) {
   const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= 0.1) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%"><b>${k}回</b>${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};opacity:${(0.3 + 0.7 * (n > 1 ? i / (n - 1) : 1)).toFixed(2)}"></i>`; });
   return `<div class="ydet b-${BAND}"><div class="gh">スキルの発動回数${aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : ""}</div><div class="dsk"><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= 0.1).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div></div>`;
 }
-// 計算の前提のうち、スキルに効く行（2026-12-03 backlog 34 周 7 の問い 6。利用者が見本にコメントした文）：
-//  1 行目は「<きのみ・食材・ゆめのかけら>は<スキル>の獲得分（…）を含む」、2 行目は「<スキル>は…で計算」（何体に当たるかは書かない。利用者「何体にあたるかは書かなくて良い。
-//  きのみ・食材がそのスキル前提で計算されていることは書きたい」）。おてつだいの回数を増やすスキルは「きのみと食材は<スキル>によるおてつだい回数の増加分を含む」
+// 計算の前提のうち、スキルに効く行：
+//  1 行目は「<きのみ・食材・ゆめのかけら>は<スキル>の獲得分（…）を含む」、2 行目は「<スキル>は…で計算」。おてつだいの回数を増やすスキルは「きのみと食材は<スキル>によるおてつだい回数の増加分を含む」
 const ING_FACTOR = { "Ingredient Draw S (Super Luck)": 0.86, "Ingredient Draw S (Hyper Cutter)": 1 + 0.1668 }; // calc/js/uc1.js の SKILL_ING_FACTOR（1 回の量に掛けた期待値の係数）
 function skillPre(id) {
   const out = [];
@@ -125,9 +121,9 @@ function skillPre(id) {
     const ctx = skillCtx(id), en = ctx.ind.base.skill, lb = skillLabel(ctx.skillName), lv = cond(id).lv;
     if (ctx.kind === "ing") {
       const cands = drawCands(id, lv), raw = ctx.per / (ING_FACTOR[en] ?? 1);
-      if (cands?.any) out.push(`食材は${lb}の獲得分（食材あたり ${P.pyFixed(ctx.per / cands.any, 1)} 個）を含む`, `${lb}は、すべての食材を入手済みと仮定して計算`); // 2026-12-03 利用者「食材ゲットSは、すべての食材を入手済みと仮定して計算」
-      else if (Array.isArray(cands)) out.push(`食材は${lb}の獲得分（${en === "Ingredient Draw S (Super Luck)" ? "86% で" : ""}食材あたり ${P.pyG(Math.round(raw))} 個）を含む`); // 候補の割り方は書かない（利用者「削除。ほかも書いてないので」）
-      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ING_FACTOR[en] - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 2026-12-03 利用者「かいりぎばさみ（クチートのスキル）における大成功って考慮できてる？」
+      if (cands?.any) out.push(`食材は${lb}の獲得分（食材あたり ${P.pyFixed(ctx.per / cands.any, 1)} 個）を含む`, `${lb}は、すべての食材を入手済みと仮定して計算`); // 
+      else if (Array.isArray(cands)) out.push(`食材は${lb}の獲得分（${en === "Ingredient Draw S (Super Luck)" ? "86% で" : ""}食材あたり ${P.pyG(Math.round(raw))} 個）を含む`); // 候補の割り方は書かない
+      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ING_FACTOR[en] - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 
       if (en === "Ingredient Draw S (Super Luck)") { const n = Math.round(dsPer(ctx) / 0.252); out.push(`ゆめのかけらは${lb}の獲得分（11.2% で ${n.toLocaleString("ja-JP")} 個、2.8% で ${(n * 5).toLocaleString("ja-JP")} 個）を含む`); }
     } else if (ctx.kind === "berry") {
       const g = U.skillGreat(ctx.skillName);
@@ -151,7 +147,7 @@ function patchResult(id) {
 const sech = (t, right = "") => `<div class="sh sech"><h3>${t}</h3>${right ? `<span class="end">${right}</span>` : ""}</div>`; // section の見出し（src/ds.css の .sh）
 function resultView(p) {
   const id = p.id;
-  // 詳細は値の行のすぐ下（2026-11-28。前の「起床中の分析」の行と睡眠の様子の行は、詳細の中に入れて無くした）。開け閉めは 60-render.js の keepMotion が高さを動かす（data-h）
+  // 詳細は値の行のすぐ下。開け閉めは 60-render.js の keepMotion が高さを動かす（data-h）
   const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep), hc = { aw: a.helps, sl: z.helps };
   const q = `<button class="qb" type="button" data-pre="detail" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button>`; // 中身は resultCells が PRE.detail に置く
   return `<section class="yld" aria-label="産量"><div data-res>${resultCells(id)}</div>
@@ -159,25 +155,22 @@ function resultView(p) {
     <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small></button>`).join("")}</div>${PRE.detail?.length ? q : ""}</div></section>`;
 }
 // 計算レベルの選び方：育成計画の道（長さはアメの数、塗りは手持ちのアメ、点の下にそこまでのアメの数）の点を押す
-//  （2026-11-28 利用者「レベルを選ぶUI、育成計画の方に統一したいんだよな」、見本 docs/mock/28-road/ の 2 案に「アメの数もありで」）。
-//  せいかくが未登録などで道が組めない個体だけ、区切りのボタン
+//  //  せいかくが未登録などで道が組めない個体だけ、区切りのボタン
 function lvPick(p, lvs, ok) {
   const c = cond(p.id);
   if (p.nature) { try { return `<div class="lvroad">${levelRoad(p, { view: c.lv, pick: true }).graph}</div>`; } catch (e) { /* 道が組めなければ区切りのボタン */ } }
   return `<div class="lvrow"><span class="seg2" role="radiogroup" aria-label="計算レベル">${lvs.map(([t, l]) => `<button type="button" role="radio" class="${c.lv === t ? "on" : ""}" data-clv="${t ?? ""}" aria-checked="${c.lv === t}"${t != null && !ok(t) ? " disabled" : ""}>${l}</button>`).join("")}</span></div>`;
 }
-// シミュレーション設定（2026-11-28 利用者「計算の条件」→「シミュレーション設定」、組は「育成」「環境・イベント」、稼働は「稼働時間」、
-//  「眠った時間は育成家庭のほうかな」。説明のページ docs/mock/28-ds/ に「ds の方はおっけー」）：計算レベルの道、育成計画の入口、組の見出しで分けた chip の組、稼働時間の 1 行。
-//  札は計算レベルを上げても自動で入らない（2026-11-28 利用者「自動では上がらないようにして」）
-// 条件の組（デザインシステムの「条件の組」。2026-12-04 backlog 34 周 9。利用者「一旦これ 採用で」「これやってみようか。育成 -> 育成ブーストにして、各種 chip からはブーストを抜きたい」
-//  「これやるなら 見出し列の横幅は統一したいね」「戻す アイコンは Reset Settings で」）：組の名前を左の列（「育成ブースト」「環境」「稼働時間」）に置き、組の見出しの行と「既定に戻す」の文字のボタンをやめた。
+// シミュレーション設定：計算レベルの道、育成計画の入口、組の見出しで分けた chip の組、稼働時間の 1 行。
+//  札は計算レベルを上げても自動で入らない
+// 条件の組：組の名前を左の列（「育成ブースト」「環境」「稼働時間」）に置き、組の見出しの行と「既定に戻す」の文字のボタンをやめた。
 //  値の基準は中立（オフ、なし、今の値、計算の既定の時間）の 1 つ。開いたときの値は面が決める（一覧から開けば中立、選抜から開けば選抜から引き継いだ値）。
 //  仮定の印（.chg）は中立と違う値に付け、戻すアイコン（.creset）は中立に戻す（中立のままなら押せない）。開いたときから仮定を置く面（選抜）は開いたときから印が付き、戻すアイコンも押せる
 const simIsDef = (id) => { const c = cond(id), d = simNeutral(); return !CAMP && !SNEAKY && SPD === 1 && Object.keys(d).every((k) => k === "evo" ? !c.fevo || c[k] === d[k] : c[k] === d[k]); }; // 進化の行き先は進化させるときだけ見る
 // おてつだいの戻すアイコンが押せないか：見えている方（シミュレーションかレベリング）の条件が中立か
 const detIsDef = (id) => (LVSEC === "lv" ? lvIsDef(id) : simIsDef(id));
-// 条件の部品（シミュレーション設定（condView）と比較の条件（35-cand.js の candSimView）が同じ HTML を使う。受け口の data-* は引数で渡す。2026-11-29 backlog 33 の段 6）
-// dropdown chip の選ぶ画面は、端末の選ぶ画面の代わりにテンプレートの部品（src/lib/dropdown.js）が出す（2026-12-02 利用者「android がダサすぎた」「おけ」。
+// 条件の部品
+// dropdown chip の選ぶ画面は、端末の選ぶ画面の代わりにテンプレートの部品（src/lib/dropdown.js）が出す（
 //  選ぶと select の change が出るので、受け口はそのまま。ページ全体の chip を受け持つ
 import { dropdownChip } from "./lib/dropdown.js";
 dropdownChip(document.body);
@@ -194,7 +187,7 @@ const simSpd = (attr) => `<label class="tchip sel${SPD !== 1 ? " chg" : ""}">お
 const wkOut = (o, v, d) => {
   if (!o) return; const on = d != null && v !== d; o.textContent = hm(v); o.classList.toggle("chg", on);
   const w = o.closest(".ywork"); (w?.querySelector(".pl") ?? (w?.previousElementSibling?.classList.contains("cl") ? w.previousElementSibling : null))?.classList.toggle("chg", on);
-  // 戻すアイコンの押せる・押せないも合わせる（slider は面を描き直さないので。2026-12-04 周 9 の見直し）
+  // 戻すアイコンの押せる・押せないも合わせる
   const r1 = $("detail").querySelector(".creset"); if (r1 && current != null) r1.disabled = detIsDef(current);
   const r2 = $("cand").querySelector(".creset"); if (r2 && candFam) r2.disabled = candIsDef();
 };
@@ -223,31 +216,28 @@ function condView(p) {
   const lvs = [[null, "今"], ...goalsOf(p).map((t) => [t, `${t}`])];
   const seed = (k2, l) => { const room = seedRoom(id, k2); return `<button type="button" class="tchip${room && seedOn(id, k2) ? " chg" : ""}" data-seed="${k2}" aria-pressed="${room && seedOn(id, k2)}"${room ? "" : ` disabled aria-label="${l}（使う余地なし）"`}>${l}</button>`; }; // 使う余地が無いときは押せない chip（グレーアウト）
   const mint = p.mint_used ? `<button type="button" class="tchip" data-mint aria-pressed="true" disabled aria-label="真っ白ミント（使用済み）">真っ白ミント</button>` : `<button type="button" class="tchip${c.mint ? " chg" : ""}" data-mint aria-pressed="${!!c.mint}">真っ白ミント</button>`;
-  const slept = simSlept("data-slept", c.slept, p, (v) => sleptFloor(v, p) !== v); // 今より少ない時間は選べない（減らす計算はしない。利用者「睡眠時間を減らす操作も合わせて」）
-  // 稼働時間：選んでいる時間帯の 1 本だけ（2026-11-28 利用者「設定に移す」「選んでる時間の一本だけ」）。1 日のときは 2 つの時間を文字で
+  const slept = simSlept("data-slept", c.slept, p, (v) => sleptFloor(v, p) !== v); // 今より少ない時間は選べない
+  // 稼働時間：選んでいる時間帯の 1 本だけ。1 日のときは 2 つの時間を文字で
   const work = simWork(BAND, c.awake, c.sleep, "data-k");
-  // シミュレーション設定とレベリングの切り替え（2026-11-28 利用者「育成計画ペインを削除してレベリングというセクションに変更、このセクションをシミュレーション設定のセクションと
-  //  切り替えられるようにする案」「初期値がシミュレーション設定、ボタン操作で切り替える形であれば、考えに背かない気がしてる」、見本 docs/mock/28-lv/）：計算レベルの道は共通で、その下が替わる。
-  //  切り替えは見出しのすぐ右のアイコンボタン（swap_horiz の形。利用者「segmented じゃなくトグルアイコンにして」「切り替えアイコンは見出しのすぐ右にしたい」
-  //  「左右方向の矢印が縦に並ぶアイコンあったよね」）。押すと見出しが替わる（利用者「切り替え前はレベリングっていう見出しも見えなくて良い」）。中身は 1 枚の card（利用者「カードで囲ったほうが良さそうだな」）
+  // シミュレーション設定とレベリングの切り替え：計算レベルの道は共通で、その下が替わる。
+  //  切り替えは見出しのすぐ右のアイコンボタン。押すと見出しが替わる。中身は 1 枚の card
   const lv = LVSEC === "lv";
   const tg = `<button type="button" class="lvtg" data-lvsec="${lv ? "sim" : "lv"}" aria-label="${lv ? "シミュレーションに切り替える" : "レベリングに切り替える"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg></button>`;
-  // 2 つの中身は同じ所に重ねて置き、カードの高さは見えている方で決まる（隠れた方は高さ 0。2026-12-04 周 9。前は高い方に固定）。切り替えは横に滑らせ、高さも一緒に動かす（70-actions.js）
-  //  （2026-11-28 利用者「アニメーション、内容が横方向にスライドしてくるやつにできないかな」「高さが変わることでカクついて見える」）
+  // 2 つの中身は同じ所に重ねて置き、カードの高さは見えている方で決まる。切り替えは横に滑らせ、高さも一緒に動かす（70-actions.js）
   const g = growthView(p), gi = g.indexOf('<div class="rcard pcard">');
   const lvBody = gi < 0 ? (g || `<p class="note">この個体はレベリングの計算ができません</p>`) : `<div class="lvbody pcard">${g.slice(gi + 25, g.lastIndexOf("</div>"))}</div>`;
-  // 進化：選抜と同じ dropdown chip（行き先と「進化させない」。2026-11-28 利用者「お手伝い側の進化ブーストは選抜に揃えたほうがいいかも」。前は filter chip「進化ブースト」）。
+  // 進化：選抜と同じ dropdown chip。
   //  値は cond の fevo（進化させるか）と evo（行き先）。進化しない・最終進化の個体は押せない形で今の種族
   const ge = growthEvo(p), evOf = (x) => (onOf(x, "fevo") ? (x.evo ?? ge.def) : p.species_ja), evNow = evOf(c);
-  //  中立は「なし」（進化させない）。進化の先が無い個体は押せない「進化 なし」（2026-12-04 周 9。前は今の種族の名前）
-  const evo = ge.opts ? simEvo("data-gevo", ge.opts, evNow, evNow === p.species_ja ? "なし" : evNow, evNow !== p.species_ja) : simEvoNone("この先の進化が無く、進化を戻す計算はしない"); // 押せない形で薄く（2026-11-29 利用者「進化を戻す操作ってサポート外なんだっけ？」「できないでいくならちゃんとUI表示したい」）
+  //  中立は「なし」（進化させない）。進化の先が無い個体は押せない「進化 なし」
+  const evo = ge.opts ? simEvo("data-gevo", ge.opts, evNow, evNow === p.species_ja ? "なし" : evNow, evNow !== p.species_ja) : simEvoNone("この先の進化が無く、進化を戻す計算はしない"); // 押せない形で薄く
   const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", work });
   const pane = (k, html) => `<div class="lvp" data-lvp="${k}"${(k === "lv") === lv ? "" : " inert"}>${html}</div>`;
   return `<section class="cnd" aria-label="${lv ? "レベリング" : "シミュレーション"}">${sech(`<span class="lvt"><span${lv ? ' aria-hidden="true"' : ""}>シミュレーション</span><span${lv ? "" : ' aria-hidden="true"'}>レベリング</span></span>${tg}${lv ? preQ("growth", PRE.growth || []) : ""}`, resetBtn('data-act="sim-reset"', detIsDef(id)))}<div class="ccard">${lvPick(p, lvs, ok)}<div class="lvsw">${pane("sim", simBody)}${pane("lv", lvBody)}</div></div></section>`;
 }
-// 計算の前提（「?」）：持ってくるものに足し込んだ理屈のうち、この個体に効いているものだけ（レビュー。利用者「知らない理論で情報を集約されても嬉しくない」ので、数には印を付けず「?」で引ける所だけ）
+// 計算の前提（「?」）：持ってくるものに足し込んだ理屈のうち、この個体に効いているものだけ
 function yieldPre(id) {
-  // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く（2026-11-28 利用者「不発を数えないのはむしろお手伝いに書くべきじゃない？」）。文は 2026-12-03 見本のコメントの形
+  // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。文は 見本のコメントの形
   const out = ["スキル天井込で計算", "起床中は常にげんき 81 以上を維持する仮定で計算", "睡眠中はげんき 100 から減る仮定で計算"];
   if (!SNEAKY) out.push("起床中はおてつだいの度に回収する仮定で計算"); // 真っ白ミントは chip（使用済みは押せない chip）に出ているので書かない
   return out;

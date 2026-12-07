@@ -1,18 +1,18 @@
-/* 個体の識別のコンポーネント（src/box/app/15-ident.js。設計書「個体の識別」）。build が囲いを付けずに足す（src/box.html の <!-- @ident-css -->）。
+/* 個体の識別のコンポーネント。build が囲いを付けずに足す（src/box.html の <!-- @ident-css -->）。
    ボックスの面のほか、ボックス更新（.bu）と食材活用（.uc5）の中でも同じ形で使うので、box.html の CSS（.bu と .uc5 の中には効かない囲い付き）には置かない */
 /* 個体の行：絵（32px、レギュラーは右下に ★ のアイコン。押せるときは 44px のボタン）と 2 行の文字（1 行目は文字、2 行目は絵。あいだ 4px） */
 .idpb { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: inherit; }
 button.idpb { width: var(--touch); height: var(--touch); margin: -6px 0 -6px -6px; border-radius: var(--radius-part); cursor: pointer; }
 button.idpb:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
 .idpk { width: 32px; height: 32px; } .idpk.unv { opacity: var(--dim); }
-/* レギュラーの ★（アイコン。16px）。形は丸に ★ のまま（2026-11-30 利用者「レギュラーアイコンの形は今のママが良い」）、藍をやめて --ink2 の丸に --surface の ★（アイコンは藍を使わない）。絵とは 2px の切り欠きで離す */
+/* レギュラーの ★（アイコン。16px）。形は丸に ★ のまま、藍をやめて --ink2 の丸に --surface の ★（アイコンは藍を使わない）。絵とは 2px の切り欠きで離す */
 .idreg { position: absolute; right: -5px; bottom: -4px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ink2); color: var(--surface); font-size: 10px; line-height: 1; box-shadow: 0 0 0 2px var(--idcut, var(--surface)); }
 button.idpb .idreg { right: 1px; bottom: 2px; }
-.bu .idreg, .uc5 .idreg { display: none; } /* 一括更新と食材活用ではレギュラーの ★ を出さない（2026-12-01 利用者「レギュラーアイコン一旦消そうか。食材活用側も」「事前の説明がないとなんのことかわからない」） */
+.bu .idreg, .uc5 .idreg { display: none; } /* 一括更新と食材活用ではレギュラーの ★ を出さない */
 .idt { display: grid; gap: 4px; min-width: 0; line-height: 1.35; }
 .idt .l1, .idt .l2 { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; }
 .idt .l2 > :not(.idig, .idgo) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.idt .l1 { align-items: center; height: 20px; line-height: 20px; } /* 縦の中心でそろえる（2026-11-30。前は baseline） */ .idt .l2 { height: 18px; } /* 行の高さを中身で変えない（金のサブスキルの有無、名前と日付） */
+.idt .l1 { align-items: center; height: 20px; line-height: 20px; } /* 縦の中心でそろえる */ .idt .l2 { height: 18px; } /* 行の高さを中身で変えない（金のサブスキルの有無、名前と日付） */
 .idt .l1 b { font-size: var(--text-m); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .idt .l1 .dt { font-size: var(--text-s); color: var(--ink2); font-variant-numeric: tabular-nums; }
 .idt .l1 .lv, .idt .l1 .na { flex: none; font-size: var(--text-s); color: var(--ink2); }
@@ -20,7 +20,7 @@ button.idpb .idreg { right: 1px; bottom: 2px; }
 .idig img { width: 16px; height: 16px; } .idig img.lock { opacity: var(--lock-opacity); }
 .idig .nil { display: inline-grid; place-items: center; width: 16px; height: 16px; font-size: 11px; color: var(--ink3); }
 .idgo { display: inline-flex; gap: 3px; align-items: center; flex: none; }
-.idgi { display: block; width: 16px; height: 16px; } /* 金のサブスキル（アイコン。16px。2026-11-30 前は 18px） */
+.idgi { display: block; width: 16px; height: 16px; } /* 金のサブスキル */
 .idgi svg { display: block; width: 16px; height: 16px; }
 .idgi circle { fill: var(--grade1); }
 .idgi text { fill: var(--ink); font-family: var(--font); font-size: 10px; font-weight: var(--weight-bold); }
@@ -29,19 +29,19 @@ button.idpb .idreg { right: 1px; bottom: 2px; }
 .idh { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: var(--space-3); row-gap: 2px; align-items: center; }
 .idhw { grid-row: 1 / 4; grid-column: 1; position: relative; width: 64px; height: 64px; border-radius: var(--radius-surface); background: var(--tint); display: grid; place-items: center; }
 .idhp { width: 56px; height: 56px; object-fit: contain; } .idhp.rmv { opacity: var(--dim); }
-.idht { position: absolute; z-index: 1; top: 2px; left: 2px; width: 16px; height: 16px; } /* タイプの絵（アイコン。16px。2026-12-01 前は 18px） */
+.idht { position: absolute; z-index: 1; top: 2px; left: 2px; width: 16px; height: 16px; } /* タイプの絵 */
 .idhx { display: contents; }
 .idhx .sp { grid-row: 1; grid-column: 2; } .idhx .nm { grid-row: 2; grid-column: 2 / 4; } .idhx .sub { grid-row: 3; grid-column: 2 / 4; }
-.idhx .sp { font-size: var(--text-s); color: var(--ink2); font-weight: var(--weight-bold); } .idhx .sp .idst { margin-left: var(--space-2); font-weight: var(--weight-regular); color: var(--ink3); } /* 今の区分（レギュラー／育成候補。2026-11-29 backlog 26「見出しに今の区分を出す」） */ .idhx .sp b { color: var(--ink); font-size: var(--text-m); font-variant-numeric: tabular-nums; }
+.idhx .sp { font-size: var(--text-s); color: var(--ink2); font-weight: var(--weight-bold); } .idhx .sp .idst { margin-left: var(--space-2); font-weight: var(--weight-regular); color: var(--ink3); } /* 今の区分 */ .idhx .sp b { color: var(--ink); font-size: var(--text-m); font-variant-numeric: tabular-nums; }
 .idhx .nm { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
 .idhx .nm .lv { color: var(--ink2); font-weight: var(--weight-bold); flex: none; }
-.idhx .nm .idn { margin: 0; font-size: var(--text-l); /* 項目の見出しの名前（2026-12-02 問い 1。前は 20px） */ font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.idhx .nm .idn { margin: 0; font-size: var(--text-l); /* 項目の見出しの名前 */ font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .idhx .nm .spn { font-size: var(--text-s); color: var(--ink2); white-space: nowrap; flex: none; }
 .idhx .sub { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-s); color: var(--ink2); flex-wrap: wrap; margin-top: 2px; }
 .idhx .sub .sptag { margin-left: 0; }
-/* 頭の食材の絵も 16px（比較の面の行とそろえる。2026-11-28 利用者「アイコンサイズ、選抜側と揃えたい。少し大きい気が」。前は 20px） */
+/* 頭の食材の絵も 16px */
 .idhs { grid-row: 1; grid-column: 3; display: flex; align-items: center; margin-block: -12px -12px; }
 
 
-/* 個体の見出しの名前の行の、性別と色違いのアイコン（.sx は src/ds-app.css。2026-12-04 backlog 21） */
+/* 個体の見出しの名前の行の、性別と色違いのアイコン */
 .idhx .nm .sxs { display: inline-flex; gap: 4px; align-self: center; flex: none; }

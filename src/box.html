@@ -8,7 +8,7 @@
 <div class="topbar" id="topbar"><nav class="crumbs" id="crumbs" aria-label="現在地"><b aria-current="page">ボックス</b></nav><div class="whead" id="whead" inert><b id="wtitle"></b><button type="button" class="endb" id="endb">終了</button></div><button type="button" class="gear" id="gear" aria-haspopup="menu" aria-expanded="false" aria-label="設定"></button></div>
 <div class="panes" id="panes">
   <section class="pane list-pane stack" id="list-pane" aria-label="ボックス">
-    <!-- 読み込むまでは、並ぶ札と同じ大きさの空の札を置く（読み込み後に札が間に割り込んで、下の案内が押し下げられないように。2026-11-04 利用者「読み込み中、急に間に UI が増える」） -->
+    <!-- 読み込むまでは、並ぶ札と同じ大きさの空の札を置く（読み込み後に札が間に割り込んで、下の案内が押し下げられないように。） -->
     <div id="list" aria-live="polite"><div class="lhead"><p class="count">読み込み中…</p></div><div class="grid" aria-hidden="true"><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div><div class="tile skel"><i class="pk"></i><span class="lvb">Lv00</span><span class="nm"><span>　</span></span></div></div></div>
     <p class="build">版 __VERSION__</p>
   </section>
@@ -23,7 +23,7 @@
     <div id="cand"></div>
   </section>
 </div>
-<!-- 作業の画面（backlog 11。00-base.js の openWork）：横並びの面を丸ごと置き換える 1 枚。中は作業ごとに 1 つの面（縦にスクロールする） -->
+<!-- 作業の画面（00-base.js の openWork）：横並びの面を丸ごと置き換える 1 枚。中は作業ごとに 1 つの面（縦にスクロールする） -->
 <div class="work" id="work" inert>
   <section class="wpane bulk-pane stack" id="bulk-pane" aria-label="ボックス更新">
     <div id="bulk"></div>

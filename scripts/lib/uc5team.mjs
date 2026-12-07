@@ -1,6 +1,6 @@
 // UC5 のチームの計算（calc/js/uc5/*.js）を node の ESM から動かす入口（node だけで使う。ページは <script> で読む）。
 //
-// calc/js/uc5/*.js は UMD の包み（ブラウザは window.UC5.*、node は module.exports）で書かれた CommonJS（2026-11-29 calc/py/uc5 から移した）。
+// calc/js/uc5/*.js は UMD の包み（ブラウザは window.UC5.*、node は module.exports）で書かれた CommonJS。
 // repository の package.json は "type":"module" なので、その場で require すると ESM として読まれて落ちる。
 // ページと同じファイルのまま使うので、中身を変えずに .cache/calc/uc5-cjs/ へ写し、{"type":"commonjs"} の package.json を
 // 置いてから createRequire で読む（docs/migration.md「UMD の包み」「code/uc5 を node で動かすための commonjs の置き方」）。
@@ -14,7 +14,7 @@ import { dsmFromMeals } from "../../calc/js/meals.js";
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 export const UC5_SRC = join(ROOT, "calc", "js", "uc5");
 export const UC5_CJS = join(ROOT, ".cache", "calc", "uc5-cjs");
-// 料理の一覧。チャットは正本（data/game/meals.json、84 品）で測る（2026-11-29 backlog 33 の不具合 5。前は凍結した旧版の 81 品で、ページと 3 品違った）。
+// 料理の一覧。チャットは正本（data/game/meals.json、84 品）で測る。
 //  基準値（scripts/calc-gen.mjs）は入力を変えないよう、凍結した旧版の一覧（MEALS_LEGACY。81 品。test/calc/fixture に写した）を名指しで渡す
 export const MEALS_DB = join(ROOT, "data", "game", "meals.json");
 export const MEALS_LEGACY = join(ROOT, "test", "calc", "fixture", "meals-legacy.js");

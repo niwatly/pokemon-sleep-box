@@ -1,8 +1,8 @@
-// ボックス 55-info.js：3 枚目の個体情報の面（backlog 14）。
+// ボックス 55-info.js：3 枚目の個体情報の面。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
-// 同じ module の top-level の名前として、ファイルをまたいで見える（2026-11-05 面ごとに分けた。docs/design.md「ボックスの面の区画」）
+// 同じ module の top-level の名前として、ファイルをまたいで見える
 //
-// 2026-11-21 作り直し（利用者「方針は、ゲームの個体画面で見える情報をトレースする」「直しは一旦なし」、見本 docs/mock/14-info2/ の A2）：
+//
 //  ゲームの個体の画面の形と並びを写し、縦だけ詰める。色はデザインシステム。直す機能（「直す」と下の帯）と注記（記録の出どころ、「画像で更新」への案内）は外した
 //  - 頭：絵（左上にタイプ）、SP、Lv とニックネーム、種族ととくいの札。その下にアメとあと EXP を 2 つ並べる
 //  - おてつだい能力：きのみ、食材（3 枠。開いていない枠は薄く、上に「🔒Lv.30」）、おてつだい時間、最大所持数（今の値。おてつだいの面と同じ計算）
@@ -26,7 +26,7 @@ function infoNat(n) {
 const infoNil = (t = "未登録") => `<span class="inil">${esc(t)}</span>`;
 // 今の値（おてつだい時間、最大所持数、きのみの数）。おてつだいの面と同じ計算（いいキャンプチケットなし）。止まるときは null
 function infoNow(p) { try { const [ind] = U.loadIndividual(data, p.id); return ind.derived(); } catch { return null; } }
-// 個体情報の部品（一括更新の新規の行の中身 infoBrief も使う。2026-11-30 利用者「パーツパーツは揃えたい」）
+// 個体情報の部品
 // 食材・きのみの玉：絵 28px、右下に「x2」、開いていない枠は薄く上に「🔒Lv.30」。src が無ければ読めていない「?」
 const infoBall = (src, n, alt, lockLv) => `<span class="iball${lockLv ? " ilock" : ""}">${lockLv ? `<span class="ilk">🔒Lv.${lockLv}</span>` : ""}${src ? `<img src="${src}" alt="${esc(alt ?? "")}">` : `<span class="iq" role="img" aria-label="読めていない">?</span>`}${n == null ? "" : `<span class="ix">x${n}</span>`}</span>`;
 // 行：左に項目名の札、右に値
@@ -79,4 +79,4 @@ function infoView(p) {
   </div>`;
 }
 // 開く：おてつだいの面の頭（70-actions.js の data-act="info"）と、レギュラー選抜の行の絵の長押し・「⋮」の「個体情報を見る」（35-cand.js の openDetailFromCand。おてつだいを通った 4 段）。
-//  流れ candi（選抜 → 個体情報を直に）は 2026-11-29 にやめた。保存された状態の復元だけ 05-navstate.js が受ける
+//  流れ candi（選抜 → 個体情報を直に）は やめた。保存された状態の復元だけ 05-navstate.js が受ける

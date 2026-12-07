@@ -1,4 +1,4 @@
-// 計算（calc/js）を基準値と突き合わせる（設計書「基本設計」の照合の続け方、R15）。2026-11-29 backlog 33 の段 4 で Python の版（scripts/calc_check.py）から移した。
+// 計算（calc/js）を基準値と突き合わせる。で Python の版（scripts/calc_check.py）から移した。
 //
 //   node scripts/calc-check.mjs              # 全部（uc1、uc3、uc4、uc5、uc5ds）を基準値と比べる。違えば場面と値を出して終了コード 1
 //   node scripts/calc-check.mjs uc1 uc3      # 絞る

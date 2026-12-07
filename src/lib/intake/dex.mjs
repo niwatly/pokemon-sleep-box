@@ -1,5 +1,4 @@
 // 図鑑 DB（dex.json）を作る。動画の読み取り（ボックスの一括更新）が、読みを照らし合わせる相手。種族を足したら作り直す：node src/lib/intake/dex.mjs
-// （2026-11-08 docs/poc/04-video/ から移した。元は版 11 の試しのページに焼き込んでいた）
 // 出どころ：data/game/species.json（N1、249 種族）、data/game/evolution.json、calc/js/uc1.js（性格、食材の名前）、手で並べた表（スキルの日本語名、サブスキル）
 import fs from "node:fs";
 const R = new URL("../../../", import.meta.url); // repository の根（src/lib/intake/ から 3 つ上）
@@ -32,7 +31,7 @@ const candyFam = Object.fromEntries(Object.entries(candy).map(([k, v]) => [k, [.
 
 const SUBSKILLS = ["おてつだいスピードS", "おてつだいスピードM", "食材確率アップS", "食材確率アップM", "スキル確率アップS", "スキル確率アップM", "最大所持数アップS", "最大所持数アップM", "最大所持数アップL", "スキルレベルアップS", "スキルレベルアップM", "げんき回復ボーナス", "おてつだいボーナス", "ゆめのかけらボーナス", "リサーチEXPボーナス", "睡眠EXPボーナス", "きのみの数S"];
 const dex = {
-  version: "2026-11-07", source: "data/game/species.json（N1 2026-10-11）、evolution.json、calc/js/uc1.js",
+  version: "2026-11-07", source: "data/game/species.json、evolution.json、calc/js/uc1.js",
   species, candyFam,
   natures: U.NATURES, subskills: SUBSKILLS, speed: U.SUBSKILL_SPEED, carryUp: U.SUBSKILL_CARRY,
   ingredients: Object.values(U.INGREDIENT_JA), skills: [...new Set(species.map((s) => s.skill).filter(Boolean))],

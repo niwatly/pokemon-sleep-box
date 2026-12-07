@@ -1,5 +1,5 @@
 // 状態の持ち主（scripts/state-owners.mjs）：ボックスのつないだ JS の最上段の let と var を、宣言したファイルの外で書き換えていないか。
-//  外から書くときは、持ち主のファイルに置いた関数（setX など）を通す（2026-11-30。docs/decisions.md「2026-11-30 状態の持ち主」）
+//  外から書くときは、持ち主のファイルに置いた関数（setX など）を通す
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";

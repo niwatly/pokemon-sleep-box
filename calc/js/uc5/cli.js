@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// UC5 チーム計算を node で動かす入口（2026-10-26）。ページ（uc5 R10）と同じ calc/js/uc5 の実装を使う
+// UC5 チーム計算を node で動かす入口。ページ（uc5 R10）と同じ calc/js/uc5 の実装を使う
 //  node cli.js --data <kit/data.js> --meals <kit/meals_all.js> --camp 1 --team p081,p046 --meal <料理名か略称> [--src box|dex] [--top 10] [--filter all|カレー・シチュー|サラダ|デザート・ドリンク]
 // 出力（JSON。時刻の単位は h、そろわない＝null）:
 //  rate（チームの個数/h。スキルの上乗せ込み）、day（16h の数）、arrival（食材ごとの1回分たまる時刻）、tc（そろう時刻）、reached、servings（回分）、surplus（そろう時刻の余り）、
@@ -23,7 +23,7 @@ const fin = (x) => (typeof x === 'number' && !isFinite(x) ? null : x);
 const finObj = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, fin(v)]));
 
 function run(o) {
-  // 2026-11-29: 前は旧版の根の形（../../work/uc5/page/kit/）を既定に読んでいた。今は両方とも渡す（scripts/lib/uc5team.mjs の runCli）
+  // 前は旧版の根の形（../../work/uc5/page/kit/）を既定に読んでいた。今は両方とも渡す（scripts/lib/uc5team.mjs の runCli）
   if (!o.data || !o.meals) throw new Error('--data と --meals を渡す（kit/data.js と kit/meals_all.js の形）');
   const dataF = path.resolve(o.data);
   const mealsF = path.resolve(o.meals);

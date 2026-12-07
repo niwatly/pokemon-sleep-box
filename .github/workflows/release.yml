@@ -1,5 +1,6 @@
-# リリース（設計書 11 章、CONTRIBUTING.md「版と tag」）。VERSION を上げた Pull Request が main に入ると、tag v<VERSION> と GitHub Release を作る。
+# リリース。VERSION を上げた Pull Request が main に入ると、tag v<VERSION> と GitHub Release を作る。
 # PATCH が 0 でない版は持ち主の環境で試す版なので、pre-release の印を付け、記録は自動の一覧にする（利用者のボックスは channel が test のときだけ取る）。
+# PATCH が 0 の版は、Release Drafter の下書きを公開する。
 # リポジトリの設定で変えられないリリース（immutable releases）を有効にしておく（出した版の tag は動かせない）。
 name: release
 on:
@@ -23,7 +24,9 @@ jobs:
           v="v$(tr -d '[:space:]' < VERSION)"
           echo "$v" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "VERSION は MAJOR.MINOR.PATCH で書く: $v"; exit 1; }
           if gh release view "$v" >/dev/null 2>&1; then echo "$v はもうある"; exit 0; fi
-          notes="docs/releases/$v.md"
           pre=""; case "$v" in *.0) ;; *) pre="--prerelease" ;; esac
-          if [ -z "$pre" ] && [ -f "$notes" ]; then gh release create "$v" --target "$GITHUB_SHA" --title "$v" --notes-file "$notes"
+          # 出す版（PATCH が 0）は、Release Drafter の下書き（版を上げる Pull Request で書き直したもの）を、この版として公開する
+          draft=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft)][0].id // empty')
+          if [ -z "$pre" ] && [ -n "$draft" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$draft" -f tag_name="$v" -f target_commitish="$GITHUB_SHA" -f name="$v" -F draft=false -f make_latest=true
           else gh release create "$v" --target "$GITHUB_SHA" --title "$v" --generate-notes $pre; fi

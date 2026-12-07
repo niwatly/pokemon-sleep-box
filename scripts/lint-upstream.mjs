@@ -1,9 +1,10 @@
-// upstream リポジトリの決まり（設計書 12.2）を機械で止める。CI の lint の job が回す。
+// upstream リポジトリの決まりを機械で止める。CI の lint の job が回す。
 //   node scripts/lint-upstream.mjs           … 作業ツリー（git に入るファイル）を見る
 //   node scripts/lint-upstream.mjs --dist    … build した dist/ も見る（ファイルの数、外部の URL）
-//   node scripts/lint-upstream.mjs --user    … 利用者のリポジトリのアップデートの build（scripts/user.mjs update）。user/ と禁止語は見ず、権利と Artifact の決まりだけ（--dist を含む）
-// 禁止語の一覧（開発者のニックネームなど）はリポジトリに書かず、環境変数 FORBIDDEN_WORDS（1 行 1 語）か
-// FORBIDDEN_WORDS_FILE（そのファイル）で渡す。CI では GitHub Actions のシークレット FORBIDDEN_WORDS。
+//   node scripts/lint-upstream.mjs --user    … 利用者のリポジトリのアップデートの build（scripts/user.mjs update）。user/ と本文の形は見ず、権利と Artifact の決まりだけ（--dist を含む）
+//   node scripts/lint-upstream.mjs --text    … 標準入力の文（Pull Request の本文と commit の本文）を、漏れると取り返せない形だけで見る
+// 漏れると取り返せないもの（鍵とトークン、メールアドレス、Artifact の URL、画面収録とスクリーンショット）だけを止める。
+// それ以外（ニックネーム、セッションの URL、開発の内情の説明）は止めず、見つけたら後から直す。
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -25,33 +26,39 @@ if (!USER_MODE) for (const f of files) {
   if (/"nickname"\s*:/.test(s) && /"species(_ja)?"\s*:/.test(s)) err("個体のデータ", `${f}：個体の形のデータ（nickname と species）。架空の固定データは test/fixtures/ に置く`);
 }
 
-// 2. 個人を特定できるものを入れない：禁止語（シークレット）と、URL とメールアドレスの形
-const words = USER_MODE ? [] : (process.env.FORBIDDEN_WORDS ?? (process.env.FORBIDDEN_WORDS_FILE ? readFileSync(process.env.FORBIDDEN_WORDS_FILE, "utf8") : "")).split("\n").map((w) => w.trim()).filter(Boolean);
-if (!words.length && !USER_MODE) {
-  if (process.env.CI) err("禁止語", "禁止語の一覧が空（シークレット FORBIDDEN_WORDS を設定する）");
-  else console.warn("禁止語の一覧が無いので、禁止語は見ない（FORBIDDEN_WORDS_FILE で渡す）");
-}
-const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// 語の前は文字でないこと、後ろは文字でないか助詞（「〇〇の」「〇〇・」など）。「りんごさんヨーグルト」のような長い語の一部は当てない
-const wordRe = words.length ? new RegExp(`(?<![\\p{L}\\p{N}ー])(${words.map(esc).join("|")})(?!(?![のはがをにとでやもへ])[\\p{L}\\p{N}ー])`, "gu") : null;
+// 2. 漏れると取り返せないもの：鍵とトークン、メールアドレス、Artifact の URL の形
 const SHAPES = [
-  [/claude\.ai\/artifact\/[A-Za-z0-9]{8,}/g, "Artifact の URL"],
-  [/claude\.ai\/(code\/)?session_[A-Za-z0-9]+/g, "セッションの URL"],
+  [/claude\.ai\/(public\/)?artifacts?\/[A-Za-z0-9-]{8,}/g, "Artifact の URL"],
   [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "メールアドレス"],
+  [/\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})\b/g, "GitHub のトークン"],
+  [/\bsk-ant-[A-Za-z0-9_-]{20,}/g, "Anthropic の鍵"],
+  [/\bAKIA[0-9A-Z]{16}\b/g, "AWS の鍵"],
+  [/\bAIza[0-9A-Za-z_-]{35}\b/g, "Google の鍵"],
+  [/\bxox[abprs]-[A-Za-z0-9-]{10,}/g, "Slack のトークン"],
+  [/-----BEGIN [A-Z ]*PRIVATE KEY-----/g, "秘密鍵"],
 ];
 const MAIL_OK = /^(noreply@anthropic\.com|[\w.+-]+@users\.noreply\.github\.com|.*@example\.(com|org))$/;
-if (!USER_MODE) for (const f of files) {
-  if (!TEXT.test(f) || f === "package-lock.json") continue;
-  const s = read(f);
+const scan = (s, where) => {
   const lineOf = (i) => s.slice(0, i).split("\n").length;
-  if (wordRe) for (const m of s.matchAll(wordRe)) err("禁止語", `${f}:${lineOf(m.index)}：禁止語（${m[1].length} 文字）`);
   for (const [re, what] of SHAPES) for (const m of s.matchAll(re)) {
     if (what === "メールアドレス" && MAIL_OK.test(m[0])) continue;
-    err("禁止語", `${f}:${lineOf(m.index)}：${what}（${m[0].slice(0, 24)}…）`);
+    err("漏れると取り返せないもの", `${where}:${lineOf(m.index)}：${what}（${m[0].slice(0, 12)}…）`);
   }
+};
+if (process.argv.includes("--text")) {
+  scan(readFileSync(0, "utf8"), "本文");
+  if (errs.length) { console.error(errs.join("\n")); process.exit(1); }
+  console.log("lint:upstream --text 通った");
+  process.exit(0);
+}
+if (!USER_MODE) for (const f of files) {
+  if (/\.(mp4|mov|webm|m4v|jpe?g|heic)$/i.test(f)) err("漏れると取り返せないもの", `${f}：画面収録やスクリーンショットを置かない`);
+  if (f.endsWith(".png") && !f.startsWith("test/golden/")) err("漏れると取り返せないもの", `${f}：画像は基準画像（test/golden/）のほかに置かない`);
+  if (!TEXT.test(f) || f === "package-lock.json") continue;
+  scan(read(f), f);
 }
 
-// 3. 権利の決まり：絵の素材を置かない。ゲームの絵は repository に置かず、build が配信から取る（scripts/fetch-img.mjs。2026-12-06）。
+// 3. 権利の決まり：絵の素材を置かない。ゲームの絵は repository に置かず、build が配信から取る。
 //  public/img に置くのは一覧（index.json）だけ。取って開いた絵（public/img/<種類>/、svg.json）は .gitignore で外れるので、ここには出てこない
 for (const f of files) if (f.startsWith("assets/")) err("絵", `${f}：素材の置き場 assets/ は使わない`);
 for (const f of files) if (f.startsWith("public/img/") && f !== "public/img/index.json") err("絵", `${f}：ゲームの絵を repository に置かない（build が配信から取る。scripts/fetch-img.mjs）`);
@@ -95,4 +102,4 @@ if (errs.length) {
   console.error(`\n${new Set(errs).size} 件。upstream の決まり（設計書 12.2）に当たった`);
   process.exit(1);
 }
-console.log(`lint:upstream 通った（${files.length} ファイル${words.length ? `、禁止語 ${words.length}` : ""}）`);
+console.log(`lint:upstream 通った（${files.length} ファイル）`);

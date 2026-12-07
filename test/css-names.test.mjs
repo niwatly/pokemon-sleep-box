@@ -1,4 +1,4 @@
-// CSS の 3 系統（ボックス、食材活用、動画・画像での更新）で、同じ名前の class を別の物に使っていないか（2026-11-30 backlog 33 の CSS の整理 段 2）。
+// CSS の 3 系統（ボックス、食材活用、動画・画像での更新）で、同じ名前の class を別の物に使っていないか。
 //  ボックス：面ごとの CSS（scripts/lib/box-css.mjs の BOX_CSS）と src/box/info.css。食材活用：src/uc5/style.css（.uc5 の中）。更新：src/box/bulk.css（.bu の中）。
 //  どの系統の中でも同じ形で効く部品の土台は src/ds.css と src/ds-app.css（デザインシステムの部品）と src/box/ident.css（個体の識別）。
 //  食材活用と更新の CSS が持つ名前は、ほかの系統（ボックス、部品の土台、もう一方）と重ならない。重ねてよいのは、部品の土台の部品を
@@ -26,13 +26,13 @@ export function classNames(css) {
   return names;
 }
 
-const boxStyle = BOX_CSS.map(read).join("\n"); // ボックスの面ごとの CSS（scripts/lib/box-css.mjs。2026-11-30 段 3 で src/box.html の <style> から分けた）
+const boxStyle = BOX_CSS.map(read).join("\n"); // ボックスの面ごとの CSS
 const systems = {
   box: new Set([...classNames(boxStyle ?? ""), ...classNames(read("src/box/info.css"))]),
   uc5: classNames(read("src/uc5/style.css")),
   bu: classNames(read("src/box/bulk.css")),
 };
-const base = { ds: classNames(read("src/ds.css") + "\n" + read("src/ds-app.css")), ident: classNames(read("src/box/ident.css")) }; // 部品の土台（テンプレートの src/ds.css とこのアプリの src/ds-app.css。2026-11-30 src/box/ds.css から分けた）
+const base = { ds: classNames(read("src/ds.css") + "\n" + read("src/ds-app.css")), ident: classNames(read("src/box/ident.css")) }; // 部品の土台
 // 部品の土台の部品で、食材活用か更新の CSS が置き場を足すもの
 const SHARED = new Set(["btn1", "btn2", "btnt", "cdlg", "note", "pbar", "kv", "vals", "val", "res", "steps", "stepno", "stx", "seg2", "qb", "idt", "idig", "idpb", "idpk", "idh", "sli", "sli-row", "sli-ck", "open", "dock", "show"]);
 const ROOTS = new Set(["uc5", "bu"]);
@@ -60,7 +60,6 @@ test("重ねてよい名前は、部品の土台が持つ部品", () => {
 });
 
 // 食材活用と更新の JS が組み立てる class の名前（class="…" の地の文字と、' name' のように頭に空白を付けて足す名前）も、ボックスの CSS の名前に重ならない
-//  （ボックスの規則が中の要素に当たらないように。2026-11-30 に、食材活用の行の印 grp2 がボックスの .grp2 に当たっていたのを uc5-grp2 にした）
 function markupNames(js) {
   const out = new Set();
   for (const m of js.matchAll(/class="([^"]*)"/g)) for (const w of m[1].replace(/\$\{(?:[^{}]|\{[^}]*\})*\}/g, " ").replace(/\$\{[\s\S]*$/, "").split(/\s+/)) if (/^[a-z][\w-]*$/i.test(w)) out.add(w);

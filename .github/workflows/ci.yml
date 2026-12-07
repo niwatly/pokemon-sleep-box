@@ -1,6 +1,6 @@
-# 検査（設計書 12 章）。Pull Request で回し、job はすべて main の必須の検査にする。
+# 検査。Pull Request で回し、job はすべて main の必須の検査にする。
 # 利用者のリポジトリ（テンプレートから作ったもの）では回さない（private の Actions の無料枠を使わない。user/ があるのが正しい）。
-# upstream も private なので、月の無料枠（2,000 分）に収める（2026-12-06 持ち主「無料の範囲で使いたい」）：
+# Actions の使う分を抑える：
 #  - main への push では回さない。Pull Request の検査は main と合わせた形（merge の ref）で回るので、main に入った後の検査と同じものを見ている
 #  - build が変わったファイルを見て、要らない検査をとばす。とばした job は「skipped」になり、必須の検査は通った扱いになる（merge は止まらない）
 #      shoot：表示に効くファイル（SHOOT の一覧）が 1 つも変わっていなければとばす
@@ -33,7 +33,7 @@ jobs:
           # 表示に効くファイル（build:fixed と撮影の試験が読むもの）。足りないと見た目の崩れを見逃すので、迷ったら足す
           SHOOT: '^(src/|calc/|data/|public/|user\.example/|scripts/build[^/]*\.mjs$|scripts/lib/|test/app\.spec\.mjs$|test/lib/|test/fixtures/|test/golden/|test/[^/]*\.json$|test/mock-[^/]*\.js$|playwright\.config\.mjs$|package(-lock)?\.json$|apps\.json$|\.github/workflows/ci\.yml$)'
           # 試験が読まない文書（試験が読む文書（.claude/rules/、docs/writeback-runbook.md など）は入れない）
-          DOCS: '^(README\.md|CONTRIBUTING\.md|CLAUDE\.md|LICENSE|docs/backlog\.md|docs/releases/.*|\.github/ISSUE_TEMPLATE/.*)$'
+          DOCS: '^(README\.md|CONTRIBUTING\.md|CLAUDE\.md|LICENSE|\.github/ISSUE_TEMPLATE/.*)$'
         run: |
           if [ -z "$PR" ]; then echo "test=true" >> "$GITHUB_OUTPUT"; echo "shoot=true" >> "$GITHUB_OUTPUT"; echo "手で起動したので全部を回す"; exit 0; fi
           files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename')
@@ -60,11 +60,16 @@ jobs:
       - name: 配信から絵を取れるか
         if: steps.changes.outputs.img == 'true'
         run: node scripts/fetch-img.mjs --check
-      - name: upstream の決まり（個体のデータ、禁止語、絵の一覧、512 ファイル、外部の URL）
-        env:
-          CI: "1"
-          FORBIDDEN_WORDS: ${{ secrets.FORBIDDEN_WORDS }}
+      - name: upstream の決まり（個体のデータ、漏れると取り返せないもの、絵の一覧、512 ファイル、外部の URL）
         run: node scripts/lint-upstream.mjs --dist
+      - name: Pull Request の本文と commit の本文に、漏れると取り返せないものが無いか
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          { printf '%s\n' "$BODY"; gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/commits?per_page=100" --jq '.[].commit.message'; } | node scripts/lint-upstream.mjs --text
   test:
     needs: build
     if: github.repository == 'niwatly/pokemon-sleep-box' && needs.build.outputs.test == 'true'

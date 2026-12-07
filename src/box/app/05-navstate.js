@@ -1,13 +1,12 @@
-// ボックス 05-navstate.js：面と状態の保存と復元（backlog 08「閉じた後に開き直したときに戻す」と 09「公開し直しの後に戻す」を 1 つの部品で賄う。
-//  設計案は docs/backlog/09-republish-reload.md の「部品の設計案」）。
+// ボックス 05-navstate.js：面と状態の保存と復元。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
 //  保存するもの：何から開いたか（html[data-flow]）、いまの面の名前（html[data-pane]。番号ではなく名前。幅で 1〜3 枚並ぶので）、
 //   開いていた個体（current）とその個体の条件（cond。キャンチケ、稼働時間、計算レベル、銀種・金種）、3 枚目の種類（third）、
 //   育成計画と確率分布の切り替え（tickets、napCandy、cumul）、面ごとの縦スクロールの位置。
-//   一括登録の作業の途中の状態は戻さない（「前回の読み取り結果から続ける」で戻れる。2026-11-09 親の決定で範囲を縮めた）
+//   一括登録の作業の途中の状態は戻さない
 //  保存先：sessionStorage（同じタブでの読み込み直し。09）と localStorage（閉じた後に開き直したとき。08）に同じものを書く。
 //   読むときは sessionStorage を先に見る（同じタブのほうが新しい）。直前まで使っていたとき（保存した時刻から 10 分以内。04-navfresh.js の navFresh）だけ戻し、
-//   しばらく空いたら一覧から（2026-11-22 利用者。前は時間で区切らず、いつも戻していた。2026-11-09 親の決定）
+//   しばらく空いたら一覧から
 //  戻すとき（start の終わり、70-actions.js）：個体を読み終えてから、面の中身を描き、滑らせずにその面へ置き、縦の位置を戻す。
 //   戻した個体がボックスから無くなっていたら一覧に戻す
 // 空の面（09 の 4）：読み込み直しの後、ブラウザか枠が内側の .panes の横の位置だけを持ち越すと、中身を描いていない面が見えたまま、
@@ -30,7 +29,7 @@ function navRead() {
   return null;
 }
 function navSnap() {
-  // 作業の画面を開いている間は、開く前の控え（横並びの面の状態）に作業の名前を足したもの（読み込み直しで、作業の画面と控えた面を戻す。backlog 11）
+  // 作業の画面を開いている間は、開く前の控え（横並びの面の状態）に作業の名前を足したもの
   if (workOpen && workSaved) return { ...workSaved, at: new Date().toISOString(), work: workOpen };
   const h = document.documentElement.dataset;
   const scroll = {};
@@ -66,16 +65,16 @@ function navRestore() {
   navDepth = Number.isInteger(hs) ? hs : 0;
   navHist();
   // 作業の画面を開いていたら、控えた面の上に開き直す（動かさずに。履歴の項目は、同じタブで残っていれば積み直さない）。
-  //  2026-11-16 より前の保存（一括更新とバックアップが横並びの面の流れだったころ）も、作業の画面として開く
+  //  の保存（一括更新とバックアップが横並びの面の流れだったころ）も、作業の画面として開く
   const w = s && (WORKS[s.work] ? s.work : { bulk: "bulk", bulkb: "bulk", backup: "backup" }[s.flow]);
   if (w) { try { openWork(w, { instant: true }); } catch (e) { console.warn("作業の画面を戻せなかった", e); } }
 }
 function navApply(s) {
   const h = document.documentElement.dataset;
   if (["skill", "uc5", "info"].includes(s.third)) setThird(s.third);
-  else if (s.third === "growth") { setThird("info"); if (s.pane === "growth") s.pane = "detail"; } // 前の版の保存：育成計画は 2026-11-28 からおてつだいの面のレベリング（backlog 28）
+  else if (s.third === "growth") { setThird("info"); if (s.pane === "growth") s.pane = "detail"; } // 前の版の保存：育成計画は おてつだいの面のレベリング
   if (Number.isFinite(s.tickets)) setTickets(s.tickets);
-  // いいキャンプチケット（アプリ全体で 1 つ。2026-11-23）。前の版の保存は、開いていた個体の条件（s.cond.camp）に持っていた
+  // いいキャンプチケット。前の版の保存は、開いていた個体の条件（s.cond.camp）に持っていた
   if (typeof s.sneaky === "boolean") setSneaky(s.sneaky);
   if (typeof s.spd === "number") setSpd(s.spd);
   if (typeof s.camp === "boolean") setCampAll(s.camp, { uc5: false }); else if (typeof s.cond?.camp === "boolean") setCampAll(s.cond.camp, { uc5: false }); // 開く前なので食材活用には渡さない
@@ -86,9 +85,9 @@ function navApply(s) {
   if (s.cc && CAND_LVS.includes(s.cc.lv)) Object.assign(candCond, { lv: s.cc.lv, silver: !!s.cc.silver, gold: !!s.cc.gold, evo: typeof s.cc.evo === "string" ? s.cc.evo : CAND_DEF.evo, sleep: PM_SLEEPS.includes(s.cc.sleep) ? s.cc.sleep : "now" , band: ["day", "aw", "sl"].includes(s.cc.band) ? s.cc.band : (s.cb ?? CAND_DEF.band) });
   if (["day", "aw", "sl"].includes(s.cb)) candCond.band = s.cb; // 前の版の控え（時間帯は比較の条件の band に移した）
   if (!["day", "aw", "sl"].includes(candCond.band)) candCond.band = CAND_DEF.band;
-  // 比較の面の視点（2026-11-20 視点の表。鍵は前の並びの軸 ck を流用）。系統に無い列なら renderCand が既定に戻す
+  // 比較の面の視点。系統に無い列なら renderCand が既定に戻す
   setCandLens(typeof s.ck === "string" ? s.ck : null);
-  const flow = s.flow === "candi" ? "cand" : FLOWS[s.flow] ? s.flow : "ind"; // candi（選抜 → 個体情報。2026-11-29 にやめた）を保存した状態は、選抜に戻す
+  const flow = s.flow === "candi" ? "cand" : FLOWS[s.flow] ? s.flow : "ind"; // candiを保存した状態は、選抜に戻す
   let pane = s.flow === "candi" ? "cand" : FLOWS[flow].includes(s.pane) ? s.pane : "list";
   if (flow === "ind") {
     const row = s.ind != null && rows.find((r) => r.p.id === s.ind);
@@ -103,7 +102,7 @@ function navApply(s) {
     // 開いていた系統に育成候補がもういなくても、面は開く（「育成候補はいません」）。系統の鍵が読めなければ一覧に戻す
     if (typeof s.fam === "string" && rows.some(({ p }) => famOf(p) === s.fam)) {
       setCandOpen(s.fam, s.fto ?? null); h.flow = "cand";
-      // 選抜の行の絵から開いたおてつだい（backlog 23）：同じく、個体が無くなっていたら選抜に戻す
+      // 選抜の行の絵から開いたおてつだい：同じく、個体が無くなっていたら選抜に戻す
       if (flow === "candd") {
         if (s.ind != null && rows.some((r) => r.p.id === s.ind)) { setCurrent(s.ind); if (s.cond) Object.assign(cond(current), condMigrate(s.cond)); h.flow = "candd"; renderDetail(); renderGrowth(); }
         else pane = "cand";
@@ -121,19 +120,17 @@ function navApply(s) {
   if (s.cls > 0) { const l = $("cand").querySelector(".clst"); if (l) l.scrollTop = s.cls; } // 比較の面の個体の一覧の縦の位置
 }
 
-// 「戻る」で 1 つ前の面へ（backlog 08。2026-11-11 試作 docs/poc/10-nav-state/ で、Pixel 10 の Claude アプリの端からの「戻る」が
-//  pushState した項目の間は popstate でページに届き、画面が閉じないことを確かめた）。
+// 「戻る」で 1 つ前の面へ。
 //  面の並び（flowSeq()）の前へ進むたびに、進んだ数だけ pushState する（項目には面の番号だけを持つ）。後ろへ戻るとき（パンくず、指で滑らせる）は、
 //  積んだ分を history.go で減らす（このとき来る popstate は自分のものなので読み捨てる）。一覧（0）では項目を積まないので、一覧での「戻る」は今までどおり閉じる。
 //  面の変化はすべて html[data-pane] と data-flow に出るので、それを見て合わせる（押す、滑らせる、戻す、の受け手ごとには書かない）。
 //  流れ（data-flow）が替わっても番号で数える（おてつだいから歯車でバックアップを開くと、同じ 1 枚目の項目のまま。戻ると一覧）
-//  URL は変えない（試作は #p<番号> を付けたが、#<面の名前> にすると、history.go でその項目へ戻ったときにブラウザが同じ id の要素（#detail）まで
-//   縦に送った。2026-11-11 撮影の S27 で見つけた。端末の「戻る」は項目の数で決まり、URL には頼らないとみる）
+//  URL は変えない
 const NAV_HIST = "boxPane";
 let navDepth = 0, navOwnPop = 0;
 const navIdx = () => Math.max(0, flowSeq().indexOf(document.documentElement.dataset.pane || "list"));
 // iOS で前へ進む項目を 2 コマ遅らせて積む形（スワイプで引き出す写しに選んだ枠を写すため）は、写しが滑り始めた前の個体の面になり、
-//  戻った後に面が半分重なって止まったので戻した（2026-12-02。docs/decisions.md）
+//  戻った後に面が半分重なって止まったので戻した
 function navHist() {
   if (!navReady) return;
   const to = navIdx();
@@ -154,10 +151,10 @@ addEventListener("popstate", (ev) => {
   navDepth = Math.min(Number.isInteger(hs) ? hs : 0, seq.length - 1);
   showPane(seq[navDepth]); // パンくずを押したときと同じ（00-base.js）。html[data-pane] が替わっても navHist は番号が同じなので何もしない
   // ブラウザが「戻る」の動きを描いたとき（hasUAVisualTransition）に滑りを止めて一度に切り替える形は、Android の Chrome で「戻る」が
-  //  おてつだいに残る不具合を出したので戻した（2026-12-02。空の画面にも効かなかった。docs/decisions.md）
+  //  おてつだいに残る不具合を出したので戻した
 });
 
-// ── 作業の画面（backlog 11。2026-11-16 利用者が見本 docs/mock/11-global/ の 2 回目で決めた）──
+// ── 作業の画面──
 //  一括更新（個別登録を含む）とバックアップは、横並びの面を丸ごと置き換える 1 枚（#work）で開く。開いている間は html[data-work] に作業の名前。
 //  入口は帯の歯車のメニューだけ。開いている間は帯（パンくず）と歯車を出さず、頭に作業の名前と右に「終了」だけ（作業から作業へは行かない）。
 //  閉じ方は「終了」と端末の「戻る」。開くと履歴の項目を 1 つだけ積み（中の段は積まない）、「戻る」はその項目を外して閉じる。
@@ -165,7 +162,7 @@ addEventListener("popstate", (ev) => {
 //   歯車のメニューに「読み取り中」「確かめ待ち」を出し、開き直すと続きから。動画を選ぶ前、書き終えた後、バックアップは確かめない。
 //  閉じると、開く前の面、個体、面ごとの縦の位置に戻す（開くときに navSnap で控え、閉じるときに navApply。書き終えた値で描き直すため）。
 //  横並びの面は開いている間も隠すだけ（box.html の .work。切り替わりはフェードスルー）
-const WORKS = { bulk: "ボックス更新", backup: "バックアップ設定" }; // 名前は設計書「具体の名前」（2026-11-22）
+const WORKS = { bulk: "ボックス更新", backup: "バックアップ設定" };
 const NAV_WORK = "boxWork";
 let workOpen = null, workSaved = null;
 const workEl = $("work");

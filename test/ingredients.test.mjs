@@ -1,4 +1,4 @@
-// 食材の正本（data/game/ingredients.json）と、写しを持つ所が同じかを試す（2026-11-29 backlog 33 の段 4）。
+// 食材の正本（data/game/ingredients.json）と、写しを持つ所が同じかを試す。
 //   node --test test/ingredients.test.mjs
 // 写しを持つ所：calc/js/uc1.js の INGREDIENT_JA（ブラウザが import する計算なので JSON を読まずに表で持つ）、
 // calc/js/uc5-dex.json の ing_energy（scripts/uc5-dex.mjs --write がここから作る）、固定したデータの控え（test/fixtures/db/uc5-dex.json）

@@ -6,7 +6,7 @@
 // - 個体は解決層（resolver.js）を通して受け取る。データ（個体の DB、種族、進化）は引数 data = {db, species, evolution}
 // - 回答は uc1Report() で、Python の uc1_report と一字一句同じ Markdown を作る
 // - いいキャンプチケット: campTicket=true で おてつだいスピード1.2倍（時間は÷1.2）と最大所持数1.2倍（切り上げ）
-// - おてつだいスピードダウン（JS だけ。2026-12-04）: speedDown=1.15 や 1.35 で おてつだい時間に掛ける（EX フィールドの合わないポケモンの仮定。速くなる側は扱わない）
+// - おてつだいスピードダウン: speedDown=1.15 や 1.35 で おてつだい時間に掛ける（EX フィールドの合わないポケモンの仮定。速くなる側は扱わない）
 // - UC5 向けに、1時間あたりの食材の期待値を ingredientsPerHour() で返す
 //
 // Python と合わせるための書き方:
@@ -53,9 +53,9 @@ export const MAIN_SKILLS = {
   "プレゼント（食材ゲットS）": ["ing", [4, 6, 8, 10, 12, 15, 17]],
   "きのみバースト": ["berry", [11, 14, 21, 24, 27, 30]],
   "りゅうせいぐん（きのみバースト）": ["berry", [12, 21, 29, 38, 43, 48]], // 同タイプ1種族のみ
-  "ばけのかわ（きのみバースト）": ["berry", [8, 10, 15, 17, 19, 21]], // 2026-11-29。大成功は SKILL_GREAT
+  "ばけのかわ（きのみバースト）": ["berry", [8, 10, 15, 17, 19, 21]], // 。大成功は SKILL_GREAT
   "みかづきのいのり（げんきオールS）": ["berry", [5, 9, 13, 17, 21, 25]], // 同タイプ1種族のみ
-  // 2026-11-03 追加。出す量は合計個数の期待値だけ（種類は扱わない）
+  // 。出す量は合計個数の期待値だけ（種類は扱わない）
   "食材セレクトS": ["ing", [5, 6, 8, 11, 13, 16, 18]],
   "きょううん（食材セレクトS）": ["ing", [5, 6, 8, 11, 13, 16, 18]],
   "かいりきバサミ（食材セレクトS）": ["ing", [5, 6, 8, 11, 13, 16, 18]],
@@ -66,7 +66,7 @@ export const SKILL_ING_FACTOR = {
   "きょううん（食材セレクトS）": 0.86,
   "かいりきバサミ（食材セレクトS）": 1 + 0.1668,
 };
-// 大成功のあるスキル（2026-11-29 利用者「ばけのかわも対象に含まれてる？」。docs/spec/main-skill-effects.md）：
+// 大成功のあるスキル：
 //  rate：発動ごとの大成功の確率、mult：大成功のときの量の倍率。大成功は次の睡眠リサーチまで起きない＝1 日に 1 回まで。
 //  ばけのかわ：0.185（RaenonX の実測 7932 回）、3 倍（自分の分もチーム分も）。
 //  1 日の発動回数 k のとき、大成功の上乗せは (mult - 1)·B·(1 - (1 - rate)^k)（B は 1 回の量）。発動ごとに rate·(mult - 1) を掛けると 1 日の上限の分だけ多く出る。
@@ -105,10 +105,10 @@ export const NO_OUTPUT_SKILLS = [
   "げんきオールS", "げんきチャージS", "げんきエールS", "つきのひかり（げんきチャージS）",
   "エナジーチャージS", "エナジーチャージM", "ゆめのかけらゲットS", "料理パワーアップS", "料理チャンスS",
   "おてつだいサポートS", "おてつだいブースト", "ゆびをふる", "へんしん（スキルコピー）", "ものまね（スキルコピー）",
-  "きのみゾーン", "マジカルフレイム（料理アドバンスS）", // 2026-11-08 UC6：鍋の容量と料理の大成功の確率を上げる（自分の産出には入らない）
+  "きのみゾーン", "マジカルフレイム（料理アドバンスS）", // 鍋の容量と料理の大成功の確率を上げる（自分の産出には入らない）
 ];
 
-// オールマイティー（ミュウ）: 指しているスキルごとの基礎スキル確率（%）。RaenonX（取得 2026-10-11）
+// オールマイティー（ミュウ）: 指しているスキルごとの基礎スキル確率（%）。RaenonX
 export const VERSATILE_SKILL_RATE = {
   "エナジーチャージS": 6.4, "げんきチャージS": 6.4, "げんきエールS": 4.39, "エナジーチャージM": 4.0,
   "ゆめのかけらゲットS": 4.0, "おてつだいサポートS": 4.0, "食材ゲットS": 4.0, "料理パワーアップS": 4.0,
@@ -232,11 +232,11 @@ export function helpTimes(d, mode, durationSec, sleepStartEnergy = 100.0) {
 
 // チームの編成の条件（JS だけ。calc/py には無い）。pair：ラティオスとラティアスを一緒に編成する。
 //  条件は引数で渡す（skillItems の { pair }、loadIndividual の pair、Individual の pair、uc5data.js の buildDS の pair）。既定は false で、基準値（test/calc/）はこちら。
-//  ボックスのページ、build の食材活用の写し、チャット（scripts/pokesleep.mjs）は TEAM_BOX を渡す（2026-11-29 利用者「ラティアスとの編成を前提として。効果は確かめて」）。
-//  2026-11-29 書き換えられる global（TEAM.pair）をやめた：ページだけ true にしていて、build の写しとページが作り直す写しで値が違った（backlog 33 の不具合 3）
+//  ボックスのページ、build の食材活用の写し、チャット（scripts/pokesleep.mjs）は TEAM_BOX を渡す。
+//  書き換えられる global（TEAM.pair）をやめた：ページだけ true にしていて、build の写しとページが作り直す写しで値が違った
 export const TEAM_BOX = Object.freeze({ pair: true });
 // pair のときのスキル 1 回の量。りゅうせいぐん：チームのドラゴンタイプがラティオスとラティアスの 2 種族（n=2）に、ラティアスがいるときの自分の分の加算（Lv1〜6 で +2、+4、+6、+8、+9、+10）
-//  を足した数。出典：nitoyon の計算機 src/util/MainSkill.ts の getDracoMeteorBerryCount（2026-11-29 確認。ポケモンWiki、kawasakishun の記述と照らした。docs/spec/main-skill-effects.md）
+//  を足した数。出典：nitoyon の計算機 src/util/MainSkill.ts の getDracoMeteorBerryCount
 export const PAIR_SKILLS = { "りゅうせいぐん（きのみバースト）": [16, 28, 35, 47, 53, 60] };
 /** スキル1回あたり [種類, 個数]（skill_items）。発動回数のみのスキルは [null, 0] */
 export function skillItems(name, level, { pair = false } = {}) {
@@ -256,7 +256,7 @@ export function skillItems(name, level, { pair = false } = {}) {
     if (Object.hasOwn(MAIN_SKILLS, target)) {
       const [kind, vals] = MAIN_SKILLS[target];
       if (level == null) throw new ValueError(`オールマイティー（${target}）のLvが未登録。Lvを確認してから計算する`);
-      // 指している効果の最大Lvを超える分は、その最大Lvの効果量で打ち切る（2026-11-03 利用者。calc/py も同じ）
+      // 指している効果の最大Lvを超える分は、その最大Lvの効果量で打ち切る
       return [kind, at(vals, Math.min(level, vals.length) - 1)];
     }
     if (NO_OUTPUT_SKILLS.includes(target)) return [null, 0];
@@ -307,12 +307,12 @@ function sortedDist(m) {
 
 /** mode: 'awake' or 'sleep'（simulate）。tapIntervalSec: 非睡眠の回収間隔（null なら毎回すぐ回収）。
  *  sleepStartEnergy: 睡眠開始時のげんき（睡眠のみ。既定100）
- *  dist: false なら、スキルの回数の分布（skill_dist）を出さず、平均（skill_count）だけを出す（JS だけ。calc/py に無い。2026-11-21 backlog 02）。
+ *  dist: false なら、スキルの回数の分布（skill_dist）を出さず、平均（skill_count）だけを出す。
  *   発動した回数（状態の cnt）を状態に持たず、確率 × 発動した数を 1 つの合計に足す。cnt は先の分かれ方（満杯、ストック、天井）に効かないので、
  *   ほかの出力は同じ。起床中（毎回すぐ回収）は状態が cnt で分かれなくなり、状態の数が h の 2 乗から 1 次に減る（比較の面と食材活用が使う）。
  *   state_peak：おてつだい 1 回の後の状態の数の最大（重さの目安。test/simulate-mean.test.mjs） */
 // sneaky：常時いつのまに育成（所持枠がいつも満杯。おてつだいは毎回いつのまに育成で、きのみだけを持ち、スキルの抽選も無い。起床中も回収しない）。
-//  ボックスのシミュレーションの「環境・イベント」（2026-11-28 利用者「シミュレーションの環境条件に「常時いつのまに育成」を追加したい」）。JS だけ（calc/py には無い。既定の false は前と同じ）
+//  ボックスのシミュレーションの「環境・イベント」。JS だけ（calc/py には無い。既定の false は前と同じ）
 export function simulate(ind, mode, durationSec, tapIntervalSec = null, sleepStartEnergy = 100.0, { dist = true, sneaky = false } = {}) {
   const d = ind.derived();
   const interval = d.interval_sec;
@@ -444,8 +444,7 @@ export function simulate(ind, mode, durationSec, tapIntervalSec = null, sleepSta
     derived: d,
   };
   // 時間で見た内訳: 満杯の状態でいる時間＝いつのまに育成の時間
-  //  sneaky は区間の始まり（0 秒）から終わりまで満杯（起床中も回収しない）なので、区間全体（2026-11-29 backlog 33 の段 10。
-  //  前は 1 回目のおてつだいの後から数え、最初のおてつだいまでの時間が抜け、起床中は「常時回収は満杯にならない」で 0 になっていた）
+  //  sneaky は区間の始まり（0 秒）から終わりまで満杯（起床中も回収しない）なので、区間全体
   let sneakyTime = sneaky ? durationSec : 0.0;
   if (!sneaky) times.forEach(([, t1], h) => {
     let nxt = h + 1 < nHelps ? times[h + 1][1] : durationSec;
@@ -478,7 +477,7 @@ export function simulate(ind, mode, durationSec, tapIntervalSec = null, sleepSta
 
 /** [Individual, Resolved] を返す（load_individual）。個体は解決層を通して受け取る。
  *  欠けている項目のうち、UC1が止めるのはせいかくだけ（メインスキルLvは効果量が要るときに skillItems で止める） */
-// sleepMinutes（2026-11-20 backlog 15。JS だけ）: 一緒に眠った時間を仮定する（分）。null なら個体の今の値（未登録なら区分で代用した値）
+// sleepMinutes: 一緒に眠った時間を仮定する（分）。null なら個体の今の値（未登録なら区分で代用した値）
 // pair：チームの条件（上の TEAM_BOX）
 // speedDown：おてつだいスピードダウン（おてつだい時間に掛ける。1 はなし。JS だけ）
 export function loadIndividual(data, ref, { assumedLevel = null, evolveTo = null, campTicket = false, seeds = {}, sleepMinutes = null, nature = null, pair = false, speedDown = 1 } = {}) {
@@ -488,8 +487,8 @@ export function loadIndividual(data, ref, { assumedLevel = null, evolveTo = null
     r.assumptions = [...r.assumptions.filter((a) => a !== "一緒に眠った時間は今の値のまま"), `一緒に眠った時間${pyIntComma(Math.floor(sleepMinutes / 60))}時間`];
     r.virtual = true;
   }
-  // nature：せいかくを仮定で替える（ボックスの「真っ白ミント」。せいかくの補正なしのせいかくを渡す。2026-11-23）
-  //  mint_used：真っ白ミントを使った個体（2026-11-24 利用者「お願い」）。せいかくの名前は元のまま持ち、計算はいつも補正なしのせいかく（まじめ）で
+  // nature：せいかくを仮定で替える
+  //  mint_used：真っ白ミントを使った個体。せいかくの名前は元のまま持ち、計算はいつも補正なしのせいかく（まじめ）で
   if (!nature && r.record.mint_used) nature = "まじめ";
   const p = nature ? { ...r.record, nature } : r.record;
   if (!nature && r.missing.includes("nature")) {
@@ -568,7 +567,7 @@ export function ingredientsPerHour(ind) {
 // ---------------------------------------------------------------------------
 // 回答の作成（UC1の定義「出力」の形式）
 // ---------------------------------------------------------------------------
-export const DEFAULTS = { awake_min: 930, tap_min: null, sleep_min: 510, sleep_energy: 100.0 }; // 非睡眠は常時回収（2026-11-03 利用者。それまでは 1 時間ごと）
+export const DEFAULTS = { awake_min: 930, tap_min: null, sleep_min: 510, sleep_energy: 100.0 }; // 非睡眠は常時回収
 
 export function _hm(sec) {
   const m = pyRound(sec / 60);
@@ -616,7 +615,7 @@ export function uc1Report(data, ref, {
   lines.push("");
   lines.push("| 項目 | 値 |");
   lines.push("|---|---|");
-  // mint_used（真っ白ミントを使った個体）は、計算はせいかくの補正なし（loadIndividual）。名前だけ出すと補正が入った値と読めるので書き添える（2026-11-29 backlog 33 の段 10）
+  // mint_used（真っ白ミントを使った個体）は、計算はせいかくの補正なし（loadIndividual）。名前だけ出すと補正が入った値と読めるので書き添える
   const mintTxt = p.mint_used ? "（真っ白ミント使用済み：補正なしで計算）" : "";
   lines.push(`| 種族・レベル・せいかく | ${p.species_ja} Lv${p.level}・${p.nature}${mintTxt} |`);
   if (campTicket) {

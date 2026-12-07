@@ -1,4 +1,4 @@
-// 面の並び（道筋）と、見える面・パンくずの決まり（src/box/app/03-path.js）を試す（2026-11-22 設計書「画面遷移」、backlog 23）。
+// 面の並び（道筋）と、見える面・パンくずの決まり（src/box/app/03-path.js）を試す。
 //   npm run test:path
 import { test } from "node:test";
 import assert from "node:assert/strict";

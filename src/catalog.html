@@ -7,8 +7,8 @@
 <!-- @info-css -->
 <!-- @catalog-themes -->
 <style>
-/* 部品のカタログ（2026-11-29 backlog 33 の段 5b）。デザインシステム（.claude/rules/design-system.md）の部品を、ボックスと同じ class と同じ CSS で並べる。
-   部品の見た目の CSS はここに書かない（build がデザインシステムの部品の土台（テンプレートの src/ds.css とこのアプリの src/ds-app.css）、ボックスの面ごとの CSS（scripts/lib/box-css.mjs。2026-11-30 に src/box.html の <style> から分けた）、src/box/bulk.css、src/box/info.css をそのまま入れる）。
+/* 部品のカタログ。デザインシステム（.claude/rules/design-system.md）の部品を、ボックスと同じ class と同じ CSS で並べる。
+   部品の見た目の CSS はここに書かない。
    ここにあるのはカタログの並べ方だけ。色の値は書かず、トークンを使う。
    ライトとダークの列（.cat-light、.cat-dark）は、build が src/tokens.css の :root と :root[data-theme="dark"] の値をその class に写して作る（<!-- @catalog-themes -->）。
    フォーカスの見え方は、build が部品の CSS の :focus-visible に .cat-fv を足すので、.cat-fv を付けた要素に出る */
@@ -38,7 +38,7 @@
 .cat-wide { width: 100%; }
 .cat-wide > .cat-st { width: 100%; justify-items: stretch; }
 /* 重なる部品（menu、popover、dialog、snackbar、bottom app bar、loading の札）の舞台。contain: layout で position: fixed の基準をこの箱にする。
-   transform（前は translateZ(0)）にしない：箱が別の層（コンポジターの層）になり、書体が後から届くと、半透明の暗い面の下の文字の描き直しが撮るたびに揺れた（2026-11-29 backlog 07） */
+   transform（前は translateZ(0)）にしない：箱が別の層（コンポジターの層）になり、書体が後から届くと、半透明の暗い面の下の文字の描き直しが撮るたびに揺れた */
 .cat-stage { position: relative; contain: layout paint; overflow: hidden; height: 220px; border-radius: var(--radius-part); background: var(--bg); border: var(--hairline) solid var(--line); }
 .cat-stage.tall { height: 260px; }
 .cat-stage.menu { height: 290px; }
@@ -672,7 +672,7 @@
   }
   // 描き終えたことを知らせる（撮影は html[data-state] と html[data-busy] を待つ。CLAUDE.md「守ること」）：レイアウトを決めて書体の読み込みを始めさせ、
   //  書体（文字の範囲ごとのファイル）、絵、終わりのある動きが済み、2 コマ描いてから ready にする。前は描いた直後に ready にし、
-  //  全場面を撮る負荷の下で書体が遅れて届くと、popover の暗い面の下の見出しが 1 回目だけ違って撮れた（2026-11-29 backlog 07 の S188）
+  //  全場面を撮る負荷の下で書体が遅れて届くと、popover の暗い面の下の見出しが 1 回目だけ違って撮れた
   const d = document.documentElement;
   d.dataset.busy = "catalog";
   const frame = () => new Promise((ok) => requestAnimationFrame(() => ok()));

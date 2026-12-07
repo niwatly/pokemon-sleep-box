@@ -57,7 +57,7 @@ Pokémon Sleep の手持ちを丸ごと入れておき、どの個体を育て�
 
 困ったら、まずプロジェクト（かクラウドセッション）で、起きたことをそのまま伝えて直すよう頼む。
 
-- それで直らないときは、[不具合のフォーム](https://github.com/niwatly/pokemon-sleep-box/issues/new?template=bug.yml)から知らせる。足してほしい機能やゲームの更新（新しいポケモンや料理）への対応は、[要望のフォーム](https://github.com/niwatly/pokemon-sleep-box/issues/new?template=request.yml)から出す。issue はほかの利用者も読めるので、ニックネーム、ボックスの URL、メールアドレスは貼らない。無保証で、開発者はできる範囲で応える
+- それで直らないときは、[不具合のフォーム](https://github.com/niwatly/pokemon-sleep-box/issues/new?template=bug.yml)から知らせる。足してほしい機能やゲームの更新（新しいポケモンや料理）への対応は、[要望のフォーム](https://github.com/niwatly/pokemon-sleep-box/issues/new?template=request.yml)から出す。issue は誰でも読めるので、ニックネーム、ボックスの URL、メールアドレスは貼らない。無保証で、開発者はできる範囲で応える
 - やめるときは、ボックスの Artifact と自分のリポジトリを消す。データは `user/` の JSON として手元に残せる
 
 ## 詳しく知りたいとき
@@ -73,7 +73,7 @@ Pokémon Sleep の手持ちを丸ごと入れておき、どの個体を育て�
 | Claude が守る決まりを知る | [CLAUDE.md](CLAUDE.md) |
 | 権利とライセンス、ゲームのデータの出典 | [LICENSE](LICENSE) |
 
-ゲームのデータと絵は MIT の対象外で、権利は権利者にある。使うのは非商用に限り、ボックスを人と共有しない（詳しくは [LICENSE](LICENSE)）。
+ゲームのデータと絵は MIT の対象外で、権利は権利者にある。使うのは非商用に限り、ボックスを人と共有しない（詳しくは [LICENSE](LICENSE)）。ゲームのデータの数値は、nitoyon の [Calc Tools for Pokémon Sleep](https://github.com/nitoyon/pokesleep-tool) と RaenonX の [ポケスリ攻略ツール](https://pks.raenonx.cc/) から取った。
 
 ## Claude の案内役
 

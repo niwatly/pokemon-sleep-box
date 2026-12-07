@@ -1,10 +1,10 @@
-// ボックス 45-backup.js：バックアップの面（docs/notes/sync-design.md 版 2。見本は docs/design-stage/12-backup/）。
+// ボックス 45-backup.js：バックアップの面。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
-// 帯の歯車のメニューの「バックアップ」から、作業の画面（05-navstate.js の openWork）で開く（2026-11-16 backlog 11。前は横並びの 2 枚目か 3 枚目の面）。
+// 帯の歯車のメニューの「バックアップ」から、作業の画面（05-navstate.js の openWork）で開く。
 // 状態は、ページから予定のタスクの一覧（Claude Code Remote の list_triggers）を読み、指示の文の 1 行目の印で見分ける。
 //  none（0 件）、on（有効で前回は成功、またはまだ動いていない）、fail（有効で前回は失敗）、off（止まっている）、two（2 件以上）、err（読めない）、na（コネクタが使えない）
 //  一覧を読むのは面を開いたときと「設定完了を確認する」を押したときだけ（mcp の最初の呼び出しで閲覧者に許可を聞くので、ページを開いただけでは呼ばない）
-// repository の名前と予定のタスクの印は、持ち主の設定（owner.json の repository と task_mark）を build が入れる（2026-11-29 backlog 33 の段 9。docs/fork.md）
+// repository の名前と予定のタスクの印は、持ち主の設定（owner.json の repository と task_mark）を build が入れる
 const BK_REPO = "__OWNER_REPOSITORY__";
 const BK_MARK = "__OWNER_TASK_MARK__";
 const BK_PROMPT = `${BK_MARK}
@@ -42,7 +42,7 @@ const bkSteps = () => `
   </ol>`;
 const bkWhen = (iso) => new Date(iso).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 const bkLast = (t) => { const r = t?.last_run; if (!r?.fired_at) return "まだ動いていない"; const s = r.status || ""; return `${bkWhen(r.fired_at)}（${/SUCCEEDED/.test(s) ? "成功" : /FAILED|ERROR/.test(s) ? "失敗" : "実行中"}）`; };
-// 反映待ちの個体の数と、当てられなかった変更（束の error）。理由は中身の JSON を出さず、どの個体の、何が、なぜかを 1 行ずつ（2026-11-08 利用者「途切れてるし見せ方雑では」）
+// 反映待ちの個体の数と、当てられなかった変更（束の error）。理由は中身の JSON を出さず、どの個体の、何が、なぜかを 1 行ずつ
 const BK_FIELD = { level: "Lv", nickname: "ニックネーム", label: "ニックネーム", exp_to_next: "次の Lv まで", sleep_together_minutes: "眠った時間", candy: "アメ", candy_recorded_at: "アメ", nature: "性格", main_skill: "メインスキル", subskills: "サブスキル", ingredients: "食材", species_ja: "種族", species_key: "種族", recorded_at: "記録日", verified: "確認", verified_at: "確認" };
 const bkName = (id) => data?.db?.pokemon.find((x) => x.id === id)?.nickname || "新しい個体";
 const bkWhy = (err) => /^食い違い/.test(err) ? "ボックスの値が先に変わっていた" : /^場所が無い/.test(err) ? "ボックスに無い個体" : /^形の誤り/.test(err) ? "変更の形が壊れている" : /^正本が無い/.test(err) ? "保存先が無い" : "当てられない";
@@ -51,20 +51,20 @@ const bkFailRows = (b) => {
   const rows = new Map();
   for (const e of String(b.error ?? "").split("。").filter(Boolean)) {
     const m = e.match(/\["pokemon",\{"id":"([^"]+)"\}(?:,"([^"]+)")?/);
-    const key = m ? `${bkName(m[1])}の ${BK_FIELD[m[2]] || "値"}` : "変更"; // 「らちこの Lv」。「 / 」は並びの区切りなので使わない（2026-12-03 周 7 の見直し。利用者「おｋ」）
+    const key = m ? `${bkName(m[1])}の ${BK_FIELD[m[2]] || "値"}` : "変更"; // 「らちこの Lv」。「 / 」は並びの区切りなので使わない
     if (!rows.has(key)) rows.set(key, bkWhy(e));
   }
   return [...rows].map(([k, w]) => `${k}：${w}`);
 };
-// 当てられなかった変更は、毎朝のバックアップが消して理由を報告に残す（2026-11-08 利用者「古い選択を残す価値がないなら自動でいい」。捨てるボタンはやめた）。
+// 当てられなかった変更は、毎朝のバックアップが消して理由を報告に残す。
 //  それまでの間だけ、ここに理由を出す
 const bkPend = () => {
   const n = PENDING.size, failed = WB?.failed || [];
   const lines = failed.flatMap(bkFailRows), shown = lines.slice(0, 5);
   return `<span class="k">反映待ち</span><span class="v">${n ? `${n} 体` : "なし"}</span>${failed.length ? `<span class="k">保存できなかった</span><span class="v warn">${shown.map((t) => `<span class="ln">${esc(t)}</span>`).join("")}${lines.length > shown.length ? `<span class="ln">ほか ${lines.length - shown.length} 件</span>` : ""}</span>` : ""}`;
 };
-// すぐ反映したいとき：ページからは予定のタスクを起こせない（フォームで作ったタスクは、ページの道具では動かせない。docs/notes/sync-design.md）。
-//  スケジュール済みタスクの画面の「今すぐ実行」へ案内する（2026-11-08 利用者「バックアップの手動トリガーってできるんだっけ？」）
+// すぐ反映したいとき：ページからは予定のタスクを起こせない。
+//  スケジュール済みタスクの画面の「今すぐ実行」へ案内する
 const bkNow = () => PENDING.size ? `<p class="muted">すぐ反映したいときは、スケジュール済みタスクの画面でこのタスクを開き、「今すぐ実行」を押してください。</p><a class="btn2" href="${BK_ROUTINES}" target="_blank" rel="noopener">スケジュール済みタスクを開く</a>` : "";
 const bkOpen = `<a class="btn2" href="${BK_ROUTINES}" target="_blank" rel="noopener">スケジュール済みタスクを開く</a>`;
 const bkCheck = (label = "設定完了を確認する", cls = "btn1") => `<button type="button" class="${cls}" data-bk="check"${bkBusy ? " disabled" : ""}>${bkBusy ? "確かめています…" : label}</button>`;

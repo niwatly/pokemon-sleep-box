@@ -1,5 +1,5 @@
-// ボックス 48-remove.js：個体を 1 体消す部品（誤って登録した個体の削除。docs/backlog/01-register.md の 5。育成候補を「手放す」（02）も同じ部品を使う。2026-11-09 親が決定）。
-// 複数体をまとめて消す呼び出しは持たない（2026-11-09 利用者「MVP」。02 の手放すも 1 体ずつ）
+// ボックス 48-remove.js：個体を 1 体消す部品。
+// 複数体をまとめて消す呼び出しは持たない
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
 // 消すのは変更の束の remove（lib/writeback.js）。DB の changes/<id> に書き、ボックスに重ねる。正本（GitHub）から消すのは毎朝の予定のタスク（docs/writeback-runbook.md）。
 // それまでは、消した個体を一覧の後ろに「削除待ち」の札で残し、詳細の面から取り消せる（束からその操作を除く）。
@@ -31,7 +31,7 @@ async function undoRemove(id) {
   const r = REMOVED.get(id); if (!r) return;
   const b = r.bundle, ops = b.ops.filter((o) => !(o.op === "remove" && o.at?.[1]?.id === id));
   // 束がもう DB に無ければ、ページを開いている間に毎朝の書き戻しが当てて消した（正本からはもう消えている）。束を直しても戻らないので、
-  //  消す前の個体を足す束（add）を書いて戻す（前は無い文書を消して、取り消せたように描いていた。2026-11-29 backlog 33 の段 10 の指摘 9）
+  //  消す前の個体を足す束（add）を書いて戻す
   const gone = (await WB.wb.queued?.(WB.db, b.id)) === false;
   if (gone) await WB.wb.queue(WB.db, WB_FILE, [{ op: "add", at: ["pokemon"], value: structuredClone(r.p) }], new Date());
   else {
@@ -55,7 +55,7 @@ async function rmRefresh(force = false) {
 
 // 確認のダイアログ（デザインシステムの「確認」と「確かめのダイアログ」の形。Artifact では confirm() が出ない）
 let rmAsk = null;
-const RM_WORDS = { ask: "ボックスから外しますか", yes: "ボックスから外す", busy: "ボックスから外しています…", err: "ボックスから外せませんでした" }; // 言葉は「ボックスから外す」にそろえる（2026-11-22 利用者「逃がす  -> ボックスから外す、で」。backlog 26）
+const RM_WORDS = { ask: "ボックスから外しますか", yes: "ボックスから外す", busy: "ボックスから外しています…", err: "ボックスから外せませんでした" }; // 言葉は「ボックスから外す」にそろえる
 function askRemove(id, { after = null, words = null } = {}) {
   if (!data.db.pokemon.some((p) => p.id === id)) return;
   rmAsk = { id, after, words: { ...RM_WORDS, ...(words || {}) }, back: document.activeElement, busy: false, error: null };
@@ -85,7 +85,7 @@ document.addEventListener("click", async (e) => {
   if (!rmAsk) return;
   if (d.dataset.rm === "no") { rmClose(); return; }
   rmAsk.busy = true; rmAsk.error = null; rmDraw();
-  busyOn("rm"); // DB に書き終えて面を戻すまで（撮影がこの間に次の操作へ進まないように。2026-11-29 S93 の揺れ）
+  busyOn("rm"); // DB に書き終えて面を戻すまで
   try {
     const id = rmAsk.id, b = await removeIndividual(id);
     const after = rmAsk.after; rmClose(); after?.(b);
@@ -112,7 +112,7 @@ function rmHold() {
 // Esc は安全な側（やめる）と同じ
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && rmAsk && !rmAsk.busy) rmClose(); });
 
-// 詳細の面：削除のボタン（危険のボタン。面の一番下）と、削除待ちの個体の面（中立の注意書き。2026-12-02 backlog 34 周 6 の問い 3）
+// 詳細の面：削除のボタン（危険のボタン。面の一番下）と、削除待ちの個体の面
 function removedView(p) {
   return `<div class="stack">${detailHead(p, "", " rmv")}
     <div class="note neutral"><b>削除待ち</b><p>バックアップに反映されると、ボックスから消えます。</p><button type="button" class="btnt" data-act="unremove">削除を取り消す</button></div></div>`;

@@ -1,5 +1,5 @@
 // 一括更新の読み取りの判断（src/lib/intake/batch.js）の試し：node --test test/intake-batch.test.mjs（npm run test:intake）
-//  断られたときの待ち方、接続が切れた組の戻し方、記録を DB の 1 文書（256KiB）に収める分け方と戻し方（2026-11-21 backlog 07 の 9）
+//  断られたときの待ち方、接続が切れた組の戻し方、記録を DB の 1 文書（256KiB）に収める分け方と戻し方
 import test from "node:test";
 import assert from "node:assert/strict";
 import { afterBatch, rlWait, RL_MAX, splitLog, partDoc, joinParts, LOG_MAX } from "../src/lib/intake/batch.js";

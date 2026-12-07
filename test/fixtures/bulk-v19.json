@@ -1,5 +1,5 @@
 {
- "source": "docs/poc/04-video/exp/runs/v19-47s.json（PoC の実機の記録、47 秒・31 体。読み取りの結果だけ）",
+ "source": "実機で 47 秒の動画から 31 体を読んだ記録（読み取りの結果だけ）",
  "seconds": 47,
  "screens": [
   {

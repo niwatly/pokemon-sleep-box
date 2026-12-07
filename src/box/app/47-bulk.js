@@ -1,19 +1,19 @@
-// ボックス 47-bulk.js：動画・画像で更新の面（要件 docs/notes/bulk-register-req.md、モジュール docs/notes/video-intake-modules.md、見本 docs/design-stage/11-bulk-confirm/）。
+// ボックス 47-bulk.js：動画・画像で更新の面。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。CSS は src/box/bulk.css（.bu の中だけに効く）。
-// 画像（スクリーンショット）からも同じ流れで読む（2026-11-16 backlog 01。利用者「内部処理は積極的に動画の一括更新と揃えたい」）。違うのは画面の取り出し（M1）だけで、
+// 画像（スクリーンショット）からも同じ流れで読む。違うのは画面の取り出し（M1）だけで、
 //  画像は 1 枚ずつ画面として渡し（buImgFrames）、4 枚ずつ並べて（buImgTiles）同じ読み取り（buRead）、照合（buDecide）、確かめる段、更新する（buSave）、読み取りの記録に流す。
-//  画像は画面に組の番号 pair（選んだ順に 2 枚ずつ）を付けて渡すが、照合（engine.js の toRecords）は上と下を値で対にする（選んだ順は当てにしない。2026-11-16）
+//  画像は画面に組の番号 pair（選んだ順に 2 枚ずつ）を付けて渡すが、照合（engine.js の toRecords）は上と下を値で対にする
 // 1 つの面に 3 つの状態を持つ（排他）：before（撮り方と動画・画像を選ぶ）、busy（切り出し → 読み取り → 照合）、done（集計、更新する、個体の一覧）。
-//  M1 切り出し：0.1 秒ごとにコマを受け取り、同じ中身が 2 コマ以上続いた組の絵を取る（PoC 版 19）。コマは、再生せずにデコーダ（WebCodecs。lib/frames.js）で取り出す。
-//     使えない端末では、動画を 1 倍（やり直しは 0.5 倍）で再生して受け取る（2026-11-08 R9。試し docs/poc/07-webcodecs/）
+//  M1 切り出し：0.1 秒ごとにコマを受け取り、同じ中身が 2 コマ以上続いた組の絵を取る。コマは、再生せずにデコーダ（WebCodecs。lib/frames.js）で取り出す。
+//     使えない端末では、動画を 1 倍（やり直しは 0.5 倍）で再生して受け取る
 //  M2 読み取り：4 画面を 2×2 に並べた 1 枚を、1 回に 4 枚までページの Claude に渡し、見えている文字と絵をそのまま報告させる
 //  M3 決める：lib/engine.js（src/lib/intake/engine.js）が個体に束ね、種族を決め、ボックスと照らして新規、更新候補、更新に分ける
 //  M4 確かめる：ゲームの個体の画面の並びのカード。「更新する」で変更の束を DB に書き（lib/writeback.js の queue）、ボックスに重ねて出す
 // 正本（GitHub）への保存は 1 日 1 回の予定のタスク（docs/writeback-runbook.md）。それまでは一覧の札に「反映待ち」の印
 // 切り出しの決まりと値（見る間隔、変わり目、同じ画面とみなす差）は lib/cut.js（src/lib/intake/cut.js）が持つ
 const BU_PER = 4, BU_PARALLEL = 2;
-const BU_LOCK = [10, 25, 50, 70, 80]; // サブスキルの開放レベル（docs/spec/individual-stats.md）
-// サブスキルの等級（金 1・銀 2・白 3）。正本は docs/spec/individual-stats.md の「サブスキルの等級」（2026-11-07 利用者が確認）
+const BU_LOCK = [10, 25, 50, 70, 80]; // サブスキルの開放レベル
+// サブスキルの等級（金 1・銀 2・白 3）
 const BU_TIER = { "きのみの数S": 1, "おてつだいボーナス": 1, "睡眠EXPボーナス": 1, "げんき回復ボーナス": 1, "ゆめのかけらボーナス": 1, "リサーチEXPボーナス": 1, "スキルレベルアップM": 1,
   "おてつだいスピードM": 2, "食材確率アップM": 2, "スキル確率アップM": 2, "スキルレベルアップS": 2, "最大所持数アップM": 2, "最大所持数アップL": 2,
   "おてつだいスピードS": 3, "食材確率アップS": 3, "スキル確率アップS": 3, "最大所持数アップS": 3 };
@@ -28,28 +28,26 @@ async function buDeps() {
   }
   BU_READ ??= await import("./lib/read.js");
   BU_BATCH ??= await import("./lib/batch.js"); // 断られたときの待ち方、記録の分け方（src/lib/intake/batch.js。node --test で試す）
-  // 食材の個数の札を見本で読む部品と見本（2026-11-08。読めないときは LLM の読みを使うので、読み込めなくても止めない）
+  // 食材の個数の札を見本で読む部品と見本
   if (!BU_TAGS) { BU_TAGS = await import("./lib/tags.js").catch(() => null); BU_TAGT = await fetch("lib/tag-templates.json").then((r) => r.ok ? r.json() : null).then((j) => j?.digits || null, () => null); }
-  // 鍵の枠の食材の絵を照らす見本（食材の絵。2026-11-21。読めなければ照らさず、今までどおり LLM の名前と札の数で決める）
+  // 鍵の枠の食材の絵を照らす見本
   if (BU_TAGS?.ingRefs && !BU_TAGR) BU_TAGR = await BU_TAGS.ingRefs(Object.entries(U.INGREDIENT_JA).map(([k, ja]) => [ja, imgUrl(`ing/${k}.webp`)])).catch(() => null);
   if (!BU_DEX) { const r = await fetch("lib/dex.json"); if (!r.ok) throw new Error(`lib/dex.json: ${r.status}`); BU_DEX = await r.json(); }
-  // 色違いを読む見本（種族のふつうと色違いの絵の色の代表。2026-12-04 backlog 21）。読めなければ色違いを決めない（null）
+  // 色違いを読む見本。読めなければ色違いを決めない（null）
   if (BU_DEX && !BU_DEX.shiny_pal) BU_DEX.shiny_pal = await fetch("lib/shiny-pal.json").then((r) => (r.ok ? r.json() : null), () => null);
   if (buSample === undefined) {
     // テスト（test/mock-claude.js）は読み取りの結果（画面ごとの JSON）を __BULK__ に置き、切り出しと読み取りを飛ばす
-    // （個別登録の場面は、一括登録の結果を置いたうえで、画像の読み取りに偽の Claude を使う。2026-11-09 から __BULK__ があっても sample を取る）
     buSample = await within(window.claude.use("sample"), 5000).catch(() => null);
     if (buSample) { const lim = await buSample.limits().catch(() => null); if (!lim?.images) buSample = null; else bu.maxImages = Math.min(4, lim.images.maxCount || 4); }
   }
-  // 前回の読み取り結果（intake/last-<端末>）が残っていて、まだ更新に使っていなければ、そこから続けられるようにする（R8 の小さい形。2026-11-08 利用者
-  //  「個体選別中にスリープ挟んだら読み込み結果消えた」。Android の Chrome は、画面が消えている間にページを捨てて開き直すことがある）
+  // 前回の読み取り結果が残っていて、まだ更新に使っていなければ、そこから続けられるようにする
   if (bu.resume === undefined) {
     bu.resume = null;
     // ボックスの DB の準備（WB）を待たずに、DB を直接取る（WB がまだ無いと、残っている結果を見落とした）
     const cdb = await within(window.claude.use("db"), 5000).catch(() => null);
     const d = cdb ? await within(cdb.doc(`intake/last-${buDev()}`).get(), 5000).catch(() => null) : null;
     let v = d?.exists ? d.data() : null;
-    // 長い動画の画面の中身は、別の文書（intake/last-<端末>-1、-2…）に分けて残している（buLog）。あれば戻して、続きから使えるようにする
+    // 長い動画の画面の中身は、別の文書に分けて残している（buLog）。あれば戻して、続きから使えるようにする
     if (v?.parts > 0 && cdb) {
       const ps = await Promise.all(Array.from({ length: v.parts }, (_, k) => within(cdb.doc(`intake/last-${buDev()}-${k + 1}`).get(), 5000).then((x) => (x?.exists ? x.data() : null), () => null)));
       v = BU_BATCH.joinParts(v, ps);
@@ -58,7 +56,7 @@ async function buDeps() {
     if (v && !v.saved_at && Array.isArray(v.screens) && v.screens.length && v.screens.some((x) => x.ingredients || x.subskills) && Date.now() - Date.parse(v.at) < 7 * 864e5) bu.resume = { at: v.at, n: v.screens.length, seconds: v.seconds || 0, screens: v.screens, shots: Array.isArray(v.shots) ? v.shots : [], src: v.src || "video", failed: v.failed_batches || 0 };
   }
 }
-// 作業の画面を開いたときに呼ばれる（05-navstate.js の openWork。2026-11-16 backlog 11。前は横並びの 2 枚目の面）。
+// 作業の画面を開いたときに呼ばれる。
 //  閉じても bu は消さないので、読み取り中や確かめる段で閉じて開き直すと、同じ段から続く
 function openBulk() {
   renderBulk();
@@ -71,7 +69,7 @@ const buBox = () => data.db.pokemon.map((p) => ({ id: p.id, verified: !!p.verifi
   ingredients: (p.ingredients || []).map((i) => i.key ? [U.INGREDIENT_JA[i.key] || i.key, i.count] : null), exp: p.exp_to_next ?? null, sleep: p.sleep_together_minutes ?? null, sp: p.screen?.sp ?? null, caught: p.caught_at ?? null, field: p.caught_field ?? null, gender: p.gender ?? null, shiny: p.shiny ?? null }));
 const BU_KEY_OF = () => Object.fromEntries(Object.entries(U.INGREDIENT_JA).map(([k, v]) => [v, k]));
 
-// 各段の時刻の記録（読み取りの記録 intake/last-<端末> に入れる。止まった所を後から調べるため。2026-11-08 利用者「進捗止まるが、別ページ行って戻ってくると再開したり」）
+// 各段の時刻の記録
 const BU_T0 = performance.now();
 const buSec = () => +((performance.now() - BU_T0) / 1000).toFixed(2);
 const buTrace = (ev, note = "") => { if (bu.trace && bu.trace.length < 400) bu.trace.push([buSec(), ev, note, document.visibilityState]); };
@@ -96,8 +94,7 @@ document.addEventListener("visibilitychange", () => {
 function buPickFiles(accept, multiple, onFiles, onNoPicker) {
   const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.multiple = multiple;
   inp.addEventListener("change", () => { const fs2 = [...inp.files]; if (fs2.length) onFiles(fs2); }, { once: true });
-  // Android の Claude アプリの閲覧画面は、ファイルを選ぶ画面を開かずに、すぐ取り消し（cancel）を返す（2026-11-08、試し docs/poc/06-android-picker。
-  //  押して 2〜23ms）。人が取り消すには 0.5 秒より長くかかるので、それより早い取り消しは「この画面では選べない」とみて、Chrome で開くよう案内する
+  // Android の Claude アプリの閲覧画面は、ファイルを選ぶ画面を開かずに、すぐ取り消し（cancel）を返す。人が取り消すには 0.5 秒より長くかかるので、それより早い取り消しは「この画面では選べない」とみて、Chrome で開くよう案内する
   const t0 = performance.now();
   inp.addEventListener("cancel", () => { if (performance.now() - t0 < 500) { bu.noPicker = true; onNoPicker?.(); renderBulk(); } }, { once: true });
   inp.click();
@@ -165,7 +162,7 @@ async function buCut() {
   bu.cutT0 = buSec();
   await buCutWith(BU_CUT.playFeed(buVideo, { rate: bu.rate }));
 }
-// 再生の形だけが使う動画の要素を読む（デコーダの形は使わない。iPhone で、要素の読み込みが画面を切り替えるまで始まらず、進みが止まって見えた。2026-11-08）
+// 再生の形だけが使う動画の要素を読む
 async function buLoadVideo() {
   if (!buVideo) { buVideo = document.createElement("video"); buVideo.muted = true; buVideo.playsInline = true; buVideo.setAttribute("playsinline", ""); buVideo.preload = "auto"; }
   if (buVideo.src) URL.revokeObjectURL(buVideo.src);
@@ -174,7 +171,7 @@ async function buLoadVideo() {
   bu.seconds = buVideo.duration;
   buTrace("動画の要素を読んだ", `${bu.seconds.toFixed(1)} 秒`);
 }
-// コマの出どころ（feed）から受け取ったコマを、画面ごとに 1 枚ずつ切り出す（lib/cut.js。切り出しの試験 test/cut/ と同じ部品）
+// コマの出どころ（feed）から受け取ったコマを、画面ごとに 1 枚ずつ切り出す
 async function buCutWith(feed) {
   buFrames = []; buTiles = []; buGroups = [];
   bu.prog = { step: "cut", at: 0, dur: bu.seconds };
@@ -188,7 +185,7 @@ async function buCutWith(feed) {
 const buPrompt = (k) => BU_READ.prompt(BU_DEX, k);
 const buTile = (fs2) => BU_READ.tile(fs2, buJpeg);
 const buParse = (text) => BU_READ.parse(text);
-// ページの Claude を呼び、使った量を数える（利用枠の見える化。2026-11-11 利用者「トークン周り、進捗同じく可視化」）。
+// ページの Claude を呼び、使った量を数える。
 //  sample の結果はトークン数を返さない（契約 0.2.96 の SampleResult は text、truncated、modelTierApplied、modelApplied だけ）ので、
 //  呼んだ回数、失敗した回数、送った絵の大きさ、返ってきた字数を数え、そこからトークン数を見積もる（画面には「推定」と書く）。見積もりの式：
 //  - 絵 1 枚 = 1,530 トークン。Claude は画像を「幅 × 高さ ÷ 750」トークンと数える（Anthropic の Vision の文書）。読み取りの絵は lib/read.js の tile が
@@ -215,13 +212,13 @@ const buUseLine = () => {
 async function buReadBatch(b) {
   b.state = "run"; b.tries = (b.tries || 0) + 1; buTrace("読み取りの組を送った", `組 ${b.i}`);
   // 1 組の時刻の記録（読み取りの記録の reads。秒は trace と同じ物差し）：sent 組を始めた、tiled 絵（JPEG）を作り終えた、call / first / end Claude を呼んだ、最初の文字、終えた。
-  //  kb 送った絵の大きさ、lag 前面にある間に 1 秒の刻みが遅れた最大（ミリ秒。ページの処理が詰まっていたか）。読み方は scripts/intake-timing.mjs（2026-11-09。01-register.md の未決定事項 6）
+  //  kb 送った絵の大きさ、lag 前面にある間に 1 秒の刻みが遅れた最大（ミリ秒。ページの処理が詰まっていたか）。読み方は scripts/intake-timing.mjs
   const rec = { i: b.i, n: b.tl.reduce((n, tl) => n + tl.fr.length, 0), sent: buSec(), tiled: null, kb: null, lag: 0 };
   b.rec = rec; bu.reads?.push(rec);
   try {
     for (const tl of b.tl) if (!tl.blob) tl.blob = await buTile(tl.fr);
     rec.tiled = buSec(); rec.kb = Math.round(b.tl.reduce((n, tl) => n + (tl.blob?.size || 0), 0) / 1024);
-    // 返事を少しずつ受け取り、書き終えた画面（"pos" の数）を数えて進みに出す（2026-11-08 利用者「進捗表示が大雑把過ぎて動いてないように見える」）
+    // 返事を少しずつ受け取り、書き終えた画面（"pos" の数）を数えて進みに出す
     //  読み直す組は、前に受け取った数より下げない（棒が戻って見えないように）
     b.size = rec.n;
     const { res, rec: r } = await buCall(buPrompt(b.tl.length), b.tl.map((tl) => tl.blob), {
@@ -245,7 +242,7 @@ async function buRead(only = null) {
   if (!only) {
     const tiles = buTiles; // 切り出し（lib/cut.js）が BU_PER 画面ずつ並べた絵
     buBatches = []; buScreens = []; bu.reads = [];
-    // 組の i は通し番号（記録の「組 n」。2026-11-11 までは最初の 2×2 の絵の番号だった）
+    // 組の i は通し番号
     for (let i = 0; i < tiles.length; i += bu.maxImages) buBatches.push({ i: buBatches.length, tl: tiles.slice(i, i + bu.maxImages), state: "wait" });
   }
   const list = only || buBatches;
@@ -256,15 +253,14 @@ async function buRead(only = null) {
   let last = performance.now();
   const tick = setInterval(() => { const n = performance.now(), lag = Math.round(n - last - 1000); last = n; if (!document.hidden) for (const b of buBatches) if (b.state === "run" && b.rec && lag > b.rec.lag) b.rec.lag = lag; renderBulkProg(); }, 1000);
   // 組を列から 1 つずつ取って送る（BU_PARALLEL 組を並べる）。
-  //  - 裏に回っている間は次の組を送らない。前面に戻るまで待つ（ページが前面から外れると、呼び出しは数秒で「接続が切れた」（upstream_error）で失敗し、
-  //    失敗を積んで利用枠も使う。2026-11-08 Android の記録、2026-11-11 レビューの 3）
-  //  - 接続が切れた組は、その場で列の後ろに戻し、前面に戻ったらすぐ 1 回だけ読み直す（2026-11-08 利用者「おけ、入れて」の 1 回。前は最後まで待ってから読み直した）
+  //  - 裏に回っている間は次の組を送らない。前面に戻るまで待つ
+  //  - 接続が切れた組は、その場で列の後ろに戻し、前面に戻ったらすぐ 1 回だけ読み直す
   let stop = false, soloBusy = false;
   const queue = [...list];
   bu.solo = false;
   await Promise.all(Array.from({ length: BU_PARALLEL }, async () => {
     while (!stop && queue.length) {
-      // 前面に戻った直後と、失敗した直後は、1 組ずつ送る（読み直しの組と次の組を一度に送って断られた。2026-11-21）。1 組が読めたら並べて送るのに戻す
+      // 前面に戻った直後と、失敗した直後は、1 組ずつ送る。1 組が読めたら並べて送るのに戻す
       if (document.hidden) { await buFront(); bu.solo = true; }
       while (bu.solo && soloBusy) await new Promise((ok) => setTimeout(ok, 200));
       const b = queue.shift();
@@ -274,8 +270,7 @@ async function buRead(only = null) {
       const held = bu.solo; if (held) soloBusy = true;
       await buReadBatch(b);
       if (held) soloBusy = false;
-      // 返った組の後の回し方は lib/batch.js の afterBatch（断られたら待って列の頭に戻す（2026-11-21 iPhone の 11 分の動画：前面に戻った直後に、読み直しの 2 組と
-      //  次の 2 組を一度に送って断られ、残りの 27 組を止めた）、接続が切れた組は列の後ろに 1 回だけ戻す、失敗の直後は 1 組ずつ送る）
+      // 返った組の後の回し方は lib/batch.js の afterBatch
       const nx = BU_BATCH.afterBatch({ rl: bu.rl, solo: bu.solo }, b);
       bu.rl = nx.rl; bu.solo = nx.solo;
       if (nx.act === "stop") { stop = true; if (!b.stopAll) buTrace("断られ続けたので止めた", `組 ${b.i}`); }
@@ -294,8 +289,7 @@ const buPause = async () => { while (bu.pauseUntil && performance.now() < bu.pau
 const buFront = () => document.hidden ? new Promise((ok) => { const f = () => { if (!document.hidden) { document.removeEventListener("visibilitychange", f); ok(); } }; document.addEventListener("visibilitychange", f); }) : Promise.resolve();
 
 // ── 残りの見込み ──
-// 読み取り：1 組の時間（組を始めてから返るまで）の中央値 × 残りの組 ÷ 並べる数。送っている組は、経過した分を引く（2026-11-11 レビューの 4。
-//  前は「経過 × 残りの画面 ÷ 読めた画面」で、画面の数が組ごとに階段で増えるので揺れた）。この回に返った組が無い間は、前回の記録（intake/last-<端末> の reads）の中央値を使う
+// 読み取り：1 組の時間（組を始めてから返るまで）の中央値 × 残りの組 ÷ 並べる数。送っている組は、経過した分を引く。この回に返った組が無い間は、前回の記録の中央値を使う
 const buMed = (xs) => { const a = xs.filter((x) => x > 0).sort((p, q) => p - q); return a.length ? a[Math.floor(a.length / 2)] : null; };
 // 前回の記録から、1 組の時間の中央値と、動画 1 秒あたりの組の数（切り出しの間に、読み取りの見込みを出すため）を取る
 function buPrev(v) {
@@ -324,8 +318,8 @@ const buEta = () => {
   return c == null ? "見込みを計算中" : r == null ? `切り出しはあと ${buMin(c)}` : `全体であと ${buMin(c + r)}`;
 };
 
-// 動いている間の進みを、5 秒ごとと前面の出入りのたびに DB（intake/live-<端末>）へ書く。止まった回は読み取りの記録（intake/last-<端末>）が残らないので、
-//  どの数が増えなくなったかで、止まった所を調べる（2026-11-08 利用者「まだ止まるな」。切り出しの最後で止まった）。処理は変えない。書けなくても止めない
+// 動いている間の進みを、5 秒ごとと前面の出入りのたびに DB（intake/live-<端末>）へ書く。止まった回は読み取りの記録が残らないので、
+//  どの数が増えなくなったかで、止まった所を調べる。処理は変えない。書けなくても止めない
 const buDev = () => /iPhone|iPad/.test(navigator.userAgent) ? "ios" : /Android/.test(navigator.userAgent) ? "android" : "other";
 let buLiveTimer = null;
 const buLiveWrite = (end = false) => {
@@ -339,12 +333,12 @@ function buLive(on) {
 }
 document.addEventListener("visibilitychange", () => { if (buLiveTimer) buLiveWrite(); });
 
-// 直近の読み取りの記録を、端末の種類ごとに DB（intake/last-ios、last-android、last-other）に 1 件ずつ残す。端末によって画面が欠ける原因を、チャットの Claude が ArtifactData で読んで調べるため
-//  （2026-11-08 利用者「失敗増えた？」。iPhone で、再生の形でもデコーダの形でも同じ個体の下の画面が欠けた）。絵は残さない。書けなくても止めない
+// 直近の読み取りの記録を、端末の種類ごとに DBに 1 件ずつ残す。端末によって画面が欠ける原因を、チャットの Claude が ArtifactData で読んで調べるため
+//  絵は残さない。書けなくても止めない
 function buLog() {
   const db = WB?.db;
   if (!db?.doc) return;
-  // DB の 1 文書は 256KiB まで。収まらなければ調べるための欄を外し、それでも大きいときは画面の中身を別の文書（intake/last-<端末>-1、-2…）に分ける（lib/batch.js の splitLog）
+  // DB の 1 文書は 256KiB まで。収まらなければ調べるための欄を外し、それでも大きいときは画面の中身を別の文書に分ける（lib/batch.js の splitLog）
   const { doc, parts } = BU_BATCH.splitLog({ at: new Date().toISOString(), ua: navigator.userAgent, src: bu.src || "video", cut_by: bu.cutBy || null, rate: bu.rate, seconds: bu.seconds, frames: buFrames.map((f) => f.t), groups: buGroups, trace: bu.trace || [], reads: bu.reads || [], use: bu.use, failed_batches: bu.failed, screens: buScreens });
   buPrev(doc); // 次の回の初めの見込みに使う
   Promise.resolve().then(async () => {
@@ -357,11 +351,11 @@ function buLog() {
   if (Array.isArray(full) && full.some((x) => x.ingredients || x.subskills)) bu.resume = { at: doc.at, n: full.length, seconds: doc.seconds || 0, screens: full, shots: [], src: doc.src, failed: doc.failed_batches || 0 };
 }
 
-// ── 個別登録：スクリーンショット（上と下の画面の 2 枚）から 1 体を読む（2026-11-09 docs/backlog/01-register.md の 4） ──
+// ── 個別登録：スクリーンショット（上と下の画面の 2 枚）から 1 体を読む ──
 // 画像の取り出し（buImgFrames、buImgTiles）、返事の当て方（buScreensOf）、読み取りの指示、札の読み、照合（toRecords と judge）は、最初の段の画像の入口と同じものを使う。
 //  読み取りの組の列（buRead）だけは使わない：buRead は確かめる段が持つ動画の読み取り（buScreens、buBatches、失敗した所を読み直す）を作り直すので、
-//  1〜2 枚を 1 回で読む小さな形（buShotRead）にしている（2026-11-16 backlog 01）
-// 入口は一括登録の確認画面のスキップの行と「選ぶ」の個体だけ（2026-11-09 親：MVP。一覧の上の入口は作らない）。
+//  1〜2 枚を 1 回で読む小さな形（buShotRead）にしている
+// 入口は一括登録の確認画面のスキップの行と「選ぶ」の個体だけ。
 // target（bu.items の i）の個体を、読んだ結果で置き換え、同じ確認画面と同じ束で書く
 const BU_SHOTS = 2;
 function buShotPick(target) {
@@ -407,7 +401,7 @@ function buShotApply(screens, target) {
 async function buShotStart(files, target) {
   bu.shotErr = null;
   if (files.length > BU_SHOTS) { bu.shotErr = `画像は ${BU_SHOTS} 枚まで（1 体の上と下の画面）選んでください`; renderBulk(); return; }
-  const back = bu.view, sc = document.scrollingElement, y = sc?.scrollTop ?? 0; // 読み終えたら押す前の位置に戻す（2026-11-21 利用者「更新後にいちいち上に戻されるの辛い」）
+  const back = bu.view, sc = document.scrollingElement, y = sc?.scrollTop ?? 0; // 読み終えたら押す前の位置に戻す
   bu.view = "busy"; bu.prog = { step: "shot", n: files.length, start: performance.now() }; renderBulk();
   const tick = setInterval(() => { const el = $("bu-shot-sec"); if (el) el.textContent = buMmss(bu.prog?.start); }, 1000);
   busyOn("shot"); // 撮影は、読み終えて確認画面を描くまで待つ
@@ -417,7 +411,7 @@ async function buShotStart(files, target) {
     if (!buSample) throw new Error("この画面ではページの Claude を呼べないので、画像を読めません");
     const screens = await buShotRead(await buImgFrames(files));
     buShotApply(screens, target);
-    // 画像で読んだ結果も読み取りの記録に足す。「前回の読み取り結果から続ける」で、動画の分と一緒に戻す（2026-11-11 利用者「やり直しデータの範囲に画像登録の結果も含めたい」）
+    // 画像で読んだ結果も読み取りの記録に足す。「前回の読み取り結果から続ける」で、動画の分と一緒に戻す
     bu.shots.push({ target, screens: screens.map(({ blob, ...x }) => x) });
     if (WB?.db?.doc) Promise.resolve().then(() => WB.db.doc(`intake/last-${buDev()}`).update({ shots: bu.shots })).catch(() => {});
     bu.view = "done"; bu.dialog = false;
@@ -427,7 +421,7 @@ async function buShotStart(files, target) {
 
 // ── M3 決める ──
 function buDecide(screens, seconds) {
-  // 照合は同期の処理で、描く間が無く速い（Android の 389 画面で 0.5 秒ほどの見込み。クラウドで 40ms）ので、進みの行を持たない（2026-11-11 レビューの 7）
+  // 照合は同期の処理で、描く間が無く速い（Android の 389 画面で 0.5 秒ほどの見込み。クラウドで 40ms）ので、進みの行を持たない
   const bx = buBox(), E = BU_E, dex = BU_DEX;
   // judge は rec を書き換えるので、候補を選び直すとき（buChoose）のために、照合の前の写しを残す
   const res = E.toRecords(dex, screens.map((x) => ({ ...x })), E.hintFrom(bx)).map((r) => { const r0 = structuredClone(r); return { r, r0, j: E.judge(dex, r, bx) }; });
@@ -435,19 +429,18 @@ function buDecide(screens, seconds) {
   bu.batch = WB?.wb?.newId ? WB.wb.newId() : null; // この照合から書く束の id（押し直しても同じ文書に書く）
   bu.items = res.map(({ r, r0, j }, i) => ({ ...buItem(r, j, i, bx), r0, cands: j.status === "要選択" ? j.cands : null, pickWhy: j.status === "要選択" ? j.issues[0] : null, chosen: null }));
   // 読み取りに失敗した組があれば、上か下の画面が欠けた個体は「読み取れなかった」として今回の更新から外す（確かめるにもスキップにも出さない）。
-  //  失敗は Claude の応答の側の一時的なもので、利用者が判断することではない。取りこぼしは次の一括更新で拾う（2026-11-21 利用者「その方針で進めて」。
-  //  前は失敗した組の画面が無いだけの個体が「確かめる」に勧めの答えつきで並び、iPhone の 11 分の動画で 176 体になった）
+  //  失敗は Claude の応答の側の一時的なもので、利用者が判断することではない。取りこぼしは次の一括更新で拾う
   bu.unread = 0;
   if (bu.failed) { const n = bu.items.length; bu.items = bu.items.filter((x) => x.screens.top && x.screens.bottom); bu.unread = n - bu.items.length; }
   buDup();
   bu.items.forEach((_, k) => buAsk(k, bx));
   bu.rows.clear(); bu.pv = null;
-  // 読み終えた後の「N 体は決まりませんでした」のダイアログはやめた（2026-11-11。確かめる段が画面の上で同じことを言う）
+  // 読み終えた後の「N 体は決まりませんでした」のダイアログはやめた
   bu.view = "done"; bu.dialog = false;
   bu.prog = null;
   renderBulk();
 }
-// 確かめる段（2026-11-11 利用者。見本 docs/mock/01-confirm/、分析 docs/notes/confirm-ux-2026-11-11.md）：照合が決めきれなかった個体に、勧めの答えを最初から選んでおく。
+// 確かめる段：照合が決めきれなかった個体に、勧めの答えを最初から選んでおく。
 //  利用者は違うと思ったものだけ押し直し、何も押さずに「更新する」1 回で登録できる（間違いは、毎朝の反映までは一覧の頭から一括登録ごと取り消せる）
 //  - 似た個体がいる新規（judge の near）：同じニックネームで合わない枠が 1 つ以下なら「同じ個体」、ほかは「別の個体」を勧める
 //  - 決めきれなかった既存（確かめる所がある）：「同じ個体」を勧める。違う所は動画の値を採る。性格がおてつだい時間と合わない（読み違いの疑い）ときは、性格だけボックスの値
@@ -458,13 +451,13 @@ const buShown = (x) => x == null ? null : BU_E.canon(String(x).replace(/\s+\d+$/
 const buLabels = (L) => { const t = L.length > 2 ? `${L.length} か所` : L.join("・"); return /\d$/.test(t) ? `${t} ` : t; };
 function buAsk(k, bx) {
   const it = bu.items[k];
-  // 確認が必要な個体は、どれも初めは新規として選んでおく（2026-12-01 利用者「更新セクションに入れられないって時点で一致度は高くないんじゃないの？」）。
+  // 確認が必要な個体は、どれも初めは新規として選んでおく。
   //  候補は「ボックスの個体を更新」の選択肢として行に並べ、選ぶとダイアログで更新の中身を見せる。行の頭は動画で読んだ値（vp）のまま
   const fresh = () => { buChoose(it.i, "new"); const n = bu.items[k]; n.vp = buAsP(n); };
-  //  確からしさで 3 つに分ける（同じ日、利用者「更新セクションに入る = 99%〜 / 新規セクションだが更新の選択肢がでる = 50%〜」）：
+  //  確からしさで 3 つに分ける：
   //  - 更新：照合が 1 体に決まり、違う所も無い
   //  - 新規の組に入れ、更新の選択肢を出す：似た個体がボックスにいる（judge の near、合わない枠が 1 つの既存、候補が 2 体以上）。
-  //    候補が 2 体以上なら stacked list item に重ね、同じニックネームの候補を代表にする（同じ日、利用者「複数あるときは stacked list 使おうか」。前はスキップ）
+  //    候補が 2 体以上なら stacked list item に重ね、同じニックネームの候補を代表にする
   if (it.cands) { const same = (c) => !!c.nickname && buShown(c.nickname) === buShown(it.nickname); it.opt = [...it.cands.filter(same), ...it.cands.filter((c) => !same(c))]; fresh(); return; }
   if (!it.species) return;
   const target = it.isNew ? it.near?.id : it.flags.length ? it.match?.id : null;
@@ -485,12 +478,12 @@ function buAsk(k, bx) {
   fresh();
 }
 // ゲームの 2 体が同じボックスの個体に照合されたら、どちらも確かめが要る（同じ個体に食い違う値を書かない）
-const BU_DUP = "ボックスの同じ個体に、読んだ 2 体が当たった"; // 動画か画像かは出すときに buSrcName で入れる（2026-11-16 利用者「文言直して」）
+const BU_DUP = "ボックスの同じ個体に、読んだ 2 体が当たった"; // 動画か画像かは出すときに buSrcName で入れる
 function buDup() {
   const n = new Map(); for (const it of bu.items) { it.flags = it.flags.filter((x) => x !== BU_DUP); if (it.match && !it.isNew) n.set(it.match.id, (n.get(it.match.id) || 0) + 1); }
   for (const it of bu.items) if (it.match && !it.isNew && n.get(it.match.id) > 1) { it.flags.push(BU_DUP); it.status = "check"; }
 }
-// 照合が絞れなかった個体（要選択）で、利用者が候補か新規を選んだ。選んだ相手で照合し直し、カードを作り直す（2026-11-09 docs/backlog/01-register.md の 2）
+// 照合が絞れなかった個体（要選択）で、利用者が候補か新規を選んだ。選んだ相手で照合し直し、カードを作り直す
 function buChoose(i, pick) {
   const k = bu.items.findIndex((x) => x.i === i), old = bu.items[k], bx = buBox();
   const r = structuredClone(old.r0), j = BU_E.judge(BU_DEX, r, bx, { pick });
@@ -516,16 +509,16 @@ function buItem(r, j, i, bx, cmp = null) {
       // 一緒に眠った時間（下の画面）。増えていれば変わる所に出す
       { key: "sleep", label: "眠った時間", read: r.sleep_min ?? null, old: p ? p.sleep : undefined, changed: !!p && r.sleep_min != null && (p.sleep == null || r.sleep_min > p.sleep) },
       f("candy", "アメ", r.candy, p?.candy),
-      // 出会った日（下の画面。2026-11-20）。ゲームの値は変わらないので、ボックスに無いときだけ埋める（ある値は上書きしない。違えば下の flags で確かめる所に出す）
+      // 出会った日。ゲームの値は変わらないので、ボックスに無いときだけ埋める（ある値は上書きしない。違えば下の flags で確かめる所に出す）
       { key: "caught", label: "出会った日", read: r.caught_at ?? null, old: p ? p.caught : undefined, changed: !!p && r.caught_at != null && p.caught == null },
-      // 出会ったフィールド（下の画面。将来のため記録だけ。2026-11-21 利用者「出会ったフィールドも記録するようにしておいて」）。出会った日と同じく、ボックスに無いときだけ埋める
+      // 出会ったフィールド。出会った日と同じく、ボックスに無いときだけ埋める
       { key: "field", label: "出会ったフィールド", read: r.caught_field ?? null, old: p ? p.field : undefined, changed: !!p && r.caught_field != null && p.field == null },
-      // 性別（上の画面の「せいべつ」。2026-12-04 backlog 21）。捕まえた後に変わらないので、出会った日と同じくボックスに無いときだけ埋める（違えば照合が別の個体とみなす）
+      // 性別。捕まえた後に変わらないので、出会った日と同じくボックスに無いときだけ埋める（違えば照合が別の個体とみなす）
       { key: "gender", label: "性別", read: r.gender ?? null, old: p ? p.gender : undefined, changed: !!p && r.gender != null && p.gender == null },
-      // 色違い（上の画面の大きな絵の色を見本と比べる。engine.js の shinyRead。2026-12-04 backlog 21）。決まらなければ null で書かない。
+      // 色違い。決まらなければ null で書かない。
       //  ボックスの値（旧版で RaenonX から取り込んだもの）と違えば変わる所に出す（利用者が行の「除外」で外せる）
       { key: "shiny", label: "色違い", read: r.shiny ?? null, old: p ? p.shiny : undefined, changed: !!p && r.shiny != null && r.shiny !== (p.shiny ?? null) },
-      // SP（上の画面）。一覧の並び順に使う（2026-11-08 利用者「ボックスの sp 順ってまだ維持されてるの？」。前は読んでも書かず、一括で入れた個体は SP が無かった）
+      // SP（上の画面）。一覧の並び順に使う
       { key: "sp", label: "SP", read: r.sp ?? null, old: p ? p.sp : undefined, changed: !!p && r.sp != null && r.sp !== p.sp },
       f("nature", "性格", r.nature, p?.nature),
       f("skill", "メインスキル", r.main_skill, p?.main_skill),
@@ -543,7 +536,7 @@ function buItem(r, j, i, bx, cmp = null) {
   }
 }
 
-// ── M4 確かめる（見本 docs/design-stage/11-bulk-confirm/src.html と同じ形） ──
+// ── M4 確かめる ──
 const BF = (it, key) => it.fields.find((f) => f.key === key);
 const buIsIng = (f) => f.readIng !== undefined;
 const buUnread = (f) => buIsIng(f) ? !f.readIng : f.read == null;
@@ -551,15 +544,15 @@ const buSkipped = (f, it) => f.changed && !it.isNew && bu.skip.has(`${it.i}:${f.
 // 更新候補を新規に移したときは、照合先（別の個体かもしれない）の値を使わない
 const buCur = (f, it) => (it.cand && it.isNew) ? (buIsIng(f) ? f.readIng : f.read) : (buUnread(f) || buSkipped(f, it)) ? (buIsIng(f) ? f.oldIng : f.old) : (buIsIng(f) ? f.readIng : f.read);
 const buLv = (it) => { const f = BF(it, "level"); return f ? buCur(f, it) : null; };
-// 新規の個体の区分（backlog 03。2026-11-11 利用者）：既定は Lv50 以下が育成候補、Lv51 以上がレギュラー（Lv が読めなければ育成候補）。カードの区切りで切り替える。
+// 新規の個体の区分：既定は Lv50 以下が育成候補、Lv51 以上がレギュラー（Lv が読めなければ育成候補）。カードの区切りで切り替える。
 //  ボックスの個体と照合した（更新の）カードには出さず、区分を変えない
 const buKindOf = (it) => it.kind ?? ((buLv(it) ?? 0) <= 50 ? "candidate" : "regular");
 const buIng = (x) => x ? `${x.name}×${x.n}` : "—";
-const buYmd = (d) => d == null ? "—" : String(d).slice(0, 10).replaceAll("-", "/"); // 出会った日（"2024-07-22" → 2024/07/22。比較の面の行と同じ書き方）
+const buYmd = (d) => d == null ? "—" : String(d).slice(0, 10).replaceAll("-", "/"); // 出会った日
 const buHours = (m) => m == null ? "—" : `${Math.floor(m / 60)}時間`; // 眠った時間は 24 時間を超えても「2063時間」（デザインシステムの例外）
-// 読み取った個体を、個体の行のコンポーネント（15-ident.js。設計書「個体の識別」、2026-11-22 backlog 24）に渡す形にする。
+// 読み取った個体を、個体の行のコンポーネントに渡す形にする。
 //  値は確かめる段で採る値（buCur：読めた値、読めなかった・ボックスの値を採った所はボックスの値）。レギュラーの印は、新規なら区分、更新ならボックスの個体の区分。
-//  スキップの行も同じ形（2026-11-21 利用者「名前と画像だけじゃどの個体なのかわからん」「二行だけでおけ」で作った 2 行を、この部品に寄せた）
+//  スキップの行も同じ形
 function buAsP(it) {
   const KEY = BU_KEY_OF(), cur = (k) => { const f = BF(it, k); return f ? buCur(f, it) : null; };
   const box = it.match ? data.db.pokemon.find((x) => x.id === it.match.id) : null;
@@ -573,16 +566,14 @@ function buAsP(it) {
     status: it.isNew || !box ? (buKindOf(it) === "candidate" ? "candidate" : undefined) : box.status };
 }
 const buPk = (name) => IMG.pokemon[name] ? `<img src="${imgUrl(`${IMG.pokemon[name]}`)}" alt="">` : `<span class="noimg"></span>`;
-// ボックスの個体の呼び名。ニックネームが無い個体は「種族名（Lv）」（2026-11-08 利用者「null と同じなので、はおかしい」）
+// ボックスの個体の呼び名。ニックネームが無い個体は「種族名（Lv）」
 const buMatchName = (m) => m.nickname || `${m.species}（Lv${m.level}）`;
-// 確認が必要な個体（照合が決めきれなかった）の行（2026-12-01 利用者「表示は揃えたいが、精度の低い文と高い文を区別して確認できる、ユーザ側のtodo がわかりやすい」、
-//  見本の案 C へのコメント（「確認が必要」「散文削除」「確定 のボタンで」「他と揃えて右寄せ」「新規って動線ここに必要なんだっけ」
-//  「複数ある場合どう選ぶの？」「ゲーム画面ベースで直感的に」）と「一旦はその場で書く形で作ってみようか」）。
+// 確認が必要な個体（照合が決めきれなかった）の行。
 //  新規・更新と同じ行の形：頭（個体の行の見出し。押すとその場で開く）、下の段に勧めの答えの 1 行と、右に「除外」「確定」。開くと、候補と「新規として登録する」の行、
 //  選んだ候補（ボックス）と動画の個体を個体情報の部品で上下に並べた比べ、「画像で読み直す」。「確定」「除外」で決めた行は、答えの組（新規か更新）へ移る
 const isAsk = (x) => !!x.opt;
 const buAskCands = (it) => it.opt;
-//  2026-12-01 見本 2 回目（利用者のコメント「基本的には新規と同じ感じで並べる、一致度の高い既存個体がいる場合はその選択肢を追加表示」「カードをexpand するのではなく、選択肢の選択状態に応じて展開」
+//  （
 //  「新規のときは展開不要」「やっぱりダイアログで…更新箇所だけ切り替わる」「動画から読み取った不安定なデータなのか、ボックスの正本なのかわからない」）：
 //  頭はいつも動画で読んだ値。下の段は新規の行と同じ区切りのボタン。その下に候補ごとの「『名』を更新」の行。押すとダイアログ（buPvDialog）、もう一度押すと新規に戻る。
 //  更新を選んだ行の下の段は、更新の行と同じ変わる所と「更新する｜除外」。上か下の画面が無い個体だけ、選択肢の下に「画像で読み直す」
@@ -606,10 +597,10 @@ const buPvDialog = () => {
     <div class="bu-pvc">${lay(box, "bu-cb")}${lay(after, "bu-cv")}</div>
     <div class="row"><button type="button" class="btn2" data-bpv="no">やめる</button><button type="button" class="btn1" data-bpv="ok">更新する</button></div></div></div>`;
 };
-// 決まらなかった個体はスキップし、画像で更新に回す（個々に選ばせない。2026-11-07 利用者）
+// 決まらなかった個体はスキップし、画像で更新に回す
 // 答えを選んだ確かめる段の個体（chosen）は、印が残っていてもスキップにしない。ボックスの同じ個体に 2 体が当たったときはいつもスキップ
 const buIsSkip = (x) => x.flags.includes(BU_DUP) || (x.flags.length > 0 && x.chosen == null);
-// 理由の文を、利用者に分かる「原因 → 結果」の短い 1 行にする（2026-11-09 利用者「下の画面がない → 個体の特定に失敗」のように）。
+// 理由の文を、利用者に分かる「原因 → 結果」の短い 1 行にする。
 //  照合（engine.js）の文は、試験と調べ物のために詳しいまま残し、画面に出すときだけ言い換える。当てはまらない文は、括弧の中を除いてそのまま
 const BU_WHY = [
   [/^上の画面が無い/, () => "上の画面がない → 値が足りない"],
@@ -663,7 +654,7 @@ const buReadProg = (p, bar) => {
 };
 const buProgHtml = () => {
   const p = bu.prog || {}, order = ["load", "cut", "read"], at = order.indexOf(p.step);
-  const row = (k, name, body) => { const i = order.indexOf(k); return `<div${i > at ? ' class="wait"' : ""}><span class="k">${name}</span><span class="v${i < at ? " ok" : ""}">${body}</span></div>`; }; // 名前と値の並び（部品の .kv。2026-12-03 backlog 34 周 7 の問い 1。前は .bu-st で名前の列 5.5em、名前 500、行の間 12px）
+  const row = (k, name, body) => { const i = order.indexOf(k); return `<div${i > at ? ' class="wait"' : ""}><span class="k">${name}</span><span class="v${i < at ? " ok" : ""}">${body}</span></div>`; }; // 名前と値の並び
   const bar = (r) => `<div class="pbar"><i style="width:${Math.round(Math.min(1, r) * 100)}%"></i></div>`;
   // 切り出し：箱を解く（onInfo）までは動画の長さが分からないので「動画を開いています」。デコーダの形が途中で失敗したら「別の読み方でやり直しています」
   const cutNow = bu.cutRedo ? `別の読み方でやり直しています${p.dur ? bar((p.at || 0) / p.dur) : ""}` : p.dur ? `<span class="bu-num">${Math.floor(p.at || 0)} / ${Math.ceil(p.dur)} 秒</span>${bar((p.at || 0) / p.dur)}` : "動画を開いています";
@@ -682,13 +673,12 @@ const buViewBusy = () => bu.prog?.step === "shot" ? `
     <div class="prog" id="bu-prog" data-step="${bu.prog?.step || ""}">${buProgHtml()}</div>
   </div></section>`;
 const renderBulkProg = () => { const el = $("bu-prog"); if (el) { el.dataset.step = bu.prog?.step || ""; el.innerHTML = buProgHtml(); } else if (bu.view === "busy") renderBulk(); };
-// 「更新する」は 1 回押しで DB に書く（2026-11-08 利用者「1 回で書くほうがよければ直す、でお願い」。前は 1 回目で確認の文を出し、2 回目で書いていた）
+// 「更新する」は 1 回押しで DB に書く
 const buGo = (c) => `<div class="bu-go"><button type="button" class="btn1" data-bu="go"${c.add + c.upd && !bu.saving ? "" : " disabled"}>${bu.saving ? "更新しています…" : "更新する"}</button></div>`;
 const buSrcName = () => bu.src === "image" ? "画像" : "動画";
 // まとめて受け入れる段：見出しの下に内訳の 1 行と 1 体ずつの行（buNewRow、buUpdRow）
 const buFmt = (f) => buIsIng(f) ? [f.oldIng ? buIng(f.oldIng) : "未登録", buIng(f.readIng)] : f.key === "sleep" ? [f.old == null ? "未登録" : buHours(f.old), buHours(f.read)] : f.key === "caught" ? [f.old == null ? "未登録" : buYmd(f.old), buYmd(f.read)] : f.key === "shiny" ? [f.old == null ? "未登録" : f.old ? "色違い" : "ふつう", f.read == null ? "—" : f.read ? "色違い" : "ふつう"] : [f.old ?? "未登録", f.read ?? "—"];
-// 更新の行の変わる所：「項目 前 → 後」を「 / 」でつなぐ（2026-11-30 利用者「before → after / before → after / ... のフォーマットで揃えたい」。
-//  前は名前・種族・Lv・せいかく・スキル Lv だけ前後を書き、サブスキルと食材は番号だけ）。アメ、眠った時間、EXP、SP は、ほかに変わる所が無いときだけ
+// 更新の行の変わる所：「項目 前 → 後」を「 / 」でつなぐ。アメ、眠った時間、EXP、SP は、ほかに変わる所が無いときだけ
 const BU_MINOR = ["candy", "sleep", "exp", "sp", "caught", "field", "gender", "shiny"];
 const buUpdSum = (it) => {
   const ch = it.fields.filter((f) => f.changed && !bu.skip.has(`${it.i}:${f.key}`));
@@ -696,11 +686,11 @@ const buUpdSum = (it) => {
   return (main.length ? main : ch).map((f) => { const [o, n] = buFmt(f); return `${f.key === "nick" ? "名前" : f.label} ${o} → ${n}`; }).join(" / ");
 };
 const buUpdKind = (it) => it.chg?.some((c) => /未確認/.test(c[0]) || (/^(Lv|種族)/.test(c[0]) && c[1] != null && (typeof c[1] === "number" ? c[2] < c[1] : true))) ? "fix" : it.cand ? "name" : "grow";
-// 新規・更新の 1 体の行（2026-11-30 利用者。見本 docs/mock/34-bulk-row/ の 2 回目と、その後のコメント。docs/notes/ds-bulk-row.md の 3 回目）：
+// 新規・更新の 1 体の行：
 //  組の面（.same）の中の一覧の行（カードにしない。行の間は 1px の線）。頭は個体の行の見出し（identRowHead。おてつだいの面の上部と同じ形と情報）。
 //  頭の下の段に、更新は変わる所（2 行まで）、どちらも右に区切りのボタン（新規「育成候補｜レギュラー｜除外」、更新「更新する｜除外」。閉じた形でも出す）。
 //  新規は頭を押すとその場で中身（個体情報の部品を詰めた形 infoBrief。55-info.js）が開く。開けるのは 1 つずつ、開いた頭は貼り付かない。
-//  更新は開かない（前後の値の表は出さない。利用者「更新は 展開なくしたいな」）。区切りのボタンと同じことを言う表示（頭の区分、「登録しません」）は出さない。
+//  更新は開かない。区切りのボタンと同じことを言う表示（頭の区分、「登録しません」）は出さない。
 //  除外した行は個体の見出しと変わる所と中身を 45% に薄める（区切りのボタンは薄めない）
 const BU_CHEV = `<span class="disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span>`; // 開閉の印（デザインシステムの .disc）
 const buRowName = (it) => it.nickname || it.species || "名前が読めない";
@@ -716,8 +706,7 @@ const buUpdRow = (it) => {
   return `<div class="bu-r bu-ru${off ? " bu-off" : ""}" data-brow="${it.i}"><div class="bu-rh0">${identRowHead(buAsP(it))}</div>
     <div class="bu-ft"><span class="bu-rs">${esc(buUpdSum(it))}</span>${buSeg(it, [["upd", "更新する"], ["off", "除外"]], off ? "off" : "upd", `${buRowName(it)}の更新`)}</div></div>`;
 };
-// 「新規」「更新」の組は畳まず、要約の文の下に 1 体ずつの一覧をいつも出す（2026-11-30 利用者「新規/更新ともに、セクション単位では畳まなくていいんじゃないかなもう だいぶスリムになったし」。
-//  前は組の見出しを押して開閉する「畳める組の見出し」、その前は「一覧を開く」の行）
+// 「新規」「更新」の組は畳まず、要約の文の下に 1 体ずつの一覧をいつも出す
 const buFold = (k, list, row) => `<div class="lst"><div class="same">${list.map(row).join("")}</div></div>`;
 const buViewDone = () => {
   const skips = bu.items.filter(buIsSkip);
@@ -726,9 +715,9 @@ const buViewDone = () => {
   //  更新を選んでも、行は新規の組に残す（選択肢を押し直せるように）
   const news = [...rest.filter(isAsk), ...rest.filter((x) => x.isNew && !isAsk(x))], upds = rest.filter((x) => !isAsk(x) && !x.isNew && buHas(x)), same = rest.filter((x) => !isAsk(x) && !x.isNew && !buHas(x));
   const c = buCounts();
-  // 組の内訳は、見出しの右端に「名前 数」を並べる（2026-12-01 利用者「sticky header 直下の散文、構造かして header に追加したいな」。前は見出しの下の文）
+  // 組の内訳は、見出しの右端に「名前 数」を並べる
   const gx = (xs) => { const t = xs.filter(([, n]) => n); return t.length ? `（${t.map(([l, n]) => `${l} ${n}`).join(" / ")}）` : ""; };
-  const grp = (title, list, inner, ex = []) => list.length ? `<section class="bu-grp"><h2 class="sh">${title}<small>${list.length} 体${gx(ex)}</small></h2>${inner}</section>` : ""; // section の見出し（件数と内訳は右端の 1 つ。2026-12-02 backlog 34 周 5 の問い 3、4）
+  const grp = (title, list, inner, ex = []) => list.length ? `<section class="bu-grp"><h2 class="sh">${title}<small>${list.length} 体${gx(ex)}</small></h2>${inner}</section>` : ""; // section の見出し
   const live = (xs) => xs.filter((x) => !bu.off.has(x.i));
   const nCand = live(news).filter((x) => x.isNew && buKindOf(x) === "candidate").length, nReg = live(news).filter((x) => x.isNew).length - nCand, nUp = live(news).filter((x) => !x.isNew).length;
 
@@ -819,7 +808,7 @@ function buOps() {
     if ((f = on("sleep"))) set(["sleep_together_minutes"], P.sleep_together_minutes, f.read);
     if ((f = on("caught")) && !P.caught_at) set(["caught_at"], P.caught_at, f.read); // 一度入ったら上書きしない
     if ((f = on("field")) && !P.caught_field) set(["caught_field"], P.caught_field, f.read); // 出会ったフィールドも同じ
-    if ((f = on("gender")) && !P.gender) set(["gender"], P.gender, f.read); // 性別も同じ（2026-12-04 backlog 21）
+    if ((f = on("gender")) && !P.gender) set(["gender"], P.gender, f.read); // 性別も同じ
     if ((f = on("shiny"))) set(["shiny"], P.shiny, f.read); // 色違い（読んだ方を採る。違うときは変わる所に出ている）
     if ((f = on("candy"))) { set(["candy"], P.candy, f.read); set(["candy_recorded_at"], P.candy_recorded_at, today); }
     if ((f = on("sp"))) set(["screen"], P.screen, { ...(P.screen || {}), sp: f.read });
@@ -840,7 +829,7 @@ async function buSave() {
     const { ops, ids } = buOps();
     if (!WB?.db) throw new Error("この画面では DB に書けません");
     const counts = buCounts();
-    // 一括登録の束には印（kind、数、端末）を付ける。毎朝の反映までは、一覧の頭から束ごと取り消せる（10-list.js の bulkUndoRow。2026-11-11 利用者）
+    // 一括登録の束には印（kind、数、端末）を付ける。毎朝の反映までは、一覧の頭から束ごと取り消せる
     const bundles = await WB.wb.queue(WB.db, WB_FILE, ops, new Date(), bu.batch || undefined, { kind: "bulk", counts: { add: counts.add, upd: counts.upd }, dev: buDev() });
     bulkNote(bundles);
     // 書いた束を、いま出しているボックスにも重ねる（開き直さなくても反映待ちの印が付く）
@@ -891,7 +880,7 @@ stackedItem($("bulk"), {
 });
 // 端末の「戻る」は「やめる」と同じ（デザインシステムの「重なりと戻る」。src/lib/overlay-back.js）
 function buPvOpen(i, id) { bu.pv = { i, id, ov: overlayOpen(() => $("bulk")?.querySelector('.cdlg [data-bpv="no"]')?.click()) }; renderBulk(); requestAnimationFrame(() => $("bulk").querySelector('.cdlg [data-bpv="ok"]')?.focus()); }
-// ダイアログの外（暗くした後ろ）を押しても、やめると同じ（2026-12-01 利用者「枠外タップでキャンセルしたい」。確かめのダイアログの例外）
+// ダイアログの外（暗くした後ろ）を押しても、やめると同じ
 document.addEventListener("click", (e) => {
   const b = e.target.closest("#bulk [data-bpv]") || (e.target.matches?.("#bulk .cdlg.bu-pv") ? $("bulk").querySelector('.cdlg [data-bpv="no"]') : null); if (!b) return;
   const pv = bu.pv; bu.pv = null; if (!pv) return;

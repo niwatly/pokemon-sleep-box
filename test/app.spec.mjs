@@ -1,13 +1,13 @@
-// 表示の回帰（docs/design.md「検証」の「テスト戦略」）：振る舞いの場面（scenes.json）ごとに、固定したデータ（test/fixtures/db）で組み立てた画面（test/.dist。npm run build:fixed）を撮り、
+// 表示の回帰：振る舞いの場面（scenes.json）ごとに、固定したデータ（test/fixtures/db）で組み立てた画面（test/.dist。npm run build:fixed）を撮り、
 //  基準画像と区画の決まり（zones.json）に一致するかを確かめる。正本のデータで開いて壊れないかは表示の健全性（test/health.spec.mjs）が見る。
-// 撮る組み合わせ（2026-11-21 backlog 07 の 8。前は全場面を明るい・暗い × 390×720・375×553 の 4 枚）：
+// 撮る組み合わせ：
 //  - 明るい色の 390×720 は全場面。場面の sizes があればその寸法（広い画面の場面）
 //  - 375×553 は、寸法で変わる場面（narrow: true）だけ
 //  - 暗い色は、面ごとの代表の場面（dark: true）だけ。暗い色の崩れは、トークン以外の色を書いていないかの静的な確かめ（下の「色はトークンから」）で補う
 //  - 撮らない場面（shot: false）：絵がほかの場面と同じで、守るものが操作の check（面、個体、縦の位置、履歴の項目）にある場面。操作、check、区画の決まり、
-//    コンソール、DB の後、動きの残りだけを確かめ、基準画像は持たない（2026-11-29 backlog 33 の段 8）
+//    コンソール、DB の後、動きの残りだけを確かめ、基準画像は持たない
 //  - 撮り方：ふつうは html.shoot の下で、見ている面を 1 本の長いページに並べ直して撮る。画面の大きさで撮る場面（raw: true）は、面のスクロールと
-//    sticky をそのままに、画面の大きさで撮る（広い画面の並び、面の縦の位置、collapsing tile など、面の並びとスクロールが中身の場面。2026-11-29 段 8）
+//    sticky をそのままに、画面の大きさで撮る
 // 1 回だけ自動でやり直す（playwright.config.mjs の retries）。やり直して通った場面は、最後の報告に flaky として出る（CLAUDE.md の決まりで 07 に書き足す）
 import { test, expect } from "@playwright/test";
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -34,17 +34,17 @@ for (const scene of scenes) {
       if (theme === "dark" && size !== sizes[0]) continue;
       const name = `${scene.id}-${theme}-${size.width}x${size.height}`;
       test(`${name} ${scene.title}`, async ({ page: p }) => {
-        // 実物の画面収録と画面の写し（動画、スクリーンショット）は upstream に置かない。それを使う場面は、架空の素材ができるまで飛ばす（docs/backlog.md）
+        // 実物の画面収録と画面の写し（動画、スクリーンショット）は upstream に置かない。それを使う場面は、架空の素材ができるまで飛ばす
         const media = JSON.stringify(scene).match(/[\w./-]+\.(mp4|jpe?g|png)\b/g) || [];
         const missing = media.filter((f) => /^(\.\/)?(fixtures|cut)\//.test(f) && !existsSync(fileURLToPath(new URL(`./${f.replace(/^\.\//, "")}`, import.meta.url))));
         test.skip(missing.length > 0, `素材が無い：${missing.join(", ")}`);
         // 一括登録の場面は、読み取りの結果（test/fixtures/）を場面に入れて渡す
         const sceneIn = scene.bulkFile ? { ...scene, bulk: JSON.parse(read(`./${scene.bulkFile}`)) } : scene;
         const errors = await openApp(p, sceneIn, { distRoot, theme, size });
-        // clock の場面は、読み込む前に時計を入れる（操作の pauseClock で止め、経過の秒が撮るたびに変わらないようにする。2026-11-11 一括登録の読み取りの途中）
+        // clock の場面は、読み込む前に時計を入れる
         if (scene.clock) await p.clock.install();
         await p.goto("https://app.test/");
-        // 描き終えて、計算が終わる（比較の面の 1 体ずつの計算など）のを待ってから測る（2026-11-21 backlog 07 の 7）
+        // 描き終えて、計算が終わる（比較の面の 1 体ずつの計算など）のを待ってから測る
         await p.waitForFunction(READY);
         if (!scene.clock) await waitIdle(p);
         const app = scene.app || "box";
@@ -66,12 +66,12 @@ for (const scene of scenes) {
           // 要素が現れるまで待つ（食材活用が描き終えるのを待つなど）
           if (act.waitFor) await p.waitForSelector(act.waitFor, { timeout: 15000 });
           // 読み込み直す（公開し直しの代わり。sessionStorage と localStorage は残る）。"keep" は、ブラウザか枠が内側の .panes の横の位置を
-          //  持ち越した形を真似る（読み込み直す前の位置を、文書の読み込みが済んだ所で置く。backlog 09 の 4「空の面」）
+          //  持ち越した形を真似る
           if (act.reload) {
             if (act.reload === "keep") { const x = await p.evaluate(() => document.getElementById("panes").scrollLeft); await p.addInitScript((x) => addEventListener("DOMContentLoaded", () => { document.getElementById("panes").scrollLeft = x; }), x); }
             await p.reload();
             // 描き終え、横の位置が見ている面（html[data-pane]）にそろうのを待つ。そろっていれば、指で滑らせたときの受け手（50-uc5.js、120ms）が
-            //  面を決め直しても同じ面になる（2026-11-29 段 8。前は 200ms の固定の待ち）
+            //  面を決め直しても同じ面になる
             await p.waitForFunction(SETTLED);
           }
           // sessionStorage に書く（{キー: 値}。値はそのまま JSON にする）。続けて reload で、保存してあった状態から開く形を作る
@@ -79,16 +79,14 @@ for (const scene of scenes) {
           if (act.session) await p.evaluate((o) => { for (const [k, v] of Object.entries(o)) sessionStorage.setItem(k, JSON.stringify(v?.at === "now" ? { ...v, at: new Date().toISOString() } : v)); }, act.session);
           // ページの中で式を評価し、真であることを確かめる（撮った絵に出ないもの。縦のスクロールの位置など）
           if (act.check) expect(await p.evaluate(act.check), `確かめ：${act.check}`).toBeTruthy();
-          // 端末の「戻る」の代わりに history.back() を back 回呼ぶ（backlog 08）。1 回ごとに popstate を待ち、横の位置が見ている面にそろうのを待つ
-          //  （動きを減らす設定では面は一度に移る。2026-11-29 段 8。前は 300ms の固定の待ち）
+          // 端末の「戻る」の代わりに history.back() を back 回呼ぶ。1 回ごとに popstate を待ち、横の位置が見ている面にそろうのを待つ
           for (let i = 0; i < (act.back || 0); i++) {
             await p.evaluate(() => new Promise((ok) => { addEventListener("popstate", () => Promise.resolve().then(ok), { once: true }); history.back(); }));
             await p.waitForFunction(SETTLED);
           }
-          // 時計を止める。止める時刻はページの今から 1 秒先（時計を先へ飛ばして止める。前は 100ms 先で、重い機械では呼ぶまでに 100ms を過ぎ、
-          //  「Cannot fast-forward to the past」で落ちた。2026-11-29 段 8）
+          // 時計を止める。止める時刻はページの今から 1 秒先
           if (act.pauseClock) await p.clock.pauseAt(await p.evaluate(() => Date.now() + 1000));
-          // 止めた時計を 2ms ずつ進めながら、要素が現れるまで待つ（経過の秒を、撮るたびに同じにする。2026-11-11 一括登録の読み取りの途中）
+          // 止めた時計を 2ms ずつ進めながら、要素が現れるまで待つ
           if (act.tickUntil) { for (let i = 0; i < 3000 && !(await p.locator(act.tickUntil).count()); i++) { await p.clock.runFor(2); await p.waitForTimeout(5); } await p.waitForSelector(act.tickUntil, { timeout: 1000 }); }
           // 見ている面を切り替える（撮るときだけ。指で横に滑らせる代わり）
           if (act.pane) await p.evaluate((n) => { document.documentElement.dataset.pane = n; }, act.pane);
@@ -101,9 +99,9 @@ for (const scene of scenes) {
         if (shot) {
           // 面ごとに縦スクロールするレイアウト（design-system.md の「レイアウト」）は、html.shoot の下で見ている面を 1 本の長いページに並べ直して撮る。raw の場面は画面の大きさのまま撮る
           if (!scene.raw) await p.evaluate(() => document.documentElement.classList.add("shoot"));
-          // 版の時刻（.build）は作るたびに変わるので、画面のまま撮る場面でも隠す（2026-11-11。html.shoot の下では src/box/base.css が隠す）
+          // 版の時刻（.build）は作るたびに変わるので、画面のまま撮る場面でも隠す
           else await p.addStyleTag({ content: ".build { visibility: hidden !important; }" });
-          // 絵は届くのに加えて decode まで待ち、2 コマ描かせてから撮る（縮めて描く絵の縁の画素が、decode の前後で 1 段ずれて揺れた。2026-12-06）
+          // 絵は届くのに加えて decode まで待ち、2 コマ描かせてから撮る
           // clock の場面は時計を入れたので requestAnimationFrame も止まっている。コマは待たない（待つと止まったまま時間切れになる）
           await p.evaluate(async (fakeClock) => {
             await document.fonts.ready;
@@ -134,14 +132,14 @@ for (const scene of scenes) {
   }
 }
 
-// 書いた動きの長さ（docs/design.md「検証」の「区画と動き」）: CSS の transition と animation、JS の element.animate の duration が --duration（200ms）以内
-//  例外は作業の画面のフェードスルー（デザインシステムの「動き」。2026-11-16 backlog 11）：入る側の 210ms は、出ていく側の 90ms の後に始める（「210ms ease-out 90ms」の形のときだけ許す）
-//  と、比較の面の視点の表で視点を替えたときの列の幅と棒の 300ms（docs/design.md「決めたこと」。2026-11-20 backlog 02。「grid-template-columns 300ms ease-out」「width 300ms ease-out」の形のときだけ許す）
+// 書いた動きの長さ: CSS の transition と animation、JS の element.animate の duration が --duration（200ms）以内
+//  例外は作業の画面のフェードスルー：入る側の 210ms は、出ていく側の 90ms の後に始める（「210ms ease-out 90ms」の形のときだけ許す）
+//  と、比較の面の視点の表で視点を替えたときの列の幅と棒の 300ms
 //  一括登録の面の CSS（src/box/bulk.css）は見ない（撮り方の説明の、繰り返す指の動きの絵がある。前から外していた）
 const dir = (d) => readdirSync(fileURLToPath(new URL(d, import.meta.url))).filter((f) => /\.(js|css)$/.test(f)).map((f) => `${d}${f}`);
 //  element.animate は、keyframes を括弧の対応で読み飛ばしてオプションの duration を読む（数、トークン、定数の名前、オプションを入れた名前。test/lib/motion.mjs）。
-//  読めない書き方も失敗にする（前の読み方は keyframes の括弧で止まり、translateX/Y の動きと定数の長さを見ていなかった。2026-11-29 backlog 33 の段 10）
-//  src/box/ の CSS（info.css、ident.css など）も見る（2026-11-29 同）。部品の土台 src/ds.css、src/ds-app.css と src/lib/ の部品（collapse.js など）も見る（2026-11-30 取り込み直しで src/box/ds.css と 12-collapse.js から移した）
+//  読めない書き方も失敗にする
+//  src/box/ の CSS（info.css、ident.css など）も見る。部品の土台 src/ds.css、src/ds-app.css と src/lib/ の部品（collapse.js など）も見る
 const srcFiles = () => ["../src/box.html", "../src/ds.css", "../src/ds-app.css", ...dir("../src/lib/"), "../src/uc5/style.css", ...dir("../src/uc5/app/"), ...dir("../src/box/app/"), ...dir("../src/box/").filter((f) => !f.endsWith("/bulk.css"))];
 test("動きの長さが --duration 以内", () => {
   const bad = [];
@@ -153,17 +151,17 @@ test("動きの長さが --duration 以内", () => {
   expect(bad).toEqual([]);
 });
 
-// 色はトークンから（2026-11-21 backlog 07 の 8。暗い色を面ごとの代表の場面だけで撮る代わりに、暗い色で崩れる元を静的に見つける）：
+// 色はトークンから：
 //  CSS と JS に色の値（#rgb、rgb()、hsl()）を直に書くのは、次のどれかだけ。ほかはトークン（src/tokens.css。明るい色と暗い色の両方の値を持つ）の var(--…) を使う
 //  - アプリが決めるカスタムプロパティの定義（--spec-…、食材活用の .uc5 の --short など）。明るい色と暗い色で値を変える定義は、両方を書く（下で確かめる）
 //  - 黒の半透明（rgb(0 0 0 / α)、rgba(0,0,0,α)）：ダイアログの後ろを暗くする面と影（デザインシステムの「部品」）
-//  - 白（#fff）の、地の色がテーマで変わらない部品：とくいの札の文字（.sptag）、スイッチのつまみ（.toggle::after）、性別と色違いのアイコンの記号（.sx。2026-12-04）
+//  - 白（#fff）の、地の色がテーマで変わらない部品：とくいの札の文字（.sptag）、スイッチのつまみ（.toggle::after）、性別と色違いのアイコンの記号
 test("色はトークンから", () => {
   const COLOR = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\([^)]*\)/g;
   const OK_FIXED = [/^rgba?\(\s*0[\s,]+0[\s,]+0\s*[/,]\s*[\d.]+\s*\)$/, /^#fff$/i];
   const FIXED_SEL = [/\.sptag\b/, /\.toggle::after\b/, /\.sx\b/];
   const bad = [];
-  for (const f of new Set([...srcFiles(), ...dir("../src/box/"), "../src/catalog.html"])) { // 部品のカタログ（並べ方の CSS だけを持つ。2026-11-29 backlog 33 の段 5b）
+  for (const f of new Set([...srcFiles(), ...dir("../src/box/"), "../src/catalog.html"])) { // 部品のカタログ
     const src = read(f).replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
     // 宣言ごとに見る（{ … } の中の「名前: 値」）。選び方は、宣言の前の最後の「{」の手前から取る
     for (const m of src.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {

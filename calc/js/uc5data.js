@@ -6,7 +6,7 @@
 // - 個体は解決層（resolveFrom、進化の仮定なし）を通して受け取る
 // - 計算できない個体は除き、理由を meta.excluded に残す（推定で埋めない）
 // - 図鑑（vmembers・vrates・helps の v 行）と ing_energy は DB に依存しないので、
-//   凍結した data.js（2026-10-26）から取り出した静的な JSON（uc5-dex.json）を引数 dex で受け取る。
+//   凍結した data.jsから取り出した静的な JSON（uc5-dex.json）を引数 dex で受け取る。
 //   vmembers の specialty は Python と同じく種族データから引き直す
 // - ファイルは読まない。データ（個体の DB、種族、進化、図鑑）は引数で受け取る
 //
@@ -19,7 +19,7 @@ import { resolveFrom } from "./resolver.js";
 import { Individual, INGREDIENT_JA, ingredientsPerHour, simulate } from "./uc1.js";
 export { TEAM_BOX } from "./uc1.js"; // build が uc1.js を読まずに同じ条件を渡せるように
 
-// N1 MainSkill.ts（getSkillValue。nitoyon、コミット 8f48006、取得 2026-10-24）。Lv1〜。2026-11-29 nitoyon（660dcbd）と RaenonX（mainskill/info/9、14）で照らし直した。
+// N1 MainSkill.ts。Lv1〜。nitoyon（660dcbd）と RaenonX（mainskill/info/9、14）で照らし直した。
 // おてつだいサポートS は最大 Lv7（7 段）、おてつだいブーストは最大 Lv6（6 段）。最大 Lv（resolver.js の SKILL_MAX_LEVEL）と長さがそろうことを test/skill-max.test.mjs が確かめる
 export const EXTRA_HELPFUL = [6, 7, 8, 9, 10, 11, 12];
 export const HELPER_BOOST = {
@@ -31,10 +31,10 @@ export const DRAW_CANDS = {
   557: ["potato", "oil", "avocado"], 701: ["herb", "ginger", "sausage"], 742: ["honey", "oil", "corn"],
 };
 // いやしのはどう（げんきエールS）：ランダムなチームの 2 匹（本人も入る）のおてつだいを、すぐに完了させる回数（ラティオスなし。Lv1〜6）。
-//  出典：nitoyon の MainSkill.ts の getSkillSubValue [1,2,2,3,4,4]、RaenonX の mainskill/info/35 の helpsExclSkill（取得 2026-11-29）。Lv6=4 は 2026-11-05 利用者がゲーム画面で確かめた。
-//  2026-11-29 まで Lv6 だけ持っていて、Lv1〜5 は 0 回になっていた
+//  出典：nitoyon の MainSkill.ts の getSkillSubValue [1,2,2,3,4,4]、RaenonX の mainskill/info/35 の helpsExclSkill。Lv6=4 は 利用者がゲーム画面で確かめた。
+//  Lv6 だけ持っていて、Lv1〜5 は 0 回になっていた
 export const HEAL_PULSE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4, 6: 4 };
-// ラティオスを一緒に編成したとき（チームの条件 pair。uc1.js の TEAM_BOX）の回数（Lv1〜6。出典：nitoyon の MainSkill.ts の getSkillSubValue と Team/Skill/EnergizingCheerHealPulse.ts。2026-11-29 確認）
+// ラティオスを一緒に編成したとき（チームの条件 pair。uc1.js の TEAM_BOX）の回数
 export const HEAL_PULSE_PAIR = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 6, 6: 7 };
 export const healPulse = (lv, pair = false) => (pair ? HEAL_PULSE_PAIR : HEAL_PULSE)[lv];
 export const SUPER_LUCK_ING = 0.86; // N1 superLuckIngRate（RaenonX 個別ページ由来）
@@ -114,7 +114,7 @@ export function excludeReason(p, spByName) {
   if (get(p, "status") === "candidate") return "育成検討中（status=candidate）";
   if (item(p, "nature") == null) return "せいかくが未登録";
   if (skillKind(b.skill) && get(p.main_skill, "level") == null) return `メインスキルLvが未登録（${b.skill} の上乗せに要る）`;
-  // 種族データで候補が unknown の枠（幻のポケモンの、ゲームが決めていない枠）は欠けではない。解決層（resolver.js の unknownSlot）と同じく数えない（2026-11-29 backlog 33 の段 10）
+  // 種族データで候補が unknown の枠（幻のポケモンの、ゲームが決めていない枠）は欠けではない。解決層（resolver.js の unknownSlot）と同じく数えない
   const unknown = (lv) => (get(b, { 1: "ing1", 30: "ing2", 60: "ing3" }[lv]) || {}).name === "unknown";
   if (p.ingredients.some((i) => p.level >= i.slot_level && !(i.key == null && unknown(i.slot_level)) && (i.key == null || i.count == null))) return "開いている食材の枠が未登録";
   return null;
@@ -126,7 +126,7 @@ export function compute(p, ctx) {
   if (why) return { why };
   const r = resolveFrom({ pokemon: [structuredClone(p)] }, ctx.species, EVO0, p.id);
   const rec = r.record;
-  const ind = new Individual(rec.species_key, rec.level, rec.mint_used ? "まじめ" : rec.nature, rec.subskills, rec.ingredients, // mint_used：真っ白ミントを使った個体は補正なし（2026-11-24）
+  const ind = new Individual(rec.species_key, rec.level, rec.mint_used ? "まじめ" : rec.nature, rec.subskills, rec.ingredients, // mint_used：真っ白ミントを使った個体は補正なし
     { ...rec.main_skill }, r.sleep_minutes, r.base, false, !!ctx.pair);
   const mem = [], rates = [], helps = [];
   for (const camp of [false, true]) {
@@ -160,7 +160,7 @@ export function specOf(species, ja) {
 
 /** window.DS と同じ中身を作る（uc5_build_data.py の作り直し）。
  *  db: my-pokemon.json、species: species.json、evolution: evolution.json、dex: uc5-dex.json
- *  （{ing_energy, vmembers, vrates, helps}。helps は図鑑の行だけ。関連料理の表 meals15 は 2026-11-22 に消した）。builtAt は meta に書く作成日時（任意）。
+ *  builtAt は meta に書く作成日時（任意）。
  *  pair はチームの条件（uc1.js の TEAM_BOX。ボックスと build とチャットは true、基準値は false） */
 export function buildDS({ db, species, evolution, dex, builtAt = null, pair = false }) {
   const spByName = {};
@@ -211,7 +211,7 @@ export function dataJs(DS) {
 }
 
 /** 食材活用の候補の並び（kit/img.js の UC5ORDER）：ボックスの並び（SP の多い順、SP の無い個体は後ろに Lv の高い順。src/box/app/70-actions.js の start と同じ）の個体 id。
- *  2026-11-04 利用者「ボックスの順に揃えたい」。build と、反映待ちを重ねた個体で作り直すページ（src/box/app/50-uc5.js の uc5Open）が同じこれを使う（2026-11-29 backlog 33 の不具合 2） */
+ *  build と、反映待ちを重ねた個体で作り直すページ（src/box/app/50-uc5.js の uc5Open）が同じこれを使う */
 export function boxOrder(db) {
   const spOf = (p) => p.screen?.sp ?? null;
   return db.pokemon.slice().sort((a, b) => (spOf(a) == null) - (spOf(b) == null) || (spOf(b) ?? 0) - (spOf(a) ?? 0) || b.level - a.level).map((p) => p.id);
@@ -219,9 +219,9 @@ export function boxOrder(db) {
 
 const SKILL_EN_JA = { "Ingredient Magnet": "食材ゲット", "Charge Energy": "げんきチャージ", "Charge Strength": "エナジーチャージ", "Dream Shard Magnet": "ゆめのかけらゲット", "Ingredient Draw": "食材セレクト", Metronome: "ゆびをふる", "Energizing Cheer": "げんきエール", "Extra Helpful": "おてつだいサポート", "Energy for Everyone": "げんきオール", "Cooking Power-Up": "料理パワーアップ", "Skill Copy": "スキルコピー", "Berry Zone": "きのみゾーン", Versatile: "オールマイティー", "Cooking Assist": "料理アシスト", "Tasty Chance": "料理チャンス", "Cooking Advance": "料理アドバンス", "Helper Boost": "おてつだいブースト", "Berry Burst": "きのみバースト" };
 
-/** メインスキルの名前・Lv・絵（kit/sk.js の UC5SK。2026-11-05 メンバーの一覧の行にスキルの絵、図鑑の「ほか N体」にスキルの名前と Lv を出すため）。
+/** メインスキルの名前・Lv・絵。
  *  box＝個体の id → { n, lv, img }、dex＝種族の日本語名 → { n, img }（図鑑の型はスキルの Lv を持たない）。絵は img/index.json の skill（系統の名前で引く）。
- *  db: my-pokemon.json、species: species.json、skIdx: img/index.json の skill、v: 絵の版（?v=）。build と、反映待ちを重ねたページが同じこれを使う（2026-11-29） */
+ *  db: my-pokemon.json、species: species.json、skIdx: img/index.json の skill、v: 絵の版（?v=）。build と、反映待ちを重ねたページが同じこれを使う */
 export function skillKit({ db, species, skIdx = {}, v }) {
   const fam = (x) => String(x ?? "").trim().replace(/[SML]$/, "");
   const inner = (raw) => raw.match(/[（(]([^）)]+)[）)]/)?.[1];

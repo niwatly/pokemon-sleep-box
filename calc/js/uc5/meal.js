@@ -1,8 +1,8 @@
-// UC5 チーム計算: 料理に対する到達時刻・そろう時刻・回分・余り。正本（2026-10-26 ユーザー判断: JS を正本として code/ に置く）
+// UC5 チーム計算: 料理に対する到達時刻・そろう時刻・回分・余り。正本
 // 出どころ: uc5 R9 の app.js（allMeals, tcOf, day, servings, aceE, teamE, st, chokeOf, teamChoke, 図の到達時刻・余りの料理の時刻・色の内訳, 余りで作るの一覧）。式は変えていない
 // w は world.js の build(DS, DSM, camp) が返す「キャンチケごとの世界」（M＝team.js の build の結果。meals は全料理に差し替え済み）
 // ids は個体 id の配列（チーム）。m は料理（{ id, name, label, category, energy, need: {食材: 必要数}, eTot }）
-// 2026-11-05: 時間の幅 h を引数にした（既定 16h＝前のまま。食材活用のページはボックスの 起床中の稼働時間 を渡す。利用者「画面をまたいで時間を 1 つに」）
+// 時間の幅 h を引数にした
 // ブラウザでは window.UC5.meal、node では require('./meal.js')
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
@@ -12,7 +12,7 @@
   const H = 16;
 
   // ---------- 料理の一覧 ----------
-  // R9: 料理は全料理のレシピ（kit/meals_all.js）から。対象＝なべの容量以内（キャンチケなし81・あり121）で食材3種類以上（spec/meals.md、2026-10-19 ユーザー判断）
+  // R9: 料理は全料理のレシピ（kit/meals_all.js）から。対象＝なべの容量以内（キャンチケなし81・あり121）で食材3種類以上
   const CAT_JA = { curry: 'カレー・シチュー', salad: 'サラダ', dessert: 'デザート・ドリンク' };
   const SHORT2 = { 'からくちネギもりカレー': 'ネギもりカレー', 'ピヨピヨパンチ辛口カレー': '辛口カレー', 'じゅうなんコーンシチュー': 'コーンシチュー', 'ビルドアップマメカレー': 'マメカレー', 'ほっこりホワイトシチュー': 'ホワイトシチュー', 'めいそうスイートサラダ': 'スイートサラダ', 'くだけるアボカドサラダ': 'アボカドサラダ', 'キノコのほうしサラダ': 'ほうしサラダ', 'オーバーヒートサラダ': 'ヒートサラダ', 'くいしんぼうポテトサラダ': 'ポテトサラダ', 'ばかぢからワイルドサラダ': 'ワイルドサラダ', 'モーモーカプレーゼ': 'カプレーゼ', 'メロメロりんごのチーズサラダ': 'チーズサラダ', 'はやおきコーヒーゼリー': 'コーヒーゼリー', 'だいばくはつポップコーン': 'ポップコーン', 'ちからもちソイドーナッツ': 'ソイドーナッツ', 'ネロリのデトックスティー': 'デトックスティー', 'ふくつのジンジャークッキー': 'ジンジャークッキー', 'あくまのキッスフルーツオレ': 'フルーツオレ', 'あまいかおりチョコケーキ': 'チョコケーキ', 'おおきいマラサダ': 'マラサダ' };
   // K2J: 食材の英名キー → 日本語名（DS.ing_energy の key → ingredient）
@@ -50,7 +50,7 @@
     const rate = w.M.rateOf(ids); const ks = Object.keys(m.need);
     const TC = Math.max(...ks.map((k) => (rate[k] > 0 ? m.need[k] / rate[k] : Infinity)));
     const ts = Math.min(TC, h); const sur = {};
-    // 余り（2026-10-25 ユーザー: 実運用では、すべての食材がそろう時刻での余りを使う）: そろう時刻（そろわなければ16h）までに集まる数 − 1回分の必要数
+    // 余り: そろう時刻（そろわなければ16h）までに集まる数 − 1回分の必要数
     for (const [k, v] of Object.entries(rate)) { const d = v * ts, x = d - Math.min(d, m.need[k] || 0); if (x > 1e-9) sur[k] = x; }
     const A = day(w, ids, h);
     return { rate, TC, ts, sur, A, v: servings(w, m, A), reached: TC <= h + 1e-9 };

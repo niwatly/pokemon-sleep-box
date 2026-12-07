@@ -1,17 +1,17 @@
 /* スキルの確率分布（src/box/app/40-skill.js）：分布のカード（.dcard）とグラフ（.dchart） */
 .dcard { background: var(--surface); border-radius: var(--radius-surface); padding: 8px var(--space-3) 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; } /* 横に送る並びで面が広がらないように */
 .dh { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
-.dh span { font-size: var(--text-s); color: var(--ink3); } /* 13px（2026-12-02。前は 12px） */
+.dh span { font-size: var(--text-s); color: var(--ink3); } /* 13px */
 .dchart { display: block; width: 100%; height: auto; overflow: visible; }
 .dchart .dx { font-size: var(--text-s); fill: var(--ink3); font-variant-numeric: tabular-nums; }
 .dchart .dl { font-size: var(--text-s); fill: var(--ink); font-weight: var(--weight-bold); }
 .dchart .dg { stroke: var(--tint); }
-.dchart .dn { font-size: var(--text-s); fill: var(--ink3); } /* 軸の目盛りと名前、時点の時刻は 13px（決まりの 11。数に添える単位に当たらない。2026-12-02 backlog 34 周 6。前は 11px） */
+.dchart .dn { font-size: var(--text-s); fill: var(--ink3); } /* 軸の目盛りと名前、時点の時刻は 13px */
 .dchart .dnow { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; } /* スライダーの時点 */
-/* 時点はグラフの下の「稼働時間」の行で選ぶ（おてつだいと同じ部品。2026-11-29）。グラフの中は押せない（右へ滑らせて面を戻せるように。2026-11-04 利用者） */
+/* 時点はグラフの下の「稼働時間」の行で選ぶ。グラフの中は押せない */
 .dbox { position: relative; }
 /* 見える線は横軸の 0〜18 時間の幅だけ（入力の両端はつまみの半分ずつ広いので、線は内側に描く） */
-/* 指が触れるのは、描き直さないこの透明な面だけにする。iPhone の WebKit は、触れた要素（グラフの帯）が描き直しで消えると、その後のタッチを消えた要素に送り続け、document に届かなくなる（2026-11-04 利用者「途中から縦線がついてこなくなる」） */
+/* 指が触れるのは、描き直さないこの透明な面だけにする。iPhone の WebKit は、触れた要素（グラフの帯）が描き直しで消えると、その後のタッチを消えた要素に送り続け、document に届かなくなる */
 
 .dchart .dbl { font-size: var(--text-s); fill: var(--ink); font-weight: var(--weight-bold); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; } /* 帯の色の上でも読めるよう、面の色の縁取り */
 

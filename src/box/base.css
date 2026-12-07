@@ -1,28 +1,28 @@
 /* ボックスの土台（src/box/app/00-base.js、05-navstate.js、70-actions.js）：アプリ固有の色、画面の安全な範囲、pane の並び（adaptive layout）と full-screen dialog（作業の画面）、撮るときの並べ直し、
    要素の選び方だけの規則を包む @scope、共通の小さな部品（.small、.count、.build、読み上げだけの .vh、table）。
-   ボックスの CSS は build（scripts/build.mjs）が scripts/lib/box-css.mjs の BOX_CSS の順につなぎ、src/box.html の <!-- @box-css --> の位置に 1 つの <style> で入れる（2026-11-30 backlog 33 の CSS の整理 段 3） */
-/* 見た目はデザインの段で決めたもの（docs/design.md「デザインの段に送ること」、見本 docs/design-stage/07-box-round6/）。
+   ボックスの CSS は build（scripts/build.mjs）が scripts/lib/box-css.mjs の BOX_CSS の順につなぎ、src/box.html の <!-- @box-css --> の位置に 1 つの <style> で入れる */
+/* 見た目はデザインの段で決めたもの。
    部品と値はデザインシステムのトークンを使う。
-   ここの規則は、食材活用の入れ物（<section class="uc5">）と一括登録の面（.bu）の中には効かない（名前を分けた。下の注釈。docs/design.md「Artifact の構成」の「CSS の範囲」） */
+   ここの規則は、食材活用の入れ物（<section class="uc5">）と一括登録の面（.bu）の中には効かない */
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); }
-/* 画面の安全な範囲（2026-11-04 利用者「下の余白がセーフエリアを考慮できていない。横持ちや duo も含め一元対応」）。
+/* 画面の安全な範囲。
    公開の骨組みは :root の上下に safe-area-inset の余白を足すので、面の高さはそれを引いた --app-h にする（ホームの帯の下に面が潜らない）。
    左右は面ごとに max(余白, 切り欠き)。高さを使う所（食材活用の入れ物、確率分布のグラフ）はすべて --app-h か面の高さから決める */
 :root { --sa-t: env(safe-area-inset-top, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); --app-h: calc(100dvh - var(--sa-t) - var(--sa-b)); }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* 食材活用の入れ物（.uc5）と一括登録の面（.bu）の中は、それぞれの CSS（src/uc5/style.css、src/box/bulk.css）が名前を uc5-、bu- で分けるので、
-   ここの class の規則は中の要素に当たらない（名前の重なりは test/css-names.test.mjs。2026-11-30 backlog 33 の CSS の整理 段 2）。
+   ここの class の規則は中の要素に当たらない。
    中まで届いてしまう、要素の選び方だけの規則（h1、h2 など）は、その規則だけを @scope (:root) to (.uc5 *, .bu *) で包む（入れ物の要素そのものには効く）。
    - @scope の中の選び方は、頭に :where(:scope) と子孫の結合子が付いたものとして扱われ、強さは変わらない。根（html）で始まる選び方は html と書く（& は強さ 0）
    - @scope の規則は、同じ強さなら @scope の外の規則に勝つ（近さ）。包む規則は、ほかに同じ強さで同じ要素・同じ性質を競う規則が無いものに限る
-   どの規則を包むかは、撮影の全場面で、.uc5 と .bu の中の要素に当たるボックスの規則を CSSOM で数えて決めた（2026-11-30。h1, h2、押したときの見え方、作業の画面の切り替え）
-   前は 2026-11-06 から build の fenceCss が規則ごとに :where(:not(.uc5 *, .bu *)) を足し、2026-11-30 の段 1 で全体を 1 つの @scope で包んでいた */
+   どの規則を包むかは、撮影の全場面で、.uc5 と .bu の中の要素に当たるボックスの規則を CSSOM で数えて決めた
+   前は build の fenceCss が規則ごとに :where(:not(.uc5 *, .bu *)) を足し、の段 1 で全体を 1 つの @scope で包んでいた */
 .panes { display: flex; height: calc(var(--app-h) - var(--touch)); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
 .panes::-webkit-scrollbar { display: none; }
-/* ボタンで面を移すときの滑りは JS（00-base.js の slideTo。--duration、ease-out）。CSS の scroll-behavior: smooth はブラウザ任せの長さになるので使わない（2026-11-06） */
+/* ボタンで面を移すときの滑りは JS（00-base.js の slideTo。--duration、ease-out）。CSS の scroll-behavior: smooth はブラウザ任せの長さになるので使わない */
 .pane { flex: 0 0 100%; height: 100%; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; box-sizing: border-box; overscroll-behavior-y: contain;
   padding-left: max(var(--space-4), var(--sa-l)); padding-right: max(var(--space-4), var(--sa-r)); padding-block: var(--space-3) var(--space-3); }
-/* 面は 3 枚（一覧、おてつだい、育成計画）。デザインシステムの「2 段より深くしない」の例外（docs/design.md「決めたこと」）。
+/* 面は 3 枚（一覧、おてつだい、育成計画）。デザインシステムの「2 段より深くしない」の例外。
    狭い画面は 1 枚ずつ、720〜1079px は 2 枚ずつ（一覧＋おてつだい、おてつだい＋育成計画）、1080px 以上は 3 枚を並べる */
 @media (min-width: 720px) {
   .pane { flex-basis: 50%; }
@@ -43,13 +43,13 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html.shoot .panes { display: block; height: auto; overflow: visible; }
 html.shoot .pane { height: auto; overflow: visible; }
 html.shoot[data-pane="list"] .pane:not(.list-pane), html.shoot[data-pane="detail"] .pane:not(.detail-pane), html.shoot[data-pane="growth"] .pane:not(.growth-pane), html.shoot[data-pane="cand"] .pane:not(.cand-pane) { display: none; }
-/* 一覧の続きの面は、何から開いたか（html[data-flow]）で入れ替える（2026-11-07）。ind：個体（おてつだい → 育成計画）、cand：育成候補の比較。
-   一括更新とバックアップは横並びに置かず、作業の画面（下）で開く（2026-11-16 backlog 11）。使わない面は置かない */
+/* 一覧の続きの面は、何から開いたか（html[data-flow]）で入れ替える。ind：個体（おてつだい → 育成計画）、cand：育成候補の比較。
+   一括更新とバックアップは横並びに置かず、作業の画面（下）で開く。使わない面は置かない */
 html[data-flow="cand"] .detail-pane, html[data-flow="cand"] .growth-pane, html:not([data-flow^="cand"]) .cand-pane { display: none; }
-/* candd：レギュラー選抜の行の絵から開くおてつだい（backlog 23）。ボックス → レギュラー選抜 → おてつだい → 掘り下げ。広い幅では右端の 3 枚（選抜 30%） */
+/* candd：レギュラー選抜の行の絵から開くおてつだい。ボックス → レギュラー選抜 → おてつだい → 掘り下げ。広い幅では右端の 3 枚（選抜 30%） */
 html[data-flow="candd"] .detail-pane { order: 1; }
 html[data-flow="candd"] .growth-pane { order: 2; }
-/* 作業の画面（backlog 11。2026-11-16 利用者が見本 docs/mock/11-global/ で決めた）：一括更新とバックアップは、横並びの面を丸ごと置き換える 1 枚で開く。
+/* 作業の画面：一括更新とバックアップは、横並びの面を丸ごと置き換える 1 枚で開く。
    重ねる面ではない（開いている間、横並びの面は見えず押せない）。広い幅でも全幅。横並びの面は隠すだけで、中身と縦の位置は残す（visibility。display: none にすると縦の位置が消える）。
    切り替わりはフェードスルー：出ていく側を 90ms で消してから、入る側を 210ms で浮かび上がらせる（作業の画面は 8px 上へ）。重ねて溶かすと文字が重なって読めないので重ねない。
    横にも下からも滑らせない（横は面の並びの続き、下からはシートに見えるため）。開く・閉じるとも同じ形。動きを減らす設定では動かさない */
@@ -79,10 +79,10 @@ html.shoot .wpane { height: auto; overflow: visible; }
 html.shoot .build { visibility: hidden; } /* 版を上げるたびに変わるので撮らない */
 
 /* とくいなもの：白い図柄を色の丸に載せる */
-/* タイプ：素材の変換（scripts/assets.py）で、図柄を白に埋め、丸の外の余白を切り落としてある */
+/* タイプ：図柄を白に埋め、丸の外の余白を切り落としてある */
 /* 押したときの見え方：端末の灰色の四角（tap highlight。押せる範囲を広げた見えない所まで四角く出ていた）を消し、chip の形のまま少し沈める */
 @scope (:root) to (.uc5 *, .bu *) { .tchip, .ybands button, button.yv, .seg2 button, button.pt, .drill, .chip { -webkit-tap-highlight-color: transparent; } }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 読み上げだけに渡す文字 */
 
-/* 絵がまだ無い（ゲームのファイルから取り出す前、外した後）とき、空の src の絵は枠ごと隠さず、中身だけを出さない（壊れた絵の印を出さない。設計書 5.2） */
+/* 絵がまだ無いとき、空の src の絵は枠ごと隠さず、中身だけを出さない */
 img[src=""] { visibility: hidden; }

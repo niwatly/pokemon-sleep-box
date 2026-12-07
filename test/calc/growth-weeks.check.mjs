@@ -1,5 +1,5 @@
 // planWeeks（睡眠を N 週・おひるね島を M 週足したあとに残るアメ。calc/js/growth.js）を、
-// 同じファイルの単独の計算（planCandy、planSleep、planNap）と照らす（2026-11-09 backlog 04）。
+// 同じファイルの単独の計算（planCandy、planSleep、planNap）と照らす。
 //   node test/calc/growth-weeks.check.mjs
 // 基準値（test/calc/uc3.json の weeks_*）は、Python（calc/py/growth.py の plan_weeks。凍結）で撮った値と JS が同じかを見る（npm run calc）。
 // ここでは、別々に書いた単独の計算と食い違わないことを見る：
@@ -7,7 +7,7 @@
 //   2. 睡眠だけで planSleep の日数に届く週数なら 0 個、1 週少なければ 1 個以上
 //   3. 島だけで planNap の日数（チケットつき）に届く週数なら 0 個、1 週少なければ 1 個以上
 //   4. 週を増やしても残りのアメは増えない
-// planResult（育成結果。手持ちのアメを使い、週を足した結果。2026-11-09 利用者）も、planCandy、levelByCandy、planWeeks と照らす：
+// planResultも、planCandy、levelByCandy、planWeeks と照らす：
 //   5. 手持ちが planCandy のアメちょうどなら届いて残り 0 個、1 個少なければ届かず 1 個不足で、Lv は levelByCandy の Lv
 //   6. 週を足したとき、届くのは手持ちが planWeeks のアメ以上のときだけ。届けば残りは 手持ち＋拾うアメ−要るアメ、届かなければ不足は planWeeks のアメ−手持ち
 // 入力は凍結した写し（test/calc/fixture/my-pokemon.json）の全個体 × 目標 Lv（50、60、70 のうち今より上）

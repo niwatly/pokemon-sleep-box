@@ -13,6 +13,7 @@ permissions:
   contents: read
 jobs:
   shoot:
+    if: github.repository == 'niwatly/pokemon-sleep-box'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -28,10 +29,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: rm -rf test/golden/linux && npm run shoot:update -- --trace off
       - name: golden/<番号> に push
+        env:
+          REF: ${{ inputs.ref }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "golden/${GITHUB_RUN_NUMBER}"
           git add -A test/golden
-          git commit -m "基準画像を CI で撮り直す（${{ inputs.ref }}）" || echo "差分なし"
+          git commit -m "基準画像を CI で撮り直す（${REF}）" || echo "差分なし"
           git push origin "golden/${GITHUB_RUN_NUMBER}"

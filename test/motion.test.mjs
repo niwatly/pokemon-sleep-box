@@ -1,4 +1,4 @@
-// element.animate の動きの長さの読み方（test/lib/motion.mjs。test/app.spec.mjs の「動きの長さが --duration 以内」が使う。2026-11-29 backlog 33 の段 10）
+// element.animate の動きの長さの読み方
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
