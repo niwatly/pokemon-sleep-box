@@ -32,7 +32,7 @@
 | 作業ツリーに commit していない変更が無い | `git status --porcelain` の出力が空 |
 | main に push できる | `git push --dry-run origin HEAD:main` が断られない |
 
-1 つ目を満たさない（upstream のセッションで頼まれた）ときは、利用者はまだ自分のリポジトリを持っていない。README の「Claude の案内役」として案内する。
+1 つ目を満たさない（upstream のセッションで頼まれた）ときは、利用者のリポジトリ（まだ無ければ、README の「Claude の案内役」として利用者に作ってもらう）を、Claude Code Remote の add_repo（ToolSearch で読み込む。`access` は `push`）でこのセッションに付け、その clone で前提を確かめ直して進める。add_repo で確認が出たら、利用者に承認してもらう。
 
 手順の中では、次を守る。
 
