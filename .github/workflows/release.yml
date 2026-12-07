@@ -28,5 +28,8 @@ jobs:
           # 出す版（PATCH が 0）は、Release Drafter の下書き（版を上げる Pull Request で書き直したもの）を、この版として公開する
           draft=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft)][0].id // empty')
           if [ -z "$pre" ] && [ -n "$draft" ]; then
+            # 1 行目を書き直していない下書きは公開しない（CONTRIBUTING.md の規則 16。直してからこの job をもう一度実行する）
+            if gh api "repos/$GITHUB_REPOSITORY/releases/$draft" --jq .body | grep -q '（どういう版かを 1 文で書く）'; then
+              echo "下書きの 1 行目がまだ書き直されていない"; exit 1; fi
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$draft" -f tag_name="$v" -f target_commitish="$GITHUB_SHA" -f name="$v" -F draft=false -f make_latest=true
           else gh release create "$v" --target "$GITHUB_SHA" --title "$v" --generate-notes $pre; fi

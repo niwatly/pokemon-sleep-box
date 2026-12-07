@@ -1,4 +1,5 @@
 # main に Pull Request が merge されるたびに、「次の版」の下書きの Release を更新する（.github/release-drafter.yml）。
+# 下書きの最後の行に、前の出した版から「データの形」のラベルの Pull Request が入ったかで、個体のデータの形が変わるかを書く（下書きの範囲は試す版を飛ばし、前の出した版から）。
 # 版を上げる merge（VERSION の変更）では回さない。書き直した下書きを release.yml が公開する前に、上書きしないため。
 name: release-drafter
 on:
@@ -15,4 +16,15 @@ jobs:
       contents: write
       pull-requests: read
     steps:
-      - uses: release-drafter/release-drafter@72967cdc98ddd3160f1fc3dff619de365e137dd0 # v7.9.0
+      - id: drafter
+        uses: release-drafter/release-drafter@72967cdc98ddd3160f1fc3dff619de365e137dd0 # v7.9.0
+      - name: 個体のデータの形の行を書き足す
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.drafter.outputs.id }}
+          BODY: ${{ steps.drafter.outputs.body }}
+          LABELS: ${{ steps.drafter.outputs.labels }}
+        run: |
+          if echo "$LABELS" | jq -e 'any(.[]; . == "データの形")' >/dev/null; then line="個体のデータの形が変わりました。"; else line="個体のデータの形は変わっていません。"; fi
+          printf '%s\n\n%s\n' "$BODY" "$line" > body.md
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$ID" -F body=@body.md --silent

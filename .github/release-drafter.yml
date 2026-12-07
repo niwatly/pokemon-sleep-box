@@ -1,8 +1,20 @@
 # Release Drafter（.github/workflows/release-drafter.yml）が、main に merge された Pull Request から「次の版」の下書きの Release を作る。
-# 版を上げる Pull Request で、この下書きを利用者向けの文に書き直す（CONTRIBUTING.md の「変更履歴の規則」）。
+# 書き方は CONTRIBUTING.md の「変更履歴の規則」：1 行目にどういう版か、箇条書きに利用者から見て変わったこと、最後の行に個体のデータの形。
+# 下書きに載るのは「利用者向け」のラベルの Pull Request だけ。最後の行は、workflow が「データの形」のラベルから書き足す。
+# 版を上げる Pull Request で、1 行目と箇条書きを利用者向けの文に書き直す。
 name-template: 次の版
 tag-template: next
-change-template: "- $TITLE (#$NUMBER)"
-no-changes-template: "- 変わったことは無い"
+change-template: "- $TITLE"
+no-changes-template: "- 利用者から見て変わったことはありません"
+categories:
+  - type: pre-include
+    when:
+      label: 利用者向け
+  # 載せる節は作らない。データの形のラベルを outputs.labels に出すためだけの分類
+  - type: version-resolver
+    when:
+      label: データの形
 template: |
+  （どういう版かを 1 文で書く）
+
   $CHANGES
