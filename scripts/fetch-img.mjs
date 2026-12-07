@@ -59,7 +59,7 @@ export async function checkImages() {
   let res;
   try { res = await request(idx); } catch (e) { console.log(`${IMG_BASE} に届きませんでした：${e.cause?.message || e.message}`); return false; }
   const buf = res.ok ? Buffer.from(await res.arrayBuffer()) : null;
-  if (!buf) { console.log(`この版の絵を配信から取れません（HTTP ${res.status}）。merge の前に配信の側を整えてください（CONTRIBUTING.md の付録のゲームの絵の段落）`); return false; }
+  if (!buf) { console.log(`この版の絵を配信から取れません（HTTP ${res.status}）。merge の前に配信の側を整えてください（CONTRIBUTING.md の「ゲームの絵の配信」）`); return false; }
   if (sha(buf) !== idx.bundle_sha256) { console.log("配信の束が一覧の bundle_sha256 と合いません"); return false; }
   console.log(`配信からこの版の絵を取れます（${idx.bundle}）`);
   return true;

@@ -118,7 +118,7 @@ if (cmd === "task-prompt") {
   process.exit(0);
 }
 
-// 取る版の種類（CONTRIBUTING.md「版と tag」）：PATCH は持ち主の環境で試す版、MINOR 以上（PATCH が 0）はほかの利用者に出した版
+// 取る版の種類（CONTRIBUTING.md「版の規則」）：PATCH は開発者のボックスで試す版、MINOR 以上（PATCH が 0）はほかの利用者に出した版
 const channel = () => (existsSync(at(USER, "owner.json")) && readJson(`${USER}/owner.json`).channel === "test" ? "test" : "release");
 const released = (t) => t.split(".")[2] === "0";
 
