@@ -85,4 +85,4 @@ MAJOR を上げる条件は決めていない。今の MAJOR の 1 は、招待�
 
 ## 付録
 
-コマンドの一覧は `package.json` の `scripts` にある。
+コマンドの一覧は `package.json` の `scripts` にある。`scripts/fetch-img.mjs` の知らせが指す「付録のゲームの絵の段落」は、今は[ゲームの絵の配信](#ゲームの絵の配信)の節にある（次に `scripts/fetch-img.mjs` を変えるときに、知らせの文を直す）。
