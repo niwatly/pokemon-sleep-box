@@ -77,7 +77,8 @@ function memberListOld() {
   const others = S.team.filter((k, j) => k && j !== f).map(idOf).filter(Boolean);
   const rows = candRows(reach ? meal : null, src).filter((r) => specOk(r, cur));
   // 料理の食材を 1 つも持たない候補は出さない（2026-11-30 利用者「食材を持たないN組はもう削除でいいかな 開いたこと無い」。前は畳んだ組「料理の食材を持たない N 体」）
-  const main = reach ? rows.filter((r) => r.o > 0.5 || r.hp || S.team.includes(r.k)) : rows;
+  //  ボックス（レギュラー）は料理の食材を持たなくても全員出す（2026-12-07 利用者「レギュラーは全員出すようにしたい」）。図鑑は前のまま外す
+  const main = reach && src !== 'box' ? rows.filter((r) => r.o > 0.5 || r.hp || S.team.includes(r.k)) : rows;
   // 値（料理を選んだとき）: 選んでいる枠に入れたときに、チームの値（V/日）がいくら増えるか（ΔV。埋まった枠なら入れ替えたときの差）。チームにいる個体は「チーム」
   //  料理を選ぶ前は 食材エナジー/日（前のまま）
   const mp = reach ? VAL.mealPrep(D(), meal) : null, h = Th(), V0 = reach ? VAL.evalTeam(mp, teamIds(S.team), h).V : 0;
@@ -193,8 +194,9 @@ function memberList() {
   }
   const slotOf = (r) => S.team.indexOf(r.k);
   rows.sort((a, b) => (a.inT !== b.inT ? (a.inT ? -1 : 1) : a.inT ? slotOf(a) - slotOf(b) : Math.abs(b.E - a.E) > 0.5 ? b.E - a.E : 0)); // 安定な並べ替えなので、同じ値はひとりの値の順のまま
-  const live = (r) => r.o > 0.5 || r.hp || r.inT;
-  const main = rows.filter(live); // 料理の食材を持たない候補は出さない（2026-11-30。上の memberListOld と同じ）
+  // 料理の食材を持たない候補は出さない（2026-11-30。上の memberListOld と同じ）。ボックス（レギュラー）は全員出し、入れても増えない個体は薄く（2026-12-07）
+  const live = (r) => src === 'box' || r.o > 0.5 || r.hp || r.inT;
+  const main = rows.filter(live);
   // 順位の丸（①②③）はやめた。並びがそのまま「今入れると増える順」なので、同じことを言う（2026-11-05 引き算）
   const T = teamPlans(); window.__plans = T;
   const valH = (r) => (r.inT ? '<small class="it">チーム</small>' : `<b class="num">${fmtE(r.E)}</b>`);
