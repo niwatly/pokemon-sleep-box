@@ -49,7 +49,7 @@ for (const name of names) {
   if (flags.includes("--mark")) { manifest[name] = hashes; continue; }
   const prev = flags.includes("--changed") ? manifest[name] ?? {} : {};
   // 前は絵（img/sheet/）を公開していたのに、いまの build に絵が無い（配信から取れなかった）ときは止める。
-  //  そのまま公開し直すと、絵を消して（null）名前と色の印だけのボックスに替えてしまう（2026-12-07 の通し試験）
+  //  そのまま公開し直すと、絵を消して（null）名前と色の印だけのボックスに替えてしまう
   const sheets = (h) => Object.keys(h).some((rel) => rel.startsWith("img/sheet/"));
   if (sheets(prev) && !sheets(hashes) && !flags.includes("--allow-no-img")) {
     console.error(`${name}：前に公開した絵が、いまの build にありません（build の出力の「絵：」の行が理由）。このまま公開し直すとボックスから絵が消えるので、公開せずに止めます。絵を取れるようにしてから build し直してください`);

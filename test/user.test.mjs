@@ -1,4 +1,4 @@
-// 利用者のリポジトリの標準の手順（scripts/user.mjs）を、手元の架空の upstream（bare リポジトリと tag）と利用者のリポジトリで試す（設計書 12.1「標準の手順」）。
+// 利用者のリポジトリの標準の手順（scripts/user.mjs）を、手元の架空の upstream（bare リポジトリと tag）と利用者のリポジトリで試す。
 // build は撃たない（--no-build）。公開と予定のタスクは Claude の道具なので、ここでは出力の形だけを見る
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -129,11 +129,11 @@ test("latest：upstream の一番新しい版を出し、読めない upstream �
   assert.equal(o.current, "v0.1.0");
   assert.equal(o.newer, true);
   assert.deepEqual(o.tags, ["v0.10.0", "v0.2.0", "v0.1.0"]);
-  // 読めない upstream（非公開でセッションに足していない形）
+  // 読めない upstream
   const gone = join(tmpdir(), "no-such-upstream-" + process.pid);
   const n = run(r, gone, "latest");
   assert.equal(n.ok, false); assert.equal(n.reason, "no-access");
-  assert.match(n.error, /セッションに/);
+  assert.match(n.error, /ネットワークの設定/);
   run(r, up.bare, "setup", "--repo", "alice/box");
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
   assert.equal(run(r, gone, "update", "v0.2.0").reason, "no-access");

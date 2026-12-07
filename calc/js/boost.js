@@ -33,7 +33,7 @@ export function planConsts(plan) {
   let BOOST_UPTO = -Infinity;
   for (let L = 2; L < 71; L++) if (3 * SHARDS_PER_CANDY[L] < CANDY_VALUE) BOOST_UPTO = L;
   if (BOOST_UPTO === -Infinity) throw new Error("max() arg is an empty sequence");
-  const BOOST_CAP = plan.boost.daily_limit ? plan.boost.daily_limit * 7 : null; // 7 日間の上限（仮置き）
+  const BOOST_CAP = plan.boost.daily_limit ? plan.boost.daily_limit * 7 : null; // 7 日間の上限
   return { CANDY_VALUE, BUDGET, UNIV, BOOST_UPTO, BOOST_CAP };
 }
 

@@ -1,4 +1,4 @@
-// 表示の健全性（docs/design.md「検証」の「テスト戦略」。2026-11-21 backlog 07 の 4）：正本のデータ（npm run build が作る dist/）で主な面を開き、
+// 表示の健全性：正本のデータ（npm run build が作る dist/）で主な面を開き、
 //  描き終える・console にエラーが無い・区画の決まり（zones.json）に合う・横にはみ出さない・動きが残らない、を確かめる。撮って比べない（正解を持たない）。
 //  npm run health:view（毎朝の書き戻しと、公開の前に回す）。基準画像と比べる表示の回帰は test/app.spec.mjs（固定したデータ）
 // 面ごとに、個体を替えながら開く：
@@ -39,7 +39,7 @@ const calcStop = (id) => {
 // 測った値を区画の決まりと突き合わせ、エラーと動きの残りを確かめる。fails を溜めて最後にまとめて出す（どの個体で何が外れたかを一度に見る）
 //  want（個体を開いた面）：{ id, notes：「計算できません」の注記を探す入れ物, screen：測れたはずの画面（zones.json の id）, sel：描けたはずの要素 }
 //  ページは描画の例外を「計算できません：…」の注記に変えるので、pageerror も console のエラーも出ない（60-render.js）。注記は、node の計算でも同じ文で止まる個体
-//  （データの欠け。health:calc が一覧に出す）でだけ許し、ほかは失敗にする。注記が無ければ、その面の画面を測れて、要素があることを確かめる（2026-11-29 backlog 33 の段 10）
+//  （データの欠け。health:calc が一覧に出す）でだけ許し、ほかは失敗にする。注記が無ければ、その面の画面を測れて、要素があることを確かめる
 const settle = async (p, shots, act, fails, want) => {
   const m = await measureAll(p);
   shots.push({ act, m });
@@ -83,28 +83,28 @@ test("一覧と、一覧の全個体のおてつだいの面", async ({ page: p 
   done(errors, shots, fails);
 });
 
-// 育成計画（2026-11-23 からおてつだいの面の中）：個体を 12 体おきに開き、目標レベルの道の最初の地点を選ぶ（おてつだい結果も育成後で計算し直す）
+// 育成計画：個体を 12 体おきに開き、目標レベルの道の最初の地点を選ぶ（おてつだい結果も育成後で計算し直す）
 test("育成計画の目標レベル（個体を 12 体おきに）", async ({ page: p }) => {
   test.setTimeout(180000);
   const errors = await open(p), shots = [], fails = [];
   const all = await ids(p);
   for (const id of all.filter((_, i) => i % 12 === 0)) {
     await click(p, `.tile[data-id="${id}"]`);
-    if (await p.locator('#detail [data-clv]:not([data-clv=""]):not(:disabled)').count()) await click(p, '#detail [data-clv]:not([data-clv=""]):not(:disabled)'); // 計算レベル（2026-11-28 から条件の区切りのボタン）
+    if (await p.locator('#detail [data-clv]:not([data-clv=""]):not(:disabled)').count()) await click(p, '#detail [data-clv]:not([data-clv=""]):not(:disabled)'); // 計算レベル
     await settle(p, shots, `育成計画 ${id}`, fails, { id, notes: "#detail", screen: "detail" });
     await toList(p);
   }
   done(errors, shots, fails);
 });
 
-for (const [what, act, want] of [["確率分布", "skill", { screen: "skill" }], ["個体情報", "info", { sel: "#growth .irw" }]]) { // 育成計画は 2026-11-23 からおてつだいの面の中（下の「育成計画の目標レベル」）
+for (const [what, act, want] of [["確率分布", "skill", { screen: "skill" }], ["個体情報", "info", { sel: "#growth .irw" }]]) { // 育成計画は おてつだいの面の中（下の「育成計画の目標レベル」）
   test(`${what}（個体を 12 体おきに）`, async ({ page: p }) => {
     test.setTimeout(180000);
     const errors = await open(p), shots = [], fails = [];
     const all = await ids(p);
     for (const id of all.filter((_, i) => i % 12 === 0)) {
       await click(p, `.tile[data-id="${id}"]`);
-      if (act === "skill") await click(p, `#detail [data-det="s"]`); // 確率分布の入口はスキルの詳細の中（2026-11-28）
+      if (act === "skill") await click(p, `#detail [data-det="s"]`); // 確率分布の入口はスキルの詳細の中
       await click(p, `#detail [data-act="${act}"]`);
       await settle(p, shots, `${what} ${id}`, fails, { id, notes: "#growth", ...want });
       await toList(p);
@@ -119,7 +119,7 @@ test("食材活用（3 体）", async ({ page: p }) => {
   const all = await ids(p);
   for (const id of [all[0], all[Math.floor(all.length / 2)], all.at(-1)]) {
     await click(p, `.tile[data-id="${id}"]`);
-    await click(p, `#detail [data-det="i"]`); // 食材活用の入口は食材の詳細の中（2026-11-28）
+    await click(p, `#detail [data-det="i"]`); // 食材活用の入口は食材の詳細の中
     await click(p, `#detail [data-act="uc5"]`);
     await p.waitForSelector(".uc5[data-ready]", { timeout: 20000 });
     await waitIdle(p);

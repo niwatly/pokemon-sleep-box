@@ -1,4 +1,4 @@
-// 空のボックスから始められる（2026-11-29 backlog 33 の段 9。fork した人は個体が 0 体の DB から始める。docs/fork.md）。
+// 空のボックスから始められる。
 //   node --test test/empty-box.test.mjs
 // 入力は test/fixtures/db-empty（個体が 0 体。種族・進化・出さない料理は test/fixtures/db への symlink）。
 //  - build が止まらず、食材活用の写し（UC5ORDER、UC5SK）も空で作る

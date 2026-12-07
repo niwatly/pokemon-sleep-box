@@ -10,14 +10,14 @@ const ENGINE = (() => {
   // 「34分28秒ごと」→ 2068 秒。「1時間5分2秒」も読む
   const helpSec = (s) => { if (s == null) return null; const t = String(s).normalize("NFKC"); const h = +(t.match(/(\d+)時間/)?.[1] || 0), m = +(t.match(/(\d+)分/)?.[1] || 0), sec = +(t.match(/(\d+)秒/)?.[1] || 0); return h || m || sec ? h * 3600 + m * 60 + sec : null; };
   // 「1134時間15分」→ 分
-  // 「出会った日」（「2024年7月22日」）→ "2024-07-22"。読めない、ありえない日付は null（2026-11-20 caught_at を足した）
+  // 「出会った日」（「2024年7月22日」）→ ""。読めない、ありえない日付は null
   const ymd = (s) => { if (s == null) return null; const m = String(s).normalize("NFKC").replace(/\s/g, "").match(/(\d{4})[年/.-](\d{1,2})[月/.-](\d{1,2})/); if (!m) return null; const [y, mo, d] = [+m[1], +m[2], +m[3]]; if (y < 2023 || mo < 1 || mo > 12 || d < 1 || d > 31) return null; return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`; };
   const minutes = (s) => { if (s == null) return null; const t = String(s).normalize("NFKC").replace(/,/g, ""); const h = t.match(/(\d+)時間/), m = t.match(/(\d+)分/); return h || m ? (+(h?.[1] || 0)) * 60 + (+(m?.[1] || 0)) : null; };
-  // 色違い（2026-12-04 backlog 21）：上の画面の大きな絵の色（lib/tags.js の pkHist。色を 16 段に丸めた画素の数）を、種族のふつうの絵と色違いの絵の色の代表
-  //  （dex.shiny_pal。scripts/assets.py が作る lib/shiny-pal.json）と比べる。画素ごとに、近い方の絵の色が SHINY.M 以上はっきり近く、どちらかに SHINY.T 以内なら 1 票。
+  // 色違い：上の画面の大きな絵の色（lib/tags.js の pkHist。色を 16 段に丸めた画素の数）を、種族のふつうの絵と色違いの絵の色の代表
+  //  （dex.shiny_pal。lib/shiny-pal.json）と比べる。画素ごとに、近い方の絵の色が SHINY.M 以上はっきり近く、どちらかに SHINY.T 以内なら 1 票。
   //  絵（顔の大写し）と画面（全身）は写る所が違うので、色の割合（ヒストグラムの距離）では比べない。ふつうと色違いで違う色が、画面にどちらの形で出ているかを数える。
   //  色違いの票の割合が SHINY.YES 以上なら色違い、SHINY.NO 以下ならふつう。その間と、票が画素の SHINY.COV に満たない（色の差が小さい種族）ときは決めない（null）。
-  //  試験の動画（test/cut/rec-31.mp4。npm run cut:shiny）で、色違いの 2 体は 0.98 と 1.00、ふつうは高くて 0.87（ウェーニバル。脚の紫が色違いの頭の色に近い）。
+  //  試験の動画で、色違いの 2 体は 0.98 と 1.00、ふつうは高くて 0.87（ウェーニバル。脚の紫が色違いの頭の色に近い）。
   //  ふつうを色違いと取り違えないよう、YES を高めに置いた
   const SHINY = { M: 20, T: 40, YES: 0.95, NO: 0.5, COV: 0.05 };
   const shinyScore = (hist, pal) => {
@@ -58,14 +58,13 @@ const ENGINE = (() => {
 
   // 段 2：画面を個体に束ね、図鑑で正しいデータにする
   // hint(ニックネーム) は、ボックスにいる個体ならその種族を返す（無ければ null）。読みと矛盾しなければ、その種族を採る
-  // 束ね方は撮影の順による（2026-11-09。docs/backlog/01-register.md の未決定事項 1）：利用者は全個体の上の画面を順に撮り、続けて下の画面を逆の順に撮る。
+  // 束ね方は撮影の順による：利用者は全個体の上の画面を順に撮り、続けて下の画面を逆の順に撮る。
   //  上の画面の列と、逆にした下の列を、両方に出る値（Lv、SP、ニックネーム）で整列させて組む。前はニックネームで束ねていて、同じ名前の別の個体の画面を 1 体にした
-  //  画像（スクリーンショット）のときは、利用者が選んだ順に 2 枚ずつ（上・下）を 1 体の組とし、画面に組の番号 pair を付けて渡す（2026-11-16 backlog 01）。
+  //  画像（スクリーンショット）のときは、利用者が選んだ順に 2 枚ずつ（上・下）を 1 体の組とし、画面に組の番号 pair を付けて渡す。
   //  pair を持つ画面があれば、組ごとに分けて同じ整列で束ねる（組の中に上と下が 1 枚ずつなら 1 体。上と上など組が崩れたら、上だけ・下だけの個体になり、
   //  確かめる段で動画と同じ「下の画面がない」などの文になる）。組の中の上と下の順は問わない（画面の種類は中身で決める）
   function toRecords(dex, screens, hint = () => null) {
-    // 画像の組の番号 pair だけでは束ねない（2026-11-16。iPhone の写真の選び方は、選んだ順にファイルを渡さないことがある：
-    //  利用者が 2 体の上と下を選んだ記録 intake/last-ios で、届いた順は「れるり上・ふりぽ下・れるり下・ふりぽ上」で、組ごとに束ねると 4 体が上だけ・下だけになった）。
+    // 画像の組の番号 pair だけでは束ねない。
     //  画像のときは、上の画面ごとに、値（Lv、SP、ニックネーム）の最もよく合う下の画面を選び、動画と同じ並び（全員の上 → 全員の下を逆順）に置き直してから、
     //  動画と同じ整列（align）に渡す。値の合う下が無い上は、上だけの個体になる（確かめる段で動画と同じ扱い）
     if (screens.some((r) => r && r.pair != null)) {
@@ -127,7 +126,6 @@ const ENGINE = (() => {
     const notes0 = g.alias && g.alias !== g.nick ? [`名前の読みが割れた（上部：${g.nick}、下部：${g.alias}）。撮影の順と Lv、SP で同じ個体とした`] : [];
     const tmin = (rs) => { const ts = rs.map((r) => r.t).filter((t) => t != null); return ts.length ? Math.min(...ts) : null; };
     // 名前の後ろに 3 桁以上の数が付いて読めることがある（「むちり 806」「きもり881」。2 つの記録で同じ個体が同じ数。ボックスでは「むちり」）。読み違いとして外す
-    //  （2026-11-11 利用者が了承。1〜2 桁は名前の一部のことがある：「むちの」「ぬもり」）
     const unnum = (x) => { if (!x) return x; const y = x.replace(/\d{3,}$/, ""); return y || x; };
     const rec = { nickname: unnum(g.nick), alias: unnum(g.alias) ?? null, screens: { top: top.length, bottom: bot.length }, times: g.rs.map((r) => r.t).filter((t) => t != null), top_t: tmin(top), bot_t: tmin(bot) };
     rec.level = pick("level", g.rs, num); rec.sp = pick("sp", g.rs, num);
@@ -137,25 +135,25 @@ const ENGINE = (() => {
     rec.skill_level = pick("skill_level", bot, num);
     rec.sleep_min = pick("sleep_text", bot, minutes);
     rec.caught_at = pick("caught_text", bot, ymd); // 出会った日（下の画面。答えに無ければ null）
-    rec.caught_field = pick("field_text", bot, (x) => (x ? String(x).normalize("NFKC").trim() || null : null)); // 出会ったフィールド（下の画面。将来のため記録だけ。2026-11-21 利用者）
-    rec.exp = pick("exp_text", g.rs, num); // 次の Lv までの EXP（「あと 275 EXP」。2026-11-07 読む項目に足した）
+    rec.caught_field = pick("field_text", bot, (x) => (x ? String(x).normalize("NFKC").trim() || null : null)); // 出会ったフィールド
+    rec.exp = pick("exp_text", g.rs, num); // 次の Lv までの EXP
     rec.help_sec = pick("help_text", top, helpSec);
     rec.carry_read = pick("carry_text", bot, num);
-    // サブスキルは返った順に枠へ当てるので、読み落としがあると後ろの枠がずれる（2026-11-21 ユキカブリ：Lv50 の 1 つを飛ばして 4 つだけ返り、Lv70・Lv80 がずれた）。
-    //  下の画面が複数あれば、いちばん多く読めた画面だけで票を取る。5 つ未満しか読めなかったら、下で種族が決まってから書かない（幻のポケモンを除く。ミュウは 4 つ、ダークライは 3 つがゲームどおり。2026-11-21 利用者）
+    // サブスキルは返った順に枠へ当てるので、読み落としがあると後ろの枠がずれる。
+    //  下の画面が複数あれば、いちばん多く読めた画面だけで票を取る。5 つ未満しか読めなかったら、下で種族が決まってから書かない
     const nSub = Math.max(0, ...bot.map((r) => (r.subskills || []).length));
     const botSub = bot.filter((r) => (r.subskills || []).length === nSub);
     rec.subskills = Array.from({ length: nSub }, (_, i) => { const v = vote(botSub.map((r) => inList(dex.subskills, r.subskills?.[i]?.name))); if (v.split) flags.push({ field: `subskill${i + 1}`, why: `サブスキル ${i + 1} の票が割れた（${v.votes.map(([a, n]) => `${a}${n}`).join("・")}）` }); return { name: v.value }; });
     const nIng = Math.max(0, ...top.map((r) => (r.ingredients || []).length));
     // 食材の絵どうしが同じか（lib/tags.js。[1-2 枠, 1-3 枠, 2-3 枠]）。上の画面の票で決める
     rec.ing_same = (() => { const v = vote(top.map((r) => Array.isArray(r.ing_same) ? r.ing_same : null)); return v.value || null; })();
-    // 鍵の枠の食材の絵を見本と照らした相関（lib/tags.js の ingScores。枠ごとに { 名前: 相関 }）。上の画面の平均をとる（2026-11-21）
+    // 鍵の枠の食材の絵を見本と照らした相関（lib/tags.js の ingScores。枠ごとに { 名前: 相関 }）。上の画面の平均をとる
     rec.ing_sc = [0, 1, 2].map((i) => {
       const acc = {}; let n = 0;
       for (const r of top) { const sc = r.tag_counts?.ing_sc?.[i]; if (!sc) continue; n++; const lo = Math.min(...Object.values(sc)); for (const nm of new Set([...Object.keys(acc), ...Object.keys(sc)])) acc[nm] = (acc[nm] ?? lo * (n - 1)) + (sc[nm] ?? lo); }
       return n ? Object.fromEntries(Object.entries(acc).map(([nm, v]) => [nm, +(v / n).toFixed(3)])) : null;
     });
-    // Lv の足りない枠（鍵の付いた枠）も、ゲームは食材の絵と数を出している（2026-11-11 利用者「未開放の時も検出でき食材種別は示して」）。
+    // Lv の足りない枠（鍵の付いた枠）も、ゲームは食材の絵と数を出している。
     //  名前は LLM の読み（lib/read.js の applyTags が locked を付けて残す）、数は札の読み（tag_counts）だけを使う。前の記録（名前を捨てていた）は札の数だけで決める
     const SLOT_LV = [1, 30, 60], lvTop = vote(top.map((r) => num(r.level))).value;
     rec.ing_locked = SLOT_LV.map((L) => lvTop != null && lvTop < L);
@@ -163,7 +161,7 @@ const ENGINE = (() => {
     const nIngAll = Math.max(nIng, ...top.map((r) => r.tag_counts?.counts?.length ? 3 : 0));
     rec.ingredients_read = Array.from({ length: nIngAll }, (_, i) => vote(top.map((r) => ingOf(r, i))).value);
     rec.spec_read = pick("specialty", top, (x) => x ? canon(x) : null);
-    // 性別（上の画面の頭の「せいべつ」の丸。♂ / ♀。性別の無い種族と読めなかった画面は null。2026-12-04 backlog 21）
+    // 性別
     rec.gender = pick("gender", top, genderOf);
     // 上の画面の大きな絵の色（tag_counts.pk。[色, 数, 色, 数…]）を上の画面の分だけ足す。色違いは種族が決まってから決める（下の shinyRead）
     rec.pk_hist = null;
@@ -172,11 +170,11 @@ const ENGINE = (() => {
     const spriteGuess = vote(g.rs.map((r) => r.sprite_guess ? canon(r.sprite_guess) : null)).value;
 
     // 解放しているサブスキル：鍵の札が無い枠（札があっても Lv が届いていれば解放）
-    // サブスキルが開いているかは、枠の位置と決まった開放レベル（Lv10 / 25 / 50 / 70 / 80。docs/spec/individual-stats.md）で決める。
-    //  読んだ鍵の札の Lv は使わない（Android で「Lv.80」を 60 と読み、開いていない枠を開いた扱いにして、おてつだい時間が合わなくなった。2026-11-08 ぱるの）
+    // サブスキルが開いているかは、枠の位置と決まった開放レベルで決める。
+    //  読んだ鍵の札の Lv は使わない
     const active = rec.subskills.filter((s, i) => s.name && rec.level && rec.level >= [10, 25, 50, 70, 80][i]).map((s) => s.name);
 
-    // 種族を決める（2026-11-07 の壁打ちで決めた形）
+    // 種族を決める
     // - 段を分けるのは、おてつだい時間（主）と最大所持数（従）。同じ系統の中では、食材の枠、スキル、とくいはほぼ同じ
     // - 食材の枠、スキル、とくいは、系統の取り違え（アメの名前の読み違い）を見つけるのに使う
     // - 性格、スピードのサブスキル、リボンが読めていなければ、取りうる値をすべて試し、どれかで合えば合うとする
@@ -246,14 +244,13 @@ const ENGINE = (() => {
       rec.subskills = [];
     }
     // 同じサブスキルが 2 つ読めたら、どこかの枠の読み違い（ゲームでは同じ個体に同じサブスキルは重ならない）。どの枠か分からないので書かない
-    //  （2026-11-21 利用者「同じスキルが2つあるのはバグだな」。一括更新でメタモンの Lv70 の食材確率アップS をスキル確率アップS と読み、6 体に重なりが出た）
     const subNames = rec.subskills.map((x) => x.name).filter(Boolean);
     if (subNames.some((n, i) => subNames.indexOf(n) !== i)) {
       rec.notes.push(`同じサブスキルが 2 つ読めた（${[...new Set(subNames.filter((n, i) => subNames.indexOf(n) !== i))].join("、")}。どの枠の読み違いか分からないので書かない）`);
       rec.subskills = [];
     }
     // 絵どうしの同じ・違うが分かれば、名前は読まずに決める：1 枠目は種族から 1 通り。2・3 枠目は、前の枠と同じ絵ならその名前、
-    //  違う絵なら候補から前の枠の名前を除いた残り（1 通りに決まるときだけ）（2026-11-08 らるり。LLM がコーヒーをキノコと読んだ）
+    //  違う絵なら候補から前の枠の名前を除いた残り（1 通りに決まるときだけ）
     const iconName = [];
     if (S && rec.ing_same) {
       const names = (i) => [...new Set((S.slots[i] || []).map(([nm]) => nm))];
@@ -262,8 +259,7 @@ const ENGINE = (() => {
       const rest = (i, used) => { const r = names(i).filter((nm) => !used.includes(nm)); return r.length === 1 ? r[0] : null; };
       iconName[1] = s01 == null ? null : iconName[0] && s01 ? iconName[0] : iconName[0] ? rest(1, [iconName[0]]) : null;
       iconName[2] = s02 == null && s12 == null ? null : iconName[0] && s02 ? iconName[0] : iconName[1] && s12 ? iconName[1] : iconName[0] && iconName[1] && s02 != null && s12 != null ? rest(2, [iconName[0], iconName[1]]) : null;
-      // 2・3 枠目がどちらも鍵の枠（Lv30 未満）なら、薄い絵どうしの同じ・違うは当てになる（2026-11-12 の Android の記録で、数で名前が 1 つに決まる
-      //  鍵の枠どうし 38 組：同じ食材の差は最大 8.7、違う食材は最小 18.5。薄い絵と濃い絵の差は同じ食材でも 50 まであるので、1 枠目とは比べない）。
+      // 2・3 枠目がどちらも鍵の枠（Lv30 未満）なら、薄い絵どうしの同じ・違うは当てになる。
       //  片方が数で 1 つに決まれば、同じならその名前、違うなら数の合う候補からその名前を除いた残り（1 つに決まるときだけ）。LLM の読み（鍵の枠では 140 枠のうち 104 だけ合っていた）より先に使う
       if (L[1] && L[2] && rec.ing_same[2] != null) {
         const byCnt = (i) => { const c = rec.ingredients_read[i]?.[1]; return [...new Set((S.slots[i] || []).filter(([, cn]) => c == null || cn === c).map(([nm]) => nm))]; };
@@ -272,12 +268,12 @@ const ENGINE = (() => {
         iconName[1] ??= from(1, 2); iconName[2] ??= from(2, 1);
       }
     }
-    // 鍵の枠：薄い絵を食材の見本と照らした相関で、数の合う候補から 1 つ選ぶ（2026-11-21。LLM は鍵の枠の名前を当てずっぽうで返すので、LLM の名前より先に使う）。
-    //  2 番目との差が 0.12（lib/tags.js の ING.MARGIN と同じ。2026-11-21 iPhone の 11 分の動画の記録で、0.08 だとポテトとカボチャを 2 枠取り違えた。0.12 で 146 枠のうち当たり 132、外れ 0）に満たなければ決めない。見本に残っていない候補は、残った一番下の値とみなす
+    // 鍵の枠：薄い絵を食材の見本と照らした相関で、数の合う候補から 1 つ選ぶ。
+    //  2 番目との差が 0.12に満たなければ決めない。見本に残っていない候補は、残った一番下の値とみなす
     if (S) for (const i of [1, 2]) {
       const sc = rec.ing_sc?.[i];
       if (iconName[i] || !rec.ing_locked?.[i] || !sc) continue;
-      // 数で絞る。読んだ数がどの候補とも合わない（札が読めず、LLM の数が外れた。2026-11-21 ディグダの「×8」）ときは、その枠の候補の全部から選ぶ
+      // 数で絞る。読んだ数がどの候補とも合わないときは、その枠の候補の全部から選ぶ
       const c = rec.ingredients_read[i]?.[1], all = [...new Set((S.slots[i] || []).map(([nm]) => nm))], byC = [...new Set((S.slots[i] || []).filter(([, cn]) => c == null || cn === c).map(([nm]) => nm))];
       const cs = byC.length ? byC : all;
       if (cs.length < 2) continue;
@@ -289,11 +285,11 @@ const ENGINE = (() => {
     rec.ingredients = rec.ingredients_read.map((x, i) => {
       if (!S || !x) return x;
       const byCount0 = S.slots[i]?.filter(([, cn]) => x[1] == null || cn === x[1]) || [];
-      // 鍵の枠で、読んだ数がどの候補とも合わないが、絵で名前が決まったときは、その名前の候補（数は種族の値）にする（2026-11-21）
+      // 鍵の枠で、読んだ数がどの候補とも合わないが、絵で名前が決まったときは、その名前の候補（数は種族の値）にする
       const byCount = !byCount0.length && rec.ing_locked[i] && iconName[i] ? (S.slots[i] || []).filter(([nm]) => nm === iconName[i]) : byCount0;
       const byIcon = iconName[i] ? byCount.filter(([nm]) => nm === iconName[i]) : [];
       let ok = byIcon.length === 1 ? byIcon : byCount.length > 1 ? byCount.filter(([nm]) => nm === x[0]) : byCount;
-      rec.ing_src[i] = rec.ing_locked[i] ? "locked" : byIcon.length === 1 ? "icon" : byCount.length > 1 ? "name" : "count"; // 鍵の枠は照合に使わない（ボックスの未確認の値と食い違うことがある。long-android-167 のくりた）
+      rec.ing_src[i] = rec.ing_locked[i] ? "locked" : byIcon.length === 1 ? "icon" : byCount.length > 1 ? "name" : "count"; // 鍵の枠は照合に使わない
       if (ok.length === 1) { if (x[0] && ok[0][0] !== x[0]) rec.notes.push(`食材 ${i + 1}：絵は「${x[0]}」と読んだが、種族と数から「${ok[0][0]}」`); return ok[0]; }
       if (rec.ing_locked[i]) return null; // 鍵の枠は、決まらなければ空のまま（確かめる所に出さない）
       flags.push({ field: `ingredient${i + 1}`, cands: byCount.length > 1 ? byCount : null, why: byCount.length ? `食材 ${i + 1} が決まらない（${byCount.map(([n2, c2]) => `${n2}×${c2}`).join(" か ")}）` : `${S.n}の食材 ${i + 1} に、数 ${x[1]} の枠が無い` });
@@ -308,13 +304,13 @@ const ENGINE = (() => {
   }
 
   // 段 3：ボックスと照らし合わせる
-  // 照合の主キーは個体の値（2026-11-09。docs/backlog/01-register.md の未決定事項 2）。前はニックネームで探し、同じ名前の別の個体を選ぶことがあった
+  // 照合の主キーは個体の値。前はニックネームで探し、同じ名前の別の個体を選ぶことがあった
   //  - 系統が同じボックスの個体だけが候補。読めなかった値は使わない
   //  - 減らない値：Lv、一緒に眠った時間、進化の段がボックス（ゲームの画面で確かめた値）より小さければ別の個体
   //  - 変わらない値：サブスキル（銀種で 1 段上がるのは起こりうる変化）、食材の種類（幻のポケモンを除く。名前を読んだだけの枠は使わない）。
   //    合わない枠を数え、0 なら同じ個体、1 なら同じ個体として確かめる所に出し、2 以上なら別の個体。
   //    性格はミントで変わるので数えず、変わっていれば「変わる所」に出す
-  //    この区切りは long-android-167（180 体）で、正解の対応（test/cut/long-android-167.truth.json）の分布を見て決めた：同じ個体は 50 体が 0、
+  //    この区切りは long-android-167（180 体）で、正解の対応の分布を見て決めた：同じ個体は 50 体が 0、
   //    1 体（ぺっの。読み違いかボックスの誤り）が 1、別の個体は全員が 2 以上
   //  - ボックスの値が未確認（RaenonX から取り込んだもの。verified でない）の個体は、サブスキルの段（S／M／L）と並びが画面と違うことが多い
   //    （同じ記録で、同じ個体と分かる 27 体のうち 8 体）。そこで段と並びを見ずに、ボックスのサブスキルが読んだサブスキルにすべてあり、
@@ -325,7 +321,7 @@ const ENGINE = (() => {
   //  rec は toRecords の 1 件（個別登録も、上下 2 枚の画面を toRecords に渡して作る）。box は 47-bulk.js の buBox の形
   //  pick：利用者が「要選択」の候補から選んだボックスの個体の id（"new" なら新規）。選んだ個体との違いは、確かめる所にせず、すべて「変わる所」に出す
   //  judge は rec を書き換える（進化の段と食材を、ボックスの値で決める）。選び直すときは、toRecords が返した rec の写しを渡す
-  const UP1 = { "スキルレベルアップS": "スキルレベルアップM", "スキル確率アップS": "スキル確率アップM", "おてつだいスピードS": "おてつだいスピードM", "食材確率アップS": "食材確率アップM", "最大所持数アップS": "最大所持数アップM", "最大所持数アップM": "最大所持数アップL" }; // 銀種（docs/spec/growth-items.md）
+  const UP1 = { "スキルレベルアップS": "スキルレベルアップM", "スキル確率アップS": "スキル確率アップM", "おてつだいスピードS": "おてつだいスピードM", "食材確率アップS": "食材確率アップM", "最大所持数アップS": "最大所持数アップM", "最大所持数アップM": "最大所持数アップL" }; // 銀種
   const subBase = (x) => x.replace(/[SML]$/, "");
   function judge(dex, rec, box, { pick = null } = {}) {
     const shown = (p) => canon((p.nickname ?? p.species).replace(/\s+\d+$/, ""));
@@ -344,7 +340,7 @@ const ENGINE = (() => {
         if (so != null && sn != null && sn < so) e.hard.push(`進化がボックスより前（${p.species} → ${rec.species}）`);
       }
       if (rec.sleep_min != null && p.sleep != null && rec.sleep_min < p.sleep) e.hard.push(`一緒に眠った時間がボックスより短い`);
-      // 性別は捕まえた後に変わらない（2026-12-04 backlog 21）
+      // 性別は捕まえた後に変わらない
       if (rec.gender && p.gender && rec.gender !== p.gender) e.hard.push(`性別がボックスと違う（${p.gender} → ${rec.gender}）`);
       if (p.verified) readSubs.forEach((nm, i) => { const o = p.subskills?.[i]; if (!nm || !o) return; if (nm === o) e.good++; else if (UP1[o] === nm) e.ups.push(i); else e.bad.push(`サブスキル ${i + 1}（${o} → ${nm}）`); });
       else {
@@ -366,8 +362,8 @@ const ENGINE = (() => {
     }
     const ok = all.filter((e) => e.ok).sort((a, b) => a.bad.length - b.bad.length || (b.good + b.ups.length) - (a.good + a.ups.length) || (shown(b.p) === rec.nickname) - (shown(a.p) === rec.nickname));
     // 新規と決めたが、似た個体がボックスにいる（同じ系統で、別の個体と決まる理由が無く、合わない枠が 1 つ以下か、同じニックネーム）。
-    //  確認画面はこの 1 体と並べて「同じ個体か」を確かめさせる（2026-11-11 利用者。docs/notes/confirm-ux-2026-11-11.md）。
-    //  未確認の値の個体は合わない枠を 1 つも許さないので、1 枠違いの同じ個体（2026-11-11 の記録のにもた）がここに来る
+    //  確認画面はこの 1 体と並べて「同じ個体か」を確かめさせる。
+    //  未確認の値の個体は合わない枠を 1 つも許さないので、1 枠違いの同じ個体がここに来る
     if (!ok.length) {
       const nr = all.filter((e) => !e.hard.length && (e.bad.length <= 1 || (!!rec.nickname && shown(e.p) === rec.nickname))).sort((a, b) => a.bad.length - b.bad.length || b.good - a.good)[0];
       return { status: "新規", changes: [], issues: [], cands: [], near: nr ? candOut(nr) : null };

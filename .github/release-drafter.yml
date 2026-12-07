@@ -1,0 +1,8 @@
+# Release Drafter（.github/workflows/release-drafter.yml）が、main に merge された Pull Request から「次の版」の下書きの Release を作る。
+# 版を上げる Pull Request で、この下書きを利用者向けの文に書き直す（CONTRIBUTING.md の「変更履歴の規則」）。
+name-template: 次の版
+tag-template: next
+change-template: "- $TITLE (#$NUMBER)"
+no-changes-template: "- 変わったことは無い"
+template: |
+  $CHANGES

@@ -1,4 +1,4 @@
-// 利用者のリポジトリの標準の手順（設計書 4.3）。Claude はこのスクリプトを呼び、出力に従って公開と予定のタスクを扱う。
+// 利用者のリポジトリの標準の手順。Claude はこのスクリプトを呼び、出力に従って公開と予定のタスクを扱う。
 // 手順書は docs/user-runbook.md。どの手順も、利用者の領域 user/ の外は upstream の版の中身のまま保つ。
 //
 //   node scripts/user.mjs setup --repo <owner>/<name>   user/ を雛形から作り（あれば残す）、.gitignore から user/ を外す。続けて build する
@@ -12,7 +12,6 @@
 //
 // 結果は最後の行に 1 行の JSON で出す（{ ok, ... }）。止めるときは終了コード 1 と、日本語の理由。
 // UPSTREAM（環境変数）：upstream の git の URL（既定 https://github.com/niwatly/pokemon-sleep-box.git。試験は手元の bare リポジトリを渡す）
-// upstream が非公開の間は、招待を受けた人のクラウドセッションに upstream のリポジトリを足すと取れる（足していないと読めない。手順書のアップデート）
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -42,9 +41,9 @@ function unignoreUser() {
   return true;
 }
 
-// upstream を読めなかったときの理由：版が無いのか、upstream そのものを読めない（非公開でセッションに足していない、招待を受けていない）のか
+// upstream を読めなかったときの理由：版が無いのか、upstream そのものを読めない（ネットワークの許可が無い、URL が違う）のか
 const UPSTREAM_REPO = (UPSTREAM.match(/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?$/) || [])[1] || UPSTREAM;
-const NO_ACCESS = `upstream（${UPSTREAM_REPO}）を読めませんでした。upstream が非公開の間は、招待を受けたうえで、このセッションに ${UPSTREAM_REPO} を足してからやり直してください`;
+const NO_ACCESS = `upstream（${UPSTREAM_REPO}）を読めませんでした。ネットワークの設定で github.com に出られるかを確かめてから、やり直してください`;
 const lastLine = (e) => String(e.stderr || e.message).trim().split("\n").pop();
 const unreachable = (e) => !/couldn't find remote ref/i.test(String(e.stderr || e.message));
 
@@ -74,7 +73,7 @@ const blob = (rev, f) => { try { return git("rev-parse", `${rev}:${f}`); } catch
 
 // 利用者が手で変えた upstream のファイル：今の版の tag とも、リポジトリの最初の commit とも違うもの（user/ と .gitignore を除く）
 //  テンプレートは upstream の main から作られるので、版と版の間に作ったリポジトリは、最初の commit から tag と違うファイルを持つ。
-//  最初の commit のままのファイルは、利用者が触っていないので数えない（2026-12-07 の通し試験で、触っていない 7 ファイルを知らせた）
+//  最初の commit のままのファイルは、利用者が触っていないので数えない
 //  作業ツリーはきれい（clean()）なので、index の blob で比べる（symlink も中身の文字列で比べられる。hash-object は先をたどり、先が無いと止まった）
 function modified(prevRev) {
   const roots = git("rev-list", "--max-parents=0", "HEAD").split("\n").filter(Boolean);
@@ -137,7 +136,7 @@ if (cmd === "update") {
   clean();
   const tag = tagOf(want), from = version();
   const rev = fetchTag(tag);
-  // 手で変えたファイルを先に出す（置き換えで消える。保つのは利用者の責任：設計書 4.1）
+  // 手で変えたファイルを先に出す
   let touched = [];
   const prevRev = from ? fetchTag(tagOf(from), true) : null;
   if (prevRev) touched = modified(prevRev);
@@ -187,7 +186,7 @@ if (cmd === "restore") {
 }
 
 if (cmd === "guard") {
-  // 毎日のバックアップの確かめ（writeback.json の verify）：前の commit から個体が 5 体以上かつ 2 割以上減っていたら止める（設計書 5.3）
+  // 毎日のバックアップの確かめ（writeback.json の verify）：前の commit から個体が 5 体以上かつ 2 割以上減っていたら止める
   const now = readJson(`${USER}/my-pokemon.json`).pokemon.length;
   let prev = null;
   try { prev = JSON.parse(git("show", `HEAD:${USER}/my-pokemon.json`)).pokemon.length; } catch { prev = null; }

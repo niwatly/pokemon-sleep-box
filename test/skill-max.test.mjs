@@ -1,6 +1,6 @@
-// メインスキルの最大 Lv（calc/js/resolver.js の SKILL_MAX_LEVEL）と、効果量の表の長さがそろうかを試す（2026-11-29 利用者「サポートのレベル7、今調べて修正してほしい」）。
+// メインスキルの最大 Lv（calc/js/resolver.js の SKILL_MAX_LEVEL）と、効果量の表の長さがそろうかを試す。
 //   node --test test/skill-max.test.mjs
-// 正解：nitoyon の MainSkill.ts の getMaxSkillLevel と RaenonX の mainskill/info の maxLevel（全部一致。取得 2026-11-29。docs/spec/main-skill-effects.md「スキルの最大 Lv」）
+// 正解：nitoyon の MainSkill.ts の getMaxSkillLevel と RaenonX の mainskill/info の maxLevel
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

@@ -1,4 +1,4 @@
-// 眠った時間の仮定の下限（src/box/app/35-cand.js の sleptFloor。2026-11-29 backlog 33 段 10 の指摘 5）。
+// 眠った時間の仮定の下限。
 //   node --test test/slept-floor.test.mjs
 // 個体の今の値より少ない時間は「今」にする。比較の計算（candDay）、選抜からおてつだいへ写すとき（openDetailFromCand）、
 //  おてつだいの面の押せない選び肢（20-detail.js）が同じものを使う

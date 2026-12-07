@@ -1,7 +1,7 @@
 {
  "schema_version": 3,
  "updated_at": "2026-11-03",
- "notes": "ユーザーの手持ち個体DB。正本はゲーム画面。レベルアップ等の変更は上書き。source=game_screenshot はゲーム画面で確認済み、source=raenonx はRaenonXのボックス登録値（2026-10-11取込、未確認）。食材・ポケモン名のキーはnitoyonのデータ(src/data/pokemon.json)の英語名。exp_to_next はゲーム画面の「あとEXP」。sleep_together_tier_hours はRaenonXの区分（0/200/500/1000/2000時間以上）。main_skill.level が null は未確認。main_skill.name は種族の既定スキル（RaenonX未登録のため）。",
+ "notes": "個体の固定データ。",
  "pokemon": [
   {
    "id": "p001",
@@ -67,7 +67,6 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-10",
-   "raenonx_uuid_prefix": "7b9f07d5",
    "candy": 122,
    "candy_recorded_at": "2026-11-06"
   },
@@ -137,8 +136,6 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-18",
-   "raenonx_uuid_prefix": "3e8f000d",
-   "note": "オールマイティーが指しているスキルは main_skill.versatile_skill に記録（ゲーム画面の表示「オールマイティー（げんきオールS）」。2026-10-11 ユーザー指定の例外項目） 2026-10-12 ゲーム画面で更新: Lv38→50、Lv50枠 食材確率アップS→最大所持数アップM（ひらめきのたねで変化。ユーザー回答）。ニックネームは数字部分を除いて「らちこ」で登録（2026-10-12 ユーザー指示。画面の表示は「らちこ 994」、2026-10-10は「らちこ 026」）。出会った日 2026-03-10・ウノハナ雪原 2026-10-18 ゲーム画面で更新: メインスキルLv6→8（オールマイティー（げんきオールS）のまま。画面の効果文は「げんきを18回復・アメ1匹分」でLv6と同じ表記）、あとEXP 2986→1714（Lv50のまま）、一緒に眠った時間 365時間18分→423時間55分（おやすみリボン段階1のまま）、SP 5041→6336。画面照合: おてつだい時間37分29秒・最大所持数39・きのみ2個で一致 2026-10-21 ゲーム画面（上半分のみ）で更新: あとEXP 1714→1189（Lv50のまま）。画面照合: おてつだい時間37分29秒・きのみ2個で一致（下半分は未提供） 2026-10-25 ユーザー申告: ひらめきのたねで習得したげんきチャージSに、オールマイティーの指す先を変更（メインスキルLv8のまま）。ゲーム画面では未確認。screen.main_skill_text はげんきオールS時点の表記のまま。習得済みはゆびをふる・げんきオールS・げんきチャージSの3つ",
    "candy": 148,
    "candy_recorded_at": "2026-11-12"
   },
@@ -206,8 +203,6 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-21",
-   "raenonx_uuid_prefix": "daf6f565",
-   "note": "2026-10-13 ゲーム画面で更新: あとEXP 1784→1642、一緒に眠った時間 1643時間8分→1652時間15分（おやすみリボン段階3のまま）。出会った日 2025-09-23、ワカクサ本島 EX。画面照合: おてつだい時間35分6秒・最大所持数25・きのみ1個で一致 2026-10-21 ゲーム画面で更新: あとEXP 1642→1330、一緒に眠った時間 1652時間15分→1673時間11分（おやすみリボン段階3のまま）。Lv・サブスキル・食材・スキルLvは変わらず。画面照合: おてつだい時間35分6秒・最大所持数25・きのみ1個で一致",
    "candy": 456,
    "candy_recorded_at": "2026-11-17"
   },
@@ -275,8 +270,6 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-10",
-   "raenonx_uuid_prefix": "ed688df2",
-   "note": "2026-10-19 ゲーム画面（上半分のみ）で更新: Lv67→68、あとEXP 1139→2701、SP 6574→6688。画面照合: おてつだい時間28分32秒・きのみ2個で一致（最大所持数・サブスキル・一緒に眠った時間は下半分が未提供のため未確認。screen.carry_limit は計算値28のまま）。手持ちのアメ148個（DBには持たない） 2026-10-21 ゲーム画面（上半分のみ）で更新: あとEXP 2701→2545（Lv68のまま）。画面照合: おてつだい時間28分32秒・きのみ2個で一致",
    "candy": 237,
    "candy_recorded_at": "2026-11-12"
   },
@@ -344,7 +337,6 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-10",
-   "raenonx_uuid_prefix": "890414ed",
    "candy": 766,
    "candy_recorded_at": "2026-11-08"
   },
@@ -411,9 +403,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "34be5716",
    "shiny": false,
-   "note": null,
    "candy": 481,
    "candy_recorded_at": "2026-11-12"
   },
@@ -480,9 +470,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "ba69a986",
    "shiny": true,
-   "note": null,
    "candy": 747,
    "candy_recorded_at": "2026-11-06"
   },
@@ -549,9 +537,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "7d045751",
    "shiny": false,
-   "note": null,
    "candy": 747,
    "candy_recorded_at": "2026-11-06"
   },
@@ -618,9 +604,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "5a84684c",
    "shiny": false,
-   "note": null,
    "candy": 486,
    "candy_recorded_at": "2026-11-06"
   },
@@ -691,9 +675,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-21",
-   "raenonx_uuid_prefix": "b3da4e35",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Pikachu', 'Pikachu (Holiday)', 'Pikachu (Halloween)', 'Pikachu (Captain)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-21 ゲーム画面で確認（出会った日 2024-04-06、ワカクサ本島。通常フォルム）。RaenonXとの差: Lv66→67、一緒に眠った時間 区分1000時間以上→実際は1574時間40分（おやすみリボン段階3）。スキルLv2。せいかく・サブスキル・食材は一致。画面照合: おてつだい時間37分6秒・最大所持数28・きのみ3個で一致",
    "candy": 1338,
    "candy_recorded_at": "2026-11-12"
   },
@@ -760,9 +742,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "5602ef3e",
    "shiny": false,
-   "note": null,
    "candy": 1338,
    "candy_recorded_at": "2026-11-12"
   },
@@ -833,9 +813,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "d2ee6970",
    "shiny": false,
-   "note": "2026-10-24 ユーザー回答: メインスキルLv3 2026-10-26 ゲーム画面で確認（ニックネームなし→「ろもこ」。出会った日 2026-04-30、アンバー渓谷）。RaenonXとの差: Lv50・70・80枠 未登録→食材確率アップS・食材確率アップM・おてつだいスピードS、Lv60の食材 カボチャ4→ポテト7。一緒に眠った時間0分。せいかく・スキルLv3は一致。画面照合: おてつだい時間37分48秒・最大所持数22・きのみ1個で一致",
    "candy": 248,
    "candy_recorded_at": "2026-11-12"
   },
@@ -902,9 +880,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "b3980bb4",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Ninetales', 'Ninetales (Alola)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない）",
    "candy": 1892,
    "candy_recorded_at": "2026-11-12"
   },
@@ -971,9 +947,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "8b9a1bb8",
    "shiny": false,
-   "note": null,
    "candy": 1141,
    "candy_recorded_at": "2026-11-12"
   },
@@ -1040,9 +1014,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "759b064a",
    "shiny": true,
-   "note": null,
    "candy": 47,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1109,9 +1081,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "26748f1c",
    "shiny": false,
-   "note": "2026-10-24 ユーザー回答: メインスキルLv5",
    "candy": 481,
    "candy_recorded_at": "2026-11-08"
   },
@@ -1178,9 +1148,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "e4b051c7",
    "shiny": false,
-   "note": null,
    "candy": 493,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1251,9 +1219,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-28",
-   "raenonx_uuid_prefix": "529010db",
    "shiny": true,
-   "note": "2026-10-28 ゲーム画面で確認（出会った日 2024-09-27、トープ洞窟。画面のスキル名は「エナジーチャージS」で効果文はランダム版の393~1,570）。RaenonXとの差: Lv70・80枠 未登録→スキル確率アップS・最大所持数アップS、一緒に眠った時間 区分0時間→実際は216時間38分（おやすみリボン段階1）。スキルLv3、あとEXP1,514。せいかく・Lv50までのサブスキル・食材は一致。手持ちのアメ（イシツブテ）782個。画面照合: おてつだい時間38分49秒・最大所持数45・きのみ1個で一致",
    "candy": 782,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1320,9 +1286,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "6d0a3bfa",
    "shiny": false,
-   "note": null,
    "candy": 782,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1389,9 +1353,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "4dea23c3",
    "shiny": false,
-   "note": null,
    "candy": 782,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1458,9 +1420,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "12eb7af1",
    "shiny": false,
-   "note": null,
    "candy": 112,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1527,9 +1487,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "2cd2fe59",
    "shiny": false,
-   "note": null,
    "candy": 416,
    "candy_recorded_at": "2026-11-12"
   },
@@ -1596,9 +1554,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "3873a11a",
    "shiny": false,
-   "note": null,
    "candy": 339,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1665,9 +1621,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "86f8577a",
    "shiny": false,
-   "note": null,
    "candy": 430,
    "candy_recorded_at": "2026-11-06"
   },
@@ -1734,9 +1688,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "e1aaf9ed",
    "shiny": false,
-   "note": null,
    "candy": 1799,
    "candy_recorded_at": "2026-11-06",
    "status": "candidate"
@@ -1804,9 +1756,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "697344a3",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Halloween)', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない）",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
   },
@@ -1871,9 +1821,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "3d4f853c",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3459,
    "candy_recorded_at": "2026-11-06"
@@ -1939,9 +1887,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "8e9d3f91",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3459,
    "candy_recorded_at": "2026-11-06"
@@ -2009,9 +1955,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "1313f5ad",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Halloween)', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
@@ -2077,9 +2021,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "09abb690",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Halloween)', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3459,
    "candy_recorded_at": "2026-11-06"
@@ -2151,9 +2093,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "ddbc6bec",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Halloween)', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」） 2026-10-26 ゲーム画面で確認（出会った日 2025-03-17、ゴールド旧発電所。通常フォルム）。RaenonXとの差: Lv70枠 スキル確率アップM→S、一緒に眠った時間 区分1000時間以上→実際は0分。スキルLv1、あとEXP429は一致。手持ちのアメ3,385個。画面照合: おてつだい時間1時間0分3秒・最大所持数12・きのみ2個で一致",
    "status": "candidate",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
@@ -2221,9 +2161,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "d728146c",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
@@ -2289,9 +2227,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "fb1e412a",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Halloween)', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3459,
    "candy_recorded_at": "2026-11-06"
@@ -2357,9 +2293,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "dd78a686",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3459,
    "candy_recorded_at": "2026-11-06"
@@ -2427,9 +2361,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "86bb9a8b",
    "shiny": false,
-   "note": "同じ図鑑番号の候補 ['Eevee', 'Eevee (Halloween)', 'Eevee (Holiday)'] のうち通常フォルムとした（食材構成ではフォルムを区別できない） 2026-10-26 棚卸しで育成候補に（ユーザー回答「イーブイはすべて育成候補」）",
    "status": "candidate",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
@@ -2497,9 +2429,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "ee6552df",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に。種族をシャワーズ→イーブイに直した（まだ進化前で、シャワーズは進化先の候補。ユーザー回答）。食材構成・既定スキル（食材ゲットS）は同じ",
    "status": "candidate",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
@@ -2567,9 +2497,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "77fdbffc",
    "shiny": false,
-   "note": null,
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
   },
@@ -2636,9 +2564,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "54447360",
    "shiny": false,
-   "note": null,
    "candy": 172,
    "candy_recorded_at": "2026-11-06"
   },
@@ -2709,9 +2635,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "e690a1e8",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（ニックネームなし→「ろちり」。出会った日 2026-03-06、ラピスラズリ湖畔）。種族はカイリューで正しい（Lv30、画面の姿）。RaenonXとの差: せいかく 未登録→がんばりや（もともと補正なし）、Lv50・70・80枠 未登録→最大所持数アップM・スキルレベルアップS・最大所持数アップS、一緒に眠った時間0分。スキルLv1、あとEXP1094。手持ちのアメ（ミニリュウ）168個。画面照合: おてつだい時間40分49秒・最大所持数30・きのみ1個で一致",
    "candy": 172,
    "candy_recorded_at": "2026-11-06"
   },
@@ -2782,9 +2706,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "ab3b8748",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に（ユーザー回答） 2026-10-26 ゲーム画面で確認（ニックネームなし。出会った日 2026-09-28、ワカクサ本島 EX）。RaenonXとの差: Lv50枠 最大所持数アップM→S、Lv70枠 おてつだいスピードM→S、あとEXP 1312→1170、一緒に眠った時間 区分0時間→実際は9時間6分。スキルLv2。手持ちのアメ876個。画面照合: おてつだい時間38分48秒・最大所持数24・きのみ1個で一致",
    "status": "candidate",
    "candy": 877,
    "candy_recorded_at": "2026-11-06"
@@ -2856,9 +2778,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-12",
-   "raenonx_uuid_prefix": "b8457318",
    "shiny": false,
-   "note": "2026-10-12 ゲーム画面で確認（ニックネームを「らちり」から「むもた」に更新し、呼び名に「らちり」を残す。出会った日 2025-01-15、ラピスラズリ湖畔）。RaenonXとの差: 一緒に眠った時間 区分0時間→実際は454時間39分（おやすみリボン段階1）。あとEXPは2026-10-11のユーザー申告1983から743に（レベルはLv63のまま）。せいかく・サブスキル・食材は一致。画面照合: おてつだい時間40分52秒・最大所持数49・きのみ3個で一致 2026-10-12 ユーザー申告「今あるアメ全部使った」（手持ち430個、ブーストなし）でLv63・あと743→Lv67・あと275に更新（growth.py の level_by_candy で計算。ゲーム画面では未確認。screen はLv63時点の値）",
    "aliases": [
     "らちり"
    ],
@@ -2928,9 +2848,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "bf8d8ac1",
    "shiny": false,
-   "note": null,
    "candy": 1312,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3001,9 +2919,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "5ab6102d",
    "shiny": false,
-   "note": "2026-10-11 ユーザーは「かつお」と呼んでいる 2026-10-11 ゲーム画面で確認（ニックネームを「ぷちた」から「かつお 092」に更新。出会った日 2024-01-02、シアンの砂浜） 2026-10-26 ゲーム画面で更新: あとEXP 2880→936（Lv62のまま）。一緒に眠った時間721時間9分・SP・サブスキル・食材・スキルLv3は変わらず。画面照合: おてつだい時間29分7秒・最大所持数38・きのみ2個で一致 2026-10-26 ゲーム画面（上半分のみ）で更新: ニックネームを「かつお 092」から「ぷちた」に変更（ユーザーが改名。呼び名は「かつお」と旧名「かつお 092」）。アメを使ってLv62・あと936→Lv63・あと1,465、SP 3997→4098。ワニノコのアメ719個。画面照合: おてつだい時間29分3秒・きのみ2個で一致（最大所持数は下半分が未提供のため未確認。レベルでは変わらないので38のまま）",
    "aliases": [
     "かつお",
     "かつお 092"
@@ -3078,9 +2994,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-30",
-   "raenonx_uuid_prefix": "8cd4af09",
    "shiny": true,
-   "note": "2026-10-30 ゲーム画面で確認（出会った日 2024-11-28、ゴールド旧発電所）。RaenonXとの差: Lv61→62、Lv50枠 最大所持数アップM→L、Lv70枠 おてつだいスピードM→S、Lv80枠 スキル確率アップM→S、一緒に眠った時間 区分500時間以上→実際は628時間0分（おやすみリボン段階2のまま）。スキルLv2、あとEXP2,144。せいかく・Lv25までのサブスキル・食材は一致。手持ちのアメ（ウパー）545個。画面照合: おてつだい時間53分28秒・最大所持数42・きのみ1個で一致",
    "candy": 568,
    "candy_recorded_at": "2026-11-06",
    "gender": "♂"
@@ -3148,9 +3062,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "bdd14540",
    "shiny": false,
-   "note": null,
    "candy": 416,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3217,9 +3129,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "053904a0",
    "shiny": false,
-   "note": null,
    "candy": 130,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3286,9 +3196,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "f12f0229",
    "shiny": false,
-   "note": null,
    "candy": 103,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3355,9 +3263,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "f7a219a0",
    "shiny": false,
-   "note": "2026-10-24 ユーザー回答: メインスキルLv6、せいかくは無補正（ミント使用など）",
    "candy": 106,
    "candy_recorded_at": "2026-11-06"
   },
@@ -3428,9 +3334,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-28",
-   "raenonx_uuid_prefix": "f35d01a9",
    "shiny": false,
-   "note": "2026-10-24 ユーザー回答: メインスキルLv6 2026-10-28 ゲーム画面で確認（出会った日 2024-08-26、トープ洞窟。画面のスキル名は「おてつだいブースト(ほのお)」）。RaenonXとの差: Lv10枠 最大所持数アップM→L、Lv70・80枠 未登録→睡眠EXPボーナス・おてつだいスピードS、一緒に眠った時間 区分1000時間以上→実際は2769時間36分（おやすみリボン段階4）。スキルLv6、あとEXP1,423。手持ちのアメ97個。画面照合: おてつだい時間35分16秒・最大所持数45・きのみ1個で一致",
    "candy": 103,
    "candy_recorded_at": "2026-11-06"
   },
@@ -3501,9 +3405,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "7282b1db",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（出会った日 2024-12-22、トープ洞窟）。RaenonXとの差: Lv50枠 最大所持数アップM→S、Lv70枠・Lv80枠 未登録→スキル確率アップS・スキル確率アップM、一緒に眠った時間 区分0時間→実際は60時間49分。スキルLv3、あとEXP1922は一致。手持ちのアメ801個。画面照合: おてつだい時間40分35秒・最大所持数35・きのみ1個で一致",
    "candy": 925,
    "candy_recorded_at": "2026-11-17"
   },
@@ -3574,9 +3476,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-11-03",
-   "raenonx_uuid_prefix": "bd9f6b7c",
    "shiny": false,
-   "note": null,
    "candy": 124,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3647,9 +3547,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-11",
-   "raenonx_uuid_prefix": "8242dbe9",
    "shiny": false,
-   "note": "2026-10-11 ゲーム画面で確認（出会った日 2025-09-19、ワカクサ本島 EX）。RaenonXとの差: Lv80枠 未登録→食材確率アップM、一緒に眠った時間 区分0時間→実際は594時間57分（おやすみリボン段階2）。画面のおてつだい時間31分7秒は、補正倍率を小数第4位で切り捨てる式で一致（それまでのPjの式では31分8秒。2026-10-11 式を改めた）",
    "candy": 214,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3720,9 +3618,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-11",
-   "raenonx_uuid_prefix": "39da7b0d",
    "shiny": false,
-   "note": "2026-10-11 ゲーム画面で確認（出会った日 2024-08-13、ラピスラズリ湖畔）。RaenonXとの差: Lv50枠 最大所持数アップL→M、Lv70枠 食材確率アップM→S、Lv80枠 未登録→最大所持数アップL、一緒に眠った時間 区分500時間以上→実際は54時間58分（おやすみリボンなし）",
    "candy": 1891,
    "candy_recorded_at": "2026-11-12"
   },
@@ -3793,9 +3689,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "62f0c180",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（出会った日 2025-06-04、ゴールド旧発電所）。RaenonXとの差: Lv70枠・Lv80枠 未登録→おてつだいスピードS・スキルレベルアップS、一緒に眠った時間 区分0時間→実際は20時間32分。スキルLv3、あとEXP1312は一致。手持ちのアメ875個。画面照合: おてつだい時間45分6秒・最大所持数28・きのみ2個で一致",
    "candy": 875,
    "candy_recorded_at": "2026-11-06"
   },
@@ -3862,9 +3756,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "4c8b4db5",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に（ユーザー回答）",
    "status": "candidate",
    "candy": 270,
    "candy_recorded_at": "2026-11-06"
@@ -3932,9 +3824,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "4654d722",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に（ユーザー回答）",
    "status": "candidate",
    "candy": 448,
    "candy_recorded_at": "2026-11-06"
@@ -4002,9 +3892,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "c1e879d8",
    "shiny": false,
-   "note": null,
    "candy": 545,
    "candy_recorded_at": "2026-11-17"
   },
@@ -4071,9 +3959,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "557ac7d5",
    "shiny": false,
-   "note": null,
    "candy": 97,
    "candy_recorded_at": "2026-11-06"
   },
@@ -4140,9 +4026,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "5bb005de",
    "shiny": false,
-   "note": null,
    "candy": 1075,
    "candy_recorded_at": "2026-11-12"
   },
@@ -4213,9 +4097,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "60b146fb",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（ニックネームを「ぷちる」から「きった」に更新し、呼び名に「ぷちる」を残す。出会った日 2026-05-31、アンバー渓谷）。RaenonXとの差: Lv58→60、Lv70枠・Lv80枠 未登録→リサーチEXPボーナス・最大所持数アップL、一緒に眠った時間 区分0時間→実際は357時間4分（おやすみリボン段階1）。スキルLv3。せいかく・Lv50までのサブスキル・食材は一致。画面照合: おてつだい時間35分23秒・最大所持数33・きのみ3個で一致",
    "aliases": [
     "ぷちる"
    ],
@@ -4289,9 +4171,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "71d5c83a",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（ニックネームを「ふりぽ」から「ぬちぽ」に更新し、呼び名に「ふりぽ」を残す。出会った日 2026-04-12、アンバー渓谷）。RaenonXとの差: Lv10枠 最大所持数アップM→S、Lv70枠・Lv80枠 未登録→食材確率アップS・おてつだいスピードS、一緒に眠った時間 区分0時間→実際は254時間7分（おやすみリボン段階1）。スキルLv6、あとEXP1342は一致。手持ちのアメ927個。画面照合: おてつだい時間38分58秒・最大所持数26・きのみ1個で一致",
    "aliases": [
     "ふりぽ"
    ],
@@ -4365,9 +4245,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-13",
-   "raenonx_uuid_prefix": "34767109",
    "shiny": false,
-   "note": "2026-10-13 ゲーム画面で確認（ニックネームを「れるり」から「ぴりぽ」に更新し、呼び名に「れるり」を残す。出会った日 2026-06-22、ワカクサ本島 EX）。RaenonXとの差: Lv10枠とLv25枠が逆（スキル確率アップM↔おてつだいスピードM）、Lv70枠・Lv80枠 未登録→スキルレベルアップS・最大所持数アップS、一緒に眠った時間 区分1000時間以上→実際は137時間27分（おやすみリボンなし）。スキルLv6",
    "aliases": [
     "れるり"
    ],
@@ -4441,9 +4319,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "94d557a6",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に（ユーザー回答） 2026-10-26 ゲーム画面（下半分のみ）で確認（出会った日 2026-07-23、アンバー渓谷）。種族はゴウカザルで正しい（画面の姿）。せいかく・サブスキルはRaenonXと一致、スキルLv1、一緒に眠った時間0分。最大所持数34で一致（計算のおてつだい時間38分0秒） 2026-10-26 ゲーム画面の上半分で確認: あとEXP643・食材（ハーブ1・2、Lv60コーヒー3）はRaenonXと一致。手持ちのアメ1,661個。画面照合: おてつだい時間38分0秒・最大所持数34・きのみ1個で一致。確認済みに",
    "status": "candidate",
    "candy": 1672,
    "candy_recorded_at": "2026-11-12"
@@ -4511,9 +4387,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "31466a03",
    "shiny": false,
-   "note": null,
    "candy": 86,
    "candy_recorded_at": "2026-11-12"
   },
@@ -4578,9 +4452,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "399dc12c",
    "shiny": false,
-   "note": null,
    "candy": 82,
    "candy_recorded_at": "2026-11-06"
   },
@@ -4651,9 +4523,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "e60576ab",
    "shiny": false,
-   "note": "2026-10-11 RaenonXではドンカラスとして登録されていたが、実際はヤミカラス（ユーザー回答）。Lv24・あと600に更新 2026-10-24 ユーザー回答: メインスキルLv1 2026-10-26 棚卸しで育成候補に（ユーザー回答） 2026-10-26 ゲーム画面で確認（ニックネームなし→「らちの」。出会った日 2026-09-26、ワカクサ本島 EX）。RaenonXとの差: Lv10枠 最大所持数アップM→S、Lv50枠 おてつだいスピードM→S、Lv70枠 食材確率アップM→S、一緒に眠った時間 区分0時間→実際は0分。あとEXP600・スキルLv1は一致。手持ちのアメ438個。画面照合: おてつだい時間57分14秒・最大所持数19・きのみ1個で一致",
    "status": "candidate",
    "candy": 470,
    "candy_recorded_at": "2026-11-12"
@@ -4721,9 +4591,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "ee15d47e",
    "shiny": false,
-   "note": "2026-10-24 ユーザー回答: メインスキルLv3",
    "candy": 291,
    "candy_recorded_at": "2026-11-12"
   },
@@ -4790,9 +4658,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "00311ed7",
    "shiny": false,
-   "note": null,
    "candy": 120,
    "candy_recorded_at": "2026-11-06"
   },
@@ -4859,9 +4725,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "8f541bbd",
    "shiny": false,
-   "note": null,
    "candy": 449,
    "candy_recorded_at": "2026-11-06"
   },
@@ -4928,9 +4792,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "4a1ac6bb",
    "shiny": false,
-   "note": null,
    "candy": 371,
    "candy_recorded_at": "2026-11-12"
   },
@@ -4997,9 +4859,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "c21628a6",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に（ユーザー回答）",
    "status": "candidate",
    "candy": 726,
    "candy_recorded_at": "2026-11-06"
@@ -5067,9 +4927,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "578ce545",
    "shiny": false,
-   "note": "2026-10-26 棚卸しで育成候補に（ユーザー回答）",
    "status": "candidate",
    "candy": 3471,
    "candy_recorded_at": "2026-11-12"
@@ -5141,9 +4999,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "3dc8a300",
    "shiny": false,
-   "note": "2026-10-11 ユーザー回答でせいかくは無補正 2026-10-26 棚卸しで育成候補に（ユーザー回答） 2026-10-26 ゲーム画面で確認（出会った日 2025-04-12、ゴールド旧発電所）。RaenonXとの差: せいかく 無補正→てれや（もともと補正なしのせいかく）、Lv10枠とLv25枠が逆（スキル確率アップM↔S）。Lv70・80のサブスキル枠と、Lv30・60の食材枠は画面でも空欄（「-」「—」。開放まで決まらない）なので null のまま。一緒に眠った時間0分、スキルLv1。画面照合: おてつだい時間45分49秒・最大所持数28・きのみ2個で一致",
    "status": "candidate",
    "candy": 1334,
    "candy_recorded_at": "2026-11-06"
@@ -5211,9 +5067,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "31143648",
    "shiny": false,
-   "note": null,
    "candy": 1682,
    "candy_recorded_at": "2026-11-06"
   },
@@ -5280,9 +5134,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "705f0e18",
    "shiny": false,
-   "note": null,
    "candy": 1682,
    "candy_recorded_at": "2026-11-06"
   },
@@ -5353,9 +5205,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "9ef01f30",
    "shiny": true,
-   "note": "2026-10-11 ユーザー回答でせいかくは無補正 2026-10-21 ゲーム画面で確認（ニックネームを「ぱちの」から「ぱっの」に更新し、呼び名に「ぱちの」を残す。出会った日 2026-03-12、ウノハナ雪原）。せいかくは「のんき」にまっしろミント使用（画面の表示「せいかくによる特徴なし」、葉のマーク）で無補正のまま。RaenonXとの差: Lv53→54、Lv10枠とLv25枠が逆（きのみの数S↔睡眠EXPボーナス）、Lv80枠 未登録→スキルレベルアップM、一緒に眠った時間 区分0時間→実際は559時間16分（おやすみリボン段階2）。スキルLv6。画面照合: おてつだい時間35分45秒・最大所持数26・きのみ2個で一致 2026-10-26 ゲーム画面で更新: あとEXP 950→652（Lv54のまま）、一緒に眠った時間 559時間16分→579時間11分（おやすみリボン段階2のまま）。SP・サブスキル・食材・スキルLvは変わらず。画面照合: おてつだい時間35分45秒・最大所持数26・きのみ2個で一致",
    "aliases": [
     "ぱちの"
    ],
@@ -5430,9 +5280,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-11",
-   "raenonx_uuid_prefix": "cfaab8cd",
    "shiny": false,
-   "note": "2026-10-11 ゲーム画面で確認。せいかくは「おくびょう」にまっしろミント使用（画面の表示「せいかくによる特徴なし」、葉のマーク）。補正がすべて消えるので無補正として登録。出会った日 2025-02-26、ゴールド旧発電所。RaenonXとの差: せいかく てれや→おくびょう（ミントで無補正）、Lv10枠とLv25枠が逆（スキル確率アップM↔おてつだいスピードM）、Lv70枠 未登録→最大所持数アップS、Lv80枠 未登録→食材確率アップS",
    "candy": 387,
    "candy_recorded_at": "2026-11-12",
    "mint_used": true
@@ -5500,9 +5348,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "85096090",
    "shiny": false,
-   "note": null,
    "candy": 390,
    "candy_recorded_at": "2026-11-08"
   },
@@ -5569,9 +5415,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "8d30ff0c",
    "shiny": false,
-   "note": null,
    "candy": 256,
    "candy_recorded_at": "2026-11-06"
   },
@@ -5638,9 +5482,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "cdbab7af",
    "shiny": false,
-   "note": null,
    "candy": 384,
    "candy_recorded_at": "2026-11-12"
   },
@@ -5711,9 +5553,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-28",
-   "raenonx_uuid_prefix": "84d0cb83",
    "shiny": false,
-   "note": "2026-10-28 ゲーム画面で確認（出会った日 2025-12-26、ワカクサ本島 EX）。RaenonXとの差: Lv70・80枠 未登録→食材確率アップS・スキルレベルアップS、一緒に眠った時間 区分0時間→実際は15時間37分（おやすみリボンなし）。スキルLv6、あとEXP1,066。せいかく・Lv50までのサブスキル・食材は一致。手持ちのアメ243個。画面照合: おてつだい時間34分54秒・最大所持数18・きのみ1個で一致",
    "candy": 243,
    "candy_recorded_at": "2026-11-06"
   },
@@ -5784,9 +5624,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-11",
-   "raenonx_uuid_prefix": "6a4a88d8",
    "shiny": false,
-   "note": "2026-10-11 ゲーム画面で確認（ニックネームを「きもり」から「きもり881」に更新。出会った日 2026-06-01、アンバー渓谷）。RaenonXとの差: Lv50枠 最大所持数アップL→S、Lv70枠 未登録→スキル確率アップS、Lv80枠 未登録→スキルレベルアップM 2026-10-26 棚卸しで育成候補に。ニックネームの数字を消して「きもり」で登録（ユーザー指示。らちこのときと同じ扱い）。呼び名「きもり」はニックネームと同じになったので外した",
    "status": "candidate",
    "candy": 602,
    "candy_recorded_at": "2026-11-06"
@@ -5858,9 +5696,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-11",
-   "raenonx_uuid_prefix": "a2d3d675",
    "shiny": false,
-   "note": "2026-10-11 ゲーム画面で確認（ニックネームを「たにし」から「らちた」に更新。ユーザー回答で正式はらちた。出会った日 2024-11-04、ワカクサ本島）。RaenonXとの差: Lv50→Lv51、一緒に眠った時間 区分0時間→実際は232時間14分（おやすみリボン段階1）",
    "aliases": [
     "たにし"
    ],
@@ -5930,9 +5766,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "5b9c0594",
    "shiny": false,
-   "note": "RaenonXのID 8001。ストリンダー（849）の別フォルムで、食材構成はN1のストリンダーと一致。ハイ/ローのどちらかは要確認（ハイ=849と推定し、8001をローとした） 2026-10-26 棚卸しで育成候補に。まだ進化前（ユーザー回答）なので種族をストリンダー(ロー)→エレズンに直し、メインスキルをエレズンの既定（食材ゲットS）にした。食材構成はエレズンと一致。進化先のハイ／ローは未定",
    "status": "candidate",
    "candy": 1060,
    "candy_recorded_at": "2026-11-06"
@@ -5998,9 +5832,7 @@
    "source": "raenonx",
    "verified": false,
    "verified_at": null,
-   "raenonx_uuid_prefix": "d9fc310a",
    "shiny": false,
-   "note": "RaenonXのID 8001。ストリンダー（849）の別フォルムで、食材構成はN1のストリンダーと一致。ハイ/ローのどちらかは要確認（ハイ=849と推定し、8001をローとした） 2026-10-26 棚卸しで育成候補に。まだ進化前（ユーザー回答）なので種族をストリンダー(ロー)→エレズンに直し、メインスキルをエレズンの既定（食材ゲットS）にした。食材構成はエレズンと一致。進化先のハイ／ローは未定",
    "status": "candidate",
    "candy": 1060,
    "candy_recorded_at": "2026-11-06"
@@ -6068,9 +5900,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "92acf7e3",
    "shiny": false,
-   "note": null,
    "candy": 1120,
    "candy_recorded_at": "2026-11-06"
   },
@@ -6141,9 +5971,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "ded209b1",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（出会った日 2024-09-18、トープ洞窟）。RaenonXとの差: せいかく 未登録→きまぐれ（もともと補正なし）、Lv70枠・Lv80枠 未登録→おてつだいスピードS・食材確率アップM、Lv60の食材 ハーブ5→ソーセージ6（RaenonXの誤り）、一緒に眠った時間 区分0時間→実際は309時間19分（おやすみリボン段階1）。スキルLv2、あとEXP106。進化可能。画面照合: おてつだい時間48分3秒・最大所持数22・きのみ1個で一致",
    "candy": 495,
    "candy_recorded_at": "2026-11-06"
   },
@@ -6214,9 +6042,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": "c7fa2e2a",
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で確認（出会った日 2025-02-11、トープ洞窟）。RaenonXとの差: せいかく 未登録→すなお（もともと補正なし）、サブスキルの並び（Lv10 スキルレベルアップM・Lv25 おてつだいスピードS・Lv50 食材確率アップM。RaenonXはLv10 速S・Lv25 食M・Lv50 スキLvM）、Lv70枠・Lv80枠 未登録→最大所持数アップS・食材確率アップS、一緒に眠った時間 区分0時間→実際は87時間1分。スキルLv5（スキルレベルアップMを含む）、あとEXP2746。手持ちのアメ（ホゲータ）374個。画面照合: おてつだい時間36分54秒・最大所持数29・きのみ1個で一致",
    "candy": 495,
    "candy_recorded_at": "2026-11-06"
   },
@@ -6283,9 +6109,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-08",
-   "raenonx_uuid_prefix": "cc6dd6ce",
    "shiny": false,
-   "note": null,
    "candy": 946,
    "candy_recorded_at": "2026-11-06"
   },
@@ -6352,9 +6176,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "ef1e6311",
    "shiny": false,
-   "note": null,
    "candy": 171,
    "candy_recorded_at": "2026-11-06"
   },
@@ -6421,9 +6243,7 @@
    "source": "raenonx",
    "verified": true,
    "verified_at": "2026-11-12",
-   "raenonx_uuid_prefix": "d22d8b2f",
    "shiny": false,
-   "note": null,
    "candy": 568,
    "candy_recorded_at": "2026-11-06"
   },
@@ -6494,9 +6314,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-11",
-   "raenonx_uuid_prefix": null,
    "shiny": true,
-   "note": "2026-10-11 ゲーム画面で新規登録（RaenonXには未登録）。出会った日 2026-09-04、ラピスラズリ湖畔。育成検討中（ユーザー談）",
    "status": "candidate",
    "candy": 1891,
    "candy_recorded_at": "2026-11-12",
@@ -6569,9 +6387,7 @@
    "source": "game_screenshot",
    "verified": true,
    "verified_at": "2026-10-26",
-   "raenonx_uuid_prefix": null,
    "shiny": false,
-   "note": "2026-10-26 ゲーム画面で新規登録（RaenonXには未登録。画面の名前は「ピィ」でニックネームなしと解釈）。出会った日 2026-10-25、ウノハナ雪原。育成候補（ユーザー指示）。画面照合: おてつだい時間1時間30分43秒・最大所持数10・きのみ2個で一致",
    "status": "candidate",
    "candy": 1239,
    "candy_recorded_at": "2026-11-06"

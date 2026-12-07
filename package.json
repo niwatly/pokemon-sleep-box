@@ -1,6 +1,7 @@
 {
-  "name": "claude-app",
+  "name": "pokemon-sleep-box",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -27,13 +28,6 @@
     "test:uc5value": "npm run build && node test/calc/uc5value.check.mjs",
     "dex": "node src/lib/intake/dex.mjs",
     "dex:uc5": "node scripts/uc5-dex.mjs",
-    "cut": "npm run build && node test/cut/run.mjs",
-    "cut:replay": "npm run build && node test/cut/replay.mjs",
-    "cut:match": "node test/cut/match.mjs",
-    "cut:locked": "node test/cut/locked.mjs",
-    "cut:icons": "node test/cut/ing-icons.mjs",
-    "cut:tags": "npm run build && node test/cut/tags-train.mjs",
-    "cut:shiny": "npm run build && node test/cut/shiny.mjs",
     "template:sync": "node scripts/template-sync.mjs"
   },
   "devDependencies": {

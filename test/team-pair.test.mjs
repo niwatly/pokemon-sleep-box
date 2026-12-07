@@ -1,4 +1,4 @@
-// チームの条件（pair：ラティオスとラティアスを一緒に編成する）を引数で渡す形と、チャットの食材活用の料理の一覧を試す（2026-11-29 backlog 33 の不具合 3、5）。
+// チームの条件（pair：ラティオスとラティアスを一緒に編成する）を引数で渡す形と、チャットの食材活用の料理の一覧を試す。
 //   node --test test/team-pair.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -46,6 +46,6 @@ test("チャットの料理の一覧は data/game/meals.json から作り、ペ�
   assert.equal(dsm.length, j.meals.length);
   const s = mealsJs(j);
   assert.deepEqual(dsm, JSON.parse(s.slice(s.indexOf("=") + 1).trim().replace(/;$/, "")));
-  // 前に手で写していた src/uc5/kit/meals_all.js（2026-11-29 に消した）と同じ形：short が無い料理は null、エナジーは Lv1 の値
+  // 前に手で写していた src/uc5/kit/meals_all.jsと同じ形：short が無い料理は null、エナジーは Lv1 の値
   assert.ok(dsm.every((m) => "short" in m && typeof m.energy === "number" && Object.keys(m).join() === "id,category,name,short,total,energy,need"));
 });

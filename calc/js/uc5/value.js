@@ -1,26 +1,25 @@
-// UC5 食材活用の「なめらかな値」（2026-11-04 利用者が承認した新しい見方）。
+// UC5 食材活用の「なめらかな値」。
 // なぜ: 前の基準（回分の順・料理エナジーの順・そろう時刻の順）は場所ごとにばらばらで、
 //  弱いエースでは「食材を無駄にしない」、強いエースでは「主役になれる最強の料理」を探したいのに、どちらにも答えにくかった。
 //  食材 1 個の値段を料理ごとに 1 つ決め、チームの値・エースの貢献・メンバーの値を同じ物差し（エナジー/日）で測る。
 //  1 回分に届くかどうかで値が跳ばないよう、1 回分の手前も届いた分だけ数える（なめらか）。
-// 式（docs/uc/uc5-ingredient-usage.md「食材の値段で測る」）:
+// 式:
 //  p_m = 料理のエナジー ÷ 料理の食材の総数（食材 1 個の値段）
 //  a_k = チームが 1 日（16h）に集める食材 k の数、s = min_k a_k / need_k（回分）
 //  V = p_m × Σ_k min(a_k, R·need_k)、R = max(1, min(s, 3))（1 日 3 回まで作る。s ≥ 1 なら min(s,3)×エナジー と同じ）
 //  エースの貢献 C = p_m × Σ_k min(エースの a_k, R·need_k)（R はおすすめで埋めたチームのもの）
 //  ひとりの値 = p_m × Σ_k min(c_k, 3·need_k)（チームによらない。一覧の並びに使う）
-//  おすすめの埋め方: エースを含めて 4 体まで（5 体目はふつう回復役。2026-11-04 利用者）を、ボックスから V が最大になるように。同じなら早くそろう方（s が大きい方）
+//  おすすめの埋め方: エースを含めて 4 体までを、ボックスから V が最大になるように。同じなら早くそろう方（s が大きい方）
 // 計算の速さ: 1 品ごとに数千〜数万のチームを測るので、team.js の partsOf と同じ式を、料理の食材だけの小さい配列で組み直した（prep）。
 //  結果は rateOf と同じ（test/calc/uc5value.check.mjs で突き合わせる）
-// 2026-11-05: 時間の幅 H を引数にした（既定 16h。利用者「/日 が伝わりづらい」「画面をまたいで時間を 1 つに」。食材活用のページは
-//  ボックスのおてつだいの面の 起床中の稼働時間 を渡す）。h を渡さなければ前と同じ 16h で、計算の基準値は変わらない。1 日 3 回まで（CAP）は h によらない（料理は 1 日 3 回）
+// 時間の幅 H を引数にした。h を渡さなければ前と同じ 16h で、計算の基準値は変わらない。1 日 3 回まで（CAP）は h によらない（料理は 1 日 3 回）
 // ブラウザでは window.UC5.value、node では require('./value.js')
 (function (root, factory) {
   if (typeof module !== 'undefined' && module.exports) module.exports = factory();
   else { root.UC5 = root.UC5 || {}; root.UC5.value = factory(); }
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
-  const H = 16, CAP = Infinity, N = 4, EPS = 1e-9; // 2026-11-05 利用者「3食制限取っ払って良さそう」「純粋なエナジー計算に」: 回分の上限（前は 1 日 3 回）を置かない
+  const H = 16, CAP = Infinity, N = 4, EPS = 1e-9; // 回分の上限（前は 1 日 3 回）を置かない
   const total = (m) => Object.values(m.need).reduce((a, b) => a + b, 0);
   const price = (m) => m.energy / total(m);
 
@@ -77,7 +76,6 @@
   // チームの値: { A（ks の順の 1 日の数）, s, R, V, sur（料理に使う食材の余り）, ok（1 回分に届く） }
   function evalTeam(mp, ids, h = H) { const A = amounts(mp, ids, h), s = sOf(mp, A), R = Rof(s); return { ids, A, s, R, V: valOf(mp, A, R), sur: surOf(mp, A, R), ok: s >= 1 - EPS }; }
   // 良い順（a が良ければ負）: V の大きい方。同じなら早くそろう方（s の大きい方）、それも同じなら料理に使う食材の余りが多い方
-  //  （2026-11-05 利用者「とくに、料理使うが余る分の多さを優先したい」。前は最後に個体の id の順で先に見つかった方が残った）
   const better = (a, b) => (Math.abs(a.V - b.V) > 0.5 ? b.V - a.V : Math.abs(a.s - b.s) > 1e-9 ? b.s - a.s : (b.sur || 0) - (a.sur || 0));
 
   // ---------- おすすめの埋め方 ----------
@@ -94,7 +92,7 @@
   // fill(w, m, fixed, { n, top, beam }) → { best, top（良い順の上位。best を含む）, add（best で足す id）, exhaustive }
   //  fixed＝今のチーム（エースを含む）。n 体（既定 4）まで足す。beamOnly＝確かめ用にビームだけで。足す数が少なく、組み合わせが 1.5 万以下なら総当たり、多ければビーム（幅 40）
   //  V は足すほど減らない（集まる数は減らない）ので、足せるだけ足した組だけを比べる
-  //  o.H＝時間の幅（既定 16h。2026-11-05）
+  //  o.H＝時間の幅
   function fill(w, m, fixed, o = {}) {
     const mp = mealPrep(w, m), nMax = o.n || N, TOP = o.top || 6, B = o.beam || 40, hh = o.H || H;
     const k = Math.max(0, nMax - fixed.length);

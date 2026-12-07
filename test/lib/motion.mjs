@@ -64,7 +64,7 @@ function msOf(src, expr, depth = 0) {
   if (/^[A-Za-z_$][\w$]*$/.test(expr)) return msOf(src, defOf(src, expr), depth + 1);
   return null;
 }
-// options の式から duration の式を取り出す（数か数の定数ならそのもの、オブジェクトなら duration:、名前ならその定義をたどる）
+// options の式から duration の式を取り出す（数か数の定数ならそのもの、オブジェクトなら duration:名前ならその定義をたどる）
 function durationExpr(src, opt, depth = 0) {
   if (opt == null || depth > 5) return null;
   if (/^\d*\.?\d+$/.test(opt)) return opt;

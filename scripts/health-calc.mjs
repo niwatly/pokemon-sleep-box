@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ロジックの健全性（設計書「検証」の「テスト戦略」。2026-11-21 backlog 07 の 5）：正本の全個体で、計算と照合が止まらないかを確かめる。正解は持たない。
+// ロジックの健全性：正本の全個体で、計算と照合が止まらないかを確かめる。正解は持たない。
 //   node scripts/health-calc.mjs [--data <dir>] [--json]      （npm run health:calc。既定のデータは正本 data/db）
 // 個体ごとに、ページが開くときと同じ計算を回す：
 //   - おてつだいの面：uc1Report（既定の条件）
@@ -24,7 +24,7 @@ const dataDir = resolve(opt("data") || join(ROOT, existsSync(join(ROOT, "user/my
 const rd = (f) => JSON.parse(readFileSync(existsSync(join(dataDir, f)) ? join(dataDir, f) : join(ROOT, "data/game", f), "utf8"));
 const data = { db: rd("my-pokemon.json"), species: rd("species.json"), evolution: rd("evolution.json") };
 const dex = JSON.parse(readFileSync(join(ROOT, "src/lib/intake/dex.json"), "utf8"));
-// engine.js はページにそのまま入る形（module ではない）なので、test/cut/ing-icons.mjs と同じく関数にして読む
+// engine.js はページにそのまま入る形（module ではない）なので、関数にして読む
 const ENGINE = new Function(readFileSync(join(ROOT, "src/lib/intake/engine.js"), "utf8").replace(/\nif \(typeof module[^\n]*/, "") + "\nreturn ENGINE;")();
 
 // ページが「計算できない」の理由として出すもの（35-cand.js の candDay、00-base.js の blocker と同じ言葉）。これに当たる止まり方はデータの欠け
@@ -65,7 +65,7 @@ const step = (p, what, f) => {
   catch (e) {
     const k = known(e);
     if (/に進化しない/.test(String(e?.message))) return null; // 同じ系統・同じ段の別の姿（ウパーとパルデアのウパーなど）。比較の面もその進化先を選び肢に出さない
-    // 幻のポケモンの、ひらめきのたねでまだ決めていない枠は欠けではなく仕様どおり（2026-11-22 利用者。docs/spec/individual-stats.md「幻のポケモン」）。欠けと分けて出す
+    // 幻のポケモンの、ひらめきのたねでまだ決めていない枠は欠けではなく仕様どおり。欠けと分けて出す
     if (/ひらめきのたねで決まる/.test(String(e?.message))) { specs.push({ id: p.id, name: p.nickname || p.species_ja, what, why: "たねで決まる枠" }); return null; }
     if (k) stops.push({ id: p.id, name: p.nickname || p.species_ja, what, why: k, msg: String(e?.message || e) });
     else fails.push({ id: p.id, name: p.nickname || p.species_ja, what, why: `${e?.constructor?.name || "Error"}: ${e?.message || e}` });
@@ -76,7 +76,7 @@ const step = (p, what, f) => {
 const dexNames = new Set(dex.species.map((s) => s.n));
 for (const p of data.db.pokemon) {
   if (!dexNames.has(p.species_ja)) fails.push({ id: p.id, name: p.nickname || p.species_ja, what: "図鑑", why: `一括更新の図鑑（src/lib/intake/dex.json）に ${p.species_ja} が無い（npm run dex で作り直す）` });
-  // 同じサブスキルが 2 つある個体は、ゲームではありえない（読み取りの誤り。2026-11-21 利用者「同じスキルが2つあるのはバグだな」）
+  // 同じサブスキルが 2 つある個体は、ゲームではありえない
   const subN = (p.subskills || []).map((s) => s.name).filter(Boolean);
   if (subN.some((n, i) => subN.indexOf(n) !== i)) fails.push({ id: p.id, name: p.nickname || p.species_ja, what: "データ", why: `同じサブスキルが 2 つある（${subN.join("・")}）` });
   step(p, "おてつだいの面", () => U.uc1Report(data, p.id));

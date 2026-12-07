@@ -1,4 +1,4 @@
-MIT License（コード、試験、文書）
+MIT License
 
 Copyright (c) 2026 pokemon-sleep-box contributors
 
@@ -22,10 +22,38 @@ SOFTWARE.
 
 ---
 
-MIT の対象から外すもの
+上の MIT の許諾は、このリポジトリのコード、試験、文書に当たる。次のものは MIT の対象から外す。
 
-- ゲームのデータ（data/game/）と、ゲームの絵（public/img/）。権利は株式会社ポケモンなどの権利者にあり、
-  このリポジトリはそれを許諾できる立場にない。非商用の利用に限る。
-- data/game/ の数値は次から取った。それぞれの使用許諾に従う。
-  - species.json、evolution.json：nitoyon「Calc Tools for Pokémon Sleep」（MIT）
-  - meals.json、ingredients.json：RaenonX「ポケスリ攻略ツール」
+- ゲームのデータとゲームの絵。権利は株式会社ポケモンなどの権利者にあり、このリポジトリはそれを許諾できる立場にない。非商用の利用に限る。
+  当たるのは次のファイル：data/game/、public/img/、src/lib/intake/dex.json、src/lib/intake/shiny-pal.json、calc/js/uc5-dex.json、
+  test/calc/fixture/species.json、test/calc/fixture/meals-legacy.js、test/fixtures/db/species.json
+- ゲームのデータの数値は次から取った。
+  - 種族と進化（species.json、evolution.json）：nitoyon「Calc Tools for Pokémon Sleep」（https://github.com/nitoyon/pokesleep-tool）。
+    MIT の条件に従い、著作権の表示と許諾の全文を下に置く
+  - 料理と食材（meals.json、ingredients.json）とメインスキルの確率：RaenonX「ポケスリ攻略ツール」（https://pks.raenonx.cc/）
+
+---
+
+Calc Tools for Pokémon Sleep
+
+MIT License
+
+Copyright (c) 2023-2026 nitoyon
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

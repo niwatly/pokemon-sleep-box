@@ -1,12 +1,12 @@
 // 食材活用の図鑑（calc/js/uc5-dex.json の vmembers・vrates・helps）を、種族データと計算（calc/js/uc1.js）から作り直す。UC6
 //   node scripts/uc5-dex.mjs            今の図鑑と比べる（直さない）
 //   node scripts/uc5-dex.mjs --write    作り直して書く
-// 想定個体の決まり（docs/uc/uc5-ingredient-usage.md の「図鑑」。2026-10-23 利用者）：
+// 想定個体の決まり：
 //   食材がとくいな最終進化の種族を、食材の並び（A=ing1、B=ing2、C=ing3。Lv1 の枠は A だけ、Lv30 は A か B、Lv60 は A か B か C）の 6 通りに展開する。
 //   Lv60・無補正・サブスキルは食材確率アップM だけ・一緒に眠った時間 0・スキルの上乗せなし。キャンプチケットなし／ありの 2 行ずつ
 //   大きさの違う種族（パンプジン）は、大きさごとに載せる（おてつだい時間が違う）。旧版はおおだましゅ 1 つを「パンプジン」として載せていたが、
-//   その名前では絵とスキルの表を引けなかった（2026-11-08 利用者「案 1」で、とくいが食材の最終進化をすべて載せる形にした）
-// ing_energy は種族によらない。正本の data/game/ingredients.json から作る（2026-11-29 backlog 33 の段 4。前は旧版の data.js の写しのままだった。値は同じ）
+//   その名前では絵とスキルの表を引けなかった
+// ing_energy は種族によらない。正本の data/game/ingredients.json から作る
 import fs from "node:fs";
 import { Individual, INGREDIENT_JA as JA, ingredientsPerHour } from "../calc/js/uc1.js";
 import { SPEC_JA } from "../calc/js/uc5data.js";
@@ -84,8 +84,7 @@ if (isMain) {
   }
 }
 
-// 凍結した種族（test/calc/fixture。旧版の data/legacy/data の写し）と比べるときの図鑑：図鑑の行を旧版の作り方で作り直し、食材のエナジーは種族が持つ食材だけにする
-// （2026-11-21。uc5-dex.json に新しい食材ひとくちナッツを足したので、凍結した写しと長さがそろわなくなった）
+// 凍結した種族と比べるときの図鑑：図鑑の行を旧版の作り方で作り直し、食材のエナジーは種族が持つ食材だけにする
 export function frozenDex(dex, species, build_ = build) {
   const has = new Set(species.flatMap((s) => [s.ing1, s.ing2, s.ing3].filter(Boolean).map((g) => g.name)));
   return { ...dex, ...build_(species, { legacy: true }), ing_energy: dex.ing_energy.filter((e) => has.has(e.key)) };

@@ -1,8 +1,7 @@
 // 絵のシート：ボックスに載せる絵（ポケモン、色違い、料理、食材、きのみ）を、種類ごとに 64 枚ずつ 1 枚の WebP にまとめる（build の一部）。
-// 1 つの Artifact に置けるファイルは 512 まで（2026-12-04「manifest exceeds 512 entries」で断られた）で、絵を 1 枚ずつ公開すると入らない。
+// 1 つの Artifact に置けるファイルは 512 までで、絵を 1 枚ずつ公開すると入らない。
 // git には 1 枚ずつの絵（public/img/<種類>/）と一覧（public/img/index.json）だけを置き、シートは build のたびにここで作る
-// （2026-12-06 利用者「スプライト化する処理もソッチの責務にする予定？」に、build の一部として upstream に置くと決めた。前は別の repository の img_sheets.py が作ったシートを置いていた）。
-// ページ（src/box/app/00-base.js の loadSheets）は起動のときにシートを読み、1 枚ずつの絵に切り分ける。
+// // ページ（src/box/app/00-base.js の loadSheets）は起動のときにシートを読み、1 枚ずつの絵に切り分ける。
 //  出すもの：<outDir>/<種類>-<番号>.webp（8 列。並びはファイル名の順）と、戻り値 { "<種類>/<ファイル名>": ["<種類>-<番号>", 列, 行, 一辺の px] }
 import { mkdir, readdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";

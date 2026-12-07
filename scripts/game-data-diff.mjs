@@ -10,7 +10,7 @@
 //     /ja/pokedex/<ID>     基礎確率（ingredientSplit、skillPercent）
 //     /ja/meal/<ID>        料理のレシピ（食材と数）、エナジー（料理 Lv1）
 // 比べられないもの：食材のエナジーとメインスキルの効果量は、RaenonX のページの HTML に無い（画面が後から読む）。名前の増減だけを出す。
-// 基礎確率は RaenonX が正本。N1 と R が食い違えば R に合わせる（docs/uc/uc6-game-data-update.md）
+// 基礎確率は RaenonX が正本。N1 と R が食い違えば R に合わせる
 import fs from "node:fs";
 import { skillJa } from "../src/lib/intake/skill-ja.mjs";
 import { INGREDIENT_JA } from "../calc/js/uc1.js";
@@ -90,7 +90,7 @@ const oIngs = (s) => {
 {
   const byName = new Map(ours.map((s) => [norm(s.name_ja), s]));
   const seen = new Set(), added = [], changed = [];
-  // メインスキル：種族の mainSkillId は、名前の辞書（MainSkill.Name）の番号と別物で、対応の表がページに無い（2026-11-08。ピィの 12 は辞書ではタイプブーストS）。
+  // メインスキル：種族の mainSkillId は、名前の辞書（MainSkill.Name）の番号と別物で、対応の表がページに無い。
   // 番号ごとに、ここの種族のスキル名が 1 つにそろうかを見る。2 つ以上に分かれたら、どちらかの種族のスキルが変わった
   const skillIds = {};
   for (const p of PD) {
@@ -123,13 +123,13 @@ const oIngs = (s) => {
 {
   const ings = Object.entries(FOOD).filter(([k]) => +k < 1000).map(([, v]) => v), known = new Set(Object.values(INGREDIENT_JA));
   head(`【R 食材】RaenonX ${ings.length}、calc/js/uc1.js の INGREDIENT_JA ${known.size}`);
-  line(`増えた食材：${ings.filter((v) => !known.has(v)).join("、") || "なし"}（エナジーは比べられない。docs/spec/ingredients.md と照らす）`);
+  line(`増えた食材：${ings.filter((v) => !known.has(v)).join("、") || "なし"}（エナジーは比べられない）`);
   line(`RaenonX に無い食材：${[...known].filter((v) => !ings.includes(v)).join("、") || "なし"}`);
   const names = Object.values(SKILL).map(skillNorm), used = new Set(ours.map((s) => skillNorm(skillJa(s.skill) ?? "")));
   head(`【R メインスキル】RaenonX の名前の辞書 ${names.length}、species.json の種族が持つ ${used.size}`);
   line(`ここの種族のスキルで、RaenonX の名前の辞書に無いもの（名前が変わったかも）：${[...used].filter((n) => !names.includes(n)).join("、") || "なし"}`);
   line(`RaenonX の名前の辞書にあり、ここの種族のどれも持たないもの（新しいスキルか、まだ使われないもの）：${[...new Set(names)].filter((n) => !used.has(n)).join("、") || "なし"}`);
-  line("効果量は比べられない（docs/spec/main-skill-effects.md と照らす）");
+  line("効果量は比べられない");
   head(`【R とくい】${Object.entries(SPECIALTY).map(([k, v]) => `${k} ${v}`).join("、")}（ここで扱うのは きのみ、食材、スキル、オール）`);
 }
 

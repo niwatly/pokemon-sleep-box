@@ -1,5 +1,5 @@
-// 動画を再生せずに、ブラウザのデコーダ（WebCodecs の VideoDecoder）でコマを取り出す（R9。2026-11-08 利用者「おけ」）。
-// 試し docs/poc/07-webcodecs/ で、Android の Chrome が iPhone の画面収録（HEVC）を、前面で動画の 3 倍ほどの速さで全コマ取り出せた。
+// 動画を再生せずに、ブラウザのデコーダ（WebCodecs の VideoDecoder）でコマを取り出す。
+// Android の Chrome が iPhone の画面収録（HEVC）を、前面で動画の 3 倍ほどの速さで全コマ取り出せた。
 // 前面にない間は遅くなり、104 秒ほどでページが止まるので、前面で待つ前提は変わらない（.claude/rules/artifact-runtime.md）。
 // 箱（MP4 / MOV）は mp4box.js で解く。使えない端末（VideoDecoder が無い、形式に対応しない、箱を解けない）では
 // Unsupported を投げるので、呼ぶ側は再生して読む形に戻す。断片の mp4（moof の形）も Unsupported にする（画面収録はこの形ではない）。
@@ -8,8 +8,7 @@
 //     step 秒ごとに 1 コマを onFrame に渡す（動画の時刻 t 秒）。onFrame が返す Promise を待ってから、そのコマを閉じる。
 //     戻り値 { duration, frames }（動画の長さの秒、デコードしたコマの数）
 //
-// 動画の全体は読まない（2026-11-21。11 分・840.9MB の画面収録で iPhone の Claude アプリのページが落ちた。丸ごと arrayBuffer にし、
-// mp4box にも丸ごと渡し、中身つきの全サンプルを集めていたので、動画の 3 倍ほどのメモリを抱えた）。
+// 動画の全体は読まない。
 // 最上位の箱は頭（8 か 16 バイト）だけを blob.slice で読んで数え、目次（moov。前でも後ろでもよい）だけを mp4box に渡す。
 // サンプルの表（位置、大きさ、時刻、キーフレーム）は track の samples（中身なし）から取り、デコードするときに
 // 数 MB ずつ blob.slice で読む（次の分を 1 つ先読みする）。読み終えた分は持たない
@@ -55,7 +54,7 @@ async function topBoxes(blob) {
 
 const RUN = 4 << 20; // 一度に読む大きさの上限（4MB。これより大きいサンプルは 1 つで読む）
 
-// stats を渡すと、進みの数を書き込む（止まった所を調べるため。2026-11-08）：fed 渡したコマ、out 出たコマ、done onFrame を終えたコマ、flush 最後の吐き出し（0 まだ、1 始めた、2 終えた）、queue デコーダの列の長さ
+// stats を渡すと、進みの数を書き込む：fed 渡したコマ、out 出たコマ、done onFrame を終えたコマ、flush 最後の吐き出し（0 まだ、1 始めた、2 終えた）、queue デコーダの列の長さ
 export async function decodeFrames(blob, { step, onFrame, onInfo, stats = {} }) {
   Object.assign(stats, { fed: 0, out: 0, done: 0, flush: 0, queue: 0 });
   if (!("VideoDecoder" in globalThis)) throw new Unsupported("VideoDecoder が無い");

@@ -1,11 +1,11 @@
 /* 食材活用のつなぎ（src/box/app/50-uc5.js）：入れ物（.uc5w と <section class="uc5">）の大きさと現れ方。中の CSS は src/uc5/style.css */
-/* 食材活用は #growth の隣の入れ物（#uc5box）に置き、3 枚目を育成計画や確率分布に替えても捨てずに隠しておく（2026-11-06 利用者「食材活用、他と作り違うの？前に開いていた 3 ページがちらつく」）。
+/* 食材活用は #growth の隣の入れ物（#uc5box）に置き、3 枚目を育成計画や確率分布に替えても捨てずに隠しておく。
    隠している間も中の画面は動き続け（キャンチケと稼働時間を受ける）、大きさも見せているときのまま。面の高さを増やさないよう、高さ 0 で切って重ねる */
 .growth-pane { position: relative; }
 #uc5box[hidden] { display: block; position: absolute; top: 0; left: max(var(--space-4), var(--sa-l)); right: max(var(--space-4), var(--sa-r)); height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 .uc5w { position: relative; }
 .uc5w > .loading { position: absolute; left: 0; right: 0; top: 0; }
-/* 食材活用の入れ物（<section class="uc5">。2026-11-06 iframe から取り込んだ。中の CSS は uc5/style.css で、.uc5 の中だけに効く）。
+/* 食材活用の入れ物。
    幅と高さは前の iframe と同じ：面の左右の余白の外まで広げ（中の #app が左右 16px の余白を持つ）、高さは面の高さ（帯の 44px を除く）から上下の余白を引いた分。
    中の一覧（#uc5list）だけが縦にスクロールし、面はスクロールしない。描き終える（data-ready）までは隠し、--duration で薄く現す */
 .uc5w > .uc5 { display: block; box-sizing: border-box; width: calc(100% + 2 * var(--space-4)); margin: 0 calc(-1 * var(--space-4)); height: calc(var(--app-h) - var(--touch) - 2 * var(--space-3)); overflow: hidden; transition: opacity var(--duration) ease-out; }

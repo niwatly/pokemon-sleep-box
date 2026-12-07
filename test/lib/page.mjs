@@ -81,7 +81,7 @@ export const SETTLED = () => {
   return innerWidth >= 720 || !panes || !el || !el.offsetWidth || Math.abs(panes.scrollLeft - el.offsetLeft) < 1;
 };
 
-// 区画の決まり（test/zones.json。無くてよい。設計書「検証」の区画の表と 1 対 1 にそろえる）。形は zones.json の "_" に書く：
+// 区画の決まり。形は zones.json の "_" に書く：
 //  screens の 1 つが 1 つの画面（id、title、app：どのアプリの場面で測るか（既定は apps.json の最初）、host：ページの側でこれが合うときだけ測る、
 //  when：これが合うときだけ画面が出ているとみなす、states：[名前, 選び方] を上から見て最初に合ったものがその時点の状態（どれにも合わなければ default）、
 //  overflow：文書とこれらの要素が横にはみ出していないか、known：今は合っていない決まり [{ check, scenes?, sizes?, why }]）。

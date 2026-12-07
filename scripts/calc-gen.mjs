@@ -1,7 +1,7 @@
-// 計算の基準値の場面を JS（calc/js）で動かす（scripts/calc-check.mjs が読む。2026-11-29 backlog 33 の段 4 で、基準値の照合と撮り直しを node にした）。
+// 計算の基準値の場面を JS（calc/js）で動かす。
 //
-// 場面、キー、形は、基準値を撮った Python の版（scripts/calc_gen.py。凍結して外した。docs/archive.md）と同じ。エラーは {"error": 型名, "message": 文言}。
-// 入力のデータは、照合のために凍結した写し（test/calc/fixture。旧版の data/legacy/data を写したもの）に固定する。個体の DB（data/db）を更新しても基準値は動かない。
+// 場面、キー、形は、基準値を撮った Python の版と同じ。エラーは {"error": 型名, "message": 文言}。
+// 入力のデータは、照合のために凍結した写しに固定する。個体の DB（data/db）を更新しても基準値は動かない。
 // uc5 は、JS で作った個体の行（calc/js/uc5data.js の buildDS）を、UC5 の CLI（calc/js/uc5/cli.js の run）に渡す。料理は凍結した旧版の 81 品。
 // uc5ds は、食材活用の個体の写し（buildDS の出力）そのもの（前は Python で作った写しと比べていた。calc:ds）。
 import { readFileSync } from "node:fs";
@@ -38,7 +38,7 @@ function uc1() {
     { tapMin: null, awakeMin: 240, sleepEnergy: 80 },
     { sleepMin: 300, showAwakeSneaky: true },
     { tapMin: 180, sleepEnergy: 150, sleepMin: 420 },
-    { tapMin: 60 }, // 1 時間ごとに回収（2026-11-03 まで既定だった条件）
+    { tapMin: 60 }, // 1 時間ごとに回収
   ];
   const out = {};
   for (const p of db) {
@@ -85,7 +85,7 @@ function uc3() {
         ["nap_tickets3", () => planNap(lv, etn, t, et, nat, { tickets: 3 })],
         ["nap_pickup", () => planNapPickup(lv, etn, t, et, nat)],
         ["level_by_candy_300", () => levelByCandy(lv, etn, 300, et, nat)],
-        // 睡眠と島を週で足したあとに残るアメ（2026-11-09 backlog 04）
+        // 睡眠と島を週で足したあとに残るアメ
         ["weeks_s4", () => planWeeks(lv, etn, t, et, nat, { sleepWeeks: 4 })],
         ["weeks_n4_pickup", () => planWeeks(lv, etn, t, et, nat, { napWeeks: 4, pickup: true })],
         ["weeks_s8_n6_b2_t3", () => planWeeks(lv, etn, t, et, nat, { sleepWeeks: 8, napWeeks: 6, expBonusCount: 2, tickets: 3 })],
@@ -113,7 +113,7 @@ function uc4() {
 
 function uc5() {
   // UC5 のチームの計算（cli.js）。個体の写しは凍結した写しのデータから JS で作り直したもの
-  // 図鑑は凍結した種族から旧版の作り方で作り、食材は凍結した種族が持つものだけにする（2026-11-21 モンメン・エルフーンとひとくちナッツを足したとき）
+  // 図鑑は凍結した種族から旧版の作り方で作り、食材は凍結した種族が持つものだけにする
   const DS = buildDS({ ...data, dex: frozenDex(DEX, data.species.species, buildDex) });
   const db = data.db.pokemon;
   const box = DS.members.map((m) => m.id);

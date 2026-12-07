@@ -1,4 +1,4 @@
-// コードレビュー（backlog 33 の段 10、2026-11-29）で直した計算の 4 件を、固定したデータの控え（test/fixtures/db）から作った個体で試す。
+// コードレビューで直した計算の 4 件を、固定したデータの控え（test/fixtures/db）から作った個体で試す。
 //   node --test test/calc-review-g6.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";

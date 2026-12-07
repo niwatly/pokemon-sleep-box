@@ -1,4 +1,4 @@
-// ばけのかわ（きのみバースト。ミミッキュ）の計算を試す（2026-11-29 利用者「ばけのかわも対象に含まれてる？」。docs/spec/main-skill-effects.md）。
+// ばけのかわ（きのみバースト。ミミッキュ）の計算を試す。
 //   node --test test/disguise.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -1,4 +1,4 @@
-// 反映待ちを重ねたときの、食材活用の候補の並びとスキル（2026-11-29 backlog 33 の不具合 2）。
+// 反映待ちを重ねたときの、食材活用の候補の並びとスキル。
 //  ページ（src/box/app/50-uc5.js の uc5Kit5）は、DB の束を重ねた個体（src/lib/writeback.js の overlay）から calc/js/uc5data.js の boxOrder と skillKit で作り直す。
 //  重ねた後の中身を正本に入れて build と同じく作ったもの（＝翌朝の正本）と一致するか、新しい個体が最後に回らないか、直したスキル Lv が出るかを試す
 import { test } from "node:test";

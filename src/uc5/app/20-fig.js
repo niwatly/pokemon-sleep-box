@@ -1,7 +1,7 @@
 // 食材活用 20-fig.js：図の区画（横棒、カギ線、時刻の軸、ほかの食材の行、変化の動き）。
 // build（scripts/build.mjs）が src/uc5/app/*.js を名前の順につなぎ、1 つの関数 window.UC5MOUNT（'use strict'）に包んで dist/box/uc5/app.js にする。
-// ファイルをまたいで同じ関数の中の名前として見える（2026-11-05 区画ごとに分けた。docs/design.md「食材活用の区画」）。
-// ボックスが食材活用を開くたびに UC5MOUNT(B) を呼び、1 回分の画面を作る（2026-11-06 iframe から取り込んだ。B はボックスから渡すもの。00-base.js）
+// ファイルをまたいで同じ関数の中の名前として見える。
+// ボックスが食材活用を開くたびに UC5MOUNT(B) を呼び、1 回分の画面を作る
 // ---------- 3 図 ----------
 let ctx2d = null;
 function textW(s, px, wt) { ctx2d = ctx2d || document.createElement('canvas').getContext('2d'); ctx2d.font = `${wt || 400} ${px}px "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif`; return ctx2d.measureText(s).width; }
@@ -17,7 +17,7 @@ const MORPH_ATTRS = ['x', 'y', 'width', 'height', 'x1', 'y1', 'x2', 'y2', 'cx', 
 let morphRaf = 0, morphBusy = false;
 function morphKeys(svgEl) {
   const cnt = new Map(), out = new Map();
-  for (const e of svgEl.querySelectorAll(':scope > rect, :scope > line, :scope > circle, :scope > text, :scope > image')) { // 絵（食材の絵）も対応させて動かす（2026-11-06）
+  for (const e of svgEl.querySelectorAll(':scope > rect, :scope > line, :scope > circle, :scope > text, :scope > image')) { // 絵（食材の絵）も対応させて動かす
     const base = [e.tagName, e.getAttribute('data-k'), e.getAttribute('data-bar'), e.getAttribute('data-m'), e.getAttribute('fill-opacity')].map((x) => x || '').join('|');
     const n = cnt.get(base) || 0; cnt.set(base, n + 1); out.set(base + '|' + n, e);
   }
@@ -30,7 +30,7 @@ function morph(el, mo, html) {
   const then = () => { if (mo.then) mo.then(); };
   const oldSvg = el.querySelector('svg');
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const old = oldSvg && !reduce && !mo.instant ? morphKeys(oldSvg) : null; // instant＝動かさずに差し替える（書体が届いた後の測り直し。2026-11-04）
+  const old = oldSvg && !reduce && !mo.instant ? morphKeys(oldSvg) : null; // instant＝動かさずに差し替える
   const oldVals = old ? new Map([...old].map(([k, e]) => [k, { a: Object.fromEntries(MORPH_ATTRS.filter((x) => e.hasAttribute(x)).map((x) => [x, +e.getAttribute(x)])), text: e.tagName === 'text' ? e.textContent : null, nums: e.tagName === 'text' ? [...e.querySelectorAll('tspan[data-num]')].map((t) => t.textContent) : [], plain: e.tagName === 'text' && !e.children.length }])) : null;
   const quick = morphBusy;
   cancelAnimationFrame(morphRaf);
@@ -39,10 +39,10 @@ function morph(el, mo, html) {
   // 段取り: 抜ける → 動く → 入る。下の段の新しい要素と棒の中の白い数字は、上の段が落ち着いてから
   const P = mo.stage2 ? { out: [0, 200], move: [0, 300], in: [120, 200], xout: [0, 100], xin: [60, 200], late: [160, 160], low: [160, 200] } : quick ? { out: [0, 160], move: [0, 160], in: [0, 160], xout: [0, 100], xin: [40, 140], late: [60, 140], low: [60, 140] }
     : { out: [0, 120], move: [60, 260], in: [100, 240], xout: [0, 100], xin: [60, 220], late: [200, 140], low: [220, 200] };
-  // 動きの長さはデザインシステムの --duration（200ms）に収める（2026-11-05 利用者「ds 準拠でなおそう」。前は最長 420ms）。
+  // 動きの長さはデザインシステムの --duration（200ms）に収める。
   //  目盛りの上限が変わる 2 段の切り替え（xm → stage2）は、2 段で 200ms（1 段 100ms）
   { const budget = mo.xm || mo.stage2 ? 100 : 200, end = Math.max(...Object.values(P).map(([d, l]) => d + l)), k = Math.min(1, budget / end); for (const v of Object.values(P)) { v[0] *= k; v[1] *= k; }
-    // 同じ場所で文字が替わるとき（数でない文字、数の形が違う）は、古い文字が消え終えてから新しい文字を出す（重ねない。2026-11-06 利用者「全部直そうか」。M13 で 50〜200ms 読めなかった）
+    // 同じ場所で文字が替わるとき（数でない文字、数の形が違う）は、古い文字が消え終えてから新しい文字を出す
     const xe = P.xout[0] + P.xout[1]; P.xseq = [xe, Math.max(40, Math.min(budget, end * k) - xe)]; }
   const LOW = new Set(['pt', 'ring', 'proj', 'guide', 'lead', 'ytick', 'miss', 't', 'tc-word', 'tc-line', 'tc-amt', 'yaxis', 'tc-v', 'g16', 'el0', 'el1', 'el2']);
   const svgNew = el.querySelector('svg');
@@ -52,7 +52,7 @@ function morph(el, mo, html) {
   const tw = [], seen = new Set();
   const isLow = (e) => LOW.has(e.getAttribute('data-k') || '');
   const isOnC = (e) => (e.getAttribute('style') || '').includes('--onC') || (e.getAttribute('fill') || '').includes('--onC');
-  // 要素に opacity の属性があれば、そこまで現れ、そこから消える（ほかの食材の絵の .7 は 2026-12-04 周 8 でやめた。今は持つ要素が無い）
+  // 要素に opacity の属性があれば、そこまで現れ、そこから消える
   const baseOp = (e) => (e.hasAttribute('opacity') ? +e.getAttribute('opacity') : 1);
   const fadeIn = (e, ph) => { e.style.opacity = '0'; tw.push({ e, ph: ph || (isLow(e) ? 'low' : isOnC(e) ? 'late' : 'in'), op: [0, baseOp(e)] }); };
   const bandKey = (e) => [e.getAttribute('data-bar'), e.getAttribute('data-k'), e.getAttribute('fill-opacity')].join('|');
@@ -69,7 +69,7 @@ function morph(el, mo, html) {
   };
   const swapText = (k, e) => { const c = old.get(k).cloneNode(true); svgNew.insertBefore(c, anchor); tw.push({ e: c, ph: 'xout', op: [1, 0], rm: true, easeIn: true }); fadeIn(e, 'xseq'); };
   // 数えながら替えられるのは、前と後が同じ形の数（前後の記号、単位、小数の桁、桁区切り）のときだけ
-  // ほかの食材の行は、消える食材が消え終えてから残る食材を詰める（詰める絵が消える絵と数の上を通り、重なって読めなかった。2026-11-06）
+  // ほかの食材の行は、消える食材が消え終えてから残る食材を詰める
   const mph = (e) => (e.getAttribute('data-k') === 'oic' || e.getAttribute('data-k') === 'other' ? 'xseq' : 'move');
   const sameForm = (a, b) => a && b && a.pre === b.pre && a.suf === b.suf && a.dec === b.dec && a.comma === b.comma;
   for (const [k, e] of morphKeys(svgNew)) {
@@ -133,7 +133,7 @@ function morph(el, mo, html) {
     else if (w.rm && w.op) { const from = +w.e.getAttribute('x'); w.pairs = [['x', from, fn(n)]]; w.ph = 'xout'; w.op = [1, 0]; w.easeIn = false; } // 抜ける目盛りは動き出してすぐ消える（重ならない）
   }
   if (!tw.length) { morphBusy = false; return then(); }
-  // 動きの始まりは最初のコマの時刻（performance.now と requestAnimationFrame の時刻の元がずれても、毎回同じ動きになるように。2026-11-05 コマ撮りで揺れた）
+  // 動きの始まりは最初のコマの時刻
   let t0 = null; const easeOut = (t) => 1 - Math.pow(1 - t, 3), easeIn = (t) => t * t;
   const END = Math.max(...tw.map((w) => P[w.ph][0] + P[w.ph][1]));
   morphBusy = true;
@@ -155,19 +155,19 @@ function morph(el, mo, html) {
 let lastXM = 0;
 function renderFig(o = {}) {
   if (typeof o !== 'object') o = {};
-  // R8（2026-10-25 ユーザー案C）
+  // R8
   //  上: 横＝個数。食材ごとの横棒＝1日（16h）に持ってくる数。区切り＝その食材の1回分の必要数（行ごとにずれる）
   //      区切りの左の中央＝1回分の必要数、右の中央＝余り
   //  下: 縦＝時刻（上が0h、下が16h）、横＝個数（上と同じ）。区切りから真下に落とした所に、1回分たまる時刻の点と時刻
   const el = byId('fig');
   const Wd = el.clientWidth;
-  if (!Wd) return; // 料理を選ぶ間は図を出さない（#app.mealpick。2026-11-04 C 案）。幅 0 で描くと負の幅になる
-  // 2026-11-04（点検）: 文字は design-system の大きさ（見出しの値 22px、食材名・料理名 15px、ほか 13px）にそろえた。前は図の高さで 10〜13px に縮めていた
+  if (!Wd) return; // 料理を選ぶ間は図を出さない。幅 0 で描くと負の幅になる
+  // 文字は design-system の大きさ（見出しの値 22px、食材名・料理名 15px、ほか 13px）にそろえた。前は図の高さで 10〜13px に縮めていた
   //  図の高さは中身に合わせる（前は 200px 固定で、料理を選ぶ前は半分以上が空いていた）。各場合の高さ Hc を決めて done() が #fig に書く
   const F1 = 22, FM = 15, FS = 13;
   const LW = 112 + (IMGON ? 18 : 0); // 絵を出すときは食材名の前に 16px の絵の分を足す
   const pad = 10, x0 = pad, xb0 = x0 + LW, xb1 = Wd - pad - 6, xr1 = Wd - pad;
-  // 見出しの段は料理の絵（22px）が入る高さに。上と目盛りの数字との間を少し空ける（2026-11-04 利用者。375×509 で見出しが目盛りの数字に付きそうだった）
+  // 見出しの段は料理の絵（22px）が入る高さに。上と目盛りの数字との間を少し空ける
   const P = { top: 2, hdr: 0, tick: 24, row: 22, bot: 6 };
   const yH = P.top + P.hdr / 2, yK = P.top + P.hdr + P.tick / 2, yR = P.top + P.hdr + P.tick;
   // 時刻の段（基準の料理のときだけ）: 行の下から。yTop と yBot は行の数が決まってから置く
@@ -183,17 +183,17 @@ function renderFig(o = {}) {
   const R = (x, y, w, h, fill, o = {}) => { if (w <= 0.05) return; svg.push(`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" style="fill:${fill}"${o.fo != null ? ` fill-opacity="${o.fo}"` : o.op ? ` class="sur"` : ''}${o.rx ? ` rx="${o.rx}"` : ''}${o.clip ? ` clip-path="url(#${o.clip})"` : ''}${o.k ? ` data-k="${o.k}"` : ''}${o.bar ? ` data-bar="${o.bar}"` : ''}${o.data ? ` ${o.data}` : ''}/>`); };
   const L = (x1, y1, x2, y2, c, o = {}) => svg.push(`<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" style="stroke:var(${c})" stroke-width="${o.w || 1}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.bar ? ` data-bar="${o.bar}"` : ''}${o.data ? ` ${o.data}` : ''}/>`);
   const info = { fig: 'r8', mode: 'none', head: null, rows: [], reached: null };
-  // 料理の一覧を開いている間は、図を見出しの段だけにする（一覧は図の下に並べ、図に重ねない。2026-11-04）
-  const done = () => { figSlider(el, false); /* 2026-11-05 利用者: 図をなぞって稼働時間を変える操作はやめた（同期は残す） */ window.__fig = info; el.dataset.w = Wd; el.dataset.eq = info.eq === false ? 'ng' : 'ok'; const Hd = Math.ceil(Hc); el.style.height = Hd + 'px'; morph(el, o, `<svg viewBox="0 0 ${Wd} ${Hd}" aria-hidden="true"><defs><clipPath id="barclip"><rect x="${xb0}" y="0" width="${xb1 - xb0}" height="${Hd}"/></clipPath></defs>${svg.join('')}</svg>`); };
+  // 料理の一覧を開いている間は、図を見出しの段だけにする
+  const done = () => { figSlider(el, false); /* 利用者: 図をなぞって稼働時間を変える操作はやめた（同期は残す） */ window.__fig = info; el.dataset.w = Wd; el.dataset.eq = info.eq === false ? 'ng' : 'ok'; const Hd = Math.ceil(Hc); el.style.height = Hd + 'px'; morph(el, o, `<svg viewBox="0 0 ${Wd} ${Hd}" aria-hidden="true"><defs><clipPath id="barclip"><rect x="${xb0}" y="0" width="${xb1 - xb0}" height="${Hd}"/></clipPath></defs>${svg.join('')}</svg>`); };
   // C 案: 料理名は上の料理の枠に出すので、図の見出しの段はなくし、値は目盛りの段の左（食材名の列の上）に置く
   const head = (v, u) => {
     if (v) T(x0, yK, v, { fs: FM, w: 700, id: 'head-v', bar: u || 'none' });
     if (u) T(x0 + (v ? textW(v, FM, 700) + 3 : 0), yK, u, { fs: FS, c: '--ink2', id: 'head-u', bar: u });
     return Infinity;
   };
-  // ほかの食材（料理に使わない食材）: 図の一番下に、入らなければ折り返して全部書く（2026-11-04 点検。前は見出しの右に入る分だけ書き、残りを「…」で切っていた）
+  // ほかの食材（料理に使わない食材）: 図の一番下に、入らなければ折り返して全部書く
   const LH = FS + 6;
-  // ほかの食材（料理に使わない食材）: 「ほかの食材」のあとに食材の絵と数を並べる（2026-11-05 利用者「アイコンにしようか。控えめ具合は今のままで」）。絵は薄めない（2026-12-04 backlog 34 周 8。控えめに見せるのは --ink3 の数の文字に任せる）。
+  // ほかの食材（料理に使わない食材）: 「ほかの食材」のあとに食材の絵と数を並べる。絵は薄めない。
   //  文字は --ink3、絵は少し薄く。入らなければ折り返す。y0 が null なら描かずに行の数だけ返す
   const drawOther = (pairs, y0) => {
     if (!pairs.length) return 0;
@@ -205,7 +205,7 @@ function renderFig(o = {}) {
       if (x + w > xr1) { line++; x = x0; }
       if (y0 != null) {
         const yc = y0 + LH * (line + 0.5);
-        // 食材ごとに対応させる（data-bar）。食材が減って並びが詰まると、残る食材の絵と数が新しい位置へ動き、消える食材は薄れる（2026-11-06。前は並びの順で対応させ、別の食材の数どうしが数え替わっていた）
+        // 食材ごとに対応させる（data-bar）。食材が減って並びが詰まると、残る食材の絵と数が新しい位置へ動き、消える食材は薄れる
         if (ingImg(k)) svg.push(`<image href="${ingImg(k)}" x="${x}" y="${(yc - IC / 2).toFixed(1)}" width="${IC}" height="${IC}" data-k="oic" data-bar="${esc(sh(k))}" />`);
         T(x + (ingImg(k) ? IC + 3 : 0), yc, (ingImg(k) ? '' : esc(sh(k)) + ' ') + n, { fs: FS, c: '--ink3', id: 'other', bar: esc(sh(k)) });
       }
@@ -226,7 +226,7 @@ function renderFig(o = {}) {
     info.mode = 'day';
     const A = day(ids);
     const ks = Object.keys(A).filter((k) => A[k] >= 0.5).sort((a, b) => M().ORDER[a] - M().ORDER[b]);
-    head(fmtE(teamE(ids)), '食材エナジー', pickL, true); info.head = teamE(ids); // 料理を選ぶ前は幅の中の食材（右の列の頭が幅。2026-11-05 前は 16h）
+    head(fmtE(teamE(ids)), '食材エナジー', pickL, true); info.head = teamE(ids); // 料理を選ぶ前は幅の中の食材
     T(xr1, yK, fmtH(Th()), { fs: FS, c: '--ink3', anchor: 'end' });
     Hc = yR + P.row * Math.min(4, ks.length) + P.bot;
     ks.slice(0, 4).forEach((k, r) => { const yc = yR + P.row * (r + 0.5); if (ingImg(k)) svg.push(`<image href="${ingImg(k)}" x="${x0}" y="${(yc - 8).toFixed(1)}" width="16" height="16" data-k="icon" data-bar="${esc(sh(k))}"/>`); T(x0 + (ingImg(k) ? 19 : 0), yc, esc(sh(k)), { fs: FM, id: 'name', bar: esc(sh(k)) }); T(xr1, yc, Math.round(A[k]), { fs: FM, anchor: 'end', id: 'day', bar: esc(sh(k)) }); });
@@ -243,9 +243,9 @@ function renderFig(o = {}) {
   const choke = noAce ? new Set() : chokeOf(ratios, reached);
   info.mode = 'base'; info.head = v; info.reached = reached;
 
-  // 見出し: 値（料理名は上の料理の枠に）。2026-11-05 利用者: 回分の数は図の左上から、上の料理の枠（絵の右上の「×1.6」）へ移した
+  // 見出し: 値（料理名は上の料理の枠に）。利用者: 回分の数は図の左上から、上の料理の枠（絵の右上の「×1.6」）へ移した
   const oth = noAce ? [] : Object.entries(base.sur).filter(([k]) => !(k in meal.need)).map(([k, x]) => [k, Math.round(x)]).filter(([, x]) => x >= 1).sort((a, b) => M().ORDER[a[0]] - M().ORDER[b[0]]);
-  // 区画の決まり（docs/design.md「食材活用の区画」。2026-11-05 利用者「まだ縦幅に無駄が多くない？割合で指定してたりするの？」で改め）:
+  // 区画の決まり:
   //  メンバー選びの間の図の高さは、行の間隔 24px・食材 4 行分・ほかの食材 1 行分で決まる一定の px（面の高さによらない）。食材が 3 行の料理は下が 1 行分空く。
   //  料理を替えても図の高さが変わらず、一覧が動かない。固定の分＝目盛りの段、行（24px×4）、時刻の段（2＋46px）、ほかの食材の行（4px 空けて 1 行 LH）、下の余白
   const OG = 4, MAXR = 4;
@@ -253,7 +253,7 @@ function renderFig(o = {}) {
     P.row = 24;
     const othRows = drawOther(oth, null); // 行の数だけ数える（折り返すときだけ伸びる）
     const figH = yR + P.row * MAXR + 2 + 46 + OG + LH * Math.max(1, othRows) + P.bot;
-    // 基準の料理: 行の下に時刻の段（46px）、その下に ほかの食材の文。基準の料理の「作れない」は出さない（下の時刻の段の「16hでそろわない」と同じことを言うため。2026-11-04）
+    // 基準の料理: 行の下に時刻の段（46px）、その下に ほかの食材の文。基準の料理の「作れない」は出さない
     yTop = yR + P.row * rows.length + 2; yBot = yTop + 46;
     drawOther(oth, yBot + OG);
     Hc = figH;
@@ -310,24 +310,24 @@ function renderFig(o = {}) {
     info.rows.push({ k: sh(k), need: n, amt: Math.round(a), right: aT < n - 1e-9 ? '不足' : String(Math.round(aT - n)), T: Tk });
   });
 
-  // 下（2026-10-26 ユーザー案）: 時刻を横にした1本の線。0h〜16h（固定）の上に、食材ごとに1回分たまる時刻の点と「食材名 時刻」の札。
+  // 下: 時刻を横にした1本の線。0h〜16h（固定）の上に、食材ごとに1回分たまる時刻の点と「食材名 時刻」の札。
   //  対応づけは札の食材名。変化は点が横に動く量で見える。一番遅い点（そろう）は輪で囲み、左の列に「そろう ○h」
   if (!noAce) {
-    // 2026-11-05: 軸の右端は固定の 16h をやめ、幅（ボックスの起床中の稼働時間）。この段を横になぞると幅が変わる（info.drag。下の「図を横になぞって幅を選ぶ」）
+    // 軸の右端は固定の 16h をやめ、幅（ボックスの起床中の稼働時間）。この段を横になぞると幅が変わる（info.drag。下の「図を横になぞって幅を選ぶ」）
     const TH = Th(), xt0 = xb0, xt1 = xb1, sxT = (t) => xt0 + Math.min(Math.max(t, 0), TH) / TH * (xt1 - xt0);
     const yA = Math.round((yTop + yBot) / 2), rr = 4.5;
     info.drag = true;
     L(xt0, yA, xt1, yA, '--line', { w: 1, data: 'data-k="yaxis"' });
     const gStep = TH > 6 ? 4 : TH > 3 ? 2 : 1;
     for (let t = 0; t < TH - 1e-9; t += gStep) L(sxT(t), yA - 2.5, sxT(t), yA + 2.5, '--line', { w: 1, bar: 'g' + t, data: 'data-k="ytick"' });
-    // 右端の目盛り（幅の値。2026-11-05 なぞる操作をやめたので、ほかの目盛りと同じ見た目に）
+    // 右端の目盛り
     L(xt1, yA - 4, xt1, yA + 4, '--line', { w: 1, data: 'data-k="tend"' });
     const T2r = reached ? base.TC : null;
     // 左の列: そろう時刻（そろわなければ何が足りないか）
     if (T2r != null) { T(x0, yA, 'そろう', { fs: FS, c: '--ink2', id: 'tc-word' }); T(x0 + textW('そろう', FS) + 4, yA, T2r.toFixed(1) + 'h', { fs: FM, w: 700, c: '--ink', id: 'tc-v' }); }
-    // 誰も持ってこない食材があるときは、時間を延ばしてもそろわないので「チームでそろわない」（2026-11-04 点検。下に「× 食材」）
-    // 2026-11-04（G2）: 16h でそろわないときも、誰も持ってこない食材があるときも「1回分に届かない」（見出しの数と同じ言い方）。持ってこない食材は下に「× 食材」
-    // 2026-11-05 利用者: そろわないときの「1回分に届かない」と「× 食材」は出さない（図を見れば分かる）
+    // 誰も持ってこない食材があるときは、時間を延ばしてもそろわないので「チームでそろわない」
+    // 16h でそろわないときも、誰も持ってこない食材があるときも「1回分に届かない」（見出しの数と同じ言い方）。持ってこない食材は下に「× 食材」
+    // 利用者: そろわないときの「1回分に届かない」と「× 食材」は出さない（図を見れば分かる）
     // 札の置き場: 点の上と下の1段ずつ（画面を伸ばさない）。重なる札は、その段の中で横に押し分け、点から細い引き出し線
     const fin = pts.filter((q) => isFinite(q.Tk)).sort((p, q) => p.Tk - q.Tk);
     const endL = fmtH(TH);
@@ -335,7 +335,7 @@ function renderFig(o = {}) {
     const L0 = xt0 - LW + 4;
     const items = fin.map((q) => {
       const over = q.Tk > TH + 1e-9, choke = T2r != null && Math.abs(q.Tk - T2r) < 1e-9;
-      const x = over ? xt1 : sxT(q.Tk), txt = `${q.Tk.toFixed(1)}h`; // 札は時刻だけ（食材はかぎ線で対応。2026-10-26 ユーザー）
+      const x = over ? xt1 : sxT(q.Tk), txt = `${q.Tk.toFixed(1)}h`; // 札は時刻だけ
       return { q, over, choke, x, txt, w: textW(txt, FS, choke ? 700 : 400) };
     });
     // 段: 食材の行で固定（上の棒の1・3行目＝線の上、2・4行目＝線の下）。チームを替えても札が段を跳ばない。下の段は右端の「16h」を避ける
@@ -349,9 +349,9 @@ function renderFig(o = {}) {
       for (const p of bs) if (p.it) p.it.lx = p.c;
     };
     place(up, []);
-    // 集まらない食材（だれも持ってこない）: 左の列の「16hでそろわない」の真下に「×食材」（2026-10-26 右下だと小さい画面で「16h」と重なったため移した）
+    // 集まらない食材（だれも持ってこない）: 左の列の「16hでそろわない」の真下に「×食材」
     //  下の段の札はこの文字も避ける
-    //  2026-11-06: 下の段の右の端は「16h」の左（6px あけて）にする。前は「16h」を動かない札として並べたが、右の端（軸の右端）に寄った札（幅を超える時刻）が
+    //  下の段の右の端は「16h」の左（6px あけて）にする。前は「16h」を動かない札として並べたが、右の端（軸の右端）に寄った札（幅を超える時刻）が
     //  「16h」より右に並ぶと、右の端に押し戻されて「16h」に重なっていた（M13）
     place(dn, [], xt1 - textW(endL, FS, 700) - 6);
     const dyU = -(FS / 2 + rr + 3), dyD = FS / 2 + rr + 3;
@@ -363,7 +363,7 @@ function renderFig(o = {}) {
         : `<circle cx="${x.toFixed(2)}" cy="${yA}" r="${rr}" style="fill:var(--ink2);stroke:var(--surface);stroke-width:1.2" data-k="pt" data-bar="${qb}"/>`);
       if (choke) svg.push(`<circle cx="${x.toFixed(2)}" cy="${yA}" r="${rr + 2.2}" style="fill:none;stroke:var(--ink);stroke-width:1.2" data-k="ring"/>`);
     }
-    // 区切りから時刻の点へのかぎ線（2026-10-26 ユーザー）: 区切りの中心から行に沿って横へ進み、点の真上で1回だけ折れて垂直に落ちる。
+    // 区切りから時刻の点へのかぎ線: 区切りの中心から行に沿って横へ進み、点の真上で1回だけ折れて垂直に落ちる。
     //  背景の帯より上・棒より下に描く（棒の上には線を重ねない。棒のない所だけ見える）。点が区切りより左なら左へ進む
     const under = [];
     for (const it of items) {
@@ -377,7 +377,7 @@ function renderFig(o = {}) {
   done();
 }
 
-// ---------- 図を横になぞって幅を選ぶ（2026-11-05 利用者「時間グラフは縦に短いから（横の戻る操作の）問題にならないはず」） ----------
+// ---------- 図を横になぞって幅を選ぶ ----------
 // 時刻の段がある図（基準の料理を選び、エースがいる）だけ、図全体が幅のスライダー（role=slider。左右の矢印で 30 分ずつ）。
 //  右へなぞると長く、左へなぞると短く（ボックスのスライダーと同じ向き）。10px で 30 分。60〜1080 分
 //  なぞっている間は図（と軸の右端の値）だけを描き直す。離したら（キーボードは最後の操作から 150ms 後に）メンバーの値・一覧を測り直し、ボックスへ知らせる（B.awakeChanged）

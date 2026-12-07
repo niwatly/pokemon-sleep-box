@@ -1,4 +1,4 @@
-// 持ち主の設定（owner.json。2026-11-29 backlog 33 の段 9。docs/fork.md）の約束：
+// 持ち主の設定の約束：
 //   node --test test/owner.test.mjs
 // 予定のタスクの見分けの印（owner.json の task_mark）を 2 か所でそろえる：
 //  1. ページ（バックアップの面。src/box/app/45-backup.js の BK_MARK に build が入れる）

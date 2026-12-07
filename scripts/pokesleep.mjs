@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// チャットのセッションが動かす計算の入口（JS。設計書「基本設計」：チャットと Artifact が同じ JS を動かす、R21）。
+// チャットのセッションが動かす計算の入口。
 // 計算の本体は calc/js（ブラウザでも動く純粋な関数）。データは data/db を読む。
-// 入口と出力は前の scripts/legacy.py（版 1 の Python。2026-11-29 に凍結して外した。docs/archive.md）と同じにしてある。計算を直したら npm run calc で基準値と突き合わせる。
+// 入口と出力は前の scripts/legacy.pyと同じにしてある。計算を直したら npm run calc で基準値と突き合わせる。
 //
 //   node scripts/pokesleep.mjs uc1 ふるた [--camp] [--awake 930] [--tap always|60] [--sleep 510] [--energy 100]
 //                                    [--level 70] [--evolve サーナイト] [--sneaky]
@@ -46,11 +46,11 @@ const data = { db: readJson("my-pokemon.json"), species: readJson("species.json"
 
 const conds = () => ({
   awake: (o.awake !== undefined ? +o.awake : 930) * 60,
-  tap: o.tap === undefined || o.tap === "always" ? null : +o.tap * 60, // 既定は常時回収（2026-11-03）
+  tap: o.tap === undefined || o.tap === "always" ? null : +o.tap * 60, // 既定は常時回収
   sleep: (o.sleep !== undefined ? +o.sleep : 510) * 60,
   energy: o.energy !== undefined ? +o.energy : 100,
 });
-// チームの条件はボックスのページと同じ（calc/js/uc1.js の TEAM_BOX。ラティオスとラティアスを一緒に編成する。2026-11-29）
+// チームの条件はボックスのページと同じ
 const TEAM = U.TEAM_BOX;
 const indOpts = () => ({ assumedLevel: o.level ? +o.level : null, evolveTo: o.evolve || null, campTicket: !!o.camp, pair: TEAM.pair });
 

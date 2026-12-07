@@ -1,5 +1,4 @@
-// このアプリの build（テンプレートの scripts/build.mjs と、このアプリの差し込み scripts/build-app.mjs）の試験（2026-11-29 backlog 30、33 の段 2。
-//  2026-11-30 取り込み直しで、テンプレートの test/build.test.mjs に無い、このアプリの中身（食材活用、データ、CSS の範囲）を確かめる試験をここへ分けた）。
+// このアプリの build（テンプレートの scripts/build.mjs と、このアプリの差し込み scripts/build-app.mjs）の試験。
 //   node --test test/build-app.test.mjs
 // build は repository の外の一時の木で撃つ（scripts は写し、src は写して壊す、calc・public・data・apps.json は symlink）。データは固定の控え（test/fixtures/db）
 import { test } from "node:test";
@@ -21,7 +20,7 @@ function tree() {
   const t = mkdtempSync(join(tmpdir(), "build-test-"));
   mkdirSync(join(t, "scripts"));
   for (const f of ["build.mjs", "build-app.mjs", "fetch-img.mjs", "publish-files.mjs", "lib"]) cpSync(join(REPO, "scripts", f), join(t, "scripts", f), { recursive: true });
-  for (const f of ["apps.json", "VERSION", "calc", "public", "data", "node_modules"]) symlinkSync(join(REPO, f), join(t, f)); // data：料理（meals.json）と食材（ingredients.json）は data/db から読む。node_modules：コメントを落とす babel（2026-11-29 段 6）
+  for (const f of ["apps.json", "VERSION", "calc", "public", "data", "node_modules"]) symlinkSync(join(REPO, f), join(t, f)); // data：料理（meals.json）と食材（ingredients.json）は data/db から読む。node_modules：コメントを落とす babel
   cpSync(join(REPO, "src"), join(t, "src"), { recursive: true });
   return t;
 }
@@ -94,7 +93,7 @@ test("lint-names：今のページの JS は重なり 0、未定義 0", () => {
   }
 });
 
-// 公開するページのコメントを落とす（2026-11-29 backlog 33 の段 6）：コメントは 0 で、コメントのほかは変えない（構文木の形と名前と値が同じ）
+// 公開するページのコメントを落とす：コメントは 0 で、コメントのほかは変えない（構文木の形と名前と値が同じ）
 test("build：ページの JS と CSS のコメントを落とし、ほかは変えない", () => {
   const B = createRequire(import.meta.url)(join(REPO, "node_modules/playwright/lib/transform/babelBundleImpl.js"));
   const sig = (code, strings = true) => {
@@ -120,13 +119,13 @@ test("build：ページの JS と CSS のコメントを落とし、ほかは変
     assert.deepEqual(sig(mod, false), sig(body, false));
     for (const [, css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) assert.ok(!css.includes("/*"), css.slice(css.indexOf("/*"), css.indexOf("/*") + 80));
     assert.ok(!readFileSync(join(t, "dist/box/uc5/style.css"), "utf8").includes("/*"));
-    // HTML のコメント（<!-- -->）も無い（2026-11-30 backlog 33 の確かめること 6）。<script> の中の "<!--" の文字は数えない
+    // HTML のコメント（<!-- -->）も無い。<script> の中の "<!--" の文字は数えない
     const outside = html.split(/<(?:script|style)[^>]*>[\s\S]*?<\/(?:script|style)>/g).join("");
     assert.ok(!outside.includes("<!--"), outside.slice(outside.indexOf("<!--"), outside.indexOf("<!--") + 80));
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
 
-// ボックスの CSS の範囲（2026-11-30 backlog 33。build の fenceCss を @scope に替えた。docs/design.md「Artifact の構成」の「CSS の範囲」）
+// ボックスの CSS の範囲
 const SCOPE = "@scope (:root) to (.uc5 *, .bu *)";
 // CSS を頭の段の塊（規則か @ の塊）に分ける。コメントは落とす
 function topBlocks(css) {
@@ -142,7 +141,7 @@ function topBlocks(css) {
 }
 const selectors = (body) => { const out = []; const walk = (b) => { for (const x of topBlocks(b)) { if (/^@(media|supports|container)/.test(x.pre)) walk(x.body); else out.push(x.pre); } }; walk(body); return out; };
 
-// @scope で包むのは、要素の選び方だけで食材活用と一括登録の入れ物の中まで届く規則だけ（2026-11-30 段 2。名前は test/css-names.test.mjs が分ける）
+// @scope で包むのは、要素の選び方だけで食材活用と一括登録の入れ物の中まで届く規則だけ
 const SCOPED = ["html&.wk-now *, html&.wk-now *::before", "h1, h2", ".tchip, .ybands button, button.yv, .seg2 button, button.pt, .drill, .chip"];
 test("CSS の範囲：ボックスの CSS（面ごとのファイル）の @scope は、中まで届く規則だけを包む", () => {
   const css = boxCss(new URL("../", import.meta.url));
@@ -151,7 +150,7 @@ test("CSS の範囲：ボックスの CSS（面ごとのファイル）の @scop
   assert.deepEqual(scopes.map((b) => b.pre), SCOPED.map(() => SCOPE));
   assert.deepEqual(scopes.map((b) => selectors(b.body).join(" | ")), SCOPED);
   const outside = blocks.filter((b) => !b.pre.startsWith("@scope")).flatMap((b) => (/^@(media|supports|container)/.test(b.pre) ? selectors(b.body) : [b.pre]));
-  assert.ok(outside.length > 280, `@scope の外の規則が少ない（${outside.length}）`); // 包み忘れて外が空になっていないかの目安（2026-12-04 とくいの絵の規則を消して 299 になったので 300 から下げた）
+  assert.ok(outside.length > 280, `@scope の外の規則が少ない（${outside.length}）`); // 包み忘れて外が空になっていないかの目安
   for (const s of outside) assert.doesNotMatch(s, /&/, `@scope の外で & は使わない：${s}`);
 });
 

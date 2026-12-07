@@ -13,7 +13,7 @@ body:
     id: version
     attributes:
       label: 環境：版
-      description: 自分のリポジトリで Claude Code に「今の版を教えて」と頼むと分かります（例：v0.3.0）
+      description: 自分のリポジトリで Claude Code に「今の版を教えて」と頼むと分かります（例：v1.1.0）
     validations:
       required: true
   - type: dropdown

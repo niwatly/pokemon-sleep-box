@@ -1,4 +1,4 @@
-// 進化のたどり方を 1 つ（calc/js/resolver.js の evoNexts、evoReachKeys）に寄せた（2026-11-29 backlog 33 の段 6）。
+// 進化のたどり方を 1 つ（calc/js/resolver.js の evoNexts、evoReachKeys）に寄せた。
 // 前にボックス（src/box/app/25-premise.js の evoReach）と解決層が別々に持っていた式と、全種族で同じ答えになるかを確かめる。
 //   node --test test/evo-reach.test.mjs
 import { test } from "node:test";

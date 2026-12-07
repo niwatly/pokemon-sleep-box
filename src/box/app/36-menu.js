@@ -2,9 +2,9 @@
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
 //  各行の右の「⋮」のメニューに「個体情報を見る」（55-info.js）、「レギュラーにする」⇔「育成候補にする」（status の変更の束）と「手放す」（48-remove.js の askRemove）。
 const KEBAB = `<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><circle cx="8" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>`;
-// 「⋮」のメニュー（デザインシステムの部品「メニュー」。2026-11-11）：押した「⋮」のそばに出し、外を押すか Esc で閉じる（外を押したときは後ろに渡さない）。
-//  パンくずの帯の歯車（70-actions.js）も同じ部品を使う（2026-11-14）。開いたボタンは aria-expanded="true" で覚える
-// 個体の「⋮」のメニュー（backlog 26。2026-11-29 利用者「選抜と個体情報だけでいいかな」）：レギュラー選抜の行と、個体情報の見出しに置く。
+// 「⋮」のメニュー：押した「⋮」のそばに出し、外を押すか Esc で閉じる（外を押したときは後ろに渡さない）。
+//  パンくずの帯の歯車（70-actions.js）も同じ部品を使う。開いたボタンは aria-expanded="true" で覚える
+// 個体の「⋮」のメニュー：レギュラー選抜の行と、個体情報の見出しに置く。
 //  中身はどこでも「レギュラーにする／育成候補にする」「ボックスから外す」。選抜の行だけ「個体情報を見る」も（個体情報には入口がもうある）
 function indMenuItems(id, { info = false } = {}) {
   const p = data.db.pokemon.find((x) => x.id === id);

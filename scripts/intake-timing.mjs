@@ -1,11 +1,10 @@
-// 一括登録の読み取りの記録（ボックスの DB の intake/last-<端末>、intake/live-<端末>）から、1 組の読み取りの待ち時間の内訳を出す
-//  （docs/backlog/01-register.md の未決定事項 6。2026-11-09）。
-//
+// 一括登録の読み取りの記録から、1 組の読み取りの待ち時間の内訳を出す
+//  //
 //   ArtifactData の list（collection "intake"、out_dir）で落とした JSON を渡す：
 //   node scripts/intake-timing.mjs <out_dir>/intake/last-android.json [...]
 //
-// 切り出しの段の内訳（stats.cut.t）：sig 毎コマの縮めた絵、draw 組の絵への描き込み、pick 札、tile 並べる、jpeg 並べた絵の JPEG（2026-11-12）
-// 列：組（通し番号。2026-11-11 より前の記録は、組の最初の 2×2 の絵の番号）、画面の数、絵（JPEG を作る秒）、待ち（呼んでから最初の文字までの秒）、書き（最初の文字から終わりまでの秒）、
+// 切り出しの段の内訳（stats.cut.t）：sig 毎コマの縮めた絵、draw 組の絵への描き込み、pick 札、tile 並べる、jpeg 並べた絵の JPEG
+// 列：組、画面の数、絵（JPEG を作る秒）、待ち（呼んでから最初の文字までの秒）、書き（最初の文字から終わりまでの秒）、
 //  計（組を始めてから終わりまで）、KB（送った絵）、字（返事の字数）、字/秒（書きの速さ）、回（onText の回数）、段（modelTierApplied）、遅れ（前面で 1 秒の刻みが遅れた最大のミリ秒）。
 //  reads が無い古い記録は、trace の「送った」「返った」から、組ごとの計だけを出す
 import { readFileSync } from "node:fs";
@@ -20,7 +19,7 @@ for (const file of files) {
   const d = raw.data && !raw.at ? raw.data : raw;
   console.log(`\n== ${file}`);
   console.log(`${d.at || ""}  ${/iPhone|iPad/.test(d.ua || "") ? "iPhone" : /Android/.test(d.ua || "") ? "Android" : "その他"}  動画 ${f1(d.seconds)} 秒  画面 ${Array.isArray(d.screens) ? d.screens.length : d.frames ?? "-"}`);
-  // 切り出しの内訳（lib/cut.js の stats.t。2026-11-12 から）：処理ごとの秒の計と 1 回あたりのミリ秒
+  // 切り出しの内訳：処理ごとの秒の計と 1 回あたりのミリ秒
   const c = d.stats?.cut, t = c?.t;
   if (t) {
     const one = (k, n) => `${k} ${f1(t[k] / 1e3)} 秒（1 回 ${n ? f1(t[k] / n) : "-"} ms）`;

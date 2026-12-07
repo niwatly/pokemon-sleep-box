@@ -29,7 +29,7 @@ export const EXP_TYPE_RATE = { 600: 1.0, 900: 1.5, 1080: 1.8, 1320: 2.2 };
 // RaenonX「せいかく」(R1): EXP獲得量▲=1.18 / ▼=0.82
 export const EXP_UP = new Set(["せっかち", "おくびょう", "むじゃき", "ようき"]);
 export const EXP_DOWN = new Set(["のんき", "ゆうかん", "なまいき", "れいせい"]);
-// げんき回復量の上がる・下がる性格（2026-11-21 利用者「一部の性格で補正が表示されない」。計算の表 NATURES は計算に効く 3 つだけで、げんき回復量を持っていなかった。表示だけに使う）
+// げんき回復量の上がる・下がる性格
 export const ENERGY_UP = new Set(["ずぶとい", "わんぱく", "のうてんき", "のんき"]);
 export const ENERGY_DOWN = new Set(["さみしがり", "おっとり", "おとなしい", "せっかち"]);
 
@@ -110,7 +110,7 @@ export function planNap(level, expToNext, target, expType, nature, { tickets = 0
     // 【要確認】チケット期間と通常期間を別々に切り捨てるか、合算してから切り捨てるか
     return minutes >= 7 * 1440 ? e : Math.floor(e / 2);
   }
-  // 7日未満で引き取る（半減）選択肢は使わない（2026-10-11 ユーザー判断）→ 最短でも7日
+  // 7日未満で引き取る（半減）選択肢は使わない→ 最短でも7日
   let lo = 7 * 1440, hi = 3650 * 1440;
   while (lo < hi) {
     const mid = Math.floor((lo + hi) / 2);
@@ -121,7 +121,7 @@ export function planNap(level, expToNext, target, expType, nature, { tickets = 0
 }
 
 // ---- おひるね島 + ゴンベのものひろい（推定） ----
-// 出典: wiki「検証/ゴンベのものひろい確率調査」中間報告(2026-08-23)。頻度・割合とも推定値
+// 出典: wiki「検証/ゴンベのものひろい確率調査」中間報告()。頻度・割合とも推定値
 export const PICKUP_PER_DAY = 13 / 7; // 週13回と仮定（wikiの目安は週12〜15回）
 // [割合, ポケモンのアメ換算個数, ゆめのかけら]。並びは Python の dict の順（和の順に効く）
 export const PICKUP_RATES = {
@@ -135,7 +135,7 @@ export const SHARD_PER_PICKUP = pySum(Object.values(PICKUP_RATES).map(([p, , s])
 
 /** おひるね島に stintDays ごとに預け直し、引き取るたびに拾ったアメ（換算込みの期待値）を
  *  その場で同じ個体に使う（plan_nap_pickup）。最後の滞在は7日以上で、目標に届いた日に引き取る。
- *  tickets: おひるねリラックスチケットの枚数（JS だけの拡張。2026-11-03 ボックスの育成計画のため。Python に無い）。
+ *  tickets: おひるねリラックスチケットの枚数。
  *  最初の 枚数×7日 を 600/日 とし、滞在ごとに planNap と同じく Floor[600×補正×チケットの日数] + Floor[150×補正×残りの日数]。
  *  チケット中らちこのひろいの頻度と中身は変わらないと置く（未確認。spec/growth.md）。tickets=0 なら Python と同じ値。
  *  戻り値の数値はすべて期待値（推定）。届かなければ null */
@@ -206,7 +206,7 @@ export function planNapPickup(level, expToNext, target, expType, nature, { stint
   return null;
 }
 
-/** 睡眠を sleepWeeks 週、おひるね島を napWeeks 週足したあと、目標レベルまでに残るアメの数（plan_weeks。2026-11-09 backlog 04）。
+/** 睡眠を sleepWeeks 週、おひるね島を napWeeks 週足したあと、目標レベルまでに残るアメの数。
  *  睡眠の EXP は planSleep の1日の量 × 7 × 週数。島の EXP は planNap と同じ式で、napWeeks×7 日の1回の滞在（チケットは最初から）。
  *  EXP は Lv に依らないので、睡眠と島の順は結果に効かない。足した EXP で上がったところから planCandy で数え、
  *  pickup なら島で拾うアメ（換算込みの期待値）を引く。拾うアメも最後にまとめて使う置き方（planNapPickup は滞在ごとに使う）。
@@ -239,7 +239,7 @@ function weeksState(level, expToNext, target, expType, nature, { sleepWeeks, nap
   return { need, sleepExp, napExp, lv, etn: lv < target ? expBetween(lv, lv + 1, expType) - carry : 0 };
 }
 
-/** 育成結果（2026-11-09 利用者。backlog 04）：手持ちのアメ owned を使い、睡眠 sleepWeeks 週・おひるね島 napWeeks 週を足した結果。
+/** 育成結果：手持ちのアメ owned を使い、睡眠 sleepWeeks 週・おひるね島 napWeeks 週を足した結果。
  *  ものひろいありなら、島で拾うアメ（期待値、planWeeks の pickup_candy）も手持ちに足して使う。
  *  届くなら { reached: true, level: target, left: 使った後に残るアメ（切り捨て） }、
  *  届かないなら { reached: false, level: 手持ちを使い切って届く Lv, short: 目標までに足りないアメ（planWeeks の candy − owned、切り上げ） }。

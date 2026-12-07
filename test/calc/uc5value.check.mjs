@@ -1,5 +1,5 @@
-// UC5 の なめらかな値（calc/js/uc5/value.js）の確かめ（2026-11-04）。node test/calc/uc5value.check.mjs（先に npm run build）
-// 1) 速い式の 1 日の数が team.js の rateOf と同じ  2) s ≥ 1 なら V ＝ min(s,CAP)×エナジー（CAP は 2026-11-05 から上限なし）  3) s＝1 の前後で V がつながる  4) おすすめは 4 体まで、ビーム（幅 40）と総当たりが同じ
+// UC5 の なめらかな値（calc/js/uc5/value.js）の確かめ。node test/calc/uc5value.check.mjs（先に npm run build）
+// 1) 速い式の 1 日の数が team.js の rateOf と同じ  2) s ≥ 1 なら V ＝ min(s,CAP)×エナジー  3) s＝1 の前後で V がつながる  4) おすすめは 4 体まで、ビーム（幅 40）と総当たりが同じ
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 const root = new URL("../../", import.meta.url).pathname;
