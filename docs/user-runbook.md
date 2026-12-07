@@ -32,6 +32,11 @@
 | 作業ツリーに commit していない変更が無い | `git status --porcelain` の出力が空 |
 | main に push できる | `git push --dry-run origin HEAD:main` が断られない |
 
+1 つ目を満たさない（upstream のセッションで頼まれた）ときは、利用者のリポジトリがあるかを利用者に聞く。セッションの中からはリポジトリを作れない（GitHub の中継が、セッションに付いていないリポジトリの作成を断る）。
+
+- まだ無ければ、README の「始め方」の 2 と 3 を案内し、作ったら名前を教えてもらう
+- あれば（作ってもらったら）、Claude Code Remote の add_repo（ToolSearch で読み込む。`access` は `push`）でこのセッションに付け、返った clone の手順で clone し、その clone で前提を確かめ直して進める
+
 手順の中では、次を守る。
 
 - `scripts/user.mjs` は最後の行に 1 行の JSON を出す。`ok` が `true` なら次の手順へ進み、`false` なら止めて、`error` の文と、利用者が次にできることを伝える
@@ -46,18 +51,20 @@
 1. `git remote get-url origin` の出力の末尾から `<owner>/<name>` を取る（末尾の `.git` は外す）
 2. `npm ci` を実行する。Playwright のブラウザは入れない（クラウドのセッションには備え付けがある）
 3. `node scripts/user.mjs setup --repo <owner>/<name>` を実行する。`user/` が無ければ雛形から作り、build する。前からある `user/` はそのまま使う
+   - build の出力に「絵：…取れなかった」があれば、Claude Code Remote の get_environment と update_environment（ToolSearch で読み込む）で、このセッションの環境の許可するホストに `sleepbox-img.nwapps.workers.dev` を足す変更を出す（利用者に確認が出る）。利用者が承認したら、30 秒ほど待ってから 3 をもう一度実行する。断られたら、絵なしのまま進む
 4. `node scripts/publish-files.mjs box` を実行する
 5. 4 の出力の `title`、`icon`、`file_path`、`files` を Artifact ツールの publish_files に渡し、新しい Artifact を作る
 6. 4 の出力の `capabilities` を、Artifact ツールの declare_capabilities で 5 の Artifact に宣言する。返事に db の rules が無いという警告が出ても、そのまま進む（ボックスの Artifact は共有せずに使うので、既定の決まりで足りる）
 7. `node scripts/user.mjs set-url box <5 で返った URL>` を実行する
 8. `node scripts/publish-files.mjs --mark box` を実行する
-9. `node scripts/user.mjs task-prompt` を実行する。出力は予定のタスクの指示の文で、1 行目が `[書き戻し <owner>/<name>]`
-10. 9 の出力をそのまま指示の文にして、毎日 1 回の予定のタスク（claude.ai のスケジュール済みタスク）を作る。時刻は利用者に聞かず、利用者の時間帯の 4〜6 時のどこかにする
-   - このセッションから、Claude Code Remote の create_trigger（ToolSearch で読み込む）で、`create_new_session_on_fire` を `true` にして作る。`environment_id` は渡さない（このセッションの環境を引き継ぐ）。動くたびに、このセッションと同じ環境とリポジトリ（利用者のリポジトリ）で新しいセッションが立ち、リポジトリを clone し直してから指示の文に従う
-   - 作った後、get_trigger で、動く先のリポジトリが 1 の `<owner>/<name>` であることを確かめる。違えば（create_trigger が使えないときも）、利用者に [Claude Code](https://claude.ai/code) の予定のタスクの画面で、リポジトリに自分のリポジトリを選び、9 の出力を指示の文にして作ってもらう
-11. `git add user .gitignore` を実行し、件名を「セットアップ」にして commit する。本文の帰属の行など、このセッションの commit の決まりはふだんどおり付ける
-12. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
-13. 利用者に、ボックスの URL と、毎日のバックアップの時刻を伝える。あわせて、ボックスを開いて確かめてもらう：個体が 0 体なら「データなし」と「ボックス更新」のボタンが出る（「読み込み中」のまま止まったら知らせてもらう）。3 の build の出力に「絵：…取れなかった」があれば、ボックスは絵の代わりに名前と色の印で動くことと、環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を足してから「アップデートして」と頼めば絵が入ることも伝える（README の「始め方」の 4）
+9. `git add user .gitignore` を実行し、件名を「セットアップ」にして commit する。本文の帰属の行など、このセッションの commit の決まりはふだんどおり付ける
+10. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する。予定のタスクは main を clone して動くので、11 より前に push しておく
+11. `node scripts/user.mjs task-prompt` を実行する。出力は予定のタスクの指示の文で、1 行目が `[書き戻し <owner>/<name>]`
+12. 11 の出力をそのまま指示の文にして、毎日 1 回の予定のタスク（claude.ai のスケジュール済みタスク）を作り、1 回動かして確かめる。時刻は利用者に聞かず、利用者の時間帯の 4〜6 時のどこかにする
+   - このセッションから、Claude Code Remote の create_trigger（ToolSearch で読み込む）で、`create_new_session_on_fire` を `true` にして作る。`environment_id` は渡さない（このセッションの環境を引き継ぐので、3 で足した許可も効く）。`connectors` は `[]` にする（Artifact の DB を読む道具はクラウドのセッションに初めからあり、コネクタではない。返事に「コネクタが無い」という警告が出ても、このタスクには関係ない）
+   - 作った後、fire_trigger で 1 回動かす。反映待ちの変更はまだ無いので、何もせず「束なし」で終わる。返った `session_id` を get_session で読み、終わるまで（`status_bucket` が `completed` か `failed` になるまで）待つ。`session_context.sources` に `https://github.com/<owner>/<name>`（1 のリポジトリ）があり、`completed` で終わっていれば確かめは済む。get_trigger は動く先のリポジトリを出さないので、確かめには使わない
+   - 確かめが通らなければ（リポジトリが無い、`failed` で終わった、create_trigger か fire_trigger が使えない）、作った予定のタスクを delete_trigger で消し、利用者に、ボックスの歯車のメニューの「バックアップ」の手順で作ってもらう。その手順は claude.ai/code の予定のタスクの画面で、リポジトリに自分のリポジトリを選ぶ。リポジトリを選ばないと Claude Code のタスクにならず、バックアップは動かない
+13. 利用者に、ボックスの URL と、毎日のバックアップの時刻（12 を利用者に頼んだときは、そのこと）を伝える。あわせて、ボックスを開いて確かめてもらう：個体が 0 体なら「データなし」と「ボックス更新」のボタンが出る（「読み込み中」のまま止まったら知らせてもらう）。3 で絵を足せなかったときは、ボックスは絵の代わりに名前と色の印で動くことと、環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を足してから「アップデートして」と頼めば絵が入ることも伝える
 
 ## アップデート
 
@@ -125,7 +132,7 @@ Artifact が開けない、消えたと言われたら、今の `user/` のま�
 
 | 節 | 見るもの | 期待する状態 | 失敗したとき |
 |---|---|---|---|
-| セットアップ | ボックスの URL と、予定のタスクの一覧 | ボックスが開き、個体が 0 体なら「データなし」と「ボックス更新」のボタンが出る（「読み込み中」のまま止まらない）。予定のタスクが 1 つある | 止めた手順と理由を伝える。作った `user/` は消さない（やり直すと 3 がそのまま使う） |
+| セットアップ | ボックスの URL と、予定のタスクの一覧 | ボックスが開き、個体が 0 体なら「データなし」と「ボックス更新」のボタンが出る（「読み込み中」のまま止まらない）。予定のタスクが 1 つあり、12 で動かした回のセッションに自分のリポジトリが付いている | 止めた手順と理由を伝える。作った `user/` は消さない（やり直すと 3 がそのまま使う） |
 | アップデート | `node scripts/user.mjs status` の `version` | 新しい版 | push の前ならスクリプトが前の版に戻している。push の後なら、前の版を指定してアップデートをもう一度行う |
 | 新しい Artifact に公開する | 新しい URL のボックス | 一覧が出る | セットアップの 4 からやり直す |
 | 個体を前の日に戻す | ボックスの個体の数 | 4 で伝えた `after` と同じ | 戻す前の日を指定して、この節をもう一度行う（戻す前の commit も履歴に残っている） |
