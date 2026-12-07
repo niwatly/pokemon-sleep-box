@@ -94,7 +94,7 @@
    - それ以外：2 へ
 2. `node scripts/user.mjs latest` を実行する
 3. 2 の出力で分ける
-   - `reason` が `no-access`：add_repo で、このセッションに upstream（niwatly/pokemon-sleep-box、`access` は `read`）を足し、2 からやり直す。足せなければ（list_repos に upstream が無い、または add_repo が断る）、利用者に次の 2 つを確かめてもらって止める：upstream への招待を GitHub で受け入れたか、[Claude を GitHub に接続](https://claude.ai/connect-github)したか
+   - `reason` が `no-access`：add_repo で、このセッションに upstream（niwatly/pokemon-sleep-box、`access` は `read`）を足し、2 からやり直す。足せなければ（list_repos に upstream が無い、または add_repo が断る）、利用者に [Claude を GitHub に接続](https://claude.ai/connect-github)したかを確かめてもらって止める
    - `newer` が `false`：今が一番新しい版だと伝えて終える
    - それ以外：出力の `latest` を版にする
 4. [書き戻しの手順書](writeback-runbook.md)を 1 回通す（中に戻せない push と束の削除がある。報告は利用者への返事にまとめる）。DB にある反映待ちの変更を、版を置き換える前に `user/` に入れるため。書き戻しが止まったら、アップデートも止めて理由を伝える
