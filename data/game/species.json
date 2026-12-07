@@ -1,5 +1,5 @@
 {
-"count": 253,
+"count": 255,
 "species": [
 {
 "id": 1,
@@ -1196,6 +1196,36 @@
 "name_ja": "ガーディ"
 },
 {
+"id": 58,
+"name": "Growlithe (Hisui)",
+"type": "rock",
+"specialty": "Skills",
+"skill": "Skillful Help S",
+"frequency": 4400,
+"ingRate": 14.1,
+"skillRate": 4.9,
+"carryLimit": 9,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "ginger",
+"c3": 4
+},
+"name_ja": "ガーディ (ヒスイ)"
+},
+{
 "id": 59,
 "name": "Arcanine",
 "type": "fire",
@@ -1224,6 +1254,36 @@
 "c3": 5
 },
 "name_ja": "ウインディ"
+},
+{
+"id": 59,
+"name": "Arcanine (Hisui)",
+"type": "rock",
+"specialty": "Skills",
+"skill": "Skillful Help S",
+"frequency": 2600,
+"ingRate": 13.9,
+"skillRate": 5.1,
+"carryLimit": 17,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "herb",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "mushroom",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "ginger",
+"c3": 4
+},
+"name_ja": "ウインディ (ヒスイ)"
 },
 {
 "id": 69,

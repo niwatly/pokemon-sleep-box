@@ -1,7 +1,6 @@
 {
- "notes": "絵の一覧。絵そのもの（public/img/<種類>/ とタイプ・メインスキルの svg.json）は repository に置かず、build が bundle の束を配信から取って開く（scripts/fetch-img.mjs）。無い絵は名前とタイプの色の印で描く",
- "bundle": "img-68b59f20.tar.gz",
- "bundle_sha256": "68b59f20a247953f4ca116488842082f54149ce307c37a6860676d7da42f945b",
+ "bundle": "img-0c2ea030.tar.gz",
+ "bundle_sha256": "0c2ea0300fc6eefcde7fea11528df69e8ec1b5a716c8d7bf577c24243b697ca9",
  "files": [
   {
    "path": "berry/bug.webp",
@@ -1444,6 +1443,14 @@
    "sha256": "7887c8bb22f3c96831dc3c8ab1be7fe7e3ce877c41a25862b8888293fd119bdb"
   },
   {
+   "path": "pk-shiny/7045_GrowlitheHisui.webp",
+   "sha256": "151378f7aaa1ffe65f4b8f1b02fc62ecc77663c0733e7899e5b32d0494f05fdc"
+  },
+  {
+   "path": "pk-shiny/7046_ArcanineHisui.webp",
+   "sha256": "8f13378dc9c814bbf3fbb725ef88c1254dca51c11d3254db37c41aa10bb7954c"
+  },
+  {
    "path": "pk-shiny/7054_WooperPaldea.webp",
    "sha256": "9e9ba247c25e8ef64174f95ef75af1547875cf5404df5afa025e7a76c2e7869f"
   },
@@ -2428,6 +2435,14 @@
    "sha256": "8f0aab5977e8b50c7e76d13ac2c597534b37e7cf058094c242c04f3da531ab4b"
   },
   {
+   "path": "pk/7045_GrowlitheHisui.webp",
+   "sha256": "f406f65ae86f88476e2e11abd604da7d03649667c64b43aeefb8519276d0664a"
+  },
+  {
+   "path": "pk/7046_ArcanineHisui.webp",
+   "sha256": "e8518198084fc77763e89ea4a822841026fff402ba16f03c8a88cc9fcfccffcd"
+  },
+  {
    "path": "pk/7054_WooperPaldea.webp",
    "sha256": "5318e3ad0b62731837deb01c0b6b61a6abafddcd14751e8b80be8a47814664c2"
   },
@@ -2458,6 +2473,82 @@
   {
    "path": "pk/9007_PikachuCaptain.webp",
    "sha256": "ac92f6d9a51010b4502416b4ba248a6d8fb24e190e912766a793f7ffb8c9563d"
+  },
+  {
+   "path": "skill/berry-burst.webp",
+   "sha256": "54bb64bef10151ef497311bf6b3a9f3221cbd1dfac68b330eac40d5d674e3784"
+  },
+  {
+   "path": "skill/berry-zone.webp",
+   "sha256": "acd16042c46d79ac42bedd80549af607e7fd8386a0860cb9188b5788871dabcf"
+  },
+  {
+   "path": "skill/charge-energy.webp",
+   "sha256": "639f6a57de810b84e09674aca0f487b4c6ee3530f82c879852c2027183d33775"
+  },
+  {
+   "path": "skill/charge-strength.webp",
+   "sha256": "dd97d55b9099957ddb358d2608652ad4a5dd4062beb38614f999996bdbbaa150"
+  },
+  {
+   "path": "skill/cheer.webp",
+   "sha256": "639f6a57de810b84e09674aca0f487b4c6ee3530f82c879852c2027183d33775"
+  },
+  {
+   "path": "skill/cooking-advance.webp",
+   "sha256": "42d8e690f33d3af4af0f9a83695075d5b63401c8a1b058a200587efadbde0d6a"
+  },
+  {
+   "path": "skill/cooking-assist.webp",
+   "sha256": "9fa1962dae9245404782832f87563191263204f696d8f13b267eb56f872a2d57"
+  },
+  {
+   "path": "skill/cooking-powerup.webp",
+   "sha256": "649e7a726527e4377d569efe56e75a63708dc2c5e99fddc59940f24eb8441d3a"
+  },
+  {
+   "path": "skill/dream-shard.webp",
+   "sha256": "8a6932805bf75a62f8e1929e78f59e8186660d6daf6f33453cee2704fde34e54"
+  },
+  {
+   "path": "skill/energy-all.webp",
+   "sha256": "639f6a57de810b84e09674aca0f487b4c6ee3530f82c879852c2027183d33775"
+  },
+  {
+   "path": "skill/helper-boost.webp",
+   "sha256": "55a536972a6ccfb0af41f742cbe918aacb04f1af8c395e463bbc0880457691ac"
+  },
+  {
+   "path": "skill/helper-support.webp",
+   "sha256": "f140daed4ebe0f3a8f3f68630daef50753f97071545077b9de53e1af9c38ecf7"
+  },
+  {
+   "path": "skill/ingredient-draw.webp",
+   "sha256": "435410c602b476613ecf81e57cbf2ef8d2dd62f8b4b08c9c2cd348045a8567c2"
+  },
+  {
+   "path": "skill/ingredient-magnet.webp",
+   "sha256": "07e40a509adfbaf2f6f7ea6e3a199533a836de27bca3fbd5b2fbca26244971de"
+  },
+  {
+   "path": "skill/metronome.webp",
+   "sha256": "6fde531fd148783b209f2d2cd938f8046670f700650a98045802fac800ca0da0"
+  },
+  {
+   "path": "skill/skill-copy.webp",
+   "sha256": "5d41267954b66e027d06fca954e90dba5bdd44e5e1d269ab66a27f3080ecce92"
+  },
+  {
+   "path": "skill/skillful-help.webp",
+   "sha256": "562a8c70646bbaff4f2c0cc0019fcb80da3ef41c1d012ef2dad760a59e437e11"
+  },
+  {
+   "path": "skill/tasty-chance.webp",
+   "sha256": "e2fc0db7fc11e879ba5b68f0592def01feb8e264342441ad64643f7816d39b9e"
+  },
+  {
+   "path": "skill/versatile.webp",
+   "sha256": "2656a50c784b544f77470e93a97ca99bf86d9974ab14762e42f23eb486470243"
   }
  ],
  "meal": {
@@ -2548,6 +2639,7 @@
  },
  "meal_missing": [],
  "missing": [],
+ "notes": "絵の一覧。絵そのもの（public/img/<種類>/ とタイプ・メインスキルの svg.json）は repository に置かず、build が bundle の束を配信から取って開く（scripts/fetch-img.mjs）。無い絵は名前とタイプの色の印で描く",
  "pokemon": {
   "アゴジムシ": "pk/0736.webp",
   "アチゲータ": "pk/0910.webp",
@@ -2567,6 +2659,7 @@
   "イーブイ (ハロウィン)": "pk/9005_EeveeHalloween.webp",
   "イーブイ (ホリデー)": "pk/9004_EeveeHoliday.webp",
   "ウインディ": "pk/0059.webp",
+  "ウインディ (ヒスイ)": "pk/7046_ArcanineHisui.webp",
   "ウェルカモ": "pk/0913.webp",
   "ウェーニバル": "pk/0914.webp",
   "ウォーグル": "pk/0628.webp",
@@ -2599,6 +2692,7 @@
   "ガラガラ": "pk/0105.webp",
   "ガルーラ": "pk/0115.webp",
   "ガーディ": "pk/0058.webp",
+  "ガーディ (ヒスイ)": "pk/7045_GrowlitheHisui.webp",
   "キテルグマ": "pk/0760.webp",
   "キモリ": "pk/0252.webp",
   "キャタピー": "pk/0010.webp",
@@ -2823,6 +2917,7 @@
   "イーブイ (ハロウィン)": "pk-shiny/9005_EeveeHalloween.webp",
   "イーブイ (ホリデー)": "pk-shiny/9004_EeveeHoliday.webp",
   "ウインディ": "pk-shiny/0059.webp",
+  "ウインディ (ヒスイ)": "pk-shiny/7046_ArcanineHisui.webp",
   "ウェルカモ": "pk-shiny/0913.webp",
   "ウェーニバル": "pk-shiny/0914.webp",
   "ウォーグル": "pk-shiny/0628.webp",
@@ -2855,6 +2950,7 @@
   "ガラガラ": "pk-shiny/0105.webp",
   "ガルーラ": "pk-shiny/0115.webp",
   "ガーディ": "pk-shiny/0058.webp",
+  "ガーディ (ヒスイ)": "pk-shiny/7045_GrowlitheHisui.webp",
   "キテルグマ": "pk-shiny/0760.webp",
   "キモリ": "pk-shiny/0252.webp",
   "キャタピー": "pk-shiny/0010.webp",
@@ -3057,6 +3153,7 @@
   "ワニノコ": "pk-shiny/0158.webp"
  },
  "skill": {
+  "おてつだいカバー": "skill/skillful-help.webp",
   "おてつだいサポート": "skill/helper-support.webp",
   "おてつだいブースト": "skill/helper-boost.webp",
   "きのみゾーン": "skill/berry-zone.webp",
@@ -3077,26 +3174,6 @@
   "食材セレクト": "skill/ingredient-draw.webp"
  },
  "svg_names": {
-  "skill": [
-   "berry-burst",
-   "berry-zone",
-   "charge-energy",
-   "charge-strength",
-   "cheer",
-   "cooking-advance",
-   "cooking-assist",
-   "cooking-powerup",
-   "dream-shard",
-   "energy-all",
-   "helper-boost",
-   "helper-support",
-   "ingredient-draw",
-   "ingredient-magnet",
-   "metronome",
-   "skill-copy",
-   "tasty-chance",
-   "versatile"
-  ],
   "type": [
    "bug",
    "dark",

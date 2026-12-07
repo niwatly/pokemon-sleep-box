@@ -22,6 +22,11 @@ export { TEAM_BOX } from "./uc1.js"; // build が uc1.js を読まずに同じ�
 // N1 MainSkill.ts。Lv1〜。nitoyon（660dcbd）と RaenonX（mainskill/info/9、14）で照らし直した。
 // おてつだいサポートS は最大 Lv7（7 段）、おてつだいブーストは最大 Lv6（6 段）。最大 Lv（resolver.js の SKILL_MAX_LEVEL）と長さがそろうことを test/skill-max.test.mjs が確かめる
 export const EXTRA_HELPFUL = [6, 7, 8, 9, 10, 11, 12];
+// おてつだいカバーS（ヒスイのガーディ、ウインディ）：チームの 1 匹（本人も入る）のおてつだいを、すぐに完了させる回数（Lv1〜7）。
+//  出典：nitoyon の MainSkill.ts の getSkillValue。当たった個体が運よくメインスキル発動可能ボーナスを得る分（getSkillSubValue）は数えない
+export const SKILLFUL_HELP = [3, 3, 4, 4, 5, 6, 7];
+/** サポートの 1 回の発動で、チームに配るおてつだいの回数の表（種族のスキル名。おてつだいサポートS とおてつだいカバーS） */
+export const supportTable = (en) => en === "Skillful Help S" ? SKILLFUL_HELP : EXTRA_HELPFUL;
 export const HELPER_BOOST = {
   1: [2, 3, 3, 4, 4, 5], 2: [2, 3, 3, 4, 5, 6], 3: [3, 4, 5, 6, 7, 8], 4: [4, 5, 6, 7, 8, 9], 5: [6, 7, 8, 9, 10, 11],
 };
@@ -46,7 +51,7 @@ const JA = INGREDIENT_JA;
 
 /** スキルの上乗せの種類（skill_kind）。種族のスキル名（英語） */
 export function skillKind(en) {
-  if (en === "Extra Helpful S") return "support";
+  if (en === "Extra Helpful S" || en === "Skillful Help S") return "support";
   if (en === "Helper Boost") return "boost";
   if (en === "Energizing Cheer S (Heal Pulse)") return "support"; // 2 匹に当たるサポートとして扱う（n＝回数×2）
   if (en.startsWith("Ingredient Draw S")) return "draw";
@@ -82,7 +87,7 @@ export function analyze(ind, camp, lvAssumed, { evolution, spByName }) {
     const lv = get(ind.main_skill, "level") || lvAssumed;
     sk = { kind, acts, lv, lv_assumed: get(ind.main_skill, "level") == null };
     if (kind === "support") {
-      sk.n = base.skill === "Energizing Cheer S (Heal Pulse)" ? (healPulse(lv, !!ind.pair) ?? 0) * 2 : at(EXTRA_HELPFUL, lv - 1);
+      sk.n = base.skill === "Energizing Cheer S (Heal Pulse)" ? (healPulse(lv, !!ind.pair) ?? 0) * 2 : at(supportTable(base.skill), lv - 1);
     } else if (kind === "boost") {
       sk.table = [1, 2, 3, 4, 5].map((c) => at(HELPER_BOOST[c], lv - 1));
     } else {
@@ -217,7 +222,7 @@ export function boxOrder(db) {
   return db.pokemon.slice().sort((a, b) => (spOf(a) == null) - (spOf(b) == null) || (spOf(b) ?? 0) - (spOf(a) ?? 0) || b.level - a.level).map((p) => p.id);
 }
 
-const SKILL_EN_JA = { "Ingredient Magnet": "食材ゲット", "Charge Energy": "げんきチャージ", "Charge Strength": "エナジーチャージ", "Dream Shard Magnet": "ゆめのかけらゲット", "Ingredient Draw": "食材セレクト", Metronome: "ゆびをふる", "Energizing Cheer": "げんきエール", "Extra Helpful": "おてつだいサポート", "Energy for Everyone": "げんきオール", "Cooking Power-Up": "料理パワーアップ", "Skill Copy": "スキルコピー", "Berry Zone": "きのみゾーン", Versatile: "オールマイティー", "Cooking Assist": "料理アシスト", "Tasty Chance": "料理チャンス", "Cooking Advance": "料理アドバンス", "Helper Boost": "おてつだいブースト", "Berry Burst": "きのみバースト" };
+const SKILL_EN_JA = { "Ingredient Magnet": "食材ゲット", "Charge Energy": "げんきチャージ", "Charge Strength": "エナジーチャージ", "Dream Shard Magnet": "ゆめのかけらゲット", "Ingredient Draw": "食材セレクト", Metronome: "ゆびをふる", "Energizing Cheer": "げんきエール", "Extra Helpful": "おてつだいサポート", "Skillful Help": "おてつだいカバー", "Energy for Everyone": "げんきオール", "Cooking Power-Up": "料理パワーアップ", "Skill Copy": "スキルコピー", "Berry Zone": "きのみゾーン", Versatile: "オールマイティー", "Cooking Assist": "料理アシスト", "Tasty Chance": "料理チャンス", "Cooking Advance": "料理アドバンス", "Helper Boost": "おてつだいブースト", "Berry Burst": "きのみバースト" };
 
 /** メインスキルの名前・Lv・絵。
  *  box＝個体の id → { n, lv, img }、dex＝種族の日本語名 → { n, img }（図鑑の型はスキルの Lv を持たない）。絵は img/index.json の skill（系統の名前で引く）。
