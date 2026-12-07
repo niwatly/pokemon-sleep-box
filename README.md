@@ -49,21 +49,20 @@ flowchart LR
 |---|---|
 | Claude Pro 以上 | クラウドセッション（build と公開）、予定のタスク（毎日のバックアップ）、Artifact（ボックス）。Free では始められない |
 | GitHub のアカウント | 自分のリポジトリを置く（無料） |
-| Claude の GitHub App | クラウドセッションが自分のリポジトリを読み書きする（無料） |
-| クラウドセッションの環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` | build が絵を取る。無くてもボックスは動くが、絵が出ない |
+| Claude の GitHub App | クラウドセッションが自分のリポジトリを読み書きする（無料）。「All repositories」で入れておくと、後で作るリポジトリにも効く |
+| クラウドセッションの環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` | build が絵を取る。セットアップのときに Claude が足す確認を出す。無くてもボックスは動くが、絵が出ない |
 
 ボックスは、Web の Claude（スマートフォンのブラウザを含む）とデスクトップの Claude アプリで動くことを確かめている。スマートフォンの Claude アプリでも開ける。
 
 ## 始め方
 
-手で操作するのは 1〜4 だけで、あとは Claude に言葉で頼む。Claude がする操作の全部は [利用者の手順書](docs/user-runbook.md) にある。
+手で操作するのは 1〜3 だけで、あとは Claude に言葉で頼む。Claude がする操作の全部は [利用者の手順書](docs/user-runbook.md) にある。クラウドセッションの中からは GitHub のリポジトリを作れないので、2 は GitHub の画面で行う。
 
 1. このリポジトリが非公開の間は、まず GitHub で届いた招待（Collaborator）を受け入れる。受け入れるまで、このリポジトリは見えず、アップデートで Claude が本体を読めない
 2. このリポジトリの「Use this template」で、自分のリポジトリを作る。**必ず private にする**（バックアップとボックスの URL が入る）
-3. [Claude の GitHub App](https://github.com/apps/claude) を、作ったリポジトリに入れる
-4. [Claude Code](https://claude.ai/code) の環境の選択から、クラウドセッションの環境の設定を開き、「Network access」の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を 1 行足す（「Allow package managers」はそのまま）
-5. [Claude Code](https://claude.ai/code) で、作ったリポジトリのクラウドセッションを開き、「セットアップして」と頼む。ボックスの URL と、毎日のバックアップの時刻が返る
-6. ボックスを開き、「動画・画像で更新」から手持ちを入れる。撮る前に通知を切っておく（画面収録に写ったものは、読み取りのときに自分の Claude に渡る）。手持ちが多いときは、何回かに分けて読ませる
+3. [Claude の GitHub App](https://github.com/apps/claude) を、作ったリポジトリに入れる（「All repositories」で入れてあれば要らない）
+4. [Claude Code](https://claude.ai/code) で、**2 で作ったリポジトリを選んで**クラウドセッションを開き、「セットアップして」と頼む。途中で、環境に絵の配信（`sleepbox-img.nwapps.workers.dev`）を足す確認が出たら承認する。ボックスの URL と、毎日のバックアップの時刻が返る。毎日のバックアップの予定のタスクを Claude が作れなかったときは、ボックスの歯車のメニューの「バックアップ」の手順で作る
+5. ボックスを開き、「動画・画像で更新」から手持ちを入れる。撮る前に通知を切っておく（画面収録に写ったものは、読み取りのときに自分の Claude に渡る）。手持ちが多いときは、何回かに分けて読ませる
 
 ## ふだんのこと
 
