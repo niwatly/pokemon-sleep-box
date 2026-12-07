@@ -74,7 +74,9 @@ export async function page({ name, html, tools }) {
     const files = new Set(imgIndex().files); // public/img/ に今ある絵だけ
     html = html.replace(/src="img\/((?!type\/|skill\/)[^"?]+)(?:\?v=__IMG_V__)?"/g, (all, f) => (files.has(f) ? all : `src=""`));
   }
-  return html.replace(/"__OWNER_([A-Z_]+)__"/g, (_, k) => JSON.stringify(ownerValue(k))).replaceAll("__IMG_V__", imgVersion());
+  // __VERSION__：一覧の下の「版」に出す版（VERSION の中身に v を付けたもの）。前は build の日時（__BUILD__）を出していた（2026-12-07 利用者「ここに出すのもバージョンにしようか」）
+  const ver = existsSync(at("VERSION")) ? `v${readFileSync(at("VERSION"), "utf8").trim()}` : "—";
+  return html.replaceAll("__VERSION__", ver).replace(/"__OWNER_([A-Z_]+)__"/g, (_, k) => JSON.stringify(ownerValue(k))).replaceAll("__IMG_V__", imgVersion());
 }
 
 // データの場所（DATA_DIR）に無いゲームのデータ（species、evolution、meals など）は data/game/ から読む（利用者の user/ にはゲームのデータを置かない）
