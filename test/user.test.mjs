@@ -42,10 +42,10 @@ function makeUpstream() {
 }
 
 // 利用者のリポジトリ：v0.1.0 の中身をテンプレートから作った形（履歴は引き継がない）
-function makeUser(up) {
+function makeUser(up, ref = "refs/tags/v0.1.0") {
   const r = mkdtempSync(join(tmpdir(), "user-"));
   sh(r, "init", "-q", "-b", "main");
-  sh(r, "fetch", "-q", up.bare, "refs/tags/v0.1.0");
+  sh(r, "fetch", "-q", up.bare, ref);
   sh(r, "read-tree", "-u", "--reset", "FETCH_HEAD");
   sh(r, "commit", "-q", "-m", "Initial commit");
   return r;
@@ -99,6 +99,25 @@ test("update：user/ 以外を tag の中身に置き換え、手で変えたフ
   assert.equal(run(r, up.bare, "update", "v9.9.9").ok, false);
   put(r, "app.js", "x\n");
   assert.equal(run(r, up.bare, "update", "v0.2.0").ok, false);
+});
+
+test("update：版と版の間の main から作ったリポジトリでも、触っていないファイルを手で変えたと知らせない", () => {
+  const up = makeUpstream();
+  // v0.2.0 の後の main（tag の無い commit）からテンプレートで作る
+  put(up.w, "app.js", "v2.1\n");
+  sh(up.w, "add", "-A"); sh(up.w, "commit", "-q", "-m", "main だけ");
+  sh(up.w, "push", "-q", up.bare, "main");
+  const r = makeUser(up, "refs/heads/main");
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  put(up.w, "VERSION", "0.3.0\n"); put(up.w, "app.js", "v3\n");
+  sh(up.w, "add", "-A"); sh(up.w, "commit", "-q", "-m", "v0.3.0"); sh(up.w, "tag", "v0.3.0");
+  sh(up.w, "push", "-q", up.bare, "main", "--tags");
+  put(r, "new.js", "利用者が変えた\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "手で変える");
+  const o = run(r, up.bare, "update", "v0.3.0");
+  assert.equal(o.ok, true, o.error);
+  assert.deepEqual(o.overwritten, ["new.js"], "app.js は最初の commit のまま（tag の v0.2.0 とは違う）なので数えない");
 });
 
 test("latest：upstream の一番新しい版を出し、読めない upstream と無い版は理由を分けて止める", () => {

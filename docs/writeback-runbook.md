@@ -40,5 +40,6 @@
    - `commit` のパスを `git add` し、1 つの commit にする（`apply-changes.mjs` が書く控え `user/applied-changes.json` と、落とした op の記録 `user/dropped-changes.json` も入る）。件名は「書き戻し：束 <数> 件（<日付>）」
    - `git push origin HEAD:main`。断られたら `git pull --rebase origin main` してもう一度。通らなければ当てた束の `retry` に「push の失敗」と書いて止める
    - `apps` のアプリごとに `node scripts/publish-files.mjs --changed <app>` を撃つ。出力の `changed` が `true` のアプリだけ、その出力（`url`、`file_path`、`files`）で公開し直す。公開の前に Artifact ツールの read で公開中のページを読む。`capabilities` と `icon` は渡さない
+   - `--changed` が `reason` `no-img` で止まったアプリ（前に公開した絵が、配信から取れずに今の build に無い）は、公開も `--mark` もしない。報告に、build の出力の「絵：」の行を書く。このとき手順 8 で束を消さずに残す（公開していないページは束を重ねて見せる。次の朝に当て直すと `noop` になり、公開できた朝に消える）
    - 公開し終えたアプリごとに `node scripts/publish-files.mjs --mark <app>` を撃ち、`user/published.json` を commit して push する
 8. 公開し終えてから（`applied` と `partial` が無ければ手順 5 の後すぐ）、`applied`、`partial`、`noop`、`failed` の束を ArtifactData の delete で消す（確かめや push の失敗で止めたときは、当てた束を消さずに `retry` を書いて残す）。`partial` と `failed` の束は、消す前に `user/dropped-changes.json` にその id があること（commit と push が済んでいること）を確かめる。無ければ消さずに残し、報告に書く

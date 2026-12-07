@@ -72,13 +72,16 @@ function upstreamTags() {
 const treeFiles = (rev) => git("ls-tree", "-r", "--name-only", rev).split("\n").filter(Boolean);
 const blob = (rev, f) => { try { return git("rev-parse", `${rev}:${f}`); } catch { return null; } };
 
-// 利用者が手で変えた upstream のファイル：今の版の tag と比べて違うもの（user/ と .gitignore を除く）
+// 利用者が手で変えた upstream のファイル：今の版の tag とも、リポジトリの最初の commit とも違うもの（user/ と .gitignore を除く）
+//  テンプレートは upstream の main から作られるので、版と版の間に作ったリポジトリは、最初の commit から tag と違うファイルを持つ。
+//  最初の commit のままのファイルは、利用者が触っていないので数えない（2026-12-07 の通し試験で、触っていない 7 ファイルを知らせた）
 //  作業ツリーはきれい（clean()）なので、index の blob で比べる（symlink も中身の文字列で比べられる。hash-object は先をたどり、先が無いと止まった）
 function modified(prevRev) {
+  const roots = git("rev-list", "--max-parents=0", "HEAD").split("\n").filter(Boolean);
   return git("ls-files", "-s").split("\n").filter(Boolean)
     .map((l) => { const [meta, f] = l.split("\t"); return [f, meta.split(" ")[1]]; })
     .filter(([f]) => !f.startsWith(`${USER}/`) && f !== ".gitignore")
-    .filter(([f, b]) => blob(prevRev, f) !== b).map(([f]) => f);
+    .filter(([f, b]) => blob(prevRev, f) !== b && !roots.some((r) => blob(r, f) === b)).map(([f]) => f);
 }
 
 const [cmd, ...args] = process.argv.slice(2);

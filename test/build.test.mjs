@@ -194,6 +194,35 @@ test("publish-files：作り終えた印の無い dist は断る。無くなっ�
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
 
+test("publish-files：前に公開した絵（img/sheet/）がいまの build に無ければ、--changed は公開を止める", () => {
+  const t = mkdtempSync(join(tmpdir(), "publish-noimg-"));
+  try {
+    mkdirSync(join(t, "scripts"));
+    cpSync(join(REPO, "scripts/publish-files.mjs"), join(t, "scripts/publish-files.mjs"));
+    writeFileSync(join(t, "apps.json"), JSON.stringify({ one: { url: null, icon: null } }));
+    mkdirSync(join(t, "dist/one/img/sheet"), { recursive: true });
+    writeFileSync(join(t, "dist/build.json"), JSON.stringify({ apps: ["one"], built: "1/1 00:00" }));
+    writeFileSync(join(t, "dist/one/index.html"), "<p>絵あり</p>");
+    writeFileSync(join(t, "dist/one/img/index.json"), "{}");
+    writeFileSync(join(t, "dist/one/img/sheet/pk-0.webp"), "x");
+    const go = (...a) => spawnSync(process.execPath, [join(t, "scripts/publish-files.mjs"), ...a], { cwd: t, encoding: "utf8" });
+    assert.equal(go("--mark", "one").status, 0);
+    // 絵を取れなかった build
+    rmSync(join(t, "dist/one/img/sheet"), { recursive: true });
+    writeFileSync(join(t, "dist/one/index.html"), "<p>絵なし</p>");
+    let p = go("--changed", "one");
+    assert.equal(p.status, 1);
+    assert.equal(JSON.parse(p.stdout).reason, "no-img");
+    assert.match(p.stderr, /絵が消える/);
+    p = go("--changed", "--allow-no-img", "one");
+    assert.equal(p.status, 0, p.stderr);
+    assert.equal(JSON.parse(p.stdout).one.files["img/sheet/pk-0.webp"], null);
+    // 初回の公開（前の控えが無い）は止めない
+    rmSync(join(t, "published.json"));
+    assert.equal(go("--changed", "one").status, 0);
+  } finally { rmSync(t, { recursive: true, force: true }); }
+});
+
 test("publish-files：repository のパスに空白や日本語があっても、files のパスがずれない（--mark と --changed も通る）", () => {
   const base = mkdtempSync(join(tmpdir(), "publish-path-")), t = join(base, "my app 個人");
   try {

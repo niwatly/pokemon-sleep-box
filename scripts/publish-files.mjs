@@ -4,6 +4,7 @@
 //   node scripts/publish-files.mjs --changed <app>    # files は前に公開したとき（published.json）から変わったか増えたものと、無くなったもの（null）だけ。
 //                                                   #   changed は、ページ（index.html）か files のどれかが変わったか（false なら公開し直さなくてよい。毎朝の書き戻しはこれで公開し直すかを決める。docs/writeback-runbook.md）
 //                                                   #   index.html は「版」の日時（__BUILD__）を除いて比べる。build が作り終えていない dist（dist/build.json が無い）は断る
+//                                                   #   前に公開した絵（img/sheet/）がいまの build に無ければ、終了コード 1 と reason "no-img" で止める（--allow-no-img で止めない）
 //   node scripts/publish-files.mjs --mark <app>       # 公開し終えたら撃ち、いまの dist/<app>/ の中身を published.json に書く（commit する）
 // files は dist/<app>/ の index.html 以外のファイル（public/ から写したもの、build が写したデータと計算）。
 // 公開し直しで、ページ以外の変わったファイル（計算の JS、画像、index.json など）を files に入れ忘れると、古いまま残る。
@@ -47,6 +48,14 @@ for (const name of names) {
   }
   if (flags.includes("--mark")) { manifest[name] = hashes; continue; }
   const prev = flags.includes("--changed") ? manifest[name] ?? {} : {};
+  // 前は絵（img/sheet/）を公開していたのに、いまの build に絵が無い（配信から取れなかった）ときは止める。
+  //  そのまま公開し直すと、絵を消して（null）名前と色の印だけのボックスに替えてしまう（2026-12-07 の通し試験）
+  const sheets = (h) => Object.keys(h).some((rel) => rel.startsWith("img/sheet/"));
+  if (sheets(prev) && !sheets(hashes) && !flags.includes("--allow-no-img")) {
+    console.error(`${name}：前に公開した絵が、いまの build にありません（build の出力の「絵：」の行が理由）。このまま公開し直すとボックスから絵が消えるので、公開せずに止めます。絵を取れるようにしてから build し直してください`);
+    console.log(JSON.stringify({ ok: false, reason: "no-img", app: name }));
+    process.exit(1);
+  }
   const files = {};
   for (const [rel, h] of Object.entries(hashes)) if (rel !== "index.html" && prev[rel] !== h) files[rel] = `dist/${name}/${rel}`;
   // 前に公開して、いまの dist に無いファイルは null（Artifact ツールの files で null はそのパスを消す。ファイルをやめたときに、公開に古いものを残さない）

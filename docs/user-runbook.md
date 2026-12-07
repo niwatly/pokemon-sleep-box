@@ -48,16 +48,16 @@
 3. `node scripts/user.mjs setup --repo <owner>/<name>` を実行する。`user/` が無ければ雛形から作り、build する。前からある `user/` はそのまま使う
 4. `node scripts/publish-files.mjs box` を実行する
 5. 4 の出力の `title`、`icon`、`file_path`、`files` を Artifact ツールの publish_files に渡し、新しい Artifact を作る
-6. 4 の出力の `capabilities` を、Artifact ツールの declare_capabilities で 5 の Artifact に宣言する
+6. 4 の出力の `capabilities` を、Artifact ツールの declare_capabilities で 5 の Artifact に宣言する。返事に db の rules が無いという警告が出ても、そのまま進む（ボックスの Artifact は共有せずに使うので、既定の決まりで足りる）
 7. `node scripts/user.mjs set-url box <5 で返った URL>` を実行する
 8. `node scripts/publish-files.mjs --mark box` を実行する
 9. `node scripts/user.mjs task-prompt` を実行する。出力は予定のタスクの指示の文で、1 行目が `[書き戻し <owner>/<name>]`
 10. 9 の出力をそのまま指示の文にして、毎日 1 回の予定のタスク（claude.ai のスケジュール済みタスク）を作る。時刻は利用者に聞かず、利用者の時間帯の 4〜6 時のどこかにする
    - このセッションから、Claude Code Remote の create_trigger（ToolSearch で読み込む）で、`create_new_session_on_fire` を `true` にして作る。`environment_id` は渡さない（このセッションの環境を引き継ぐ）。動くたびに、このセッションと同じ環境とリポジトリ（利用者のリポジトリ）で新しいセッションが立ち、リポジトリを clone し直してから指示の文に従う
    - 作った後、get_trigger で、動く先のリポジトリが 1 の `<owner>/<name>` であることを確かめる。違えば（create_trigger が使えないときも）、利用者に [Claude Code](https://claude.ai/code) の予定のタスクの画面で、リポジトリに自分のリポジトリを選び、9 の出力を指示の文にして作ってもらう
-11. `git add user .gitignore` を実行し、「セットアップ」という件名で commit する
+11. `git add user .gitignore` を実行し、件名を「セットアップ」にして commit する。本文の帰属の行など、このセッションの commit の決まりはふだんどおり付ける
 12. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
-13. 利用者に、ボックスの URL と、毎日のバックアップの時刻を伝える。3 の build の出力に「絵：…取れなかった」があれば、ボックスは絵の代わりに名前と色の印で動くことと、環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を足してから「アップデートして」と頼めば絵が入ることも伝える（README の「始め方」の 4）
+13. 利用者に、ボックスの URL と、毎日のバックアップの時刻を伝える。あわせて、ボックスを開いて確かめてもらう：個体が 0 体なら「データなし」と「ボックス更新」のボタンが出る（「読み込み中」のまま止まったら知らせてもらう）。3 の build の出力に「絵：…取れなかった」があれば、ボックスは絵の代わりに名前と色の印で動くことと、環境の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を足してから「アップデートして」と頼めば絵が入ることも伝える（README の「始め方」の 4）
 
 ## アップデート
 
@@ -83,7 +83,7 @@
 Artifact が開けない、消えたと言われたら、今の `user/` のまま新しい Artifact に公開する。ボックスの URL は新しくなる。
 
 1. [セットアップ](#セットアップ)の 4〜8 を行う
-2. `git add user` を実行し、「公開し直す」という件名で commit する
+2. `git add user` を実行し、件名を「公開し直す」にして commit する
 3. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
 4. 利用者に、新しいボックスの URL を伝える
 
@@ -110,11 +110,11 @@ Artifact が開けない、消えたと言われたら、今の `user/` のま�
 
 アップデートと個体を戻す節から呼ばれ、変わったファイルだけを同じ Artifact に公開し直す。
 
-1. `node scripts/publish-files.mjs --changed box` を実行する。出力の `changed` が `false` なら、何もせずに呼んだ節へ戻る
+1. `node scripts/publish-files.mjs --changed box` を実行する。出力の `changed` が `false` なら、何もせずに呼んだ節へ戻る。`reason` が `no-img`（前に公開した絵が、配信から取れずに今の build に無い）なら公開せずに止め、利用者に、ボックスは前のまま動いていることと、build の出力の「絵：」の行の理由を伝える。絵を取れるようになったら（環境の Allowed domains を足した、配信の準備が済んだ）、`npm run build` の後にこの節をやり直す
 2. 出力の `url` の Artifact を、Artifact ツールの read で読み、今の版（version）を得る
 3. 出力の `file_path` と `files` を、2 の版を base_version にして publish_files で公開する。`capabilities` と `icon` は渡さない
 4. `node scripts/publish-files.mjs --mark box` を実行する
-5. `git add user/published.json` を実行し、「公開し直す」という件名で commit する
+5. `git add user/published.json` を実行し、件名を「公開し直す」にして commit する
 6. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
 
 ## 確認と戻し方
