@@ -1,0 +1,20 @@
+# Pull Request に、変更履歴の仕分けのラベル（「利用者向け」か「内部」のどちらか 1 つ）が付いているかを見る（CONTRIBUTING.md の「変更履歴の規則」）。
+# 「データの形」は個体のデータの形を変える Pull Request に足すラベルで、「利用者向け」と一緒に付ける。
+name: labels
+on:
+  pull_request:
+    types: [opened, reopened, labeled, unlabeled, synchronize]
+permissions:
+  contents: read
+jobs:
+  changelog:
+    name: 変更履歴の仕分け
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+        run: |
+          n=$(echo "$LABELS" | jq '[.[] | select(. == "利用者向け" or . == "内部")] | length')
+          [ "$n" -eq 1 ] || { echo "「利用者向け」か「内部」のラベルを 1 つだけ付ける（今は $n 個）"; exit 1; }
+          if echo "$LABELS" | jq -e 'any(.[]; . == "データの形") and (any(.[]; . == "利用者向け") | not)' >/dev/null; then
+            echo "「データの形」を付けた Pull Request は「利用者向け」にする（変更履歴に載せる）"; exit 1; fi
