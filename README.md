@@ -56,13 +56,14 @@ flowchart LR
 
 ## 始め方
 
-手で操作するのは 1〜3 だけで、あとは Claude に言葉で頼む。Claude がする操作の全部は [利用者の手順書](docs/user-runbook.md) にある。
+手で操作するのは 1〜4 だけで、あとは Claude に言葉で頼む。Claude がする操作の全部は [利用者の手順書](docs/user-runbook.md) にある。
 
-1. このリポジトリの「Use this template」で、自分のリポジトリを作る。**必ず private にする**（バックアップとボックスの URL が入る）
-2. [Claude の GitHub App](https://github.com/apps/claude) を、作ったリポジトリに入れる
-3. [Claude Code](https://claude.ai/code) の環境の選択から、クラウドセッションの環境の設定を開き、「Network access」の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を 1 行足す（「Allow package managers」はそのまま）
-4. [Claude Code](https://claude.ai/code) で、作ったリポジトリのクラウドセッションを開き、「セットアップして」と頼む。ボックスの URL と、毎日のバックアップの時刻が返る
-5. ボックスを開き、「動画・画像で更新」から手持ちを入れる。撮る前に通知を切っておく（画面収録に写ったものは、読み取りのときに自分の Claude に渡る）。手持ちが多いときは、何回かに分けて読ませる
+1. このリポジトリが非公開の間は、まず GitHub で届いた招待（Collaborator）を受け入れる。受け入れるまで、このリポジトリは見えず、アップデートで Claude が本体を読めない
+2. このリポジトリの「Use this template」で、自分のリポジトリを作る。**必ず private にする**（バックアップとボックスの URL が入る）
+3. [Claude の GitHub App](https://github.com/apps/claude) を、作ったリポジトリに入れる
+4. [Claude Code](https://claude.ai/code) の環境の選択から、クラウドセッションの環境の設定を開き、「Network access」の「Allowed domains」に `sleepbox-img.nwapps.workers.dev` を 1 行足す（「Allow package managers」はそのまま）
+5. [Claude Code](https://claude.ai/code) で、作ったリポジトリのクラウドセッションを開き、「セットアップして」と頼む。ボックスの URL と、毎日のバックアップの時刻が返る
+6. ボックスを開き、「動画・画像で更新」から手持ちを入れる。撮る前に通知を切っておく（画面収録に写ったものは、読み取りのときに自分の Claude に渡る）。手持ちが多いときは、何回かに分けて読ませる
 
 ## ふだんのこと
 
