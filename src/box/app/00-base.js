@@ -246,10 +246,11 @@ const loadSheets = async (idx) => {
   }));
 };
 // タイプの絵は、img/index.json の svg に SVG で持ち、data URL で描く（rel は img/ からのパス「type/fire.webp」。ファイルは無く、svg を引く名前）。
-// メインスキルの絵は webp のファイル（skill/<名前>.webp）。svg にスキルの SVG が残る一覧（前の形）では SVG を使う
+// メインスキルの絵は webp のファイル（skill/<名前>.webp）。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う
 const svgUrl = new Map();
 const iconSrc = (rel) => {
-  const r = String(rel).replace(/^img\//, "").replace(/\?.*$/, ""), m = r.match(/^(type|skill)\/([^/]+)\.webp$/), s = m && IMG?.svg?.[m[1]]?.[m[2]];
+  const r = String(rel).replace(/^img\//, "").replace(/\?.*$/, ""), m = r.match(/^(type|skill)\/([^/]+)\.webp$/);
+  const s = m && !(m[1] === "skill" && IMG?.files && imgListed().has(r)) && IMG?.svg?.[m[1]]?.[m[2]];
   if (!s) return m?.[1] === "type" ? "" : imgUrl(r);
   if (!svgUrl.has(s)) svgUrl.set(s, `data:image/svg+xml,${encodeURIComponent(s)}`);
   return svgUrl.get(s);

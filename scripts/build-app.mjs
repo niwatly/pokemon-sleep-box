@@ -65,10 +65,10 @@ export async function page({ name, html, tools }) {
       .replace("<!-- @bulk-css -->", () => css(readFileSync(at("src/box/bulk.css"), "utf8")))
       .replace("<!-- @info-css -->", () => css(readFileSync(at("src/box/info.css"), "utf8")));
     // タイプの絵はファイルを持たず public/img/index.json の svg だけ。カタログの src="img/type/<英名>.webp" はボックスの iconSrc と同じ data URL に替える
-    //  （スキルの絵は webp のファイル。svg にスキルの SVG が残る一覧（前の形）では SVG を使う）
-    const svg = imgIndex().svg;
+    //  （スキルの絵は webp のファイル。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う）
+    const { svg, files: have } = imgIndex();
     html = html.replace(/src="img\/(type|skill)\/([^"/?]+)\.webp(?:\?v=__IMG_V__)?"/g, (all, k, n) => {
-      const s = svg[k]?.[n]; if (!s) return k === "type" ? `src=""` : all; // タイプの絵がまだ無い。ページと同じく、空の絵は印で描く
+      const s = !(k === "skill" && have.includes(`skill/${n}.webp`)) && svg[k]?.[n]; if (!s) return k === "type" ? `src=""` : all; // タイプの絵がまだ無い。ページと同じく、空の絵は印で描く
       return `src="data:image/svg+xml,${encodeURIComponent(s).replace(/"/g, "%22")}"`;
     });
     // ほかの絵（img/pk、img/skill など）は、一覧（public/img/index.json の files）に無ければ空にする（404 を出さない）
