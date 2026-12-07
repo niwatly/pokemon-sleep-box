@@ -56,13 +56,20 @@ flowchart LR
 
 ## 始め方
 
-手で操作するのは 1〜3 だけで、あとは Claude に言葉で頼む。Claude がする操作の全部は [利用者の手順書](docs/user-runbook.md) にある。クラウドセッションの中からは GitHub のリポジトリを作れないので、2 は GitHub の画面で行う。
+想定している流れ：利用者は手順を読む前に、この README（かそのリンク）を Claude に渡して「使いたい」と頼む。最初の Claude は claude.ai のふつうのチャットのことも、Claude Code のセッションのこともある。どこから始めても、行き着く先は「自分のリポジトリを選んだ Claude Code のクラウドセッションで『セットアップして』と頼む」で、そこから先（build、ボックスの公開、毎日のバックアップの設定）は Claude が [利用者の手順書](docs/user-runbook.md) で進める。
 
-1. このリポジトリが非公開の間は、まず GitHub で届いた招待（Collaborator）を受け入れる。受け入れるまで、このリポジトリは見えず、アップデートで Claude が本体を読めない
-2. このリポジトリの「Use this template」で、自分のリポジトリを作る。**必ず private にする**（バックアップとボックスの URL が入る）
-3. [Claude の GitHub App](https://github.com/apps/claude) を、作ったリポジトリに入れる（「All repositories」で入れてあれば要らない）
-4. [Claude Code](https://claude.ai/code) で、**2 で作ったリポジトリを選んで**クラウドセッションを開き、「セットアップして」と頼む。途中で、環境に絵の配信（`sleepbox-img.nwapps.workers.dev`）を足す確認が出たら承認する。ボックスの URL と、毎日のバックアップの時刻が返る。毎日のバックアップの予定のタスクを Claude が作れなかったときは、ボックスの歯車のメニューの「バックアップ」の手順で作る
+そこへ着くまでに、Claude が代われない GitHub のアカウントでの操作が 3 つある（クラウドのセッションの中からは、GitHub のリポジトリを作れない）。
+
+1. このリポジトリが非公開の間は、GitHub で届いた招待（Collaborator）を受け入れる（[招待の一覧](https://github.com/niwatly/pokemon-sleep-box/invitations)）。受け入れるまで、このリポジトリは見えず、アップデートで Claude が本体を読めない
+2. このリポジトリの「Use this template」で、自分のリポジトリを作る（[テンプレートから作る画面](https://github.com/new?template_owner=niwatly&template_name=pokemon-sleep-box)）。**必ず private にする**（バックアップとボックスの URL が入る）
+3. [Claude の GitHub App](https://github.com/apps/claude/installations/new) を入れる。「All repositories」を選んでおくと、後で作るリポジトリにも効く
+4. [Claude Code](https://claude.ai/code) で 2 のリポジトリを選んでクラウドセッションを開き、「セットアップして」と頼む。途中で、環境に絵の配信（`sleepbox-img.nwapps.workers.dev`）を足す確認が出たら承認する。ボックスの URL と、毎日のバックアップの時刻が返る
 5. ボックスを開き、「動画・画像で更新」から手持ちを入れる。撮る前に通知を切っておく（画面収録に写ったものは、読み取りのときに自分の Claude に渡る）。手持ちが多いときは、何回かに分けて読ませる
+
+この README を渡された Claude へ（意図）：
+
+- 利用者は開発者ではない。どこまで済んでいるかを聞き、残りを 1 手ずつ、押す所とできたかの見分け方を添えて頼む。画面や仕組みは変わるので、ここに書いた手順より目の前の状態を優先し、細かな進め方はその場で決めてよい
+- いる所でできないことは代わりにしない。チャットからはセットアップできず、セッションの中からはリポジトリを作れない。このリポジトリ（upstream）だけが付いたセッションでは、このリポジトリを変えず、2 のリポジトリを選んだ新しいセッションへ案内する
 
 ## ふだんのこと
 
