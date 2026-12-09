@@ -43,10 +43,12 @@ const applyPlan = (key, keep) => {
   return true;
 };
 // おまかせの組（data-omk）：代表を押す＝その案を当てる・外す。開いた中で選ぶ＝その案を当てて閉じる（当てている案を選んでも外さない）
+// 料理の一覧のエナジーが 0 の料理の組（data-mealgrp。10-meals.js）：代表を押しても、開いた中で選んでも、その料理を選ぶ（料理のカードを押したのと同じ。料理は外さない）
+const pickMeal = (name) => { S.applied = null; S.meal = name; if (hasAce()) toMembers(); render(); };
 const SLIS = SLI && SLI.attach(byId('app'), {
-  onToggle: ({ el, value }) => { if (el.hasAttribute('data-omk')) { applyPlan(value, false); render(); return; } S.applied = null; pickKey(value, false); render(); },
+  onToggle: ({ el, value }) => { if (el.hasAttribute('data-mealgrp')) return pickMeal(value); if (el.hasAttribute('data-omk')) { applyPlan(value, false); render(); return; } S.applied = null; pickKey(value, false); render(); },
   onOpen: ({ el }) => { S.open[fkey() + ':' + el.dataset.grp] = true; },
-  onPick: ({ el, value }) => { S.open[fkey() + ':' + el.dataset.grp] = false; if (el.hasAttribute('data-omk')) { applyPlan(value, true); render(); return; } S.applied = null; pickInGroup(el, value); render(); },
+  onPick: ({ el, value }) => { S.open[fkey() + ':' + el.dataset.grp] = false; if (el.hasAttribute('data-mealgrp')) return pickMeal(value); if (el.hasAttribute('data-omk')) { applyPlan(value, true); render(); return; } S.applied = null; pickInGroup(el, value); render(); },
 });
 byId('app').addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;

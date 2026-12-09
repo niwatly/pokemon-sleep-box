@@ -420,6 +420,57 @@
   ]
  },
  {
+  "id": "S203",
+  "title": "食材活用の料理の一覧で、料理のエナジーが 0 の料理は一覧の終わりの 1 行（stacked list item）にまとまる。右端の入口で開いて 2 品目を選ぶと、その料理を選んでメンバーの一覧へ移る。料理の枠を押して料理の一覧に戻ると、組は選んだ料理を代表にして閉じ、選んでいる形（淡い藍の面と枠）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p081\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"uc5\"]"
+   },
+   {
+    "waitFor": ".uc5[data-ready]"
+   },
+   {
+    "check": "document.querySelectorAll('#uc5list .vcards > .sli.mzero').length===1 && document.querySelector('#uc5list .vcards > :last-child').matches('.sli.mzero') && [...document.querySelectorAll('#uc5list .vcards > .vcard:not(.sli) .vtot')].every((e)=>e.firstChild.textContent!=='0')"
+   },
+   {
+    "click": "#uc5list .vcards > .sli.mzero .sli-more"
+   },
+   {
+    "check": "document.querySelector('#uc5list .vcards > .sli.mzero').classList.contains('open') && (window.__m2 = document.querySelector('#uc5list .vcards > .sli.mzero .sli-opt').getAttribute('aria-label'))"
+   },
+   {
+    "click": "#uc5list .vcards > .sli.mzero .sli-opt"
+   },
+   {
+    "check": "typeof window.__S.focus === 'number' && window.__m2.startsWith(window.__calc.meals().find((m) => m.name === window.__S.meal).label + '（')"
+   },
+   {
+    "click": "#mealbar [data-mealbar]"
+   },
+   {
+    "check": "(() => { const g = document.querySelector('#uc5list .vcards > .sli.mzero'); return g.classList.contains('on') && !g.classList.contains('open') && g.querySelector('.sli-main').getAttribute('aria-label').startsWith(window.__m2.replace(/を選ぶ$/, '')); })()"
+   },
+   {
+    "scrollTo": "#uc5list .vcards > :nth-last-child(2)"
+   }
+  ],
+  "raw": true
+ },
+ {
   "id": "S17",
   "title": "食材活用で料理の一覧（エースの貢献の順のカード）の先頭の料理を選び（サポート 1 の枠へ移る）、先頭の候補のカード（この料理での値の順）を押すとサポート 1 に入り、サポート 2 の枠に移る（並びは変わらない。値は入れると増える +）",
   "narrow": true,
