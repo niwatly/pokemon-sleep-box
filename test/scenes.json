@@ -7860,5 +7860,27 @@
     "click": "#cmenu [data-act=\"license\"]"
    }
   ]
+ },
+ {
+  "id": "S202",
+  "title": "おてつだいの面の「環境」の行のおてつだいボーナス（2026-12-09 アプリのコメント「お手伝いボーナスの数を counter chip でほしい／自身の開放分を初期値として」）：おてつだいボーナスが開いている個体（p005、バタフリー Lv65）は 1 人から始まり、＋を押すと 2 人で名前と値が藍、ステータスのおてつだい時間が縮み、戻すアイコンが押せる",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p005\"]"
+   },
+   {
+    "click": "#detail button[data-hb][data-d=\"1\"]"
+   }
+  ]
  }
 ]

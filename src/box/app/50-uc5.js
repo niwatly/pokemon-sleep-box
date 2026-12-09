@@ -30,6 +30,7 @@ function uc5AceRows(id) {
   const lv = cond(id).lv, cand = !UC5?.ok.has(id); if ((lv == null && !cand && !uc5NowCustom(id)) || !D5) return null; // 育成候補は今の Lv でも作る（写しに行が無いので）
   try {
     const [ind, r] = loadInd(id, lv), rec = r.record, JA = U.INGREDIENT_JA;
+    ind.help_bonus = 0; // おてつだいボーナスの数はおてつだいの面の条件。食材活用のチームの計算には入れない
     const ctx = { species: data.species, evolution: data.evolution, spByName: Object.fromEntries(data.species.species.map((x) => [x.name, x])) };
     const members = [], rates = [], helps = [];
     for (const camp of [false, true]) {
