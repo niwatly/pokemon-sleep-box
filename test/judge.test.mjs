@@ -163,3 +163,26 @@ test("色違い：見本の色に近い画素の票で決め、票が少なけ�
   assert.equal(E.shinyOf(E.shinyScore({ [q(200, 40, 40)]: 40, [q(40, 40, 200)]: 60 }, pal)), null); // 割れた
   assert.equal(E.shinyOf(E.shinyScore(null, pal)), null);
 });
+
+// 姿違い（issue #21）：別々に進化する姿違いは、姿の系統が違えば候補にしない。アメの系統は同じ（ロコンのアメ）
+test("姿違い：アローラのロコンの画面に、ボックスの通常のロコンを候補として並べない", () => {
+  const box = (sp) => [B({ species: sp, nickname: "こん", level: 20, main_skill: "おてつだいサポートS" })];
+  const rec = () => R({ species: "ロコン (アローラ)", nickname: "こん", level: 20, main_skill: "おてつだいサポートS" });
+  const other = judge(rec(), box("ロコン"));
+  assert.equal(other.status, "新規");
+  assert.equal(other.near, null);
+  assert.equal(judge(rec(), box("ロコン (アローラ)")).status, "既存");
+  // 同じ姿の系統の進化は今までどおり当てる
+  assert.equal(judge(R({ ...rec(), species: "キュウコン (アローラ)", level: 30 }), box("ロコン (アローラ)")).status, "既存");
+  // 下の画面が無いときも、別の姿は見分けの候補に出さない
+  assert.equal(judge(R({ ...rec(), nature: null, subskills: [] }), box("ロコン")).status, "新規");
+});
+
+test("姿違い：大きさだけが違う姿（バケッチャ）は今までどおり 1 つの系統で照らす", () => {
+  const sp = (n) => DEX.species.find((s) => s.key === n);
+  assert.equal(sp("Pumpkaboo (Small)").line, undefined);
+  assert.equal(sp("Gourgeist (Jumbo)").line, undefined);
+  assert.equal(sp("Vulpix (Alola)").fam, sp("Vulpix").fam); // アメの系統は同じ
+  assert.notEqual(sp("Clodsire").line, undefined);
+  assert.equal(sp("Clodsire").line, sp("Wooper (Paldea)").line);
+});
