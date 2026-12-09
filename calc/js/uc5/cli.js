@@ -36,7 +36,7 @@ function run(o) {
   if (!ids.length || bad.length) throw new Error(`--team の個体が見つからない（camp=${camp}）: ${bad.join(',') || '(なし)'}`);
   if (ids.length > 5) throw new Error('--team は5体まで');
   const m = w.M.meals.find((x) => x.name === o.meal || x.label === o.meal);
-  if (!m) throw new Error(`--meal の料理が見つからない（なべの容量以内・食材3種類以上の料理だけ。camp=${camp}）: ${o.meal}`);
+  if (!m) throw new Error(`--meal の料理が見つからない（食材3種類以上の料理だけ）: ${o.meal}`);
   const top = o.top ? +o.top : 10, src = o.src === 'dex' ? 'dex' : 'box';
   const s = meal.st(w, ids, m);
   const who = (id) => { const x = byId.get(id); return { id, name: x.virtual ? x.species : x.individual, species: x.species, level: x.level, pattern: x.pattern, src: x.virtual ? 'dex' : 'box' }; };

@@ -214,9 +214,7 @@ function renderFig(o = {}) {
     return line + 1;
   };
 
-  // 覚えている料理がキャンチケの切り替えでなべに入らなくなったときは、見出しにそう書く（料理チップの「入らない」の代わり。戻すと戻る）
-  const outM = !meal && S.meal ? W[!S.camp].M.meals.find((m) => m.name === S.meal) : null;
-  const pickL = outM ? `${outM.label}は入らない` : '料理を選ぶ';
+  const pickL = '料理を選ぶ';
   if (!ace && !meal) { head('', '', pickL, true); return done(); } // 高さは見出しの段だけ
   const noAce = !ace;
   const parts = M().partsOf(ids), rate = M().rateOf(ids);
