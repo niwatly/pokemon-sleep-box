@@ -16,7 +16,7 @@
 // - analyze の浅い写し（copy.copy）は、同じプロトタイプのオブジェクトにフィールドを写して作る
 import { get, item, at, ValueError, cmpStr } from "./py.js";
 import { resolveFrom } from "./resolver.js";
-import { Individual, INGREDIENT_JA, ingredientsPerHour, simulate } from "./uc1.js";
+import { Individual, INGREDIENT_JA, ingredientsPerHour, simulate, skillItems } from "./uc1.js";
 export { TEAM_BOX } from "./uc1.js"; // build が uc1.js を読まずに同じ条件を渡せるように
 
 // N1 MainSkill.ts。Lv1〜。nitoyon（660dcbd）と RaenonX（mainskill/info/9、14）で照らし直した。
@@ -55,8 +55,12 @@ export function skillKind(en) {
   if (en === "Helper Boost") return "boost";
   if (en === "Energizing Cheer S (Heal Pulse)") return "support"; // 2 匹に当たるサポートとして扱う（n＝回数×2）
   if (en.startsWith("Ingredient Draw S")) return "draw";
+  if (isMagnet(en)) return "draw"; // 食材ゲットは、食材セレクトと同じ「自分が食材を得る」形で上乗せする（analyze）
   return null;
 }
+/** 食材ゲット（プレゼント、プラスを含む）とビルドアップ。種族のスキル名（英語）。
+ *  おてつだいの面の産量（src/box/app/30-growth.js の drawCandsOf）と同じスキルの範囲 */
+export const isMagnet = (en) => /^Ingredient Magnet S|^Cooking Assist S \(Bulk Up\)/.test(en);
 
 /** 系統の根（family_root）。evolution.json の family（図鑑番号）、無ければ種族の id */
 export function familyRoot(evolution, spByName, name) {
@@ -91,6 +95,14 @@ export function analyze(ind, camp, lvAssumed, { evolution, spByName }) {
     } else if (kind === "boost") {
       sk.table = [1, 2, 3, 4, 5].map((c) => at(HELPER_BOOST[c], lv - 1));
     } else {
+      if (isMagnet(base.skill)) {
+        // 食材ゲット：1 回で入手済みの食材から 3 種類が均等に出る。おてつだいの面の産量と同じく、すべての食材を入手済みとみなして
+        //  1 種類あたり 1 回の量 ÷ 食材の種類の数 を、個体の食材の並びにある食材（開いた枠。最大 3 種）にだけ足す。
+        //  使う側の式（発動回数 × 個数 × food × mult ÷ 候補の数）に合わせ、food を 候補の数 ÷ 食材の種類の数 にする
+        const cands = [...new Set(opened(ind).map(([k]) => item(JA, k)))];
+        Object.assign(sk, { amount: skillItems(get(ind.main_skill, "name") ?? "", lv)[1], food: cands.length / Object.keys(JA).length, mult: 1, cands });
+        return { hph, rate, skill: sk, type: base.type, species: base.name };
+      }
       let fam = familyRoot(evolution, spByName, base.name);
       let food, mult;
       if (base.skill === "Ingredient Draw S (Super Luck)") [fam, food, mult] = [198, SUPER_LUCK_ING, 1];
