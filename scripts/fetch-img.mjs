@@ -22,7 +22,8 @@ const sha = (b) => createHash("sha256").update(b).digest("hex");
 export const readIndex = () => JSON.parse(readFileSync(new URL("index.json", IMG), "utf8"));
 
 export function imgKey() {
-  const v = readFileSync(at("VERSION"), "utf8").trim(), self = readFileSync(fileURLToPath(import.meta.url));
+  // 版は PATCH を 0 にして混ぜる（試す版で PATCH を上げても変わらない）
+  const v = readFileSync(at("VERSION"), "utf8").trim().replace(/\.\d+$/, ".0"), self = readFileSync(fileURLToPath(import.meta.url));
   return createHash("sha256").update(`sleepbox-img\n${v}\n${readIndex().bundle || ""}\n`).update(self).digest("hex").slice(0, 32);
 }
 
