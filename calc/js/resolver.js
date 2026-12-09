@@ -177,7 +177,9 @@ export function resolveFrom(db, sp, evo, ref, assumedLevel = null, evolveTo = nu
   if (!(sameLv && noEvo) || seeds.always) _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, seeds);
 
   if (r.record.nature == null) r.missing.push("nature");
-  if (r.record.subskills.some((x) => x.name == null && r.record.level >= x.unlock_level)) r.missing.push("subskills");
+  // 幻のポケモンの空の枠は、ひらめきのたねでまだ決めていない枠で、欠けではない（_applyAssumptions はサブスキルなしとして計算する）
+  const myth = [1, 30, 60].some((l) => unknownSlot(r.base, l));
+  if (!myth && r.record.subskills.some((x) => x.name == null && r.record.level >= x.unlock_level)) r.missing.push("subskills");
   if (get(r.record.main_skill, "level") == null) r.missing.push("main_skill.level");
   if (get(r.record, "exp_to_next") == null) r.missing.push("exp_to_next");
   return r;
@@ -263,18 +265,17 @@ function _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, { silver
   }
 
   const rec = r.record;
+  // 幻のポケモン（種族データの食材の候補に unknown がある。N1 の書き方）のサブスキルは、捕まえたときではなく、ひらめきのたねを使ったときに 1 つずつ決まる。
+  //  空の枠は欠けではなく、まだ決めていない枠なので、止めずにサブスキルなしとして計算し、仮定に出す
+  const myth = [1, 30, 60].some((l) => unknownSlot(nw, l));
+  const seedOpen = myth ? rec.subskills.filter((s) => s.name == null && lv >= s.unlock_level).map((s) => `サブスキルLv${s.unlock_level}枠`) : [];
   // 想定Lvで開く枠が未登録（null）なら、空の枠として計算すると誤った値になるので止める
   const blank = [
-    ...rec.subskills.filter((s) => s.name == null && lv >= s.unlock_level).map((s) => `サブスキルLv${s.unlock_level}枠`),
+    ...(myth ? [] : rec.subskills.filter((s) => s.name == null && lv >= s.unlock_level).map((s) => `サブスキルLv${s.unlock_level}枠`)),
     // 種族データで候補が unknown の枠（幻のポケモンの、ゲームが決めていない枠）は欠けではないので止めない。
     // ゲームでは、その枠は無い扱いで、中身の決まった枠だけで等しく選ばれる。計算は中身の決まった枠だけで割るので、そのままで合う
     ...rec.ingredients.filter((i) => i.key == null && lv >= i.slot_level && !unknownSlot(nw, i.slot_level)).map((i) => `食材Lv${i.slot_level}枠`),
   ];
-  // 幻のポケモン（種族データの食材の候補に unknown がある。N1 の書き方）のサブスキルは、捕まえたときではなく、ひらめきのたねを使ったときに 1 つずつ決まる。
-  //  空の枠は欠けではなく仕様どおりなので、未登録と分けて止める
-  if (blank.length && [1, 30, 60].some((l) => unknownSlot(nw, l))) {
-    throw new ResolveError(`想定Lv${lv}で開く${blank.join("・")}は、ひらめきのたねで決まる枠で、まだ決まっていない（幻のポケモン）`);
-  }
   if (blank.length) {
     throw new ResolveError(`想定Lv${lv}で開く${blank.join("・")}が未登録。ゲーム画面で確認して登録してから計算する`);
   }
@@ -311,6 +312,7 @@ function _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, { silver
     ...(skillChange ? [`進化でメインスキルが変わる: ${skillChange[0]}→${skillChange[1]}（スキルLvは引き継ぐ）`] : []),
     ...(slDelta ? [`スキルレベルアップの枠でメインスキルLv${pySigned(slDelta)}`] : []),
     ...(r.skillCapped ? [r.skillCapped] : []),
+    ...(seedOpen.length ? [`${seedOpen.join("・")}はひらめきのたねでまだ決めていないので、サブスキルなしとして計算`] : []),
     !silver ? "銀種なし" : up.length ? "銀種フル: " + up.join("、") : "銀種フル: 上げられる枠なし",
     gold ? (goldUp || "金種: メインスキルLvはもう最大") : "メインスキルのたねは使わない",
     "一緒に眠った時間は今の値のまま",
