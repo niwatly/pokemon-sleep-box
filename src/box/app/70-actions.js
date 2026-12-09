@@ -110,6 +110,18 @@ $("detail").addEventListener("click", (e) => {
   // 銀種・金種（計算レベルによらず 1 つの値。育成計画の条件と同じ値）
   const sd = e.target.closest("[data-seed]");
   if (sd) { const c = cond(current), k = sd.dataset.seed; c[k] = !c[k]; renderDetail(); renderGrowth(); $("detail").querySelector(`[data-seed="${sd.dataset.seed}"]`)?.focus({ preventScroll: true }); return; }
+  // おてつだいボーナスの数（increment chip）。自分の開放分と同じ数になったら中立（hb を持たない）に戻す
+  const hbb = e.target.closest("button[data-hb]");
+  if (hbb) {
+    if (hbb.disabled) return;
+    const c = cond(current); let ind; try { [ind] = loadInd(current); } catch (err) { return; }
+    const own = ownHelpBonus(ind), v = Math.min(U.HELP_BONUS_MAX, Math.max(own, ind.help_bonus + +hbb.dataset.d));
+    if (v === own) delete c.hb; else c.hb = v;
+    const refocus = document.activeElement === hbb;
+    renderDetail(); renderGrowth();
+    if (refocus) { const nb = $("detail").querySelector(`button[data-hb][data-d="${hbb.dataset.d}"]`); if (nb && !nb.disabled) nb.focus({ preventScroll: true }); }
+    return;
+  }
   // 真っ白ミント
   const mt = e.target.closest("[data-mint]");
   if (mt) { const c = cond(current); c.mint = !c.mint; renderDetail(); renderGrowth(); $("detail").querySelector("[data-mint]")?.focus({ preventScroll: true }); return; }

@@ -108,7 +108,7 @@ const cond = (id) => (st[id] ??= { awake: U.DEFAULTS.awake_min, sleep: U.DEFAULT
 const GROW_DEF = { silver: false, gold: false, fevo: false, mint: false, evo: null, slept: "now" }; // fevo：進化ブースト。たねと進化ブーストは計算レベルによらず 1 つの値 // mint：真っ白ミント // slept：一緒に眠った時間（sleep は睡眠の稼働時間（分）の鍵なので別の名前）
 // 条件の中立（仮定の印 .chg の基準で、戻すアイコンが戻す値）：たね・進化・ミントなし、眠った時間は今の値、稼働時間は計算の既定。計算レベル（lv）は仮定に数えず戻さない
 //  開いたときの値は面が決め、中立と違えば開いたときから印が付く
-const simNeutral = () => ({ awake: U.DEFAULTS.awake_min, sleep: U.DEFAULTS.sleep_min, lv: null, ...GROW_DEF }); // 計算レベルも戻す
+const simNeutral = () => ({ awake: U.DEFAULTS.awake_min, sleep: U.DEFAULTS.sleep_min, lv: null, hb: undefined, ...GROW_DEF }); // 計算レベルも戻す。hb（おてつだいボーナスの数）は無いとき個体の開放分
 // 前の版の保存の条件を、1 つの値に写す
 function condMigrate(c) {
   if (!c || !("silverNow" in c || "goldNow" in c || "fevoNow" in c)) return c;
@@ -119,7 +119,7 @@ function condMigrate(c) {
 }
 // 育成後の仮定の toggle chip。計算レベルを選んだときだけ効く
 const seedsOf = (id) => ({ silver: cond(id).silver, gold: cond(id).gold });
-const seedKey = (id) => { const c = cond(id); return `${c.silver ? "s" : ""}${c.gold ? "g" : ""}${c.fevo ? "F" : ""}${c.mint ? "M" : ""}|${c.evo ?? ""}|${c.slept}`; };
+const seedKey = (id) => { const c = cond(id); return `${c.silver ? "s" : ""}${c.gold ? "g" : ""}${c.fevo ? "F" : ""}${c.mint ? "M" : ""}|${c.evo ?? ""}|${c.slept}|${c.hb ?? ""}`; };
 // おてつだい結果の時間帯。見せ方の選びなので、個体によらず 1 つ
 let LVSEC = "sim"; // おてつだいの面の計算レベルの道の下：sim（シミュレーション設定。最初）、lv（レベリング）。個体を開き直すと sim
 let DET = null; // おてつだいの面の産量で開いている詳細：i（食材の内訳）、s（スキルの発動回数）、null
@@ -172,10 +172,21 @@ function seedRoom(id, k) {
     return k === "silver" ? a.activeSubskills.join() !== b.activeSubskills.join() : k === "fevo" ? a.species_key !== b.species_key : a.main_skill.level !== b.main_skill.level; // 進化ブーストは、進化して種族が変わるか
   } catch (e) { return true; } finally { c[key] = save; }
 }
+// おてつだいボーナスの数（チームの数。自分の分を含む）：
+//  中立は個体自身の開放分（計算する Lv とたねで開いているサブスキルにおてつだいボーナスがあれば 1、なければ 0）。cond の hb は中立と違う数を選んだときだけ持つ。
+//  自分の分より少なくはできない（自分はチームにいる）。上限はチームの 5 体
+const ownHelpBonus = (ind) => (ind.activeSubskills.includes("おてつだいボーナス") ? 1 : 0);
+const helpBonusOf = (id, ind) => Math.min(U.HELP_BONUS_MAX, Math.max(ownHelpBonus(ind), cond(id).hb ?? 0));
+// 個体を読み、おてつだいボーナスの数を当てる（おてつだいの面の条件。食材活用はチームを自分で組むので 50-uc5.js が 0 に戻す）
+function loadInd(id, lv = cond(id).lv) {
+  const out = loadIndBase(id, lv);
+  out[0].help_bonus = helpBonusOf(id, out[0]);
+  return out;
+}
 // 個体を読む。前提の Lv を選んでいれば、解決層の仮定で作る。
 // 育成の条件の進化（evo：進化先の種族。今の種族なら進化させない）と眠った時間も当てる。たねは Lv も進化も変えないとき（Lv70 の個体など）も当てる（seeds.always）。
 // 進化先を選んでいない（既定）で 1 つに決まらない系統（イーブイなど）は進化させない
-function loadInd(id, lv = cond(id).lv) {
+function loadIndBase(id, lv = cond(id).lv) {
   // 真っ白ミント：せいかくの補正なしのせいかく（まじめ）で計算する。どの Lv でも効く
   const camp = { campTicket: CAMP, speedDown: SPD, ...(cond(id).mint ? { nature: MINT_NATURE } : {}) };
   if (lv == null) {

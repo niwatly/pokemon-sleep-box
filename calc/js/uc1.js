@@ -7,6 +7,8 @@
 // - 回答は uc1Report() で、Python の uc1_report と一字一句同じ Markdown を作る
 // - いいキャンプチケット: campTicket=true で おてつだいスピード1.2倍（時間は÷1.2）と最大所持数1.2倍（切り上げ）
 // - おてつだいスピードダウン: speedDown=1.15 や 1.35 で おてつだい時間に掛ける（EX フィールドの合わないポケモンの仮定。速くなる側は扱わない）
+// - おてつだいボーナス: helpBonus=チームのおてつだいボーナスの数（自分の分を含む）。1 つにつき おてつだいスピードのサブスキルと同じ軽減幅に 0.05 を足す（上限 0.35 は共通）。
+//   0（既定）はステータス画面の値（自分の分も含めない）で、チーム編成画面の値は数を渡す
 // - UC5 向けに、1時間あたりの食材の期待値を ingredientsPerHour() で返す
 //
 // Python と合わせるための書き方:
@@ -42,6 +44,8 @@ export const NATURES = {
 };
 
 export const SUBSKILL_SPEED = { "おてつだいスピードS": 0.07, "おてつだいスピードM": 0.14 };
+export const HELP_BONUS_SPEED = 0.05; // おてつだいボーナス 1 つの軽減幅（チーム全体に効く）
+export const HELP_BONUS_MAX = 5; // チームは 5 体で、同じサブスキルは 1 体に 1 つ
 export const SUBSKILL_ING = { "食材確率アップS": 1, "食材確率アップM": 2 }; // 単位×0.18
 export const SUBSKILL_SKILL = { "スキル確率アップS": 1, "スキル確率アップM": 2 }; // 単位×0.18
 export const SUBSKILL_CARRY = { "最大所持数アップS": 1, "最大所持数アップM": 2, "最大所持数アップL": 3 }; // 単位×6
@@ -151,6 +155,7 @@ export class Individual {
     this.camp_ticket = camp_ticket; // いいキャンプチケットを使っているか
     this.pair = pair; // チームの条件：ラティオスとラティアスを一緒に編成するか（下の TEAM_BOX）
     this.speed_down = 1; // おてつだいスピードダウン（おてつだい時間に掛ける。1 はなし）
+    this.help_bonus = 0; // チームのおてつだいボーナスの数（自分の分を含む。0 はステータス画面の値）
   }
 
   get activeSubskills() {
@@ -161,7 +166,9 @@ export class Individual {
     const b = this.base;
     const [natTime, natIng, natSkill] = item(NATURES, this.nature);
     const subs = this.activeSubskills;
-    const speedCut = Math.min(0.35, pySum(subs.map((s) => get(SUBSKILL_SPEED, s, 0))));
+    const speeds = subs.map((s) => get(SUBSKILL_SPEED, s, 0));
+    if (this.help_bonus) speeds.push(HELP_BONUS_SPEED * this.help_bonus); // 0 のときは足さない（Python の版と同じ値のまま）
+    const speedCut = Math.min(0.35, pySum(speeds));
     const rib = ribbonStage(this.sleep_together_minutes);
     const left = b.evolutionLeft;
     let ribCut = 0.0;
@@ -480,7 +487,8 @@ export function simulate(ind, mode, durationSec, tapIntervalSec = null, sleepSta
 // sleepMinutes: 一緒に眠った時間を仮定する（分）。null なら個体の今の値（未登録なら区分で代用した値）
 // pair：チームの条件（上の TEAM_BOX）
 // speedDown：おてつだいスピードダウン（おてつだい時間に掛ける。1 はなし。JS だけ）
-export function loadIndividual(data, ref, { assumedLevel = null, evolveTo = null, campTicket = false, seeds = {}, sleepMinutes = null, nature = null, pair = false, speedDown = 1 } = {}) {
+// helpBonus：チームのおてつだいボーナスの数（自分の分を含む。0 はステータス画面の値。JS だけ）
+export function loadIndividual(data, ref, { assumedLevel = null, evolveTo = null, campTicket = false, seeds = {}, sleepMinutes = null, nature = null, pair = false, speedDown = 1, helpBonus = 0 } = {}) {
   const r = resolve(data, ref, assumedLevel, evolveTo, seeds);
   if (sleepMinutes != null && sleepMinutes !== r.sleep_minutes) {
     r.sleep_minutes = sleepMinutes;
@@ -497,6 +505,7 @@ export function loadIndividual(data, ref, { assumedLevel = null, evolveTo = null
   const ind = new Individual(p.species_key, p.level, p.nature, p.subskills, p.ingredients,
     { ...p.main_skill }, r.sleep_minutes, r.base, campTicket, pair);
   ind.speed_down = speedDown;
+  ind.help_bonus = helpBonus;
   return [ind, r];
 }
 

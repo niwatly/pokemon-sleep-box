@@ -202,13 +202,20 @@ const simWork = (band, aw, sl, key) => {
   return `<span class="cl row${on ? " chg" : ""}">稼働</span><label class="ywork slider"><input type="range" min="60" max="${s ? 720 : 1080}" step="30" value="${v}" ${key}="${s ? "sl" : "aw"}" aria-label="${s ? "睡眠中" : "起床中"}の稼働時間"><output${on ? ' class="chg"' : ""}>${hm(v)}</output></label>`;
 };
 //  simCond：条件の組。grow は「育成ブースト」の chip、env は「環境」の chip（いいキャンプチケット、常時いつのまに育成、おてつだいスピードダウンの受け口の属性）、
+//   hb は「環境」の行の最後に足す chip（おてつだいのおてつだいボーナスの数。選抜には無い）、
 //   work は稼働時間の行、reset は戻すアイコンの受け口、def は開いたときのままか（戻すアイコンを押せない形に）
 // 戻すアイコン（仮定をすべて外す）。おてつだいは section の見出しの右端、選抜は環境の行の右端
 const resetBtn = (attr, def) => `<button type="button" class="creset" ${attr} aria-label="仮定をすべて外す"${def ? " disabled" : ""}></button>`;
-const simCond = ({ grow, camp, sneaky, spd, work, reset, def }) => `<div class="cgrid">
+const simCond = ({ grow, camp, sneaky, spd, hb = "", work, reset, def }) => `<div class="cgrid">
     <span class="cl">育成<br>ﾌﾞｰｽﾄ</span><div class="tchips" role="group" aria-label="育成ブースト">${grow}</div>
-    <span class="cl">環境</span><div class="tchips" role="group" aria-label="環境"><button type="button" class="tchip${CAMP ? " chg" : ""}" ${camp} aria-pressed="${CAMP}">いいキャンプチケット</button><button type="button" class="tchip${SNEAKY ? " chg" : ""}" ${sneaky} aria-pressed="${SNEAKY}">常時いつのまに育成</button>${simSpd(spd)}${reset ? resetBtn(reset, def) : ""}</div>
+    <span class="cl">環境</span><div class="tchips" role="group" aria-label="環境"><button type="button" class="tchip${CAMP ? " chg" : ""}" ${camp} aria-pressed="${CAMP}">いいキャンプチケット</button><button type="button" class="tchip${SNEAKY ? " chg" : ""}" ${sneaky} aria-pressed="${SNEAKY}">常時いつのまに育成</button>${simSpd(spd)}${hb}${reset ? resetBtn(reset, def) : ""}</div>
     ${work}</div>`;
+//  simHelpBonus：おてつだいボーナスの数の increment chip（個体を読めなければ出さない）
+const simHelpBonus = (id) => {
+  let ind; try { [ind] = loadInd(id); } catch (e) { return ""; }
+  const own = ownHelpBonus(ind), v = ind.help_bonus;
+  return counterChip("data-hb", "おてつだいボーナス", v, { min: own, max: U.HELP_BONUS_MAX, unit: "人", chg: v !== own });
+};
 function condView(p) {
   const id = p.id, c = cond(id);
   const onOf = (x, k) => !!x[k];
@@ -231,7 +238,9 @@ function condView(p) {
   const ge = growthEvo(p), evOf = (x) => (onOf(x, "fevo") ? (x.evo ?? ge.def) : p.species_ja), evNow = evOf(c);
   //  中立は「なし」（進化させない）。進化の先が無い個体は押せない「進化 なし」
   const evo = ge.opts ? simEvo("data-gevo", ge.opts, evNow, evNow === p.species_ja ? "なし" : evNow, evNow !== p.species_ja) : simEvoNone("この先の進化が無く、進化を戻す計算はしない"); // 押せない形で薄く
-  const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", work });
+  // おてつだいボーナス：チームの数の increment chip。中立（初めの値）は個体自身の開放分で、それより減らせない
+  const hb = simHelpBonus(id);
+  const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", hb, work });
   const pane = (k, html) => `<div class="lvp" data-lvp="${k}"${(k === "lv") === lv ? "" : " inert"}>${html}</div>`;
   return `<section class="cnd" aria-label="${lv ? "レベリング" : "シミュレーション"}">${sech(`<span class="lvt"><span${lv ? ' aria-hidden="true"' : ""}>シミュレーション</span><span${lv ? "" : ' aria-hidden="true"'}>レベリング</span></span>${tg}${lv ? preQ("growth", PRE.growth || []) : ""}`, resetBtn('data-act="sim-reset"', detIsDef(id)))}<div class="ccard">${lvPick(p, lvs, ok)}<div class="lvsw">${pane("sim", simBody)}${pane("lv", lvBody)}</div></div></section>`;
 }
