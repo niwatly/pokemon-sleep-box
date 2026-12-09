@@ -12,13 +12,13 @@
   const H = 16;
 
   // ---------- 料理の一覧 ----------
-  // R9: 料理は全料理のレシピ（kit/meals_all.js）から。対象＝なべの容量以内（キャンチケなし81・あり121）で食材3種類以上
+  // R9: 料理は全料理のレシピ（kit/meals_all.js）から。対象＝食材3種類以上
+  //  なべの容量（キャンチケなし81・あり121）では絞らない。料理の一覧はキャンチケによらず同じ
   const CAT_JA = { curry: 'カレー・シチュー', salad: 'サラダ', dessert: 'デザート・ドリンク' };
   const SHORT2 = { 'からくちネギもりカレー': 'ネギもりカレー', 'ピヨピヨパンチ辛口カレー': '辛口カレー', 'じゅうなんコーンシチュー': 'コーンシチュー', 'ビルドアップマメカレー': 'マメカレー', 'ほっこりホワイトシチュー': 'ホワイトシチュー', 'めいそうスイートサラダ': 'スイートサラダ', 'くだけるアボカドサラダ': 'アボカドサラダ', 'キノコのほうしサラダ': 'ほうしサラダ', 'オーバーヒートサラダ': 'ヒートサラダ', 'くいしんぼうポテトサラダ': 'ポテトサラダ', 'ばかぢからワイルドサラダ': 'ワイルドサラダ', 'モーモーカプレーゼ': 'カプレーゼ', 'メロメロりんごのチーズサラダ': 'チーズサラダ', 'はやおきコーヒーゼリー': 'コーヒーゼリー', 'だいばくはつポップコーン': 'ポップコーン', 'ちからもちソイドーナッツ': 'ソイドーナッツ', 'ネロリのデトックスティー': 'デトックスティー', 'ふくつのジンジャークッキー': 'ジンジャークッキー', 'あくまのキッスフルーツオレ': 'フルーツオレ', 'あまいかおりチョコケーキ': 'チョコケーキ', 'おおきいマラサダ': 'マラサダ' };
   // K2J: 食材の英名キー → 日本語名（DS.ing_energy の key → ingredient）
-  function allMeals(DSM, M, K2J, camp) {
-    const cap = camp ? 121 : 81;
-    return DSM.filter((m) => m.total <= cap && Object.keys(m.need).length >= 3).map((m) => {
+  function allMeals(DSM, M, K2J) {
+    return DSM.filter((m) => Object.keys(m.need).length >= 3).map((m) => {
       const need = {}; for (const [k, n] of Object.entries(m.need)) need[K2J[k]] = Number(n);
       const o = { id: m.id, name: m.name, label: m.short || SHORT2[m.name] || m.name, category: CAT_JA[m.category], energy: Number(m.energy), need };
       o.eTot = Object.entries(need).reduce((a, [k, n]) => a + M.E[k] * n, 0);

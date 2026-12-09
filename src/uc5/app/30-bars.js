@@ -7,7 +7,6 @@
 // 選んでいる枠をもう一度押すと外す。外せる枠には右上に ×
 function renderMealbar() {
   const meal = mealOf(), f = S.focus;
-  const outM = !meal && S.meal ? W[!S.camp].M.meals.find((m) => m.name === S.meal) : null;
   // 1 回分に届かなくても札を出す（絵は薄いまま）。
   // 選んだ料理の絵の右上に回分（×1.6。料理のカードと同じ決まり：メンバーがいて 1 回分に届けば。届かなければ絵を薄く）、
   //  右に料理のエナジー（今のチームの段の合計＝料理のカードの数と同じ）と単位。前は図の左上に「0.53 回分」
@@ -20,7 +19,7 @@ function renderMealbar() {
     const shown = ok1 ? sc : B.V / meal.energy;
     mv = { img: `<span class="mbiw${!withTeam || ok1 ? '' : ' dim'}">${mealIc(meal.name, 'mi')}${withTeam && shown >= 0.05 ? `<b class="vsv num">×${shown.toFixed(1)}</b>` : ''}</span>`, e: `<b class="mbe num" data-meal="${esc(meal.name)}">${fmtE(B.V)}<small>エナジー</small></b>` };
   }
-  const base = `<button class="btn mb mbase ${meal ? '' : 'uc5-empty'} ${f === 'meal' ? 'focus' : ''}" data-mealbar="1" aria-pressed="${f === 'meal'}" aria-label="料理${meal ? ' ' + esc(meal.label) : 'を選ぶ'}">${meal ? (mv ? mv.img : mealIc(meal.name, 'mi')) : ''}<span class="mn">${meal ? esc(meal.label) : outM ? esc(outM.label) + 'は入らない' : '＋ 料理を選ぶ'}</span>${mv ? mv.e : ''}</button>`; // 料理が無いときは、メンバーの空き枠と同じ「＋」の形
+  const base = `<button class="btn mb mbase ${meal ? '' : 'uc5-empty'} ${f === 'meal' ? 'focus' : ''}" data-mealbar="1" aria-pressed="${f === 'meal'}" aria-label="料理${meal ? ' ' + esc(meal.label) : 'を選ぶ'}">${meal ? (mv ? mv.img : mealIc(meal.name, 'mi')) : ''}<span class="mn">${meal ? esc(meal.label) : '＋ 料理を選ぶ'}</span>${mv ? mv.e : ''}</button>`; // 料理が無いときは、メンバーの空き枠と同じ「＋」の形
   // 料理のエナジーは操作の一番の結果なので、前の数から数え上げ／数え下げる。動きを減らす設定ではそのまま
   //  料理を替えたときは別の料理の数なので、数えずにその場で替える
   const bar = byId('mealbar'), ob = bar.querySelector('.mbe'), from = ob && meal && ob.dataset.meal === meal.name ? +ob.firstChild.textContent.replace(/,/g, '') : null;

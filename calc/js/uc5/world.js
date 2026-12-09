@@ -17,7 +17,7 @@
   function build(DS, DSM, camp, DSV, K2J) {
     DSV = DSV || dataOf(DS); K2J = K2J || k2jOf(DS);
     const M = team_.build(DSV, camp);
-    M.meals.splice(0, M.meals.length, ...meal_.allMeals(DSM, M, K2J, camp));
+    M.meals.splice(0, M.meals.length, ...meal_.allMeals(DSM, M, K2J));
     const box = DS.members.filter((m) => m.camp === camp);
     const dex = DS.vmembers.filter((m) => m.camp === camp);
     const byKey = new Map(), keyOf = new Map(), ord = new Map();
