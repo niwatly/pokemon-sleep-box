@@ -124,19 +124,32 @@ function mealList() {
   const itemH = (k, a, need) => (k in need && a >= 1 - 1e-6
     ? `<span class="vit"><img src="${ingImg(k) || ''}" alt="${esc(sh(k))}"><b class="num">${Math.floor(a + 1e-6)}/${need[k]}</b></span>`
     : `<span class="vit uc5-off" aria-label="${esc(sh(k))}（この料理に使わない）"><img src="${ingImg(k) || ''}" alt=""></span>`);
-  const cardOf = ({ v, b }) => {
+  // inner：stacked list item の行の中身（部品のボタンの中に置くので、外の枠とボタンを持たない span の形）
+  const cardOf = ({ v, b }, inner) => {
     const m = v.m, on = cur && cur.id === m.id, sc = b.s1, ok1 = sc >= 1 - 1e-9;
     const shown = ok1 ? sc : b.rows.reduce((a, r) => a + r.E, 0) / m.energy; // 1 回分に届かないときは、1 回分の何割集まったか
     const rowH = (r, i) => { const mm = mem(r.t.k), img = mm && pkImg(mm); return `<span class="uc5-vrow${i === 0 ? ' ace' : ''}"><span class="vav">${img ? `<img src="${img}" alt="${esc(nameOf(mm))}">` : `<span class="vnm">${esc(nameOf(mm))}</span>`}</span><span class="vits">${r.items.map(([k, a, x]) => (x ? extH(k, a, mm) : itemH(k, a, b.need))).join('')}</span><b class="ve num">${fmtE(r.E)}</b></span>`; };
     const missH = b.missing.length ? `<span class="uc5-vrow vmissr"><span class="vav uc5-empty" aria-label="だれも持ってこない"></span><span class="vits">${b.missing.map((k) => `<span class="vit uc5-none"><img src="${ingImg(k) || ''}" alt="${esc(sh(k))}"><b class="num">0/${b.need[k]}</b></span>`).join('')}</span><span></span></span>` : '';
-    return `<div class="vcard${on ? ' cur' : ''}"><button class="vmain" data-meal="${esc(m.name)}" aria-pressed="${!!on}" aria-label="${esc(m.label)}（${CAT1[m.category]}） ${esc(nameOf(aceM))}の貢献 ${fmtE(b.rows[0].E)}${withTeam ? `・今のチームで${ok1 ? sc.toFixed(1) + '回分' : SHORT_L}` : ''}">`
+    const body = ''
       + `<span class="vmiw${!withTeam || ok1 ? '' : ' dim'}">${mealImg(m.name) ? `<img class="vmi" src="${mealImg(m.name)}" alt="">` : '<span class="vmi"></span>'}${withTeam && shown >= 0.05 ? `<b class="vsv num">×${shown.toFixed(1)}</b>` : ''}</span>`
       + `<span class="uc5-nm">${esc(m.label)}</span>`
       // 利用者のワイヤー: 2 段だけ。1 段目＝料理の絵・名前・料理のエナジー（チームの段の合計。単位「エナジー」はここ）、
       //  2 段目＝個体の段（エースが先、メンバー、持ってこない食材）。どの段も同じ形で、少しだけ字下げ
       + `<b class="vtot num">${fmtE(b.rows.reduce((a, r) => a + r.E, 0))}<small>エナジー</small></b>`
-      + `<span class="vrows">${b.rows.map(rowH).join('')}${missH}</span></button></div>`;
+      + `<span class="vrows">${b.rows.map(rowH).join('')}${missH}</span>`;
+    const lab = `${m.label}（${CAT1[m.category]}） ${nameOf(aceM)}の貢献 ${fmtE(b.rows[0].E)}${withTeam ? `・今のチームで${ok1 ? sc.toFixed(1) + '回分' : SHORT_L}` : ''}`;
+    if (inner) return { label: lab, html: `<span class="vmain">${body}</span>` };
+    return `<div class="vcard${on ? ' cur' : ''}"><button class="vmain" data-meal="${esc(m.name)}" aria-pressed="${!!on}" aria-label="${esc(lab)}">${body}</button></div>`;
   };
   // 見出しの行はなくし、区分の札の段の右に「起床中 15:30」
-  return { tb: toolbar(catChips(S.filter), `<span class="tbt" aria-label="${winL()}">起床中 ${hmS(S.T)}</span>`), html: `<div class="mlist vlist"><div class="vcards">${rows.map(cardOf).join('')}</div></div>`, sig };
+  // 料理のエナジー（カードの右上の数＝チームの段の合計）が 0 の料理は、一覧の終わりで stacked list item の 1 行にまとめる（2 品以上のとき。持ち主「エナジー0は stackedlist でまとめようか」）。
+  //  代表は選んでいる料理（組の中にあれば）、なければ組の先頭。代表を押す＝その料理を選ぶ（選び直しでも外さない）。開いた中で選ぶ＝その料理を選んで閉じる
+  const tot = (r) => r.b.rows.reduce((a, x) => a + x.E, 0);
+  const live = rows.filter((r) => tot(r) >= 0.5), zero = rows.filter((r) => tot(r) < 0.5);
+  let zh = zero.map((r) => cardOf(r)).join('');
+  if (zero.length > 1 && SLI) {
+    const ri = Math.max(0, zero.findIndex((r) => cur && cur.id === r.v.m.id)), on = !!cur && zero[ri].v.m.id === cur.id;
+    zh = SLI.html({ options: zero.map((r) => ({ ...cardOf(r, true), value: r.v.m.name })), rep: ri, on, open: !!S.open['meal:meal0'], name: 'エナジーが 0 の料理', cls: `vcard mzero${on ? ' uc5-on' : ''}`, attrs: 'data-grp="meal0" data-mealgrp' });
+  }
+  return { tb: toolbar(catChips(S.filter), `<span class="tbt" aria-label="${winL()}">起床中 ${hmS(S.T)}</span>`), html: `<div class="mlist vlist"><div class="vcards">${live.map((r) => cardOf(r)).join('')}${zh}</div></div>`, sig };
 }

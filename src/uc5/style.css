@@ -447,3 +447,9 @@
 /* 地の上に出した一覧は、左右の余白を持たない */
 .uc5 .vcards,.uc5 .crows,.uc5 .plans,.uc5 .cards{padding-left:0;padding-right:0}
 .uc5 .tb,.uc5 .uc5-cap{padding-left:0;padding-right:0}
+/* 料理の一覧のエナジーが 0 の料理の組は stacked list item（10-meals.js）。ここは置き場だけ：
+   外の枠は料理のカード（.vcard）の形のまま（角も料理のカードにそろえる）。行の中身は .vmain（ボタンの中の span）。
+   選んでいる料理が組の代表のときは、ほかの料理のカードの選んでいる形（淡い藍の面と 1px の枠）。✓ は出さない */
+.uc5 .sli.mzero{--radius-part:var(--radius-surface)}
+.uc5 .sli.mzero .vmain{cursor:inherit}
+.uc5 .sli.mzero.uc5-on:not(.open){--sli-bg:var(--act-soft);background:var(--act-soft);box-shadow:inset 0 0 0 1px var(--act)}
