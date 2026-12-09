@@ -3434,6 +3434,18 @@
    "camp": false,
    "hph": 3.798670465337132,
    "id": "p003",
+   "skill": {
+    "acts": 0.05699999999999965,
+    "amount": 11,
+    "cands": [
+     "あまいミツ"
+    ],
+    "food": 0.05,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Ivysaur",
    "type": "grass"
   },
@@ -3448,29 +3460,22 @@
    "camp": false,
    "hph": 3.970223325062035,
    "id": "p005",
+   "skill": {
+    "acts": 0.05512500000000019,
+    "amount": 11,
+    "cands": [
+     "あまいミツ",
+     "あんみんトマト",
+     "ワカクサ大豆"
+    ],
+    "food": 0.15,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Butterfree",
    "type": "bug"
-  },
-  {
-   "camp": false,
-   "hph": 4.395604395604396,
-   "id": "p006",
-   "species": "Charizard",
-   "type": "fire"
-  },
-  {
-   "camp": false,
-   "hph": 3.6003600360036003,
-   "id": "p007",
-   "species": "Blastoise",
-   "type": "water"
-  },
-  {
-   "camp": false,
-   "hph": 3.0337504740235115,
-   "id": "p008",
-   "species": "Blastoise",
-   "type": "water"
   },
   {
    "camp": false,
@@ -3586,13 +3591,6 @@
   },
   {
    "camp": false,
-   "hph": 3.525782282944028,
-   "id": "p023",
-   "species": "Onix",
-   "type": "rock"
-  },
-  {
-   "camp": false,
    "hph": 3.481288076588337,
    "id": "p024",
    "species": "Marowak",
@@ -3610,13 +3608,6 @@
    "hph": 3.014318010550113,
    "id": "p026",
    "species": "Ditto",
-   "type": "normal"
-  },
-  {
-   "camp": false,
-   "hph": 2.5806451612903225,
-   "id": "p027",
-   "species": "Eevee",
    "type": "normal"
   },
   {
@@ -3670,24 +3661,10 @@
   },
   {
    "camp": false,
-   "hph": 4.303388918773534,
-   "id": "p047",
-   "species": "Steelix",
-   "type": "steel"
-  },
-  {
-   "camp": false,
    "hph": 2.8653295128939824,
    "id": "p048",
    "species": "Shuckle",
    "type": "bug"
-  },
-  {
-   "camp": false,
-   "hph": 3.814973772055317,
-   "id": "p049",
-   "species": "Delibird",
-   "type": "flying"
   },
   {
    "camp": false,
@@ -3777,13 +3754,6 @@
    "id": "p061",
    "species": "Banette",
    "type": "ghost"
-  },
-  {
-   "camp": false,
-   "hph": 3.023431594860166,
-   "id": "p062",
-   "species": "Walrein",
-   "type": "ice"
   },
   {
    "camp": false,
@@ -3985,6 +3955,18 @@
    "camp": true,
    "hph": 4.5584045584045585,
    "id": "p003",
+   "skill": {
+    "acts": 0.06839999999999953,
+    "amount": 11,
+    "cands": [
+     "あまいミツ"
+    ],
+    "food": 0.05,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Ivysaur",
    "type": "grass"
   },
@@ -3999,29 +3981,22 @@
    "camp": true,
    "hph": 4.764267990074441,
    "id": "p005",
+   "skill": {
+    "acts": 0.06650000000000018,
+    "amount": 11,
+    "cands": [
+     "あまいミツ",
+     "あんみんトマト",
+     "ワカクサ大豆"
+    ],
+    "food": 0.15,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Butterfree",
    "type": "bug"
-  },
-  {
-   "camp": true,
-   "hph": 5.274725274725275,
-   "id": "p006",
-   "species": "Charizard",
-   "type": "fire"
-  },
-  {
-   "camp": true,
-   "hph": 4.32043204320432,
-   "id": "p007",
-   "species": "Blastoise",
-   "type": "water"
-  },
-  {
-   "camp": true,
-   "hph": 3.6405005688282137,
-   "id": "p008",
-   "species": "Blastoise",
-   "type": "water"
   },
   {
    "camp": true,
@@ -4137,13 +4112,6 @@
   },
   {
    "camp": true,
-   "hph": 4.230938739532833,
-   "id": "p023",
-   "species": "Onix",
-   "type": "rock"
-  },
-  {
-   "camp": true,
    "hph": 4.177545691906006,
    "id": "p024",
    "species": "Marowak",
@@ -4161,13 +4129,6 @@
    "hph": 3.617181612660135,
    "id": "p026",
    "species": "Ditto",
-   "type": "normal"
-  },
-  {
-   "camp": true,
-   "hph": 3.096774193548387,
-   "id": "p027",
-   "species": "Eevee",
    "type": "normal"
   },
   {
@@ -4221,24 +4182,10 @@
   },
   {
    "camp": true,
-   "hph": 5.164066702528241,
-   "id": "p047",
-   "species": "Steelix",
-   "type": "steel"
-  },
-  {
-   "camp": true,
    "hph": 3.4383954154727787,
    "id": "p048",
    "species": "Shuckle",
    "type": "bug"
-  },
-  {
-   "camp": true,
-   "hph": 4.577968526466381,
-   "id": "p049",
-   "species": "Delibird",
-   "type": "flying"
   },
   {
    "camp": true,
@@ -4328,13 +4275,6 @@
    "id": "p061",
    "species": "Banette",
    "type": "ghost"
-  },
-  {
-   "camp": true,
-   "hph": 3.6281179138321997,
-   "id": "p062",
-   "species": "Walrein",
-   "type": "ice"
   },
   {
    "camp": true,
@@ -7954,6 +7894,18 @@
    "camp": false,
    "hph": 3.798670465337132,
    "id": "p003",
+   "skill": {
+    "acts": 0.05699999999999965,
+    "amount": 11,
+    "cands": [
+     "あまいミツ"
+    ],
+    "food": 0.05,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Ivysaur",
    "type": "grass"
   },
@@ -7968,29 +7920,22 @@
    "camp": false,
    "hph": 3.970223325062035,
    "id": "p005",
+   "skill": {
+    "acts": 0.05512500000000019,
+    "amount": 11,
+    "cands": [
+     "あまいミツ",
+     "あんみんトマト",
+     "ワカクサ大豆"
+    ],
+    "food": 0.15,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Butterfree",
    "type": "bug"
-  },
-  {
-   "camp": false,
-   "hph": 4.395604395604396,
-   "id": "p006",
-   "species": "Charizard",
-   "type": "fire"
-  },
-  {
-   "camp": false,
-   "hph": 3.6003600360036003,
-   "id": "p007",
-   "species": "Blastoise",
-   "type": "water"
-  },
-  {
-   "camp": false,
-   "hph": 3.0337504740235115,
-   "id": "p008",
-   "species": "Blastoise",
-   "type": "water"
   },
   {
    "camp": false,
@@ -8106,13 +8051,6 @@
   },
   {
    "camp": false,
-   "hph": 3.525782282944028,
-   "id": "p023",
-   "species": "Onix",
-   "type": "rock"
-  },
-  {
-   "camp": false,
    "hph": 3.481288076588337,
    "id": "p024",
    "species": "Marowak",
@@ -8130,13 +8068,6 @@
    "hph": 3.014318010550113,
    "id": "p026",
    "species": "Ditto",
-   "type": "normal"
-  },
-  {
-   "camp": false,
-   "hph": 2.5806451612903225,
-   "id": "p027",
-   "species": "Eevee",
    "type": "normal"
   },
   {
@@ -8190,24 +8121,10 @@
   },
   {
    "camp": false,
-   "hph": 4.303388918773534,
-   "id": "p047",
-   "species": "Steelix",
-   "type": "steel"
-  },
-  {
-   "camp": false,
    "hph": 2.8653295128939824,
    "id": "p048",
    "species": "Shuckle",
    "type": "bug"
-  },
-  {
-   "camp": false,
-   "hph": 3.814973772055317,
-   "id": "p049",
-   "species": "Delibird",
-   "type": "flying"
   },
   {
    "camp": false,
@@ -8297,13 +8214,6 @@
    "id": "p061",
    "species": "Banette",
    "type": "ghost"
-  },
-  {
-   "camp": false,
-   "hph": 3.023431594860166,
-   "id": "p062",
-   "species": "Walrein",
-   "type": "ice"
   },
   {
    "camp": false,
@@ -8505,6 +8415,18 @@
    "camp": true,
    "hph": 4.5584045584045585,
    "id": "p003",
+   "skill": {
+    "acts": 0.06839999999999953,
+    "amount": 11,
+    "cands": [
+     "あまいミツ"
+    ],
+    "food": 0.05,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Ivysaur",
    "type": "grass"
   },
@@ -8519,29 +8441,22 @@
    "camp": true,
    "hph": 4.764267990074441,
    "id": "p005",
+   "skill": {
+    "acts": 0.06650000000000018,
+    "amount": 11,
+    "cands": [
+     "あまいミツ",
+     "あんみんトマト",
+     "ワカクサ大豆"
+    ],
+    "food": 0.15,
+    "kind": "draw",
+    "lv": 3,
+    "lv_assumed": false,
+    "mult": 1
+   },
    "species": "Butterfree",
    "type": "bug"
-  },
-  {
-   "camp": true,
-   "hph": 5.274725274725275,
-   "id": "p006",
-   "species": "Charizard",
-   "type": "fire"
-  },
-  {
-   "camp": true,
-   "hph": 4.32043204320432,
-   "id": "p007",
-   "species": "Blastoise",
-   "type": "water"
-  },
-  {
-   "camp": true,
-   "hph": 3.6405005688282137,
-   "id": "p008",
-   "species": "Blastoise",
-   "type": "water"
   },
   {
    "camp": true,
@@ -8657,13 +8572,6 @@
   },
   {
    "camp": true,
-   "hph": 4.230938739532833,
-   "id": "p023",
-   "species": "Onix",
-   "type": "rock"
-  },
-  {
-   "camp": true,
    "hph": 4.177545691906006,
    "id": "p024",
    "species": "Marowak",
@@ -8681,13 +8589,6 @@
    "hph": 3.617181612660135,
    "id": "p026",
    "species": "Ditto",
-   "type": "normal"
-  },
-  {
-   "camp": true,
-   "hph": 3.096774193548387,
-   "id": "p027",
-   "species": "Eevee",
    "type": "normal"
   },
   {
@@ -8741,24 +8642,10 @@
   },
   {
    "camp": true,
-   "hph": 5.164066702528241,
-   "id": "p047",
-   "species": "Steelix",
-   "type": "steel"
-  },
-  {
-   "camp": true,
    "hph": 3.4383954154727787,
    "id": "p048",
    "species": "Shuckle",
    "type": "bug"
-  },
-  {
-   "camp": true,
-   "hph": 4.577968526466381,
-   "id": "p049",
-   "species": "Delibird",
-   "type": "flying"
   },
   {
    "camp": true,
@@ -8848,13 +8735,6 @@
    "id": "p061",
    "species": "Banette",
    "type": "ghost"
-  },
-  {
-   "camp": true,
-   "hph": 3.6281179138321997,
-   "id": "p062",
-   "species": "Walrein",
-   "type": "ice"
   },
   {
    "camp": true,
@@ -9224,42 +9104,6 @@
   },
   {
    "camp": false,
-   "id": "p006",
-   "individual": "らもた",
-   "level": 60,
-   "main": "マメミート・あったかジンジャー",
-   "pattern": "AAB",
-   "slots": "マメミート2・マメミート5・あったかジンジャー7",
-   "specialty": "食材",
-   "species": "リザードン",
-   "verified": false
-  },
-  {
-   "camp": false,
-   "id": "p007",
-   "individual": "にもた",
-   "level": 60,
-   "main": "リラックスカカオ",
-   "pattern": "ABB",
-   "slots": "モーモーミルク2・リラックスカカオ3・リラックスカカオ5",
-   "specialty": "食材",
-   "species": "カメックス",
-   "verified": false
-  },
-  {
-   "camp": false,
-   "id": "p008",
-   "individual": "ぴちの",
-   "level": 30,
-   "main": "モーモーミルク",
-   "pattern": "AA",
-   "slots": "モーモーミルク2・モーモーミルク5",
-   "specialty": "食材",
-   "species": "カメックス",
-   "verified": false
-  },
-  {
-   "camp": false,
    "id": "p009",
    "individual": "へちこ",
    "level": 61,
@@ -9416,18 +9260,6 @@
   },
   {
    "camp": false,
-   "id": "p023",
-   "individual": "くりの",
-   "level": 53,
-   "main": "あんみんトマト",
-   "pattern": "AA",
-   "slots": "あんみんトマト1・あんみんトマト2",
-   "specialty": "きのみ",
-   "species": "イワーク",
-   "verified": false
-  },
-  {
-   "camp": false,
    "id": "p024",
    "individual": "むちり",
    "level": 51,
@@ -9460,18 +9292,6 @@
    "slots": "ピュアなオイル2・ふといながねぎ3・おいしいシッポ3",
    "specialty": "食材",
    "species": "メタモン",
-   "verified": false
-  },
-  {
-   "camp": false,
-   "id": "p027",
-   "individual": "イーブイ",
-   "level": 60,
-   "main": "モーモーミルク",
-   "pattern": "AAA",
-   "slots": "モーモーミルク1・モーモーミルク2・モーモーミルク4",
-   "specialty": "スキル",
-   "species": "イーブイ",
    "verified": false
   },
   {
@@ -9560,18 +9380,6 @@
   },
   {
    "camp": false,
-   "id": "p047",
-   "individual": "くもこ",
-   "level": 65,
-   "main": "マメミート・あんみんトマト",
-   "pattern": "ABA",
-   "slots": "あんみんトマト1・マメミート2・あんみんトマト4",
-   "specialty": "きのみ",
-   "species": "ハガネール",
-   "verified": false
-  },
-  {
-   "camp": false,
    "id": "p048",
    "individual": "ぱちこ",
    "level": 50,
@@ -9580,18 +9388,6 @@
    "slots": "ピュアなオイル1・ピュアなオイル2",
    "specialty": "スキル",
    "species": "ツボツボ",
-   "verified": false
-  },
-  {
-   "camp": false,
-   "id": "p049",
-   "individual": "ろちこ",
-   "level": 50,
-   "main": "とくせんエッグ",
-   "pattern": "AA",
-   "slots": "とくせんエッグ2・とくせんエッグ5",
-   "specialty": "食材",
-   "species": "デリバード",
    "verified": false
   },
   {
@@ -9700,18 +9496,6 @@
    "slots": "ピュアなオイル1・あったかジンジャー2・あじわいキノコ3",
    "specialty": "きのみ",
    "species": "ジュペッタ",
-   "verified": false
-  },
-  {
-   "camp": false,
-   "id": "p062",
-   "individual": "ふるこ",
-   "level": 60,
-   "main": "マメミート・あったかジンジャー",
-   "pattern": "ABC",
-   "slots": "ピュアなオイル1・マメミート3・あったかジンジャー4",
-   "specialty": "きのみ",
-   "species": "トドゼルガ",
    "verified": false
   },
   {
@@ -10064,42 +9848,6 @@
   },
   {
    "camp": true,
-   "id": "p006",
-   "individual": "らもた",
-   "level": 60,
-   "main": "マメミート・あったかジンジャー",
-   "pattern": "AAB",
-   "slots": "マメミート2・マメミート5・あったかジンジャー7",
-   "specialty": "食材",
-   "species": "リザードン",
-   "verified": false
-  },
-  {
-   "camp": true,
-   "id": "p007",
-   "individual": "にもた",
-   "level": 60,
-   "main": "リラックスカカオ",
-   "pattern": "ABB",
-   "slots": "モーモーミルク2・リラックスカカオ3・リラックスカカオ5",
-   "specialty": "食材",
-   "species": "カメックス",
-   "verified": false
-  },
-  {
-   "camp": true,
-   "id": "p008",
-   "individual": "ぴちの",
-   "level": 30,
-   "main": "モーモーミルク",
-   "pattern": "AA",
-   "slots": "モーモーミルク2・モーモーミルク5",
-   "specialty": "食材",
-   "species": "カメックス",
-   "verified": false
-  },
-  {
-   "camp": true,
    "id": "p009",
    "individual": "へちこ",
    "level": 61,
@@ -10256,18 +10004,6 @@
   },
   {
    "camp": true,
-   "id": "p023",
-   "individual": "くりの",
-   "level": 53,
-   "main": "あんみんトマト",
-   "pattern": "AA",
-   "slots": "あんみんトマト1・あんみんトマト2",
-   "specialty": "きのみ",
-   "species": "イワーク",
-   "verified": false
-  },
-  {
-   "camp": true,
    "id": "p024",
    "individual": "むちり",
    "level": 51,
@@ -10300,18 +10036,6 @@
    "slots": "ピュアなオイル2・ふといながねぎ3・おいしいシッポ3",
    "specialty": "食材",
    "species": "メタモン",
-   "verified": false
-  },
-  {
-   "camp": true,
-   "id": "p027",
-   "individual": "イーブイ",
-   "level": 60,
-   "main": "モーモーミルク",
-   "pattern": "AAA",
-   "slots": "モーモーミルク1・モーモーミルク2・モーモーミルク4",
-   "specialty": "スキル",
-   "species": "イーブイ",
    "verified": false
   },
   {
@@ -10400,18 +10124,6 @@
   },
   {
    "camp": true,
-   "id": "p047",
-   "individual": "くもこ",
-   "level": 65,
-   "main": "マメミート・あんみんトマト",
-   "pattern": "ABA",
-   "slots": "あんみんトマト1・マメミート2・あんみんトマト4",
-   "specialty": "きのみ",
-   "species": "ハガネール",
-   "verified": false
-  },
-  {
-   "camp": true,
    "id": "p048",
    "individual": "ぱちこ",
    "level": 50,
@@ -10420,18 +10132,6 @@
    "slots": "ピュアなオイル1・ピュアなオイル2",
    "specialty": "スキル",
    "species": "ツボツボ",
-   "verified": false
-  },
-  {
-   "camp": true,
-   "id": "p049",
-   "individual": "ろちこ",
-   "level": 50,
-   "main": "とくせんエッグ",
-   "pattern": "AA",
-   "slots": "とくせんエッグ2・とくせんエッグ5",
-   "specialty": "食材",
-   "species": "デリバード",
    "verified": false
   },
   {
@@ -10540,18 +10240,6 @@
    "slots": "ピュアなオイル1・あったかジンジャー2・あじわいキノコ3",
    "specialty": "きのみ",
    "species": "ジュペッタ",
-   "verified": false
-  },
-  {
-   "camp": true,
-   "id": "p062",
-   "individual": "ふるこ",
-   "level": 60,
-   "main": "マメミート・あったかジンジャー",
-   "pattern": "ABC",
-   "slots": "ピュアなオイル1・マメミート3・あったかジンジャー4",
-   "specialty": "きのみ",
-   "species": "トドゼルガ",
    "verified": false
   },
   {
@@ -10844,10 +10532,35 @@
   }
  ],
  "meta": {
-  "box": 70,
+  "box": 62,
   "built_at": null,
   "db_updated_at": "2026-10-30",
   "excluded": [
+   {
+    "id": "p006",
+    "name": "らもた",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
+   },
+   {
+    "id": "p007",
+    "name": "にもた",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
+   },
+   {
+    "id": "p008",
+    "name": "ぴちの",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
+   },
+   {
+    "id": "p023",
+    "name": "くりの",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
+   },
+   {
+    "id": "p027",
+    "name": "イーブイ",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
+   },
    {
     "id": "p028",
     "name": "らちぽ",
@@ -10904,6 +10617,16 @@
     "reason": "育成検討中（status=candidate）"
    },
    {
+    "id": "p047",
+    "name": "くもこ",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
+   },
+   {
+    "id": "p049",
+    "name": "ろちこ",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S (Present) の上乗せに要る）"
+   },
+   {
     "id": "p058",
     "name": "プラスル",
     "reason": "育成検討中（status=candidate）"
@@ -10912,6 +10635,11 @@
     "id": "p059",
     "name": "マイナン",
     "reason": "育成検討中（status=candidate）"
+   },
+   {
+    "id": "p062",
+    "name": "ふるこ",
+    "reason": "メインスキルLvが未登録（Ingredient Magnet S の上乗せに要る）"
    },
    {
     "id": "p066",
@@ -11020,36 +10748,6 @@
    "id": "p005",
    "ingredient": "ワカクサ大豆",
    "per_hour": 1.0428453267162945
-  },
-  {
-   "camp": false,
-   "id": "p006",
-   "ingredient": "マメミート",
-   "per_hour": 3.12451282051282
-  },
-  {
-   "camp": false,
-   "id": "p006",
-   "ingredient": "あったかジンジャー",
-   "per_hour": 3.12451282051282
-  },
-  {
-   "camp": false,
-   "id": "p007",
-   "ingredient": "モーモーミルク",
-   "per_hour": 0.8976897689768977
-  },
-  {
-   "camp": false,
-   "id": "p007",
-   "ingredient": "リラックスカカオ",
-   "per_hour": 3.5907590759075907
-  },
-  {
-   "camp": false,
-   "id": "p008",
-   "ingredient": "モーモーミルク",
-   "per_hour": 3.971179370496777
   },
   {
    "camp": false,
@@ -11167,12 +10865,6 @@
   },
   {
    "camp": false,
-   "id": "p023",
-   "ingredient": "あんみんトマト",
-   "per_hour": 0.6981048920229176
-  },
-  {
-   "camp": false,
    "id": "p024",
    "ingredient": "あったかジンジャー",
    "per_hour": 0.39164490861618795
@@ -11206,12 +10898,6 @@
    "id": "p026",
    "ingredient": "おいしいシッポ",
    "per_hour": 0.6058779201205728
-  },
-  {
-   "camp": false,
-   "id": "p027",
-   "ingredient": "モーモーミルク",
-   "per_hour": 1.3873548387096775
   },
   {
    "camp": false,
@@ -11275,27 +10961,9 @@
   },
   {
    "camp": false,
-   "id": "p047",
-   "ingredient": "あんみんトマト",
-   "per_hour": 1.1045364891518736
-  },
-  {
-   "camp": false,
-   "id": "p047",
-   "ingredient": "マメミート",
-   "per_hour": 0.4418145956607495
-  },
-  {
-   "camp": false,
    "id": "p048",
    "ingredient": "ピュアなオイル",
    "per_hour": 1.0573065902578793
-  },
-  {
-   "camp": false,
-   "id": "p049",
-   "ingredient": "とくせんエッグ",
-   "per_hour": 4.096732474964234
   },
   {
    "camp": false,
@@ -11398,24 +11066,6 @@
    "id": "p061",
    "ingredient": "あじわいキノコ",
    "per_hour": 0.6754716981132075
-  },
-  {
-   "camp": false,
-   "id": "p062",
-   "ingredient": "ピュアなオイル",
-   "per_hour": 0.1797933988410179
-  },
-  {
-   "camp": false,
-   "id": "p062",
-   "ingredient": "マメミート",
-   "per_hour": 0.5393801965230536
-  },
-  {
-   "camp": false,
-   "id": "p062",
-   "ingredient": "あったかジンジャー",
-   "per_hour": 0.7191735953640715
   },
   {
    "camp": false,
@@ -11701,36 +11351,6 @@
   },
   {
    "camp": true,
-   "id": "p006",
-   "ingredient": "マメミート",
-   "per_hour": 3.7494153846153844
-  },
-  {
-   "camp": true,
-   "id": "p006",
-   "ingredient": "あったかジンジャー",
-   "per_hour": 3.7494153846153844
-  },
-  {
-   "camp": true,
-   "id": "p007",
-   "ingredient": "モーモーミルク",
-   "per_hour": 1.077227722772277
-  },
-  {
-   "camp": true,
-   "id": "p007",
-   "ingredient": "リラックスカカオ",
-   "per_hour": 4.308910891089108
-  },
-  {
-   "camp": true,
-   "id": "p008",
-   "ingredient": "モーモーミルク",
-   "per_hour": 4.765415244596133
-  },
-  {
-   "camp": true,
    "id": "p009",
    "ingredient": "マメミート",
    "per_hour": 2.554470842332614
@@ -11845,12 +11465,6 @@
   },
   {
    "camp": true,
-   "id": "p023",
-   "ingredient": "あんみんトマト",
-   "per_hour": 0.837725870427501
-  },
-  {
-   "camp": true,
    "id": "p024",
    "ingredient": "あったかジンジャー",
    "per_hour": 0.46997389033942555
@@ -11884,12 +11498,6 @@
    "id": "p026",
    "ingredient": "おいしいシッポ",
    "per_hour": 0.7270535041446873
-  },
-  {
-   "camp": true,
-   "id": "p027",
-   "ingredient": "モーモーミルク",
-   "per_hour": 1.6648258064516128
   },
   {
    "camp": true,
@@ -11953,27 +11561,9 @@
   },
   {
    "camp": true,
-   "id": "p047",
-   "ingredient": "あんみんトマト",
-   "per_hour": 1.3254437869822484
-  },
-  {
-   "camp": true,
-   "id": "p047",
-   "ingredient": "マメミート",
-   "per_hour": 0.5301775147928994
-  },
-  {
-   "camp": true,
    "id": "p048",
    "ingredient": "ピュアなオイル",
    "per_hour": 1.268767908309455
-  },
-  {
-   "camp": true,
-   "id": "p049",
-   "ingredient": "とくせんエッグ",
-   "per_hour": 4.916078969957081
   },
   {
    "camp": true,
@@ -12076,24 +11666,6 @@
    "id": "p061",
    "ingredient": "あじわいキノコ",
    "per_hour": 0.810566037735849
-  },
-  {
-   "camp": true,
-   "id": "p062",
-   "ingredient": "ピュアなオイル",
-   "per_hour": 0.21575207860922146
-  },
-  {
-   "camp": true,
-   "id": "p062",
-   "ingredient": "マメミート",
-   "per_hour": 0.6472562358276645
-  },
-  {
-   "camp": true,
-   "id": "p062",
-   "ingredient": "あったかジンジャー",
-   "per_hour": 0.8630083144368859
   },
   {
    "camp": true,
