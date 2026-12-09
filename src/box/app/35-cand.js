@@ -95,7 +95,7 @@ function candDay(p, evolveTo, c = candCond) {
     out = { h: helpBand(a, z, drawCandsOf(ind), extraHelpsOf(ind)) };
   } catch (e) {
     const m = String(e?.message || e);
-    out = { why: /ひらめきのたねで決まる/.test(m) ? "たねで決まる枠（幻）" : /Lvが未登録/.test(m) ? "スキル Lv 未登録" : /せいかく/.test(m) ? "せいかく未登録" : /枠が未登録/.test(m) ? blankWhy(m) : /メインスキルが変わる/.test(m) ? "進化後のスキルが分からない" : /未対応/.test(m) ? "スキルの効果が計算に未対応" : "計算できない" };
+    out = { why: /Lvが未登録/.test(m) ? "スキル Lv 未登録" : /せいかく/.test(m) ? "せいかく未登録" : /枠が未登録/.test(m) ? blankWhy(m) : /メインスキルが変わる/.test(m) ? "進化後のスキルが分からない" : /未対応/.test(m) ? "スキルの効果が計算に未対応" : "計算できない" };
   }
   candMemo.set(key, out);
   return out;

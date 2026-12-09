@@ -57,7 +57,7 @@ const recOf = (b) => ({ species: b.species, nickname: b.nickname ?? null, level:
   subskills: b.subskills.map((name) => ({ name })), ingredients: b.ingredients.map((x) => (x ? [...x] : null)), ing_src: b.ingredients.map(() => "icon"), ing_locked: b.ingredients.map(() => false),
   sleep_min: b.sleep, flags: [], notes: [] });
 
-const stops = [], fails = [], notes = [], specs = [];
+const stops = [], fails = [], notes = [];
 let runs = 0;
 const step = (p, what, f) => {
   runs++;
@@ -65,8 +65,6 @@ const step = (p, what, f) => {
   catch (e) {
     const k = known(e);
     if (/に進化しない/.test(String(e?.message))) return null; // 同じ系統・同じ段の別の姿（ウパーとパルデアのウパーなど）。比較の面もその進化先を選び肢に出さない
-    // 幻のポケモンの、ひらめきのたねでまだ決めていない枠は欠けではなく仕様どおり。欠けと分けて出す
-    if (/ひらめきのたねで決まる/.test(String(e?.message))) { specs.push({ id: p.id, name: p.nickname || p.species_ja, what, why: "たねで決まる枠" }); return null; }
     if (k) stops.push({ id: p.id, name: p.nickname || p.species_ja, what, why: k, msg: String(e?.message || e) });
     else fails.push({ id: p.id, name: p.nickname || p.species_ja, what, why: `${e?.constructor?.name || "Error"}: ${e?.message || e}` });
     return null;
@@ -100,11 +98,10 @@ for (const p of data.db.pokemon) {
 }
 
 const group = (xs) => { const m = new Map(); for (const x of xs) { const k = `${x.what}：${x.why}`; m.set(k, [...(m.get(k) || []), `${x.name}（${x.id}）`]); } return m; };
-if (opt("json")) console.log(JSON.stringify({ data: dataDir, individuals: data.db.pokemon.length, runs, stops, specs, notes, fails }, null, 1));
+if (opt("json")) console.log(JSON.stringify({ data: dataDir, individuals: data.db.pokemon.length, runs, stops, notes, fails }, null, 1));
 else {
   console.log(`ロジックの健全性：${data.db.pokemon.length} 体、計算と照合 ${runs} 回（データ：${dataDir.slice(ROOT.length + 1) || dataDir}）`);
   if (stops.length) { console.log(`理由つきで止まる（データの欠け。ページも「計算できない」と出す）：${stops.length} 回`); for (const [k, v] of group(stops)) console.log(`  ${k}：${v.length > 6 ? `${v.slice(0, 6).join("、")} ほか ${v.length - 6} 体` : v.join("、")}`); }
-  if (specs.length) { console.log(`仕様どおり止まる（幻のポケモンの、ひらめきのたねでまだ決めていない枠。欠けではない）：${specs.length} 回`); for (const [k, v] of group(specs)) console.log(`  ${k}：${v.join("、")}`); }
   if (notes.length) { console.log(`照合が自分に当たらない（ボックスに値の同じ個体がいるなど。止まりはしない）：${notes.length} 体`); for (const [k, v] of group(notes)) console.log(`  ${k}：${v.join("、")}`); }
   if (fails.length) { console.log(`想定していない止まり方：${fails.length} 回`); for (const [k, v] of group(fails)) console.log(`  ✘ ${k}：${v.join("、")}`); }
   else console.log("想定していない止まり方：なし");
