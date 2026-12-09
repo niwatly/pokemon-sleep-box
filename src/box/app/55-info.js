@@ -51,7 +51,7 @@ const infoBrief = (p) => {
 };
 function infoView(p) {
   const t = typeOf(p), lv = p.level, d = infoNow(p), num = (v) => (v == null ? "—" : Number(v).toLocaleString("ja-JP"));
-  const candyOf = famInfo(famOf(p)).root?.name_ja ?? p.species_ja;
+  const candyOf = candyRoot(p)?.name_ja ?? p.species_ja; // アメは姿の系統でなく元の系統で共通（33-fam.js）
   const row = infoRow, ings = infoIngs(p.ingredients, lv), subs = infoSubs(p.subskills, lv);
   const berry = t ? infoBall(imgUrl(`berry/${t}.webp`), d?.berry_count ?? null, "きのみ", 0) : infoNil();
   const caught = p.caught_at ? String(p.caught_at).slice(0, 10).split("-") : null;

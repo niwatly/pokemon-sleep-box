@@ -305,7 +305,7 @@ const ENGINE = (() => {
 
   // 段 3：ボックスと照らし合わせる
   // 照合の主キーは個体の値。前はニックネームで探し、同じ名前の別の個体を選ぶことがあった
-  //  - 系統が同じボックスの個体だけが候補。読めなかった値は使わない
+  //  - 姿の系統（姿違いは別。アメの系統とは別）が同じボックスの個体だけが候補。読めなかった値は使わない
   //  - 減らない値：Lv、一緒に眠った時間、進化の段がボックス（ゲームの画面で確かめた値）より小さければ別の個体
   //  - 変わらない値：サブスキル（銀種で 1 段上がるのは起こりうる変化）、食材の種類（幻のポケモンを除く。名前を読んだだけの枠は使わない）。
   //    合わない枠を数え、0 なら同じ個体、1 なら同じ個体として確かめる所に出し、2 以上なら別の個体。
@@ -326,7 +326,8 @@ const ENGINE = (() => {
   function judge(dex, rec, box, { pick = null } = {}) {
     const shown = (p) => canon((p.nickname ?? p.species).replace(/\s+\d+$/, ""));
     const spOf = (n) => dex.species.find((x) => x.n === n);
-    const famOf = (n) => spOf(n)?.fam;
+    // 姿の系統（dex.mjs の line。無ければ系統）：アローラのロコンの画面に、ボックスの通常のロコンを候補として並べない
+    const famOf = (n) => { const s = spOf(n); return s ? s.line ?? s.fam : undefined; };
     if (pick === "new" || !rec.species) return { status: "新規", changes: [], issues: [], cands: [] };
     const myth = (n) => (spOf(n)?.slots || []).some((sl) => sl.some(([nm]) => nm === "unknown"));
     const readSubs = rec.subskills.map((x) => x.name || null);
