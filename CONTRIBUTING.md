@@ -47,7 +47,7 @@ main だけを長く持ち、変更はどれも短いブランチから Pull Req
 10. 開発者が確かめて「出して」と言ったら MINOR を上げ、PATCH を 0 に戻す。**戻せない**：merge するとすべてのボックスのアップデートの取り先になり、取り下げられない
 11. 出した版でボックスが壊れていたら、その直しは次の MINOR で届ける
 12. 個体のデータの形（`user/` の JSON の項目の増減か意味の変化）が変わる変更は、ほかの利用者には出した版で届ける
-13. 版を上げる Pull Request と、`scripts/fetch-img.mjs` か `public/img/index.json` を変える Pull Request は、merge の前に開発者に配信の側を整えてもらう（[ゲームの絵の配信](#ゲームの絵の配信)）
+13. MINOR か MAJOR を上げる Pull Request と、`scripts/fetch-img.mjs` か `public/img/index.json` を変える Pull Request は、merge の前に開発者に配信の側を整えてもらう（[ゲームの絵の配信](#ゲームの絵の配信)）
 
 ## 変更履歴の規則
 
