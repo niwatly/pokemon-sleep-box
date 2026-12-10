@@ -1,15 +1,16 @@
 // 利用者のリポジトリの標準の手順。Claude はこのスクリプトを呼び、出力に従って公開と予定のタスクを扱う。
-// 手順書は docs/user-runbook.md。どの手順も、利用者の領域 user/ の外は upstream の版の中身のまま保つ。
+// 手順書は docs/user-runbook.md。user/ の外は、upstream の版の中身に、利用者が頼んだ自分好みの直しだけを足した形に保つ。
 //
 //   node scripts/user.mjs setup --repo <owner>/<name>   user/ を雛形から作り（あれば残す）、.gitignore から user/ を外す。続けて build する
 //   node scripts/user.mjs set-url <app> <Artifact の URL>  初回の公開で返った URL を user/owner.json に書く
 //   node scripts/user.mjs set-chat <会話の URL>          「チャットで相談」が開く相談の会話（プロジェクトのチャットかクラウドのセッション）の URL を user/owner.json に書く
 //   node scripts/user.mjs task-prompt                    毎日のバックアップの予定のタスクに渡す指示の文を出す
 //   node scripts/user.mjs latest                         upstream の一番新しい版（tag）と今の版を出す。user/owner.json の channel が "test" なら PATCH の版（試す版）も、無いか "release" なら PATCH が 0 の版（出した版）だけ
-//   node scripts/user.mjs update <版>                    upstream の tag（v1.2.3。v は省ける）で user/ 以外を置き換えて commit する
+//   node scripts/user.mjs update <版>                    upstream の tag（v1.2.3。v は省ける）で user/ 以外を置き換えて commit し、自分好みの直しを当て直す
+//   node scripts/user.mjs custom-commit <件名> [--drop <ファイル> ...]  自分好みの直しを build と決まりで確かめて commit する
 //   node scripts/user.mjs restore [<日付>]               その日（YYYY-MM-DD。省くと前の commit）までの最後のバックアップの user/ に戻して commit する
 //   node scripts/user.mjs guard                          毎日のバックアップの確かめ：個体の数が前の commit から大きく減っていたら止める
-//   node scripts/user.mjs status                         今の版、URL、最後のバックアップ、手で変えた upstream のファイルを出す
+//   node scripts/user.mjs status                         今の版、URL、最後のバックアップ、自分好みに直したファイルを出す
 //
 // 結果は最後の行に 1 行の JSON で出す（{ ok, ... }）。止めるときは終了コード 1 と、日本語の理由。
 // UPSTREAM（環境変数）：upstream の git の URL（既定 https://github.com/niwatly/pokemon-sleep-box.git。試験は手元の bare リポジトリを渡す）
@@ -49,10 +50,9 @@ const lastLine = (e) => String(e.stderr || e.message).trim().split("\n").pop();
 const unreachable = (e) => !/couldn't find remote ref/i.test(String(e.stderr || e.message));
 
 // upstream の tag を取って、その commit の id を返す（取れなければ止める）
-function fetchTag(tag, soft = false) {
+function fetchTag(tag) {
   try { git("fetch", "--depth", "1", "--no-tags", UPSTREAM, `refs/tags/${tag}:refs/upstream/${tag}`); }
   catch (e) {
-    if (soft) return null;
     if (unreachable(e)) fail(`${NO_ACCESS}：${lastLine(e)}`, { reason: "no-access", upstream: UPSTREAM_REPO });
     fail(`upstream に ${tag} がありません（版の名前を確かめてください）：${lastLine(e)}`, { reason: "no-tag" });
   }
@@ -70,18 +70,31 @@ function upstreamTags() {
   return out.split("\n").map((l) => l.split("refs/tags/")[1]).filter((t) => t && /^v\d+\.\d+\.\d+$/.test(t)).sort((a, b) => newerThan(b, a));
 }
 const treeFiles = (rev) => git("ls-tree", "-r", "--name-only", rev).split("\n").filter(Boolean);
-const blob = (rev, f) => { try { return git("rev-parse", `${rev}:${f}`); } catch { return null; } };
 
-// 利用者が手で変えた upstream のファイル：今の版の tag とも、リポジトリの最初の commit とも違うもの（user/ と .gitignore を除く）
-//  テンプレートは upstream の main から作られるので、版と版の間に作ったリポジトリは、最初の commit から tag と違うファイルを持つ。
-//  最初の commit のままのファイルは、利用者が触っていないので数えない
-//  作業ツリーはきれい（clean()）なので、index の blob で比べる（symlink も中身の文字列で比べられる。hash-object は先をたどり、先が無いと止まった）
-function modified(prevRev) {
-  const roots = git("rev-list", "--max-parents=0", "HEAD").split("\n").filter(Boolean);
-  return git("ls-files", "-s").split("\n").filter(Boolean)
-    .map((l) => { const [meta, f] = l.split("\t"); return [f, meta.split(" ")[1]]; })
-    .filter(([f]) => !f.startsWith(`${USER}/`) && f !== ".gitignore")
-    .filter(([f, b]) => blob(prevRev, f) !== b && !roots.some((r) => blob(r, f) === b)).map(([f]) => f);
+// 自分好みの直し（利用者が Claude に頼んで変えた user/ の外のファイル）を、アップデートで新しい版に当て直す。
+//  元：最後の「アップデート：」の commit（upstream の版の中身だけで、直しを含まない）。一度もアップデートしていなければ最初の commit（テンプレートから作った中身）
+//  直し：元から今の HEAD までの、user/ と .gitignore の外の差分。アップデートは、版の中身だけの commit を作ってから、この差分を 3-way で当て直す
+//  頼んだ内容のメモは user/custom.md にあり（user/ なのでアップデートで変わらない）、ぶつかったときに Claude が意図を読む
+const UPDATE_SUBJECT = "アップデート：";
+const OUTSIDE = [".", `:(exclude)${USER}`, ":(exclude).gitignore"];
+function baseRev() {
+  const hit = git("log", "--format=%H%x09%s").split("\n").find((l) => l.split("\t")[1]?.startsWith(UPDATE_SUBJECT));
+  return hit ? hit.split("\t")[0] : git("rev-list", "--max-parents=0", "HEAD").split("\n").filter(Boolean).pop();
+}
+const customFiles = (base, rev = "HEAD") => git("diff", "--name-only", "--no-renames", base, rev, "--", ...OUTSIDE).split("\n").filter(Boolean);
+// base から mine までの直しを、ours（新しい版の commit）に当てた木を作る。ぶつかったファイルは衝突の印つきで木に入る
+function mergeCustom(base, ours, mine) {
+  let out;
+  try { out = execFileSync("git", ["merge-tree", "--write-tree", "-z", "--name-only", `--merge-base=${base}`, ours, mine], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
+  catch (e) { if (e.status !== 1 || !e.stdout) throw e; out = e.stdout; } // 1 はぶつかった
+  const parts = out.split("\0"), end = parts.indexOf("", 1);
+  return { tree: parts[0], conflicts: [...new Set(parts.slice(1, end < 0 ? parts.length : end))] };
+}
+const markers = (files) => files.filter((f) => existsSync(at(f)) && /^(<<<<<<<|>>>>>>>) /m.test(readFileSync(at(f), "utf8")));
+// build と、利用者の側の決まりの確かめ（アップデートと同じもの）
+function check() {
+  try { npm("run", "build"); execFileSync("node", ["scripts/lint-upstream.mjs", "--user"], { cwd: ROOT, stdio: "inherit" }); return true; }
+  catch { return false; }
 }
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -155,11 +168,9 @@ if (cmd === "update") {
   clean();
   const tag = tagOf(want), from = version();
   const rev = fetchTag(tag);
-  // 手で変えたファイルを先に出す
-  let touched = [];
-  const prevRev = from ? fetchTag(tagOf(from), true) : null;
-  if (prevRev) touched = modified(prevRev);
-  const head = git("rev-parse", "HEAD");
+  // 自分好みの直しを先に控える（元から今までの user/ の外の差分）
+  const head = git("rev-parse", "HEAD"), base = baseRev();
+  const custom = customFiles(base);
   // user/ 以外を tag の中身にする：今の git のファイルを消してから、tag の木を書き出す
   for (const f of git("ls-files").split("\n").filter(Boolean)) if (!f.startsWith(`${USER}/`)) rmSync(at(f), { force: true });
   const tmp = mkdtempSync(join(tmpdir(), "pokemon-sleep-box-up-"));
@@ -171,14 +182,51 @@ if (cmd === "update") {
   unignoreUser();
   git("add", "-A");
   // 置き換えの後に upstream の検査（build と、利用者の側の決まり）を通す。通らなければ前の版に戻す
-  try {
-    if (!args.includes("--no-build")) { npm("ci", "--no-audit", "--no-fund"); npm("run", "build"); execFileSync("node", ["scripts/lint-upstream.mjs", "--user"], { cwd: ROOT, stdio: "inherit" }); }
-  } catch {
-    git("reset", "--hard", head);
-    fail(`${tag} の build か決まりの確かめが通らなかったので、前の版（${from || "不明"}）に戻しました`);
+  const build = !args.includes("--no-build");
+  if (build) {
+    try { npm("ci", "--no-audit", "--no-fund"); } catch { git("reset", "--hard", head); fail(`${tag} の依存を入れられなかったので、前の版（${from || "不明"}）に戻しました`); }
+    if (!check()) { git("reset", "--hard", head); fail(`${tag} の build か決まりの確かめが通らなかったので、前の版（${from || "不明"}）に戻しました`); }
   }
-  git("commit", "-q", "-m", `アップデート：${from ? `v${from} → ` : ""}${tag}`);
-  done({ from: from ? `v${from}` : null, to: tag, commit: git("rev-parse", "--short", "HEAD"), overwritten: touched, publish: "node scripts/publish-files.mjs --changed box の出力で同じ Artifact に公開し直し、--mark を撃って commit する" });
+  // 版の中身だけの commit（次のアップデートの元になる）
+  git("commit", "-q", "--allow-empty", "-m", `${UPDATE_SUBJECT}${from ? `v${from} → ` : ""}${tag}`);
+  const updated = git("rev-parse", "--short", "HEAD");
+  const res = { from: from ? `v${from}` : null, to: tag, commit: updated, custom: { files: custom, conflicts: [], checked: null, committed: false } };
+  // 自分好みの直しを当て直す。ぶつからず確かめも通れば commit し、そうでなければ作業ツリーに残して Claude に任せる
+  if (custom.length) {
+    const m = mergeCustom(base, "HEAD", head);
+    git("read-tree", "-u", "--reset", m.tree);
+    res.custom.conflicts = m.conflicts;
+    if (!m.conflicts.length) {
+      res.custom.checked = build ? check() : null;
+      if (res.custom.checked !== false && git("status", "--porcelain")) {
+        git("add", "-A");
+        git("commit", "-q", "-m", `自分好みの直しを当て直す：${tag}`);
+        res.custom.committed = true;
+      }
+    }
+    if (!res.custom.committed) res.custom.next = "直しを Claude が仕上げてから node scripts/user.mjs custom-commit \"自分好みの直しを当て直す：" + tag + "\" を撃つ。当て直せない直しは custom-commit の --drop <ファイル> で新しい版のままにする";
+  }
+  done({ ...res, publish: "node scripts/publish-files.mjs --changed box の出力で同じ Artifact に公開し直し、--mark を撃って commit する" });
+}
+
+// 自分好みの直しを確かめて commit する（直したとき、アップデートで当て直しを仕上げたとき）。
+//  --drop <ファイル>（いくつでも）：そのファイルを今の commit の中身に戻す（当て直せない直しを諦める。今の commit に無いファイルは消す）
+if (cmd === "custom-commit") {
+  const subject = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--drop");
+  if (!subject) fail("使い方：node scripts/user.mjs custom-commit <件名> [--drop <ファイル> ...]");
+  for (let i = 0; i < args.length; i++) if (args[i] === "--drop" && args[i + 1]) {
+    const f = args[i + 1];
+    if (f.startsWith(`${USER}/`)) fail(`${f}：user/ のファイルは --drop で戻せません`);
+    try { git("cat-file", "-e", `HEAD:${f}`); git("checkout", "HEAD", "--", f); } catch { git("rm", "-q", "-f", "--cached", "--ignore-unmatch", "--", f); rmSync(at(f), { force: true }); }
+  }
+  git("add", "-A");
+  const files = git("diff", "--cached", "--name-only").split("\n").filter(Boolean);
+  if (!files.length) fail("commit する変更がありません");
+  const left = markers(files);
+  if (left.length) fail(`衝突の印（<<<<<<< か >>>>>>>）が残っています：${left.join("、")}`, { conflicts: left });
+  if (!args.includes("--no-build") && !check()) fail("build か決まりの確かめが通りませんでした。直してからもう一度撃ってください", { files });
+  git("commit", "-q", "-m", subject);
+  done({ commit: git("rev-parse", "--short", "HEAD"), files, custom: customFiles(baseRev()) });
 }
 
 if (cmd === "restore") {
@@ -193,8 +241,8 @@ if (cmd === "restore") {
   if (!pick) fail(date ? `${date} までのバックアップが見つかりません` : "戻せる前のバックアップが見つかりません");
   const [rev, when] = pick;
   const count = (r) => { try { return JSON.parse(git("show", `${r}:${USER}/my-pokemon.json`)).pokemon.length; } catch { return null; } };
-  // 戻すのは個体と設定（my-pokemon.json と、ほかの user/ のデータ）。URL と予定のタスクの印（owner.json）、公開の控え（published.json）は今のまま
-  const keep = new Set(["owner.json", "published.json"]);
+  // 戻すのは個体と設定（my-pokemon.json と、ほかの user/ のデータ）。URL と予定のタスクの印（owner.json）、公開の控え（published.json）、自分好みの直しのメモ（custom.md）は今のまま
+  const keep = new Set(["owner.json", "published.json", "custom.md"]);
   const back = treeFiles(rev).filter((f) => f.startsWith(`${USER}/`) && !keep.has(f.slice(USER.length + 1)));
   for (const f of back) git("checkout", rev, "--", f);
   if (!git("status", "--porcelain")) fail(`${when.slice(0, 10)} のバックアップは今と同じです`);
@@ -217,7 +265,7 @@ if (cmd === "status") {
   const owner = existsSync(at(`${USER}/owner.json`)) ? readJson(`${USER}/owner.json`) : null;
   let last = null;
   try { last = git("log", "-1", "--format=%cI %s", "--", `${USER}/my-pokemon.json`) || null; } catch { last = null; }
-  done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)) });
+  done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)), custom: customFiles(baseRev()) });
 }
 
-fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|update|restore|guard|status>（頭の注釈を読む）");
+fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|update|custom-commit|restore|guard|status>（頭の注釈を読む）");
