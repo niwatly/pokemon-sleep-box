@@ -146,8 +146,8 @@
    - `changed` が `false`：何もせずに、元の手順へ戻る
    - `reason` が `no-img`（前に公開した絵が、配信から取れずに今の build に無い）：公開せずに元の手順へ戻り、利用者に、ボックスは前のまま動いていることと、build の出力の「絵：」の行の理由を伝える。絵を取れるようになったら（環境の Allowed domains を足した、配信の準備が済んだ）、`npm run build` の後にこの節をやり直す
    - それ以外：2 へ
-2. 出力の `url` の Artifact を read で読み、今の版（version）を得る
-3. 出力の `file_path` と `files` を、2 の版を base_version にして publish_files で公開する。`capabilities` と `icon` は渡さない
+2. 出力の `url` の Artifact を read で読み、今の版（version）を得る。get_artifact で今の契約の版（contract）を、read_declaration で今の宣言を読む
+3. 出力の `file_path` と `files` を、2 の版を base_version にして publish_files で公開する。`icon` は渡さない。出力の `capabilities` に 2 の宣言に無い能力があれば（新しい版が能力を足した）、`capabilities` に出力の値を渡し、2 の契約の版が 0.2.109 より古ければ `contract` に `0.2.109` を渡す（「チャットで相談」の `comments` が要る版。古いままだと押しても送れない）。能力が同じなら、どちらも渡さない
 4. `node scripts/publish-files.mjs --mark box` を実行する。この会話が相談の会話（`user/owner.json` の `chat`）でなければ、Artifact ツールの unwatch に出力の `url` を渡す（公開した会話は、「チャットで相談」の知らせの受け取り手になる）
 5. `git add user/published.json` を実行し、件名を「公開し直す」にして commit する
 6. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
