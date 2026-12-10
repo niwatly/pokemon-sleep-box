@@ -26,6 +26,7 @@ function makeUpstream() {
   put(w, ".gitignore", "node_modules/\nuser/\n");
   put(w, "VERSION", "0.1.0\n");
   put(w, "app.js", "v1\n");
+  put(w, "style.css", "a1\nb\nc\nd\ne\n");
   put(w, "old.js", "消える\n");
   symlinkSync("app.js", join(w, "link.js")); // 相対の symlink（test/fixtures/db-empty の形）
   put(w, "user.example/owner.json", { repository: "", task_mark: "", url: {} });
@@ -33,6 +34,7 @@ function makeUpstream() {
   sh(w, "add", "-A"); sh(w, "commit", "-q", "-m", "v0.1.0"); sh(w, "tag", "v0.1.0");
   put(w, "VERSION", "0.2.0\n");
   put(w, "app.js", "v2\n");
+  put(w, "style.css", "a2\nb\nc\nd\ne\n");
   rmSync(join(w, "old.js"));
   put(w, "new.js", "増える\n");
   sh(w, "add", "-A"); sh(w, "commit", "-q", "-m", "v0.2.0"); sh(w, "tag", "v0.2.0");
@@ -81,28 +83,31 @@ test("setup：雛形から user/ を作り、.gitignore から外し、設定を
   assert.match(p, /^\[書き戻し alice\/box\]\n/);
 });
 
-test("update：user/ 以外を tag の中身に置き換え、手で変えたファイルを知らせる", () => {
+const subjects = (r) => sh(r, "log", "--format=%s").split("\n");
+const read = (r, f) => readFileSync(join(r, f), "utf8");
+
+test("update：user/ 以外を tag の中身に置き換え、直していなければ当て直さない", () => {
   const up = makeUpstream(), r = makeUser(up);
   run(r, up.bare, "setup", "--repo", "alice/box");
   put(r, "user/my-pokemon.json", box(4));
-  put(r, "app.js", "利用者が変えた\n");
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
   const o = run(r, up.bare, "update", "v0.2.0");
   assert.equal(o.ok, true, o.error);
   assert.equal(o.from, "v0.1.0"); assert.equal(o.to, "v0.2.0");
-  assert.deepEqual(o.overwritten, ["app.js"]);
-  assert.equal(readFileSync(join(r, "app.js"), "utf8"), "v2\n");
+  assert.deepEqual(o.custom.files, []);
+  assert.equal(read(r, "app.js"), "v2\n");
   assert.ok(existsSync(join(r, "new.js")));
   assert.ok(!existsSync(join(r, "old.js")));
-  assert.equal(readFileSync(join(r, "VERSION"), "utf8"), "0.2.0\n");
-  assert.equal(JSON.parse(readFileSync(join(r, "user/my-pokemon.json"), "utf8")).pokemon.length, 4);
-  assert.ok(!readFileSync(join(r, ".gitignore"), "utf8").includes("user/"), "置き換えの後も user/ は git に入る");
+  assert.equal(read(r, "VERSION"), "0.2.0\n");
+  assert.equal(JSON.parse(read(r, "user/my-pokemon.json")).pokemon.length, 4);
+  assert.ok(!read(r, ".gitignore").includes("user/"), "置き換えの後も user/ は git に入る");
   assert.equal(sh(r, "status", "--porcelain"), "");
+  assert.equal(subjects(r)[0], "アップデート：v0.1.0 → v0.2.0");
   assert.equal(readlinkSync(join(r, "link.js")), "app.js", "symlink の先は相対のまま（一時の置き場の絶対のパスにしない）");
-  // 続けて前の版に戻す：symlink があっても手で変えたファイルの検出が止まらない（前は先の無い symlink で止まった）
+  // 続けて前の版に戻す：symlink があっても止まらない（前は先の無い symlink で止まった）
   const o2 = run(r, up.bare, "update", "v0.1.0");
   assert.equal(o2.ok, true, JSON.stringify(o2));
-  assert.deepEqual(o2.overwritten, []);
+  assert.deepEqual(o2.custom.files, []);
   assert.equal(readlinkSync(join(r, "link.js")), "app.js");
   // 無い版、汚れた作業ツリーは止める
   assert.equal(run(r, up.bare, "update", "v9.9.9").ok, false);
@@ -110,7 +115,78 @@ test("update：user/ 以外を tag の中身に置き換え、手で変えたフ
   assert.equal(run(r, up.bare, "update", "v0.2.0").ok, false);
 });
 
-test("update：版と版の間の main から作ったリポジトリでも、触っていないファイルを手で変えたと知らせない", () => {
+test("update：自分好みの直しを新しい版に当て直し、次のアップデートでも残す", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  // 頼まれて直す：style.css の終わりの行を変え、ファイルを足す。メモは user/custom.md
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  put(r, "mine.js", "足した\n");
+  put(r, "user/custom.md", "- 色を変える\n");
+  const c = run(r, up.bare, "custom-commit", "自分好みに直す：色を変える");
+  assert.equal(c.ok, true, c.error);
+  assert.deepEqual(c.custom.sort(), ["mine.js", "style.css"]);
+  assert.deepEqual(run(r, up.bare, "status").custom.sort(), ["mine.js", "style.css"]);
+  // 書き戻し（user/ だけ）は直しに数えない
+  put(r, "user/my-pokemon.json", box(2));
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "書き戻し");
+  const o = run(r, up.bare, "update", "v0.2.0");
+  assert.equal(o.ok, true, o.error);
+  assert.deepEqual(o.custom.files.sort(), ["mine.js", "style.css"]);
+  assert.deepEqual(o.custom.conflicts, []);
+  assert.equal(o.custom.committed, true);
+  assert.equal(read(r, "style.css"), "a2\nb\nc\nd\n自分の色\n", "新しい版の直しと自分の直しの両方が入る");
+  assert.equal(read(r, "mine.js"), "足した\n");
+  assert.equal(read(r, "app.js"), "v2\n");
+  assert.equal(read(r, "user/custom.md"), "- 色を変える\n");
+  assert.equal(sh(r, "status", "--porcelain"), "");
+  assert.deepEqual(subjects(r).slice(0, 2), ["自分好みの直しを当て直す：v0.2.0", "アップデート：v0.1.0 → v0.2.0"]);
+  assert.equal(sh(r, "show", "HEAD~1:style.css"), "a2\nb\nc\nd\ne", "アップデートの commit は版の中身だけ（次の元になる）");
+  // 次の版：元は前のアップデートの commit なので、直しは同じ 2 つのまま
+  put(up.w, "VERSION", "0.3.0\n"); put(up.w, "style.css", "a3\nb\nc\nd\ne\n");
+  sh(up.w, "add", "-A"); sh(up.w, "commit", "-q", "-m", "v0.3.0"); sh(up.w, "tag", "v0.3.0");
+  sh(up.w, "push", "-q", up.bare, "main", "--tags");
+  const o2 = run(r, up.bare, "update", "v0.3.0");
+  assert.equal(o2.ok, true, o2.error);
+  assert.deepEqual(o2.custom.files.sort(), ["mine.js", "style.css"]);
+  assert.equal(read(r, "style.css"), "a3\nb\nc\nd\n自分の色\n");
+  // 前の版に戻しても直しは残る
+  const o3 = run(r, up.bare, "update", "v0.1.0");
+  assert.equal(o3.ok, true, o3.error);
+  assert.equal(read(r, "style.css"), "a1\nb\nc\nd\n自分の色\n");
+  assert.ok(existsSync(join(r, "mine.js")));
+});
+
+test("update：ぶつかった直しは作業ツリーに残し、custom-commit で仕上げるか諦める", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  put(r, "app.js", "自分の v1\n");
+  put(r, "old.js", "消える版を直した\n");
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  assert.equal(run(r, up.bare, "custom-commit", "自分好みに直す").ok, true);
+  const o = run(r, up.bare, "update", "v0.2.0");
+  assert.equal(o.ok, true, o.error);
+  assert.deepEqual(o.custom.conflicts.sort(), ["app.js", "old.js"]);
+  assert.equal(o.custom.committed, false);
+  assert.match(o.custom.next, /custom-commit/);
+  assert.equal(subjects(r)[0], "アップデート：v0.1.0 → v0.2.0", "版の中身の commit はできている");
+  assert.match(read(r, "app.js"), /^<<<<<<< /m);
+  assert.equal(read(r, "style.css"), "a2\nb\nc\nd\n自分の色\n", "ぶつからなかった直しは当たっている");
+  // 印が残っていれば止める
+  const bad = run(r, up.bare, "custom-commit", "自分好みの直しを当て直す：v0.2.0");
+  assert.equal(bad.ok, false); assert.deepEqual(bad.conflicts, ["app.js"]);
+  // app.js は Claude が新しい版に合わせて直し、old.js（新しい版で消えた）は諦める
+  put(r, "app.js", "自分の v2\n");
+  const d = run(r, up.bare, "custom-commit", "自分好みの直しを当て直す：v0.2.0", "--drop", "old.js");
+  assert.equal(d.ok, true, d.error);
+  assert.ok(!existsSync(join(r, "old.js")));
+  assert.deepEqual(d.custom.sort(), ["app.js", "style.css"]);
+  assert.equal(sh(r, "status", "--porcelain"), "");
+  assert.equal(run(r, up.bare, "custom-commit", "空").ok, false, "変更が無ければ止める");
+});
+
+test("update：版と版の間の main から作ったリポジトリでは、最初の commit からの差分だけを直しとみる", () => {
   const up = makeUpstream();
   // v0.2.0 の後の main（tag の無い commit）からテンプレートで作る
   put(up.w, "app.js", "v2.1\n");
@@ -126,7 +202,9 @@ test("update：版と版の間の main から作ったリポジトリでも、�
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "手で変える");
   const o = run(r, up.bare, "update", "v0.3.0");
   assert.equal(o.ok, true, o.error);
-  assert.deepEqual(o.overwritten, ["new.js"], "app.js は最初の commit のまま（tag の v0.2.0 とは違う）なので数えない");
+  assert.deepEqual(o.custom.files, ["new.js"], "app.js は最初の commit のまま（tag の v0.2.0 とは違う）なので数えない");
+  assert.equal(read(r, "app.js"), "v3\n");
+  assert.equal(read(r, "new.js"), "利用者が変えた\n");
 });
 
 test("latest：upstream の一番新しい版を出し、読めない upstream と無い版は理由を分けて止める", () => {
@@ -170,6 +248,7 @@ test("restore：前のバックアップの個体に戻し、URL は今のまま
   put(r, "user/my-pokemon.json", box(10));
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "書き戻し 1");
   run(r, up.bare, "set-url", "box", "https://claude.ai/artifact/new");
+  put(r, "user/custom.md", "- 色を変える\n");
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "URL");
   put(r, "user/my-pokemon.json", box(2));
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "書き戻し 2（減った）");
@@ -177,6 +256,7 @@ test("restore：前のバックアップの個体に戻し、URL は今のまま
   assert.equal(o.ok, true, o.error);
   assert.equal(o.before, 2); assert.equal(o.after, 10);
   assert.equal(JSON.parse(readFileSync(join(r, "user/owner.json"), "utf8")).url.box, "https://claude.ai/artifact/new");
+  assert.equal(readFileSync(join(r, "user/custom.md"), "utf8"), "- 色を変える\n", "自分好みの直しのメモは戻さない");
   assert.equal(run(r, up.bare, "restore", "1999-01-01").ok, false);
   assert.equal(run(r, up.bare, "restore", "2026/1/1").ok, false);
 });
