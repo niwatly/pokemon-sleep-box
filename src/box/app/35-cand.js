@@ -12,7 +12,7 @@
 let candFam = null, candTo = null; // 比較の面で開いている系統（famOf の鍵）と、図鑑のどのタイルから開いたか
 // 比較の条件の既定：Lv60、銀種あり、金種なし、進化は最終進化（行き先が複数に分かれる系統は進化させない）、眠った時間は今の値。
 //  値はこの面だけで持ち、系統を開き直すと既定に戻す（読み込み直しでは残す。05-navstate.js）
-const CAND_DEF = { lv: 70, silver: true, gold: false, evo: "final", sleep: "now", band: "aw", aw: null, sl: null }; // aw、sl：稼働時間（分）。null は計算の既定（U.DEFAULTS。読み込みの後で決まるので、ここでは引かない） // Lv の既定は 70。時間帯も比較の条件に入れた（band）。時間帯の既定は起床中
+const CAND_DEF = { lv: 70, silver: true, gold: false, evo: "final", sleep: "now", band: "aw", aw: null, sl: null, hb: 0 }; // hb：おてつだいボーナスの数（チームの数）。各個体は max(hb, 自分の開放分) で計算する // aw、sl：稼働時間（分）。null は計算の既定（U.DEFAULTS。読み込みの後で決まるので、ここでは引かない） // Lv の既定は 70。時間帯も比較の条件に入れた（band）。時間帯の既定は起床中
 const candCond = { ...CAND_DEF };
 const PM_LVS = [30, 50, 60, 70];
 const CAND_LVS = [...PM_LVS, 80]; // Lv80 はゲームの上限（70）の外の仮定
@@ -51,7 +51,7 @@ const candLensDef = (AX, spec) => (spec === "i" ? AX.find((a) => a.ab)?.k ?? "b"
 // 進化の「なし」（中立。全員を今の姿のまま比べる）：値（種族の名前と重ならない）、選ぶ画面の行の名前、chip に出す値
 const EVO_NOW = "now", EVO_NOW_L = "なし（今の姿で比べる）", EVO_NOW_V = "なし";
 // 比較の条件の中立（仮定の印の基準で、戻すアイコンが戻す値）。計算レベルと時間帯は仮定に数えず戻さない
-const CAND_NEUTRAL = { lv: 70, silver: false, gold: false, evo: EVO_NOW, sleep: "now", aw: null, sl: null };
+const CAND_NEUTRAL = { lv: 70, silver: false, gold: false, evo: EVO_NOW, sleep: "now", aw: null, sl: null, hb: 0 };
 function candEvo(fi, list) {
   const rs = new Map(list.map((p) => [p.id, evoReach(p)]));
   const ev = data.evolution.species, stOf = (ja) => ev[SP_BY[ja]?.name]?.stage ?? 0;
@@ -77,7 +77,7 @@ function blankWhy(m) {
 }
 // 比較の面は回数の平均しか使わないので、simulate を平均だけの形で呼ぶ
 const MEAN = { dist: false };
-const candKey = (p, evolveTo, c = candCond) => `${p.id}|${Math.max(c.lv, p.level)}|${evolveTo}|${c.silver}|${c.gold}|${c.sleep}|${CAMP}|${c.aw}|${c.sl}|${SNEAKY}|${SPD}`;
+const candKey = (p, evolveTo, c = candCond) => `${p.id}|${Math.max(c.lv, p.level)}|${evolveTo}|${c.silver}|${c.gold}|${c.sleep}|${CAMP}|${c.aw}|${c.sl}|${SNEAKY}|${SPD}|${c.hb ?? 0}`;
 // 眠った時間の仮定の下限：個体の今の値（sleep_together_minutes）より少ない時間は「今」にする。
 //  比較の計算（candDay）、選抜からおてつだいへ写すとき（openDetailFromCand）、おてつだいの面の押せない選び肢（20-detail.js の condView）が使う
 function sleptFloor(v, p) { return v !== "now" && p?.sleep_together_minutes != null && v * 60 < p.sleep_together_minutes ? "now" : v; }
@@ -87,6 +87,8 @@ function candDay(p, evolveTo, c = candCond) {
   let out;
   try {
     const [ind] = U.loadIndividual(data, p.id, { assumedLevel: lv, evolveTo, seeds: { silver: c.silver, gold: c.gold, always: true, beyond: lv > 70 }, sleepMinutes: pmSleepMin(sleptFloor(c.sleep, p)), campTicket: CAMP, speedDown: SPD });
+    // おてつだいボーナス：chip の数と、この個体自身の開放分（計算する Lv とたねで開いていれば 1）の大きい方。chip が 0 でも自分の分は効く（おてつだいの面と同じ値）
+    ind.help_bonus = Math.min(U.HELP_BONUS_MAX, Math.max(c.hb ?? 0, ownHelpBonus(ind)));
     const ms = ind.main_skill, vt = U.versatileTarget(ms);
     U.skillItems(vt ? `オールマイティー（${vt}）` : ms.name, ms.level); // スキル Lv が分からなければ止める（一覧の欠けの判定 blocker と同じ）
     // おてつだいサポート・ブースト（サンダース、エルレイドなど）は自分の産出に入らないが、1 日の数に自分に当たる分を足す（extraHelpsOf）。その量は Lv で決まるので、Lv が分からなければ止める
@@ -126,16 +128,18 @@ function candSimView(ev) {
   const evo = ev.opts ? simEvo('data-pmsel="cand:evo"', ev.opts, C.evo, evShown, C.evo !== EVO_NOW) : simEvoNone("選べる進化が無い");
   const slept = simSlept('data-pmsel="cand:sleep"', C.sleep, null, null);
   const work = simWork(C.band, C.aw, C.sl, "data-cwk");
+  // おてつだいボーナス：チームの数の increment chip（初めは 0）。各個体は max(この数, 自分の開放分) で計算する
+  const hbv = C.hb ?? 0, hb = counterChip('data-pm="cand:hb"', "おてつだいボーナス", hbv, { min: 0, max: U.HELP_BONUS_MAX, unit: "人", chg: hbv > 0 });
   // 見出しは置かない。既定に戻すは card の右下
   // collapsing toolbar：
   const evL = ev.opts ? (C.evo === EVO_NOW ? EVO_NOW_V : (ev.opts.find(([v]) => v === C.evo)?.[1] ?? C.evo)) : null;
   // 閉じた頭の行の要約：Lv と、仮定の印が付いた条件だけ
-  const sum = [`Lv${C.lv}`, C.evo !== EVO_NOW && evL, C.silver && "銀種", C.gold && "金種", C.sleep !== "now" && `眠った時間 ${pmSleepL(C.sleep)}`, CAMP && "いいキャンプチケット", SNEAKY && "常時いつのまに育成", SPD !== 1 && `スピードダウン ${spdL(SPD)}`,
+  const sum = [`Lv${C.lv}`, C.evo !== EVO_NOW && evL, C.silver && "銀種", C.gold && "金種", C.sleep !== "now" && `眠った時間 ${pmSleepL(C.sleep)}`, CAMP && "いいキャンプチケット", SNEAKY && "常時いつのまに育成", SPD !== 1 && `スピードダウン ${spdL(SPD)}`, hbv > 0 && `おてつだいボーナス ${hbv}人`,
     C.aw !== U.DEFAULTS.awake_min && `起床中 ${hm(C.aw)}`, C.sl !== U.DEFAULTS.sleep_min && `睡眠中 ${hm(C.sl)}`].filter(Boolean).join(" / ");
   // collapsing tile（12-collapse.js）：頭の行は、開いた形では名前「比較の条件」と閉じる印、閉じた形では本体の要約（既定と違う条件だけ）と開く印。
   //  前後でタイトルをつなげない
   return collapsingTileHtml({ open: "比較の条件", shut: sum, label: `比較の条件（${sum}）`, cls: "cnd", body: `<div class="ccard">${lv}
-    ${simCond({ grow: `${evo}${chip("silver", "銀種")}${chip("gold", "金種")}${slept}`, camp: "data-ccamp", sneaky: "data-csneaky", spd: "data-cspd", work, reset: 'data-pmdef="cand"', def: candIsDef() })}</div>` });
+    ${simCond({ grow: `${evo}${chip("silver", "銀種")}${chip("gold", "金種")}${slept}`, camp: "data-ccamp", sneaky: "data-csneaky", spd: "data-cspd", hb, work, reset: 'data-pmdef="cand"', def: candIsDef() })}</div>` });
 }
 function renderCand(keep = false) { // keep：描き直した後、いま見ている行が見えなくなっていたら送る
   closeCMenu();
@@ -282,6 +286,7 @@ function pmEvent(e, scope, st, def) {
   const [s, k] = (b.dataset.pm ?? b.dataset.pmsel).split(":");
   if (s !== scope) return null;
   if (k === "silver" || k === "gold") st[k] = !st[k];
+  else if (k === "hb") st.hb = Math.max(0, Math.min(U.HELP_BONUS_MAX, (st.hb ?? 0) + +b.dataset.d)); // increment chip の − ＋
   else if (b.dataset.pmsel) st[k] = k === "sleep" ? (b.value === "now" ? "now" : +b.value) : b.value;
   else { const v = b.dataset.v; st[k] = k === "lv" ? +v : k === "sleep" ? (v === "now" ? "now" : +v) : k === "band" && st.band === v ? "day" : v; } // 時間帯は、選んでいるものをもう一度押すと 1 日（おてつだいの切り替えと同じ）
   return "set";
@@ -289,8 +294,9 @@ function pmEvent(e, scope, st, def) {
 // 描き直した後、押したものと同じ役の要素に焦点を戻す（キーボードで続けて操作できるように）
 function pmRefocus(root, e) {
   const b = e.target.closest?.("[data-pm], [data-pmdef]"); if (!b) return; // select（dropdown chip）には戻さない：焦点を戻すと端末の選ぶ画面が開く。キーボードで開いたときは部品（src/lib/dropdown.js）が戻す
-  const sel = b.dataset.pmsel ? `[data-pmsel="${b.dataset.pmsel}"]` : b.dataset.pmdef ? `[data-pmfold="${b.dataset.pmdef}"]` : `[data-pm="${b.dataset.pm}"]${b.dataset.v != null ? `[data-v="${CSS.escape(b.dataset.v)}"]` : ""}`;
-  root.querySelector(sel)?.focus({ preventScroll: true });
+  const sel = b.dataset.pmsel ? `[data-pmsel="${b.dataset.pmsel}"]` : b.dataset.pmdef ? `[data-pmfold="${b.dataset.pmdef}"]` : `[data-pm="${b.dataset.pm}"]${b.dataset.v != null ? `[data-v="${CSS.escape(b.dataset.v)}"]` : ""}${b.dataset.d != null ? `[data-d="${b.dataset.d}"]` : ""}`;
+  const nb = root.querySelector(sel); if (nb?.disabled) return; // 上限か下限で押せなくなったボタンには戻さない
+  nb?.focus({ preventScroll: true });
 }
 function candEvent(e) {
   if (e.type === "click" || e.type === "change") candWarmGen++; // 先回りの計算を止める（押した方を先に）。1 体ずつの計算（candGen）は描き直すときだけ止める
@@ -359,7 +365,7 @@ function candInherit(p) {
   let to = p.species_ja; try { to = candEvo(famInfo(candFam), rows.filter(({ p: q }) => famOf(q) === candFam).map(({ p: q }) => q)).to(p, C.evo) ?? p.species_ja; } catch (err) { /* 行き先が引けなければ今の種族 */ }
   const evo = to !== p.species_ja;
   return { ...GROW_DEF, lv, silver: C.silver, gold: C.gold, fevo: evo, evo: evo ? to : null, slept: sleptFloor(C.sleep, p),
-    awake: C.aw ?? U.DEFAULTS.awake_min, sleep: C.sl ?? U.DEFAULTS.sleep_min };
+    awake: C.aw ?? U.DEFAULTS.awake_min, sleep: C.sl ?? U.DEFAULTS.sleep_min, hb: C.hb > 0 ? C.hb : undefined }; // おてつだいボーナス：自分の開放分以下なら、openDetailFromCand が中立（持たない）にする
 }
 function openDetailFromCand(id, { info = false } = {}) {
   if (!rows.some((r) => r.p.id === id)) return;
@@ -370,6 +376,8 @@ function openDetailFromCand(id, { info = false } = {}) {
   delete st[current]; lvReset(current); Object.assign(cond(current), candInherit(p)); // 前に開いたときの値（週数など）は残さない
   setBand(C.band);
   if (cond(current).lv != null) { try { loadInd(current); } catch (err) { cond(current).lv = null; } }
+  // 選抜のおてつだいボーナスの数が自分の開放分以下なら、おてつだいの面では中立（自分の開放分）と同じなので持たない
+  if (cond(current).hb != null) { try { const [ind] = loadInd(current); if (cond(current).hb <= ownHelpBonus(ind)) delete cond(current).hb; } catch (err) { delete cond(current).hb; } }
   if (info) { setThird("info"); uc5Show(false); } else if (!(third === "uc5" && uc5Frame())) { setGrowth(""); uc5Show(false); }
   document.documentElement.dataset.flow = "candd";
   setCrumb();
