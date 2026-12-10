@@ -156,16 +156,17 @@ localStorage はアカウントでなくブラウザごとに分かれ、消え�
 
 ### 会話との行き来
 
-ページから、見張っている Claude Code の会話（公開した会話か、watch をかけた会話）へ、面の情報を持って移れる。今開いている会話へ文を入れる手段は無い。詳細は[会話へ渡す記録](../../docs/research/2026-12-09-chat-handoff.md)と、スマホの[ホームのアプリからの記録](../../docs/research/2026-12-10-chat-handoff-phone.md)。
+ページから、見張っている Claude Code の会話（公開した会話か、watch をかけた会話）へ、面の情報を持って移れる。今開いている会話へ文を入れる手段は無い。詳細は[会話へ渡す記録](../../docs/research/2026-12-09-chat-handoff.md)と、スマホの[ホームのアプリからの記録](../../docs/research/2026-12-10-chat-handoff-phone.md)、[実際のアプリで使った記録](../../docs/research/2026-12-10-consult-real-app.md)。
 
 表：ページから会話への挙動
 
 | 挙動 | 確認先 | 最終確認日 | 依存 |
 |---|---|---|---|
 | `comments` の `sendToClaude` で送った文（4 KB まで）は、その Artifact を見張っている会話にコメントとして届き、会話が起きる。初めて送るときに閲覧者の許可の確認が出る。editor だけが使え、閲覧者の直前の操作（click）の中で待たずに呼ばないと `claude_unavailable` で断られる | 型定義（契約 0.2.109）、実地（Mac の Chrome、iPhone（iOS 18.7）と Android（10、Chrome 158）のホームに追加した Artifact） | 2026-12-10 | `src/lib/consult.js` |
-| 見張っている会話：Artifact を公開した会話と、Artifact ツールの watch をかけた会話（プロジェクトのチャットのように公開しない会話も、watch で見張れる）。別の会話が公開し直すと見張る会話が増え、前の会話も残る。unwatch でその会話だけが外れる | 実地（Mac の Chrome、iPhone のホームに追加した Artifact） | 2026-12-10 | `src/lib/consult.js`、`docs/writeback-runbook.md` の手順 12 の 8、`claude-app` スキルの「公開する」 |
+| 見張っている会話：Artifact を公開した会話と、Artifact ツールの watch をかけた会話（プロジェクトのチャットのように公開しない会話も、watch で見張れる）。別の会話が公開し直すと見張る会話が増え、前の会話も残る。会話が終わっても（解決済みのスレッドも）見張りは残り、知らせで起きる。unwatch でその会話だけが外れる | 実地（Mac の Chrome、iPhone と Android のホームに追加した Artifact） | 2026-12-10 | `src/lib/consult.js`、`docs/writeback-runbook.md` の手順 12 の 8、`claude-app` スキルの「公開する」 |
 | `openComposer({element})` は claude.ai のコメント欄を要素に付けて開き、確認なしで「@Claude」が入る。送ると公開した会話に知らせが届く | 実地（Mac の Chrome） | 2026-12-09 | 同上 |
-| 送るのと、会話の URL への `<a target="_blank">` を開くのは、1 回の押す動作で済む（DB への書き込みと `anchorFor` は `pointerdown` で先に済ませる）。ただし初めて送るときは、許可の確認がページの上に出たまま会話へ移り、確認は裏に隠れて送られない（iPhone のホームのアプリ）。その端末で 1 度送れるまでは、送ってから会話を開く 2 段にする。会話の URL はページからは分からず、アプリの側に置いておく | 実地（Mac の Chrome、iPhone と Android のホームに追加した Artifact。許可の確認は iPhone のホームに追加した Artifact） | 2026-12-10 | `src/lib/consult.js`、通知の部品のリンク |
+| 送るのと、会話の URL への `<a target="_blank">` を開くのは、1 回の押す動作で済む（DB への書き込みと `anchorFor` は `pointerdown` で先に済ませる）。ただし初めて送るときは、許可の確認がページの上に出たまま会話へ移り、確認は裏に隠れて送られない（iPhone のホームのアプリ）。その端末で 1 度送れるまでは、送ってから会話を開く 2 段にする。会話の URL はページからは分からず、アプリの側に置いておく | 実地（Mac の Chrome、iPhone と Android のホームに追加した Artifact。許可の確認と 2 段の流れは iPhone と Android のホームに追加した Artifact） | 2026-12-10 | `src/lib/consult.js`、通知の部品のリンク |
+| `comments` は契約 0.2.109 から。契約 0.2.96 のまま公開した Artifact では、押しても知らせが届かなかった。公開するときに契約の版を 0.2.109 以上にする | 型定義（契約 0.2.109）、実地（iPhone のホームに追加した Artifact） | 2026-12-10 | `claude-app` スキルの「公開する」 |
 | 端末：iPhone と Android のホームに追加した Artifact からの claude.ai へのリンクは、Claude アプリにも Safari、Chrome にも移らず、ホームのアプリの中の画面で開き、会話を読んで書き込める | 実地（iOS 18.7、Android 10） | 2026-12-10 | — |
 | プロジェクトの URL（`/code/project/<id>`）は、`?thread=` が無いか空だと、その端末で最後に開いていたスレッドを付け直して開く。存在しない値（`?thread=none`）なら付け直さず、プロジェクトのチャットが開く。公開された仕様ではない | 実地（Mac の Chrome、iPhone と Android のホームに追加した Artifact） | 2026-12-10 | 会話の URL を置くアプリ |
 | `https://claude.ai/new?q=<文>` は、入力欄に文が入った新しい会話を開く（送信はされず、注意の文が出る）。URL 16,000 字までは開き、32,000 字は止まる。公開された仕様ではない | 実地（Mac の Chrome） | 2026-12-09 | — |

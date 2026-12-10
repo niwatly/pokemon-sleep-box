@@ -49,15 +49,67 @@ const csConditions = () => {
   const c = cond(current);
   return { calcLevel: c.lv, evolve: c.evo, silverSeed: c.silver, goldSeed: c.gold, evoBoost: c.fevo, mint: c.mint, slept: c.slept, helpBonus: c.hb ?? null, camp: CAMP, sneaky: SNEAKY, speedDown: SPD, work: { awakeMin: c.awake, sleepMin: c.sleep }, band: BAND, cumulative: cumul };
 };
-// 画面の値：見えている一番右の面の文字（計算し直さず、画面に出ている数をそのまま渡す）
-const csShown = () => String(csPaneEl()?.innerText ?? "").replace(/\n{2,}/g, "\n").trim().slice(0, 20000);
+// 画面の値：見えている一番右の面の文字（計算し直さず、画面に出ている数をそのまま渡す）。
+//  innerText のままだと項目名と値が 1 行ずつに割れて読めない（2026-12-10 iPhone で送った知らせ）ので、
+//  3 語までの要素と、中の要素がどれも 1 語までの要素（値の並びの 1 つ、chip、名前の行）を 1 行にまとめ、「おてつだい時間 32分45秒」の形にする。
+//  条件の組（.cgrid）は、中立と違う条件（仮定の印 .chg）だけを「条件：」の 1 行にする。絵は alt を語にする
+const CS_SKIP = "select, option, .qb, .creset, .lvtg, .split, .chev, .nochev, [aria-hidden='true']";
+const csVis = (el) => { const s = getComputedStyle(el); return s.display !== "none" && s.visibility !== "hidden" && !el.closest("[inert]"); };
+const csKids = (el) => [...el.children].filter((c) => !c.matches(CS_SKIP) && csVis(c));
+function csTok(el, out = []) {
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3) { const t = n.textContent.trim(); if (t) out.push(t); continue; }
+    if (n.nodeType !== 1 || n.matches(CS_SKIP) || !csVis(n)) continue;
+    if (n.tagName === "IMG") { if (n.alt) out.push(n.alt); continue; }
+    csTok(n, out);
+  }
+  return out;
+}
+const csOn = (el) => el.getAttribute("aria-pressed") === "true" || el.getAttribute("aria-checked") === "true";
+function csConds(g) {
+  const on = [];
+  for (const c of g.querySelectorAll(".tchip.chg, .cchip.chg")) {
+    on.push(c.matches(".sel") ? `${csTok(c)[0]} ${c.querySelector("select")?.selectedOptions[0]?.text ?? ""}`.trim() : csTok(c).join(" "));
+  }
+  for (const w of g.querySelectorAll(".ywork")) if (w.querySelector(".chg") || w.previousElementSibling?.classList.contains("chg")) on.push(`稼働 ${csTok(w).join(" ")}`);
+  return `条件：${on.length ? `${on.join("、")}（ほかは中立）` : "中立"}`;
+}
+function csLines(el, out = []) {
+  if (el.matches(CS_SKIP) || !csVis(el)) return out;
+  if (el.matches(".cgrid")) { out.push(csConds(el)); return out; }
+  if (el.matches(".cvr")) { // 比較の表の 1 行：「1位 名前 Lv… ：エナジー 1,234（視点）、きのみ …」
+    const rk = el.querySelector(".rk"), b = el.querySelector(".cvp, .cvo");
+    const head = [rk ? csTok(rk).join("") : "", b ? csTok(b).join(" ") : "", /（レギュラー）/.test(b?.getAttribute("aria-label") ?? "") ? "レギュラー" : ""].filter(Boolean).join(" ");
+    const cells = [...el.querySelectorAll(".cvv")].map((c) => `${c.dataset.label} ${csTok(c).join(" ")}${c.classList.contains("on") ? "（視点）" : ""}`);
+    out.push(cells.length ? `${head}：${cells.join("、")}` : head);
+    return out;
+  }
+  if (el.matches(".ybands")) { // 時間帯の切り替え：選んでいる時間帯（選ばなければ 1 日）と、それぞれの回数
+    const bs = [...el.querySelectorAll(".chc")], on = bs.find(csOn), n = bs.map((c) => csTok(c).join(" ")).filter((t) => /\d/.test(t));
+    out.push(`時間帯：${on ? csTok(on)[0] : "1 日"}${n.length ? `（${n.join("、")}）` : ""}`);
+    return out;
+  }
+  if (el.matches("[role='radiogroup']")) { const c = el.querySelector("[aria-checked='true']"); if (c) out.push(`${el.getAttribute("aria-label") || ""}：${csTok(c).join(" ")}`); return out; }
+  const toks = csTok(el);
+  if (!toks.length) return out;
+  const kids = csKids(el);
+  if (el.dataset.label || (!el.querySelector("[data-label]") && (toks.length <= 3 || kids.every((c) => csTok(c).length <= 1)))) { // 名前を持つ値（data-label）は、それぞれの行にする
+    out.push(`${el.dataset.label ? `${el.dataset.label} ` : ""}${toks.join(" ")}${csOn(el) ? "（選択中）" : ""}`);
+    return out;
+  }
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3) { const t = n.textContent.trim(); if (t) out.push(t); } else if (n.nodeType === 1) csLines(n, out);
+  }
+  return out;
+}
+const csShown = () => { const el = csPaneEl(); return el ? csLines(el).join("\n").slice(0, 20000) : ""; };
 const csCrumbs = () => [...$("crumbs").querySelectorAll("button, b")].map((x) => x.getAttribute("aria-label") || x.textContent.trim());
 // 文書と知らせの文を組む
 function consultBuild() {
   const h = document.documentElement.dataset, id = consultId(new Date(), buDev());
   const subject = csSubject(), conditions = csConditions(), shown = csShown(), crumbs = csCrumbs();
   const s = subject.kind === "family" ? `系統：${crumbs.at(-1) || subject.family}` : subject.nickname || subject.species ? `個体：${subject.nickname || subject.species}（${subject.species}）Lv${subject.level}${subject.nature ? `、${subject.nature}` : ""}` : "";
-  const lines = [`面：${crumbs.join(" › ")}`, s, "画面の値：", ...shown.split("\n").slice(0, 60)].filter(Boolean);
+  const lines = [`面：${crumbs.join(" › ")}`, s, "画面の値：", ...shown.split("\n")].filter(Boolean);
   const text = consultText(consultHead(CS_LABEL, CS_V, id), lines);
   const doc = { v: CS_V, id, at: new Date().toISOString(), dev: buDev(), app: { version: "__VERSION__" }, view: { flow: h.flow || "ind", pane: h.pane || "list", third, crumbs }, subject, conditions, shown: { kind: h.pane === "growth" ? third : h.pane, text: shown }, text: text.split("\n").slice(1).join("\n") };
   return { doc, text };

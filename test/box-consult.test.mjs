@@ -49,6 +49,11 @@ test("チャットで相談：開いている個体の面を DB に書き、知�
     assert.ok(m, sent.text);
     assert.ok(new TextEncoder().encode(sent.text).length <= 4096);
     assert.ok(sent.anchor, "コメントの位置を付ける");
+    // 画面の値は、項目名と値を 1 行にまとめる（innerText のままだと 1 語ずつ割れて読めない）
+    assert.match(sent.text, /\nおてつだい時間 \d+分\d+秒\n/);
+    assert.match(sent.text, /\nきのみ [\d.]+\n/);
+    assert.match(sent.text, /\n時間帯：起床中（起床中 \d+回、睡眠中 \d+回）\n/);
+    assert.match(sent.text, /\n条件：中立(\n|$)/);
     await p.waitForFunction((id) => !!window.__MOCK_DB__()[`consult/${id}`], m[1], { timeout: 5000 });
     const doc = (await p.evaluate(() => window.__MOCK_DB__()))[`consult/${m[1]}`];
     assert.equal(doc.v, 1);
@@ -59,6 +64,16 @@ test("チャットで相談：開いている個体の面を DB に書き、知�
     assert.equal(doc.conditions.camp, false);
     await p.waitForFunction(() => !document.getElementById("cmenu"), null, { timeout: 2000 });
     assert.deepEqual(errors, []);
+
+    // レギュラー選抜の表：1 行に順位、個体、列の名前と数をまとめる
+    const c = await open({ comments: {} });
+    await c.p.locator('.ftile[data-fam="133"]').first().click(); await waitIdle(c.p, 30000);
+    await c.p.locator("#gear").click(); await item(c.p).click();
+    await c.p.waitForFunction(() => window.__SENT__.length === 1, null, { timeout: 5000 });
+    const ct = (await c.p.evaluate(() => window.__SENT__))[0].text;
+    assert.match(ct, /\n系統：/);
+    assert.match(ct, /\n1位 Lv\d+ \S+ .*：きのみ [\d.]+、.*（視点）/);
+    assert.deepEqual(c.errors, []);
 
     // 送れない（comments が無い）：要約を入れた新しい会話へのリンク
     const b = await open({});
