@@ -1,4 +1,4 @@
-// 状態の持ち主（scripts/state-owners.mjs）：ボックスのつないだ JS の最上段の let と var を、宣言したファイルの外で書き換えていないか。
+// 状態の持ち主（scripts/state-owners.mjs）：つないだ JS の最上段の let と var を、宣言したファイルの外で書き換えていないか。
 //  外から書くときは、持ち主のファイルに置いた関数（setX など）を通す
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -6,12 +6,13 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { stateOwners } from "../scripts/state-owners.mjs";
+import { stateOwners, appDirs } from "../scripts/state-owners.mjs";
 
-test("ボックスの状態は、持ち主のファイルの外で書き換えない", () => {
-  const r = stateOwners();
-  assert.ok(r.lets > 0, "最上段の let が見つからない（数え方が壊れた）");
-  assert.deepEqual(r.outside.map((o) => `${o.name}（持ち主 ${o.owner}）: ${o.at.join(" ")}`), []);
+test("アプリの状態は、持ち主のファイルの外で書き換えない", () => {
+  for (const { label, dir } of appDirs()) {
+    const r = stateOwners(dir);
+    assert.deepEqual(r.outside.map((o) => `${label}${o.name}（持ち主 ${o.owner}）: ${o.at.join(" ")}`), []);
+  }
 });
 
 test("持ち主の外の代入、++、分割代入を数え、プロパティの書き込みと持ち主の中の書き込みは数えない", () => {

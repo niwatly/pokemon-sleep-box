@@ -1,16 +1,18 @@
-// 状態の持ち主：つないだページの JS（src/box/app/*.js）の最上段の let と var のうち、宣言したファイル（持ち主）の外で書き換えられる名前を数える。
+// 状態の持ち主：つないだページの JS（apps.json の各アプリの src/<app>/app/*.js）の最上段の let と var のうち、宣言したファイル（持ち主）の外で
+//  書き換えられる名前を数える。面ごとにファイルを分けたページで、どの面が状態を変えるかを持ち主のファイルに集めるため。
 //   node scripts/state-owners.mjs          # 持ち主の外の書き換えを、名前ごとにファイルと行で出す。1 つでもあれば 1 で終わる
 // 書き換えは、名前そのものへの代入（=、+= など）、++／--、分割代入、for of の左。名前の先のプロパティを書く（data.db = …）のは数えない
-// // 持ち主の外から書くときは、持ち主のファイルに置いた関数（setX など）を呼ぶ。試験は test/state-owners.test.mjs
+// 持ち主の外から書くときは、持ち主のファイルに置いた関数（setX など）を呼ぶ。試験は test/state-owners.test.mjs
 // 解析は scripts/lint-names.mjs と同じ playwright に同梱の babel（つなぎ方も build と同じ名前の順）
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
 const B = createRequire(import.meta.url)(fileURLToPath(new URL("node_modules/playwright/lib/transform/babelBundleImpl.js", root)));
 
-export function stateOwners(dir = new URL("src/box/app/", root)) {
+// 1 つの区画（src/<app>/app/）の、最上段の let と var と、持ち主の外の書き換え
+export function stateOwners(dir) {
   const files = readdirSync(dir).filter((f) => f.endsWith(".js")).sort();
   const starts = [];
   let line = 1;
@@ -37,9 +39,21 @@ export function stateOwners(dir = new URL("src/box/app/", root)) {
   return { files: files.length, lets: names.length, names, outside };
 }
 
+// apps.json の各アプリのうち、src/<app>/app/ があるもの
+export function appDirs() {
+  const apps = existsSync(new URL("apps.json", root)) ? Object.keys(JSON.parse(readFileSync(new URL("apps.json", root), "utf8"))) : [];
+  return apps.map((a) => ({ label: `src/${a}/app/`, dir: new URL(`src/${a}/app/`, root) })).filter((x) => existsSync(x.dir));
+}
+
 if (import.meta.url === new URL(process.argv[1], "file://").href) {
-  const r = stateOwners();
-  console.log(`src/box/app/: ${r.files} ファイル、最上段の let と var ${r.lets}、持ち主の外で書き換えられる名前 ${r.outside.length}`);
-  for (const o of r.outside) console.log(`  ${o.name}（持ち主 ${o.owner}）: ${o.at.join(" ")}`);
-  process.exit(r.outside.length ? 1 : 0);
+  const dirs = appDirs();
+  if (!dirs.length) { console.log("つないだ JS（src/<app>/app/）が無いので、調べるものはありません"); process.exit(0); }
+  let bad = 0;
+  for (const { label, dir } of dirs) {
+    const r = stateOwners(dir);
+    bad += r.outside.length;
+    console.log(`${label}: ${r.files} ファイル、最上段の let と var ${r.lets}、持ち主の外で書き換えられる名前 ${r.outside.length}`);
+    for (const o of r.outside) console.log(`  ${o.name}（持ち主 ${o.owner}）: ${o.at.join(" ")}`);
+  }
+  process.exit(bad ? 1 : 0);
 }
