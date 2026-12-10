@@ -87,5 +87,8 @@ document.addEventListener("click", (e) => {
   consultSend(csComments, p, csDoc.text).then(() => {
     try { localStorage.setItem(CS_GRANTED, "1"); } catch { /* 印を残せなければ、次もボタンで送る */ }
     if (!link) toast("チャットへ送りました", CS_CHAT ? { link: { href: CS_CHAT, label: "チャットを開く" } } : {});
-  }, () => toast("チャットへ送れませんでした"));
+  }, () => {
+    try { localStorage.removeItem(CS_GRANTED); } catch { /* 無い */ } // 許可を取り消した、断られた：次はボタンで送り、確認を隠さない
+    toast("チャットへ送れませんでした");
+  });
 });
