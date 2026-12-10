@@ -365,11 +365,13 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop()
 // 通知（デザインシステムの部品「snackbar」。.toast は src/ds.css）。画面に 1 つだけ（出し直すと前のは消す）。
 //  取り消せる操作には「取り消す」を添える（undo）。消えるまでの時間は ms
 let toastT = 0;
-function toast(text, { undo = null, ms = undo ? 6000 : 2400 } = {}) {
+// link：{ href, label } なら、ほかのページ（会話）を開くリンクを添える（デザインシステムの「通知」）
+function toast(text, { undo = null, link = null, ms = undo || link ? 6000 : 2400 } = {}) {
   $("ctoast")?.remove(); clearTimeout(toastT);
   const el = document.createElement("div");
-  el.id = "ctoast"; el.className = undo ? "toast ctoast" : "toast"; el.setAttribute("role", "status");
-  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button type="button">取り消す</button>` : ""}`;
+  el.id = "ctoast"; el.className = undo || link ? "toast ctoast" : "toast"; el.setAttribute("role", "status");
+  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button type="button">取り消す</button>` : link ? `<a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>` : ""}`;
+  if (link) el.querySelector("a").addEventListener("click", () => setTimeout(() => el.remove()));
   if (undo) el.querySelector("button").addEventListener("click", async (e) => { e.currentTarget.disabled = true; try { await undo(); } finally { el.remove(); } });
   document.body.append(el);
   toastT = setTimeout(() => el.remove(), ms);

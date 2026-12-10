@@ -137,7 +137,8 @@ html[data-work] .crumbs, html[data-work] .topbar .gear { opacity: 0; visibility:
 .cmenu button:focus-visible, .cmenu a[role=menuitem]:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
 /* 取り消しつきの通知 */
 .toast.ctoast { display: flex; align-items: center; gap: var(--space-3); padding: 0 0 0 var(--space-3); width: max-content; }
-.ctoast button { min-height: var(--touch); padding: 0 var(--space-3); border: 0; background: none; color: inherit; font: inherit; font-weight: var(--weight-bold); text-decoration: underline; cursor: pointer; }
+.ctoast button, .ctoast a { min-height: var(--touch); padding: 0 var(--space-3); border: 0; background: none; color: inherit; font: inherit; font-weight: var(--weight-bold); text-decoration: underline; cursor: pointer; }
+.ctoast a { display: inline-flex; align-items: center; } /* ほかのページを開くリンク（通知の部品）。button と同じ高さに中央でそろえる */
 @media (prefers-reduced-motion: reduce) { .cmenu { animation: none; } }
 /* toggle chip（button.tchip[aria-pressed]）、choice chip（button.chc[aria-pressed]）、dropdown chip（label.tchip.sel の中の select と .sv）。並びは .tchips。
    文字の行の高さは 20px に固定し、アイコンと文字の縦の中心を chip の真ん中にそろえる */
