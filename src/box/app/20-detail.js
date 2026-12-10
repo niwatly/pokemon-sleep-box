@@ -83,8 +83,8 @@ function resultCells(id) {
   const cell = (o) => {
     const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, det = o.k === "i" || o.k === "s" ? o.k : null;
     const inner = `<span class="yi${o.multi ? " stk" : ""}">${o.img}</span><b data-v="y${o.k}">${o.f(o.v(h))}</b><span class="split" aria-hidden="true"><i style="flex:${r}"></i><i style="flex:${1 - r}"></i></span>`;
-    return det ? `<button type="button" class="yv" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
-      : `<span class="yv" role="group" aria-label="${o.label}">${inner}<span class="nochev"></span></span>`;
+    return det ? `<button type="button" class="yv" data-label="${o.label}" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
+      : `<span class="yv" role="group" aria-label="${o.label}" data-label="${o.label}">${inner}<span class="nochev"></span></span>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;

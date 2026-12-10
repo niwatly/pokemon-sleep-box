@@ -184,7 +184,7 @@ function renderCand(keep = false) { // keep：描き直した後、いま見て�
     const cells = AX.map((a) => {
       const val = v(x, a.k), t = mx[a.k] > 0 ? val / mx[a.k] : 0, on = a.k === LK;
       const al = on ? `${a.nm} ${candF(a.k, val)}、いまの視点${candLens ? "。押すととくいなものに戻す" : ""}` : `${a.nm} ${candF(a.k, val)}。押すと${a.nm}の多い順に`;
-      return `<button type="button" class="cvv${on ? " on" : ""}${val < 0.005 ? " z" : ""}" data-lens="${esc(a.k)}" aria-pressed="${on}" aria-label="${esc(al)}" ><span class="ci">${a.im}</span><b>${candF(a.k, val)}</b><i data-w="${id}|${esc(a.k)}" style="width:${on ? (t * 100).toFixed(1) : 0}%"></i></button>`;
+      return `<button type="button" class="cvv${on ? " on" : ""}${val < 0.005 ? " z" : ""}" data-label="${esc(a.nm)}" data-lens="${esc(a.k)}" aria-pressed="${on}" aria-label="${esc(al)}" ><span class="ci">${a.im}</span><b>${candF(a.k, val)}</b><i data-w="${id}|${esc(a.k)}" style="width:${on ? (t * 100).toFixed(1) : 0}%"></i></button>`;
     }).join("");
     return `<div class="cvr" data-id="${id}" role="group" aria-label="${nm}"${candOpen(p.id) ? ` aria-current="true"` : ""}><div class="cvn">${openB(p, Math.max(lv, p.level))}<span class="rk" aria-label="${esc(LA.nm)}で ${rank(x)} 位">${rank(x)}位</span>${kebab(p)}</div><div class="cvc" style="grid-template-columns:${cols}">${cells}</div></div>`;
   };
