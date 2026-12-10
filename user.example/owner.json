@@ -1,7 +1,8 @@
 {
- "notes": "利用者の設定。repository は自分のリポジトリ（<owner>/<name>）、task_mark は毎日のバックアップのタスクの指示の 1 行目、url はアプリごとに公開した Artifact の URL（どれも scripts/user.mjs の setup、set-url が書く）。channel はアップデートで取る版の種類で、release は出した版（PATCH が 0）だけ、test は試す版（PATCH）も取る（upstream の持ち主の確かめ用）",
+ "notes": "利用者の設定。repository は自分のリポジトリ（<owner>/<name>）、task_mark は毎日のバックアップのタスクの指示の 1 行目、url はアプリごとに公開した Artifact の URL（どれも scripts/user.mjs の setup、set-url が書く）。channel はアップデートで取る版の種類で、release は出した版（PATCH が 0）だけ、test は試す版（PATCH）も取る（upstream の持ち主の確かめ用）。chat は歯車のメニューの「チャットで相談」が開く相談の会話の URL（プロジェクトのチャットか、クラウドのセッション。set-chat が書く。空なら送るだけで開かない）",
  "repository": "",
  "task_mark": "",
  "url": {},
- "channel": "release"
+ "channel": "release",
+ "chat": ""
 }

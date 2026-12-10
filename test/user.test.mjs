@@ -68,6 +68,15 @@ test("setup：雛形から user/ を作り、.gitignore から外し、設定を
   assert.equal(run(r, up.bare, "set-url", "box", "https://claude.ai/artifact/abc").ok, true);
   assert.equal(JSON.parse(readFileSync(join(r, "user/owner.json"), "utf8")).url.box, "https://claude.ai/artifact/abc");
   assert.equal(run(r, up.bare, "set-url", "box", "https://example.com/x").ok, false);
+  // 相談の会話：プロジェクトは ?thread=none を付け直し、クラウドのセッションはそのまま
+  const chat = () => JSON.parse(readFileSync(join(r, "user/owner.json"), "utf8")).chat;
+  assert.equal(run(r, up.bare, "set-chat", "https://claude.ai/code/project/chan_abc?thread=cmsg_x", "--no-build").ok, true);
+  assert.equal(chat(), "https://claude.ai/code/project/chan_abc?thread=none");
+  assert.equal(run(r, up.bare, "set-chat", "https://claude.ai/code/session_01abc", "--no-build").ok, true);
+  assert.equal(chat(), "https://claude.ai/code/session_01abc");
+  assert.equal(run(r, up.bare, "set-chat", "https://example.com/x", "--no-build").ok, false);
+  assert.equal(run(r, up.bare, "set-chat", "", "--no-build").ok, true);
+  assert.equal(chat(), "");
   const p = execFileSync("node", [SCRIPT, "task-prompt"], { env: { ...process.env, USER_ROOT: r }, encoding: "utf8" });
   assert.match(p, /^\[書き戻し alice\/box\]\n/);
 });

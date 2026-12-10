@@ -131,9 +131,10 @@ html[data-work] .crumbs, html[data-work] .topbar .gear { opacity: 0; visibility:
 .kebab[aria-expanded="true"] { color: var(--act); }
 .kebab:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
 .cmenu { position: fixed; z-index: 25; min-width: 200px; background: var(--surface); border: var(--hairline) solid var(--line); border-radius: var(--radius-surface); box-shadow: var(--shadow); padding: var(--space-1) 0; display: grid; animation: cdlg-in var(--duration); }
-.cmenu button { min-height: var(--touch); padding: 0 var(--space-4); border: 0; background: none; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.cmenu button, .cmenu a[role=menuitem] { min-height: var(--touch); padding: 0 var(--space-4); border: 0; background: none; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.cmenu a[role=menuitem] { display: flex; align-items: center; text-decoration: none; } /* 項目がほかのページ（会話など）を開くときは <a target="_blank">（claude.ai へのリンクは a でないと開かない） */
 .cmenu button.danger { color: var(--err); }
-.cmenu button:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+.cmenu button:focus-visible, .cmenu a[role=menuitem]:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
 /* 取り消しつきの通知 */
 .toast.ctoast { display: flex; align-items: center; gap: var(--space-3); padding: 0 0 0 var(--space-3); width: max-content; }
 .ctoast button { min-height: var(--touch); padding: 0 var(--space-3); border: 0; background: none; color: inherit; font: inherit; font-weight: var(--weight-bold); text-decoration: underline; cursor: pointer; }

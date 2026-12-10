@@ -28,6 +28,7 @@ menu は一覧の行などに付く操作を入れる小さな面で、入口の
 - 置き場：入口のそばの下に出し、下に入らなければ上に出す
 - 形：幅は 200px 以上。中は操作の行（高さ `--touch`、文字は本文の大きさを受け継ぐ、左寄せ）を縦に並べる
 - 危険な操作の行は `--err` の文字にし、押した後に確認を出す
+- ほかのページ（会話など）を開く行は `<a role="menuitem" target="_blank">` にし、面を閉じるのは押した処理の後（次の task）にする。押した処理の中で行を文書から外すと、リンクが開かない（つながっていない a は移れない）
 - 外を押すと閉じ、その押す操作は後ろに渡さない
 - 読み上げとキー操作：入口は `aria-haspopup="menu"` と `aria-expanded`、面は `role="menu"`、行は `menuitem`。開くとフォーカスを最初の行に移し、閉じると入口に戻す
 
@@ -92,6 +93,6 @@ menu は一覧の行などに付く操作を入れる小さな面で、入口の
 
 | 面 | class — CSS |
 |---|---|
-| menu | 入口は `.kebab`、歯車は `.topbar .gear`、面は `.cmenu`（危険な行 `button.danger`、知らせの点 `.dot`、状態の文 `small`）— `src/ds.css` |
+| menu | 入口は `.kebab`、歯車は `.topbar .gear`、面は `.cmenu`（ほかのページを開く行 `a[role=menuitem]`、危険な行 `button.danger`、知らせの点 `.dot`、状態の文 `small`）— `src/ds.css` |
 | 説明の吹き出し | 「?」は `.qb`、吹き出しは `.pop`、後ろは `.popbg`（閉じるときは `.out`）— `src/ds.css` |
 | 確かめのダイアログ | `.cdlg`（ボタンの並び `.cdlg .row`、中の副のボタン `.cdlg .btn2`、危険なボタン `.cdlg .btn2.danger`、失敗を添える文 `.cdlg p.warn`）— `src/ds.css` |

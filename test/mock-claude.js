@@ -120,6 +120,16 @@
       return { payload: { data: clone(m.triggers || []), has_more: false } };
     },
   };
-  const namespaces = { db: dbScene ? db : null, user: user || null, sample: sample || null, assets, mcp: mcp || null };
+  // comments：scene.comments が無ければ use("comments") は null。{ status } は canSendToClaude の答え（既定 available）、
+  //  { fail: "<code>" } なら sendToClaude がそのコードで失敗する。送った文は window.__SENT__ に残す（試験が中身を確かめる）
+  const c = scene.comments;
+  window.__SENT__ = [];
+  const comments = c && {
+    canSendToClaude: async () => c.status || "available",
+    anchorFor: async (el) => ({ file: "index.html", path: el && el.id ? `#${el.id}` : "" }),
+    sendToClaude: (input) => { if (c.fail) return Promise.reject(err(c.fail)); window.__SENT__.push(clone(input)); return Promise.resolve({ threadId: `thread${window.__SENT__.length}` }); },
+    openComposer: async () => {},
+  };
+  const namespaces = { db: dbScene ? db : null, user: user || null, sample: sample || null, assets, mcp: mcp || null, comments: comments || null };
   window.claude = { use: async (name) => namespaces[name] ?? null };
 })();
