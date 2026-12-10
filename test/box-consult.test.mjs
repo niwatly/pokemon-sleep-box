@@ -5,13 +5,13 @@
 // 入力は固定したデータの控え（test/fixtures/db）。撮影の場面は足さない（歯車のメニューの絵は撮影の場面が持つ）
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const REPO = new URL("../", import.meta.url).pathname;
-const out = mkdtempSync(join(tmpdir(), "box-consult-")), dist = join(out, "dist");
+const out = mkdtempSync(join(tmpdir(), "box-consult-")), dist = join(out, "dist"), distChat = join(out, "dist-chat");
 test.after(() => rmSync(out, { recursive: true, force: true }));
 const user = { id: "u_owner", isOwner: true, canEdit: true, canWrite: true };
 
@@ -69,5 +69,39 @@ test("チャットで相談：開いている個体の面を DB に書き、知�
     assert.match(decodeURIComponent(href), /\[ボックスの相談 v1 consult\//);
     assert.equal(await item(b.p).getAttribute("target"), "_blank");
     assert.deepEqual(b.errors, []);
+  } finally { await browser.close(); }
+});
+
+test("チャットで相談（相談の会話あり）：初めてはボタンで送り、送れたら通知のリンクで会話を開く。2 度目からは会話へのリンク", { timeout: 180000 }, async () => {
+  const CHAT = "https://claude.ai/code/project/example?thread=none";
+  const owner = join(out, "owner.json");
+  writeFileSync(owner, JSON.stringify({ repository: "example/sleepbox", task_mark: "[書き戻し example/sleepbox]", chat: CHAT }));
+  const r = spawnSync(process.execPath, ["scripts/build.mjs"], { cwd: REPO, encoding: "utf8", env: { ...process.env, DATA_DIR: join(REPO, "test/fixtures/db"), DIST_DIR: distChat, OWNER_FILE: owner } });
+  assert.equal(r.status, 0, r.stderr);
+  const { chromium } = await import("@playwright/test");
+  const { openApp, waitIdle } = await import("./lib/page.mjs");
+  const cloud = "/opt/pw-browsers/chromium";
+  const browser = await chromium.launch(existsSync(cloud) ? { executablePath: cloud } : {});
+  try {
+    const ctx = await browser.newContext({ locale: "ja-JP", timezoneId: "Asia/Tokyo", deviceScaleFactor: 1 });
+    const p = await ctx.newPage();
+    const errors = await openApp(p, { id: "consult-chat", title: "チャットで相談", user, db: { docs: {} }, sample: false, comments: {} }, { distRoot: distChat + "/", size: { width: 390, height: 720 } });
+    await p.goto("https://app.test/");
+    await waitIdle(p, 30000);
+    await p.locator('#list .tile[data-id="p001"]').click(); await waitIdle(p, 30000);
+    await p.locator("#gear").click();
+    const item = p.locator("#cmenu [data-act=consult]");
+    assert.equal(await item.evaluate((x) => x.tagName), "BUTTON", "初めては会話を開かず、送るだけ（許可の確認を隠さない）");
+    await item.click();
+    await p.waitForFunction(() => window.__SENT__.length === 1, null, { timeout: 5000 });
+    const a = p.locator("#ctoast a");
+    await a.waitFor({ timeout: 3000 });
+    assert.equal(await a.getAttribute("href"), CHAT);
+    assert.equal(await a.getAttribute("target"), "_blank");
+    assert.equal((await p.evaluate(() => Object.keys(window.__MOCK_DB__()).filter((k) => k.startsWith("consult/")))).length, 1, "1 回押して文書は 1 つ");
+    await p.locator("#gear").click();
+    assert.equal(await item.evaluate((x) => x.tagName), "A");
+    assert.equal(await item.getAttribute("href"), CHAT);
+    assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
