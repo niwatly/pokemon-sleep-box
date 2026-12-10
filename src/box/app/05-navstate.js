@@ -82,7 +82,7 @@ function navApply(s) {
   if (typeof s.napCandy === "boolean") setNapCandy(s.napCandy);
   if (typeof s.cumul === "boolean") setCumul(s.cumul);
   // 育成候補（35-cand.js）：一覧の区切りと比較の面の前提
-  if (s.cc && CAND_LVS.includes(s.cc.lv)) Object.assign(candCond, { lv: s.cc.lv, silver: !!s.cc.silver, gold: !!s.cc.gold, evo: typeof s.cc.evo === "string" ? s.cc.evo : CAND_DEF.evo, sleep: PM_SLEEPS.includes(s.cc.sleep) ? s.cc.sleep : "now" , band: ["day", "aw", "sl"].includes(s.cc.band) ? s.cc.band : (s.cb ?? CAND_DEF.band) });
+  if (s.cc && CAND_LVS.includes(s.cc.lv)) Object.assign(candCond, { lv: s.cc.lv, silver: !!s.cc.silver, gold: !!s.cc.gold, evo: typeof s.cc.evo === "string" ? s.cc.evo : CAND_DEF.evo, sleep: PM_SLEEPS.includes(s.cc.sleep) ? s.cc.sleep : "now" , band: ["day", "aw", "sl"].includes(s.cc.band) ? s.cc.band : (s.cb ?? CAND_DEF.band), hb: Number.isInteger(s.cc.hb) && s.cc.hb >= 0 && s.cc.hb <= 5 ? s.cc.hb : CAND_DEF.hb });
   if (["day", "aw", "sl"].includes(s.cb)) candCond.band = s.cb; // 前の版の控え（時間帯は比較の条件の band に移した）
   if (!["day", "aw", "sl"].includes(candCond.band)) candCond.band = CAND_DEF.band;
   // 比較の面の視点。系統に無い列なら renderCand が既定に戻す

@@ -7933,5 +7933,30 @@
     "click": "#detail button[data-hb][data-d=\"1\"]"
    }
   ]
+ },
+ {
+  "id": "S203",
+  "title": "レギュラー選抜の「環境」の行のおてつだいボーナス（2026-12-10 持ち主「選抜は counter chip を 0からスタート、各個体は max(counter, 自身のおてボの数）で計算して表示」）：バタフリーの系統の選抜で＋を 2 回押すと 2 人で名前と値が藍。おてつだいボーナスを持つ個体は 0 人と 1 人で同じ数、2 人で数が増える",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": {
+   "docs": {}
+  },
+  "sample": null,
+  "actions": [
+   {
+    "click": ".ftile[data-fam=\"10\"]"
+   },
+   {
+    "click": "#cand button[data-pm=\"cand:hb\"][data-d=\"1\"]"
+   },
+   {
+    "click": "#cand button[data-pm=\"cand:hb\"][data-d=\"1\"]"
+   }
+  ]
  }
 ]
