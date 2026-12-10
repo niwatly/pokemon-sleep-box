@@ -93,7 +93,7 @@ function csLines(el, out = []) {
   const toks = csTok(el);
   if (!toks.length) return out;
   const kids = csKids(el);
-  if (el.dataset.label || toks.length <= 3 || kids.every((c) => csTok(c).length <= 1)) {
+  if (el.dataset.label || (!el.querySelector("[data-label]") && (toks.length <= 3 || kids.every((c) => csTok(c).length <= 1)))) { // 名前を持つ値（data-label）は、それぞれの行にする
     out.push(`${el.dataset.label ? `${el.dataset.label} ` : ""}${toks.join(" ")}${csOn(el) ? "（選択中）" : ""}`);
     return out;
   }
