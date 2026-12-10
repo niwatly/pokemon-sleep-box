@@ -1,15 +1,24 @@
 {
- "commit": "14e006517994469fb09e9edfafe5e73cbd5175f8",
+ "commit": "8b66012b53292afc655acb8c6a10b05fe3c7d1fa",
  "skip": [
   ".claude/rules/design-template.md",
   ".claude/skills/claude-app/SKILL.md",
+  "docs/project-setup-runbook.md",
   "docs/research/2026-12-02-back-gesture.md",
+  "docs/template-sync-runbook.md",
   "docs/writeback-runbook.md",
+  "project/harness/README.md",
+  "project/harness/places.md",
+  "project/harness/repos.md",
+  "project/harness/workflow.md",
+  "project/instructions.md",
   "scripts/apply-changes.mjs",
   "scripts/build.mjs",
   "scripts/publish-files.mjs",
   "src/lib/writeback.js",
+  "test/build.test.mjs",
+  "test/motion.test.mjs",
   "test/writeback.test.mjs"
  ],
- "synced_at": "2026-12-06"
+ "synced_at": "2026-12-10"
 }

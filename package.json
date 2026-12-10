@@ -9,6 +9,7 @@
     "test": "node --test $(ls test/*.test.mjs | grep -v simulate-mean) && npm run lint:names && node test/calc/growth-weeks.check.mjs && npm run test:uc5value",
     "test:slow": "npm run calc && npm run test:calc && npm run shoot",
     "lint:names": "node scripts/lint-names.mjs",
+    "lint:owners": "node scripts/state-owners.mjs",
     "test:build": "node --test test/build.test.mjs",
     "shoot": "npm run build:fixed && playwright test --project=shoot",
     "shoot:update": "npm run build:fixed && playwright test --project=shoot --update-snapshots",
