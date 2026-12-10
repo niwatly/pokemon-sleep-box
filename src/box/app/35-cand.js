@@ -193,7 +193,7 @@ function renderCand(keep = false) { // keep：描き直した後、いま見て�
   // ほかの種族の子（選んだ姿にたどり着けない子）：数を出さず、押すとその子の種族で比べ直す（比べる姿を替える）。
   //  その子がたどり着ける最終の姿が 1 つなら、その姿にそろえる
   const formOf = (p) => { const has = (n) => ev.opts?.some(([v]) => v === n), fin = evoReach(p).finals.filter(has); return fin.length === 1 ? fin[0] : has(p.species_ja) ? p.species_ja : null; };
-  const othRow = (p) => { const f = formOf(p), nm = esc(candNm(p)); return `<div class="cvr oth" data-id="${esc(p.id)}"><div class="cvn"><button type="button" class="cvo" data-cevo="${esc(f ?? "")}"${f ? "" : " disabled"} aria-label="${nm}、${esc(p.species_ja)}。押すと${esc(f ?? "")}にそろえて比べる">${img(p)}<span class="tx"><b>${nm}</b><small>${esc(p.species_ja)}</small></span>${f ? `<span class="drill sm">${esc(f)}で比べる</span>` : ""}</button></div></div>`; }; // 「⋮」は出さない
+  const othRow = (p) => { const f = formOf(p), nm = esc(candNm(p)); return `<div class="cvr oth" data-id="${esc(p.id)}"><div class="cvn"><button type="button" class="cvo" data-cevo="${esc(f ?? "")}"${f ? "" : " disabled"} aria-label="${nm}${identSpecies(p) ? `、${esc(identSpecies(p))}` : ""}。押すと${esc(f ?? "")}にそろえて比べる">${img(p)}<span class="tx"><b>${nm}</b>${identSpecies(p) ? `<small>${esc(identSpecies(p))}</small>` : ""}</span>${f ? `<span class="drill sm">${esc(f)}で比べる</span>` : ""}</button></div></div>`; }; // 「⋮」は出さない
   const grp = (l, xs, fn) => (xs.length ? `<p class="gh">${l}<small>${xs.length} 体</small></p><div class="cvt rowset">${xs.map(fn).join("")}</div>` : "");
   const sortN = `${esc(LA.nm)}の多い順（${LA.u}）`;
   // レギュラーと育成候補は分けず、1 つの一覧に視点の多い順で並べ、レギュラーに印。並びの注釈は出さない（見ればわかる）

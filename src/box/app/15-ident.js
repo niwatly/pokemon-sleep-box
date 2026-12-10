@@ -13,6 +13,8 @@ const specTag = (p) => { const k = SPEC_KEY[p.specialty]; return k ? `<span clas
 //  ブラウザごとに真ん中の取り方が違い、文字が丸の下に寄った。文字として並べない
 const ID_GOLD = { "おてつだいボーナス": "手", "げんき回復ボーナス": "元", "睡眠EXPボーナス": "眠", "ゆめのかけらボーナス": "夢", "リサーチEXPボーナス": "研" };
 const identName = (p) => p.nickname || p.species_ja;
+// 名前の横に添える種族名：ニックネームがあり、種族名と違うときだけ（ニックネームの無い個体と、種族名と同じニックネームの個体で、同じ名前を 2 回並べない）
+const identSpecies = (p) => (p.nickname && p.nickname !== p.species_ja ? p.species_ja : "");
 // 性別と色違いのアイコン。描き方は 64 の升目
 const SX_GLYPH = {
   m: `<g class="gl"><circle cx="27" cy="37" r="9.5"/><path d="M34 30 L44 20 M35 20 H44 V29"/></g>`,
@@ -62,7 +64,7 @@ const identHeadHtml = (p, { L, side, cls, tag, st }) => {
   const t = typeOf(p), sp = p.screen?.sp;
   return `<div class="idh"><span class="idhw"><img class="idhp${cls}" src="${pkImg(p)}" alt="">${t ? `<img class="idht" src="${iconSrc(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}</span>
     <div class="idhx"><span class="sp">SP <b>${sp == null ? "—" : Number(sp).toLocaleString("ja-JP")}</b>${st ? `<span class="idst">${st}</span>` : ""}</span>
-      <div class="nm"><span class="lv">Lv.${esc(p.level ?? "—")}</span><${tag} class="idn">${esc(identName(p))}</${tag}>${p.nickname ? `<span class="spn">${esc(p.species_ja)}</span>` : ""}${identSx(p)}</div>
+      <div class="nm"><span class="lv">Lv.${esc(p.level ?? "—")}</span><${tag} class="idn">${esc(identName(p))}</${tag}>${identSpecies(p) ? `<span class="spn">${esc(identSpecies(p))}</span>` : ""}${identSx(p)}</div>
       <span class="sub">${specTag(p)}${p.nature ? `<span>${esc(p.nature)}</span>` : ""}${identIngs(p, L)}${identGolds(p, L)}</span></div>${side ? `<span class="idhs">${side}</span>` : ""}</div>`;
 };
 function identHead(p, { L = p.level, side = "", cls = "" } = {}) {
