@@ -37,7 +37,7 @@ function openCMenu(btn, html = `<button type="button" role="menuitem" data-cm="r
   const h = m.offsetHeight, top = r.bottom + 4 + h <= H - 8 ? r.bottom + 4 : Math.max(8, r.top - 4 - h);
   m.style.top = `${top}px`; m.style.right = `${Math.max(16, W - r.right)}px`;
   btn.setAttribute("aria-expanded", "true");
-  m.querySelector("button").focus({ preventScroll: true });
+  m.querySelector("[role=menuitem]").focus({ preventScroll: true });
 }
 document.addEventListener("click", (e) => {
   const m = $("cmenu");
@@ -46,7 +46,9 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("cmenu")) closeCMenu(); });
 document.addEventListener("click", (e) => {
   const it = e.target.closest("#cmenu [role=menuitem]"); if (!it) return;
-  const id = cmenuFor; closeCMenu(false);
+  const id = cmenuFor;
+  // 会話を開く行（<a>）は、押した処理の後で閉じる（押した処理の中で外した a は、ページを開かない。デザインシステムの「メニュー」）
+  if (it.tagName === "A") setTimeout(() => closeCMenu(false)); else closeCMenu(false);
   if (!it.dataset.cm) return; // 歯車のメニューの項目は、項目の data-act を受ける側（45-backup.js）が動かす
   if (it.dataset.cm === "info") openDetailFromCand(id, { info: true }); // おてつだいを通って個体情報へ（長押しと同じ。前は流れ candi で、間のおてつだいを補わなかった）
   else if (it.dataset.cm === "reg") candRegular(id);

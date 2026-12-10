@@ -19,6 +19,7 @@
   "capabilities": {
    "db": {},
    "user": {},
+   "comments": {},
    "sample": {
     "images": true
    },

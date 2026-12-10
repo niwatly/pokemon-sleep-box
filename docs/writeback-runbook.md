@@ -83,7 +83,7 @@ DB の束を読み、正本に当てて確かめ、commit して公開し直し�
    - `apps` のアプリごとに `node scripts/publish-files.mjs --changed <app>` を実行する。`changed` が `false` のアプリは公開しない
    - `reason` が `no-img`（前に公開した絵が、配信から取れずに今の build に無い）のアプリは、公開も `--mark` もしない。報告に build の出力の「絵：」の行を書く
    - `changed` が `true` のアプリは、出力の `url` の Artifact を read で読んで今の版（version）を得て、それを base_version にして、出力の `file_path` と `files` を publish_files で公開する。`capabilities` と `icon` は渡さない。公開が断られたら、もう一度 read からやり直す。2 度断られたら、報告に書いて手順 8 へ進む（束は消さない）
-   - 公開し終えたアプリごとに `node scripts/publish-files.mjs --mark <app>` を実行し、`user/published.json` を commit して、上の push の項と同じに push する
+   - 公開し終えたアプリごとに `node scripts/publish-files.mjs --mark <app>` を実行し、Artifact ツールの unwatch にそのアプリの `url` を渡す（公開した会話は、ボックスの「チャットで相談」の知らせの受け取り手になる。書き戻しの会話が受け取り手に積み上がると、利用者の相談が書き戻しの会話にも届く）。`user/published.json` を commit して、上の push の項と同じに push する
 8. 当て終えた束を、ArtifactData の delete で消す。**戻せない**：消した束は取り戻せない
    - 消すのは `applied`、`partial`、`noop`、`failed` の束
    - 消さずに残すのは、手順 6、7 で `retry` を書いて止めた束と、手順 7 で公開しなかったアプリ（`no-img` か公開の失敗）の束（公開していないページは束を重ねて見せ、次の朝に当て直すと `noop` になって、公開できた朝に消える）

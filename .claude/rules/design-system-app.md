@@ -81,7 +81,7 @@
 | 確認 | テンプレートの決まりのとおり | 「確かめのダイアログ」と同じ `.cdlg` — src/ds.css |
 | 計算の前提 | テンプレートの決まりのとおり | 「?」は `.qb[data-pre]` — src/ds.css。吹き出しは「説明の吹き出し」の `.pop` |
 | 説明の吹き出し | いくつもの面に効く前提は、元の面（おてつだい）に 1 回だけ書く | 「?」は `.qb` — src/ds.css。吹き出しは `.pop`、後ろは `.popbg`（`openPop()`、src/box/app/00-base.js）— src/box/detail.css、src/ds.css、src/box/growth.css |
-| メニュー | テンプレートの決まりのとおり | 入口は `.kebab`、歯車は `.topbar .gear`、面は `.cmenu`（`button.danger`、知らせの点 `.dot`、状態の文 `small`。`openCMenu()`、src/box/app/36-menu.js）— src/ds.css |
+| メニュー | テンプレートの決まりのとおり。歯車のメニューの一番上は「チャットで相談」で、個体か系統を開いているときだけ出す。相談の会話を開く行なので `<a role="menuitem" target="_blank">` | 入口は `.kebab`、歯車は `.topbar .gear`、面は `.cmenu`（`button.danger`、知らせの点 `.dot`、状態の文 `small`。`openCMenu()`、src/box/app/36-menu.js）— src/ds.css |
 | 等級の札 | このアプリだけの部品。ゲームの等級（サブスキルの金・銀・白）を、ゲームと同じ丸い札で出す。地は `--grade1`〜`--grade3`、文字はいつも `--ink`、`--text-s`。白の札が面と見分けられるよう、`--bg` の地の上に並べる。まだ開いていない枠は、札の地を `--dim` に薄め（`color-mix` の割合）、文字は `--ink3`。空の枠は `--line` の点線。色だけで等級を伝えるのは、ゲームと同じなので許す | `.info .isbt.g1〜g3`、まだ開いていない `.ilock`、空 `.g0` — src/box/info.css |
 | 確かめのダイアログ | 例外：一括更新の更新のダイアログ（新規の行の「<名前>を更新」を押した後）は、外を押すと「やめる」と同じに閉じ、中身が長いので面の中を縦に送る。今の個体と違う所（今から変わる所）は 2px の `--ink` の枠で示す。ボックスから外す確認の失敗の文は `.cdlg p.warn` | `.cdlg`（`.cdlg .row`）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js の 3 か所で組む。更新のダイアログは `.cdlg.bu-pv` — src/box/bulk.css |
 | 下に貼り付く操作の帯 | テンプレートの決まりのとおり。使う所は一括更新の中だけ（「更新する」）。確認を挟む段は持たない | `.bu .dock`（出ているときは `.show`）— src/box/bulk.css、src/ds.css。出し入れは src/box/app/47-bulk.js |

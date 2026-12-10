@@ -50,7 +50,7 @@ function renderTopbar() {
 // 一覧の頭の段：件数と並び、右に動画で一括更新（文字のボタン）と歯車（バックアップ。保存できなかった変更があれば注意の点）
 const GEAR = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`;
 // パンくずの帯の右端の歯車。
-//  どの面でも同じ位置に出し、押すと部品「メニュー」（36-menu.js の openCMenu）に「ボックス更新」「バックアップ設定」「ライセンス」を出す。項目を押すと作業の画面（05-navstate.js の openWork）で開く。
+//  どの面でも同じ位置に出し、押すと部品「メニュー」（36-menu.js の openCMenu）に「チャットで相談」（個体か系統を開いているときだけ。38-consult.js）、「ボックス更新」「バックアップ設定」「ライセンス」を出す。項目を押すと作業の画面（05-navstate.js の openWork）で開く。
 //  一括更新を途中で閉じていれば、項目に「読み取り中」「確かめ待ち」を添える。作業の画面を開いている間は、歯車を出さない
 //  保存できなかった変更（WB.failed）があるときは、歯車とメニューの項目に --err の点を付ける（前は一覧の頭の段の歯車に付けていた）
 function renderGear() {
@@ -61,7 +61,7 @@ function renderGear() {
 $("gear").addEventListener("click", (e) => {
   const bad = !!WB?.failed?.length;
   const st = bu.view === "busy" ? "読み取り中" : bu.view === "done" && !bu.saved && bu.items.length ? "確かめ待ち" : "";
-  openCMenu(e.currentTarget, `<button type="button" role="menuitem" data-act="bulk">ボックス更新${st ? `<small>${st}</small>` : ""}</button><button type="button" role="menuitem" data-act="backup">バックアップ設定${bad ? `<i class="dot" aria-hidden="true"></i>` : ""}</button><button type="button" role="menuitem" data-act="license">ライセンス</button>`);
+  openCMenu(e.currentTarget, `${consultItem()}<button type="button" role="menuitem" data-act="bulk">ボックス更新${st ? `<small>${st}</small>` : ""}</button><button type="button" role="menuitem" data-act="backup">バックアップ設定${bad ? `<i class="dot" aria-hidden="true"></i>` : ""}</button><button type="button" role="menuitem" data-act="license">ライセンス</button>`);
 });
 new MutationObserver(renderTopbar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-pane", "data-flow"] });
 addEventListener("resize", renderTopbar);
@@ -339,6 +339,7 @@ async function start() {
   await Promise.all([...document.images].map((i) => i.complete || new Promise((ok) => { i.onload = i.onerror = ok; })));
   bootMark("絵");
   setState("ready");
+  consultInit(); // 送れるかを確かめる（歯車のメニューの「チャットで相談」。38-consult.js）
   uc5DataLoad(); // 一覧を描き終えた後で読む
   bootSave();
 }

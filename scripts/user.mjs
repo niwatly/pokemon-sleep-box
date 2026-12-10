@@ -3,6 +3,7 @@
 //
 //   node scripts/user.mjs setup --repo <owner>/<name>   user/ を雛形から作り（あれば残す）、.gitignore から user/ を外す。続けて build する
 //   node scripts/user.mjs set-url <app> <Artifact の URL>  初回の公開で返った URL を user/owner.json に書く
+//   node scripts/user.mjs set-chat <会話の URL>          「チャットで相談」が開く相談の会話（プロジェクトのチャットかクラウドのセッション）の URL を user/owner.json に書く
 //   node scripts/user.mjs task-prompt                    毎日のバックアップの予定のタスクに渡す指示の文を出す
 //   node scripts/user.mjs latest                         upstream の一番新しい版（tag）と今の版を出す。user/owner.json の channel が "test" なら PATCH の版（試す版）も、無いか "release" なら PATCH が 0 の版（出した版）だけ
 //   node scripts/user.mjs update <版>                    upstream の tag（v1.2.3。v は省ける）で user/ 以外を置き換えて commit する
@@ -110,6 +111,24 @@ if (cmd === "set-url") {
   done({ app, url });
 }
 
+// 相談の会話の URL：プロジェクトは ?thread=none を付けてプロジェクトのチャットを開く（付けないと、最後に開いたスレッドが開く）。
+//  クラウドのセッションはそのまま。空の文字列を渡すと消す（送るだけにする）
+function chatUrl(url) {
+  if (url === "") return "";
+  const m = /^https:\/\/claude\.ai\/code\/(project\/[\w-]+|session_[\w-]+)(?:[?#].*)?$/.exec(url || "");
+  if (!m) return null;
+  return m[1].startsWith("project/") ? `https://claude.ai/code/${m[1]}?thread=none` : `https://claude.ai/code/${m[1]}`;
+}
+if (cmd === "set-chat") {
+  const chat = chatUrl(args[0]);
+  if (chat == null) fail("使い方：node scripts/user.mjs set-chat https://claude.ai/code/project/<id> か https://claude.ai/code/session_<id>（消すときは \"\"）");
+  const owner = readJson(`${USER}/owner.json`);
+  owner.chat = chat;
+  writeJson(`${USER}/owner.json`, owner);
+  if (!args.includes("--no-build")) npm("run", "build");
+  done({ chat });
+}
+
 if (cmd === "task-prompt") {
   const owner = readJson(`${USER}/owner.json`);
   if (!owner.repository) fail("user/owner.json に repository がありません。先に setup を撃ってください");
@@ -201,4 +220,4 @@ if (cmd === "status") {
   done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)) });
 }
 
-fail("使い方：node scripts/user.mjs <setup|set-url|task-prompt|latest|update|restore|guard|status>（頭の注釈を読む）");
+fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|update|restore|guard|status>（頭の注釈を読む）");
