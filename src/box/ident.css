@@ -1,12 +1,16 @@
 /* 個体の識別のコンポーネント。build が囲いを付けずに足す（src/box.html の <!-- @ident-css -->）。
    ボックスの面のほか、ボックス更新（.bu）と食材活用（.uc5）の中でも同じ形で使うので、box.html の CSS（.bu と .uc5 の中には効かない囲い付き）には置かない */
-/* 個体の行：絵（32px、レギュラーは右下に ★ のアイコン。押せるときは 44px のボタン）と 2 行の文字（1 行目は文字、2 行目は絵。あいだ 4px） */
+/* 個体の行：絵（32px、レギュラーは右下にレギュラーの印。押せるときは 44px のボタン）と 2 行の文字（1 行目は文字、2 行目は絵。あいだ 4px） */
 .idpb { position: relative; flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: inherit; }
 button.idpb { width: var(--touch); height: var(--touch); margin: -6px 0 -6px -6px; border-radius: var(--radius-part); cursor: pointer; }
 button.idpb:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
 .idpk { width: 32px; height: 32px; } .idpk.unv { opacity: var(--dim); }
-/* レギュラーの ★（アイコン。16px）。形は丸に ★ のまま、藍をやめて --ink2 の丸に --surface の ★（アイコンは藍を使わない）。絵とは 2px の切り欠きで離す */
-.idreg { position: absolute; right: -5px; bottom: -4px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--ink2); color: var(--surface); font-size: 10px; line-height: 1; box-shadow: 0 0 0 2px var(--idcut, var(--surface)); }
+/* レギュラーの印（アイコン。16px）：しおりに ★。しおりは --ink2、★ は --surface（アイコンは藍を使わない）。
+   絵とは 2px の切り欠きで離す：しおりの縁を置き場の地の色（--idcut。既定は --surface）でなぞる */
+.idreg { display: block; width: 16px; height: 16px; overflow: visible; }
+.idreg .bm { fill: var(--ink2); stroke: var(--idcut, var(--surface)); stroke-width: 2; stroke-linejoin: round; paint-order: stroke; }
+.idreg .st { fill: var(--surface); }
+.idpb .idreg { position: absolute; right: -5px; bottom: -4px; }
 button.idpb .idreg { right: 1px; bottom: 2px; }
 .bu .idreg, .uc5 .idreg { display: none; } /* 一括更新と食材活用ではレギュラーの ★ を出さない */
 .idt { display: grid; gap: 4px; min-width: 0; line-height: 1.35; }
@@ -24,24 +28,33 @@ button.idpb .idreg { right: 1px; bottom: 2px; }
 .idgi svg { display: block; width: 16px; height: 16px; }
 .idgi circle { fill: var(--grade1); }
 .idgi text { fill: var(--ink); font-family: var(--font); font-size: 10px; font-weight: var(--weight-bold); }
-/* 個体の見出し：淡い面の上の絵（左上にタイプ）と 3 行（SP／Lv・名前・種族／とくい・せいかく・食材の並び）。右上にペインの操作 */
-/*  中の 3 行は .idh の格子に直に並べ（.idhx は display: contents）、右上の操作（.idhs）は 1 行目（SP）の右に置く。名前の行は右端まで使う */
-.idh { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: var(--space-3); row-gap: 2px; align-items: center; }
+/* 個体の見出し：淡い面の上の絵（左上にタイプ、右上にレギュラーの印）と 3 行（Lv / SP と性別・色違い／名前とせいかく／とくい・食材の並び・金のサブスキル） */
+/*  中の 3 行は .idh の格子に直に並べ（.idhx は display: contents）、右上の操作（.idhs、個体情報の「⋮」）は 1 行目の右に置く。
+    見出し全体を押すと進む形（.idh.go）は、右端の › のボタン（.idnav）を見出し全体に広げる。中の名前は見出し（h2）のまま */
+.idh { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: var(--space-3); row-gap: 2px; align-items: center; }
 .idhw { grid-row: 1 / 4; grid-column: 1; position: relative; width: 64px; height: 64px; border-radius: var(--radius-surface); background: var(--tint); display: grid; place-items: center; }
 .idhp { width: 56px; height: 56px; object-fit: contain; } .idhp.rmv { opacity: var(--dim); }
 .idht { position: absolute; z-index: 1; top: 2px; left: 2px; width: 16px; height: 16px; } /* タイプの絵 */
+.idhw .idhr { position: absolute; z-index: 1; top: 2px; right: 2px; --idcut: var(--tint); } /* レギュラーの印 */
 .idhx { display: contents; }
 .idhx .sp { grid-row: 1; grid-column: 2; } .idhx .nm { grid-row: 2; grid-column: 2 / 4; } .idhx .sub { grid-row: 3; grid-column: 2 / 4; }
-.idhx .sp { font-size: var(--text-s); color: var(--ink2); font-weight: var(--weight-bold); } .idhx .sp .idst { margin-left: var(--space-2); font-weight: var(--weight-regular); color: var(--ink3); } /* 今の区分 */ .idhx .sp b { color: var(--ink); font-size: var(--text-m); font-variant-numeric: tabular-nums; }
+.idh.go .idhx .nm, .idh.go .idhx .sub { grid-column: 2; }
+.idhx .sp { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; font-size: var(--text-s); color: var(--ink2); }
+.idhx .sp .lv { font-weight: var(--weight-bold); } .idhx .sp .sep { color: var(--ink3); }
+.idhx .sp b { color: var(--ink); font-size: var(--text-m); font-variant-numeric: tabular-nums; }
 .idhx .nm { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
-.idhx .nm .lv { color: var(--ink2); font-weight: var(--weight-bold); flex: none; }
 .idhx .nm .idn { margin: 0; font-size: var(--text-l); /* 項目の見出しの名前 */ font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.idhx .nm .spn { font-size: var(--text-s); color: var(--ink2); white-space: nowrap; flex: none; }
+.idhx .nm .na { font-size: var(--text-s); color: var(--ink2); white-space: nowrap; flex: none; } /* せいかく */
 .idhx .sub { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-s); color: var(--ink2); flex-wrap: wrap; margin-top: 2px; }
 .idhx .sub .sptag { margin-left: 0; }
 /* 頭の食材の絵も 16px */
 .idhs { grid-row: 1; grid-column: 3; display: flex; align-items: center; margin-block: -12px -12px; }
-
-
-/* 個体の見出しの名前の行の、性別と色違いのアイコン */
-.idhx .nm .sxs { display: inline-flex; gap: 4px; align-self: center; flex: none; }
+/* 性別と色違い（1 行目の SP の右） */
+.idhx .sp .sxs { display: inline-flex; gap: 4px; flex: none; margin-left: 2px; }
+/* 見出し全体を押して進む：› は右端の列の縦の真ん中。押せる所は見出し全体（::after で広げる） */
+.idnav { grid-row: 1 / 4; grid-column: 3; display: grid; place-items: center; width: var(--touch); margin-right: -14px; height: var(--touch); padding: 0; border: 0; background: none; color: var(--ink3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.idnav::after { content: ""; position: absolute; inset: -4px; border-radius: var(--radius-part); }
+.idnav:focus-visible { outline: none; } .idnav:focus-visible::after { outline: 2px solid var(--act); outline-offset: 0; }
+@media (hover: hover) { .idnav:hover::after { background: color-mix(in srgb, var(--ink) 4%, transparent); } }
+@media (hover: none) { .idnav:active::after { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
+.idnavc { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

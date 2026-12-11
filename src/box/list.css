@@ -51,3 +51,6 @@ html[data-state="loading"] .list-pane > .build { visibility: hidden; }
 /* 色違いのアイコン：ゲームのボックスの光る星に合わせ、色違いの個体のタイルの右上。ほかの印の左に並べ、絵に重なるので 2px の切り欠き */
 .tile .mks { align-items: center; }
 .tile .mks .sx { border-radius: 50%; box-shadow: 0 0 0 2px var(--cut); }
+
+/* レギュラーの見出しの左のレギュラーの印（16px。見出しの字 15px の太字と高さをそろえる）。地の上なので切り欠きの縁は描かない */
+#list .sh > .idreg { flex: none; } #list .sh > .idreg .bm { stroke: none; }

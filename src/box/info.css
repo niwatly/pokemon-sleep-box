@@ -39,8 +39,7 @@
 .info .iud .iu { color: var(--nat-up); } .info .iud .id_ { color: var(--nat-down); } /* せいかくの上がる・下がるはゲームの画面の色 */
 /* 空の値（未登録）は点線 */
 .info .inil { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border: var(--hairline) dashed var(--line); border-radius: var(--radius-round); color: var(--ink3); font-size: var(--text-s); font-weight: var(--weight-regular); }
-/* 入口：おてつだいの面の頭の「個体情報 ›」（名前の行の右端。食材の札の行に置くと折り返して頭が 1 行増えた）と、比較の面の行の名前（絵と名前の塊がボタン）。
-   押せる大きさ 44px は保ち、上下の負の余白で名前の行の高さを変えない */
+/* 入口：おてつだいの面の頭の個体の見出し（全体を押す。src/box/ident.css の .idnav）と、比較の面の行の名前（絵と名前の塊がボタン） */
 /* 通知の「取り消す」は折り返さない（文が長いと「取り消/す」に割れた） */
 .ctoast button { white-space: nowrap; flex: none; }
 /* 一括更新の新規の行の中身：部品は同じ形のまま、余白だけ詰める。

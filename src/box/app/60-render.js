@@ -27,7 +27,7 @@ function setGrowth(html, key = "") {
   if (key) g.dataset.key = key; else delete g.dataset.key;
 }
 
-// おてつだいの面の頭は個体の見出し。右上に「個体情報 ›」。
+// おてつだいの面の頭は個体の見出し。見出し全体を押すと個体情報へ（右端に › だけ。2026-12-11 利用者「個体情報の導線、もっと主張控えめに」）。
 //  前の頭は、11-22 の見出しの形（とくいは 3 行目の先頭、食材は数なし、メインスキルは出さない）に替えた
 // 計算レベルと進化ブーストに合わせた個体。見せるだけで、計算は loadInd が決める
 function calcP(p) {
@@ -37,8 +37,7 @@ function calcP(p) {
   return lv === p.level && sp === p.species_ja ? p : { ...p, level: lv, species_ja: sp };
 }
 function detailHead(p, pre = "", cls = "") {
-  const side = `${pre}${cls ? "" : `<button class="drill idrill" type="button" data-act="info">個体情報</button>`}`;
-  return `${identHead(calcP(p), { L: cond(p.id).lv ?? p.level, side, cls })}
+  return `${identHead(calcP(p), { L: cond(p.id).lv ?? p.level, side: pre, cls, go: cls ? "" : "info" })}
     ${p.verified ? "" : `<p class="small">未確認の個体（RaenonX の登録値で、古い可能性がある）</p>`}`;
 }
 let DETAIL_PRE = []; // おてつだいの面の計算の前提（計算レベルの仮定）。20-detail.js の uc1View が「?」にまとめる
