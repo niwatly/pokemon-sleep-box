@@ -33,7 +33,7 @@ button.idpb .idreg { right: 1px; bottom: 2px; }
     見出し全体を押すと進む形（.idh.go）は、右端の › のボタン（.idnav）を見出し全体に広げる。中の名前は見出し（h2）のまま */
 .idh { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: var(--space-3); row-gap: 2px; align-items: center; }
 .idhw { grid-row: 1 / 4; grid-column: 1; position: relative; width: 64px; height: 64px; border-radius: var(--radius-surface); background: var(--tint); display: grid; place-items: center; }
-.idhp { width: 56px; height: 56px; object-fit: contain; } .idhp.rmv { opacity: var(--dim); }
+.idhp { width: 56px; height: 56px; object-fit: contain; border-radius: calc(var(--radius-surface) - 4px); } /* 角は面の角丸と同じ中心で丸める（四隅まで塗った絵でも面の角が四角く見えない） */ .idhp.rmv { opacity: var(--dim); }
 .idht { position: absolute; z-index: 1; top: 2px; left: 2px; width: 16px; height: 16px; } /* タイプの絵 */
 .idhw .idhr { position: absolute; z-index: 1; top: 2px; right: 2px; --idcut: var(--tint); } /* レギュラーの印 */
 .idhx { display: contents; }
