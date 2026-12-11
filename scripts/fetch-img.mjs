@@ -51,7 +51,7 @@ function clear() {
   for (const e of readdirSync(IMG, { withFileTypes: true })) if (e.isDirectory() || e.name === "svg.json") rmSync(new URL(e.name, IMG), { recursive: true, force: true });
 }
 
-const request = (idx) => fetch(`${IMG_BASE}/${idx.bundle}`, { headers: { "x-sleepbox-key": imgKey(), "user-agent": "sleepbox-build" }, signal: AbortSignal.timeout(60000) });
+const request = (idx) => fetch(`${IMG_BASE}/${imgKey()}/${idx.bundle}`, { headers: { "user-agent": "sleepbox-build" }, signal: AbortSignal.timeout(60000) });
 
 // 配信がこの版の束を出すか（CI が、版を上げる Pull Request で確かめる。出さなければ終了コード 1）
 export async function checkImages() {
@@ -74,7 +74,7 @@ export async function fetchImages({ log = console.error } = {}) {
   try {
     const res = await request(idx);
     // 配信まで届いて断られた（この版を配信の側がまだ受け付けていない）。Allowed domains の問題ではない
-    if (res.status === 403 && (await res.text()).trim() === "forbidden") return log(`絵：配信がこの版（v${readFileSync(at("VERSION"), "utf8").trim()}）の絵をまだ出していないので、絵なしで作ります。配信の側の準備が済むと取れます（開発者に知らせてください）`);
+    if (res.status === 404 || (res.status === 403 && (await res.text()).trim() === "forbidden")) return log(`絵：配信がこの版（v${readFileSync(at("VERSION"), "utf8").trim()}）の絵をまだ出していないので、絵なしで作ります。配信の側の準備が済むと取れます（開発者に知らせてください）`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     buf = Buffer.from(await res.arrayBuffer());
   } catch (e) {
