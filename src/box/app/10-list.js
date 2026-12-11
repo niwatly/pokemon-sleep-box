@@ -32,8 +32,9 @@ function renderList() {
   // 一覧は 1 本：上にレギュラーのタイル（SP の多い順）、その下に図鑑（ゲームの全種族を系統ごとのタイルで、タイプ別に。34-dex.js の dexView）。
   //  前の頭の区切り「レギュラー｜図鑑」はやめた。削除待ちの個体は、それぞれの段の後ろに薄く。
   //  図鑑の後ろの凡例（系統のタイルの説明）はやめた。レギュラーの段の凡例（印の意味）は残す
+  //  レギュラーの見出しの左にレギュラーの印（個体の見出しの絵の右上と同じ。2026-12-11 利用者）
   const regs = rows.filter(({ p }) => !isCand(p)), rmR = removedTiles(false), rmC = removedTiles(true);
-  $("list").innerHTML = `${bulkUndoRow()}<h2 class="sh">レギュラー<small>${regs.length} 体 / SP 順</small></h2><div class="grid">${regs.map(({ p, block }) => {
+  $("list").innerHTML = `${bulkUndoRow()}<h2 class="sh">${regIcon()}レギュラー<small>${regs.length} 体 / SP 順</small></h2><div class="grid">${regs.map(({ p, block }) => {
     const t = typeOf(p);
     const mark = block ? `<span class="tag warn ic" role="img" aria-label="${esc(block.short)}">!</span>` : "";
     // 反映待ち（DB の束で変わり、まだバックアップに入っていない）の印：「!」と同じ 16px の丸に時計の絵。ほかの印の左に並べる

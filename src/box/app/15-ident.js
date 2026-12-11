@@ -13,7 +13,8 @@ const specTag = (p) => { const k = SPEC_KEY[p.specialty]; return k ? `<span clas
 //  ブラウザごとに真ん中の取り方が違い、文字が丸の下に寄った。文字として並べない
 const ID_GOLD = { "おてつだいボーナス": "手", "げんき回復ボーナス": "元", "睡眠EXPボーナス": "眠", "ゆめのかけらボーナス": "夢", "リサーチEXPボーナス": "研" };
 const identName = (p) => p.nickname || p.species_ja;
-// 名前の横に添える種族名：ニックネームがあり、種族名と違うときだけ（ニックネームの無い個体と、種族名と同じニックネームの個体で、同じ名前を 2 回並べない）
+// 名前の横に添える種族名：ニックネームがあり、種族名と違うときだけ（ニックネームの無い個体と、種族名と同じニックネームの個体で、同じ名前を 2 回並べない）。
+//  個体の見出しには添えない（2026-12-11 利用者）。比較の面の「ほかの種族」の行が使う
 const identSpecies = (p) => (p.nickname && p.nickname !== p.species_ja ? p.species_ja : "");
 // 性別と色違いのアイコン。描き方は 64 の升目
 const SX_GLYPH = {
@@ -23,7 +24,7 @@ const SX_GLYPH = {
 };
 const SX_NAME = { m: "オス", f: "メス", s: "色違い" };
 const sxIcon = (k) => `<svg class="sx sx-${k}" viewBox="0 0 64 64" role="img" aria-label="${SX_NAME[k]}"><circle class="bg" cx="32" cy="32" r="29"/>${SX_GLYPH[k]}</svg>`;
-// 個体の見出しの名前の行に添える、性別と色違い（分からない・性別の無い個体は出さない）
+// 個体の見出しの 1 行目（SP の右）に添える、性別と色違い（分からない・性別の無い個体は出さない）
 const identSx = (p) => { const g = p.gender === "♂" ? sxIcon("m") : p.gender === "♀" ? sxIcon("f") : "", s = p.shiny === true ? sxIcon("s") : ""; return g || s ? `<span class="sxs">${g}${s}</span>` : ""; };
 // 食材の並び：絵だけ（数なし）。L で開いていない枠は薄く。読めていない枠は「?」
 const identIngs = (p, L = p.level) => `<span class="idig">${(p.ingredients || []).map((g) => (g?.key
@@ -34,9 +35,12 @@ const identGolds = (p, L = p.level) => {
   const g = (p.subskills || []).filter((s) => s?.name && ID_GOLD[s.name] && L >= (s.unlock_level ?? 0));
   return g.length ? `<span class="idgo">${g.map((s) => `<span class="idgi" role="img" aria-label="${esc(s.name)}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><text x="8" y="11.6" text-anchor="middle">${ID_GOLD[s.name]}</text></svg></span>`).join("")}</span>` : "";
 };
-// 個体の行の絵：32px。レギュラーは右下に ★。attrs を渡すと押せるボタン（レギュラー選抜：押すとおてつだい）。mark は絵に重ねる印（食材活用のチームにいる ✓。stacked list item の ✓）
+// レギュラーの印：しおりに ★（16px。2026-12-11 利用者が 4 案から選んだ）。前は文字の ★ を丸に入れた形で、書体で ★ が真ん中からずれた。
+//  地は --ink2、★ は --surface。下の地との切り欠きは、しおりの縁を置き場の地の色（--idcut）でなぞって作る
+const regIcon = (c = "") => `<svg class="idreg${c ? ` ${c}` : ""}" viewBox="0 0 16 16" aria-hidden="true"><path class="bm" d="M3.5 1.5h9a1 1 0 0 1 1 1v12.2l-5.5-3.4-5.5 3.4V2.5a1 1 0 0 1 1-1z"/><path class="st" d="M8 3.1l1.05 2.15 2.37.33-1.72 1.66.42 2.36L8 8.49 5.88 9.6l.42-2.36-1.72-1.66 2.37-.33z"/></svg>`;
+// 個体の行の絵：32px。レギュラーは右下にレギュラーの印。attrs を渡すと押せるボタン（レギュラー選抜：押すとおてつだい）。mark は絵に重ねる印（食材活用のチームにいる ✓。stacked list item の ✓）
 const identPic = (p, attrs = "", mark = "") => {
-  const inner = `<img class="idpk${p.verified ? "" : " unv"}" src="${pkImg(p)}" alt="">${isCand(p) ? "" : `<span class="idreg" aria-hidden="true">★</span>`}${mark}`;
+  const inner = `<img class="idpk${p.verified ? "" : " unv"}" src="${pkImg(p)}" alt="">${isCand(p) ? "" : regIcon()}${mark}`;
   return attrs ? `<button type="button" class="idpb" ${attrs}>${inner}</button>` : `<span class="idpb">${inner}</span>`;
 };
 // 個体の行の文字：1 行目は文字（Lv、名前（育成候補は捕まえた日）、せいかく）、2 行目は絵（食材の並び、金のサブスキル）。
@@ -56,23 +60,27 @@ function identUc5(m, extra = "", mark = "") {
   })();
   return identPic(p, "", mark) + identText(p, p.level, extra);
 }
-// 個体の見出し：淡い面の上のポケモンの絵（左上にタイプ）。
-//  右に 1 行目 SP（と今の区分）、2 行目 Lv とニックネームと種族（ニックネームの右）、3 行目 とくい（先頭）、せいかく、食材の並び（数なし）、金のサブスキル。アメとあと EXP は出さない。
-//  side：右上に置く、ペインの操作（おてつだいの「個体情報 ›」と計算の前提の「?」）。L は食材の枠を開いているとみなす Lv。cls は絵の見た目（削除待ちの " rmv"）
+// 個体の見出し：淡い面の上のポケモンの絵（左上にタイプ、右上にレギュラーの印）と、右に 3 行。
+//  1 行目 Lv / SP と性別・色違い、2 行目 名前（ニックネームがあればニックネームだけで、種族名は添えない）とせいかく、
+//  3 行目 とくいの札、食材の並び（数なし）、金のサブスキル。今の区分は文字で出さず、レギュラーの印だけ（育成候補は印なし）。アメとあと EXP は出さない。
+//  色違いの印（1 行目）と金のサブスキル（3 行目）は、どちらも黄色い丸なので行を分けて離す（2026-12-11 利用者）
+//  side：右上に置く、ペインの操作（個体情報の「⋮」）。go：見出し全体を押すと進む先（おてつだいの面は個体情報。右端に › だけ）。
+//  L は食材の枠を開いているとみなす Lv。cls は絵の見た目（削除待ちの " rmv"）
 //  名前は .idn（ペインの頭では h2、行の頭では文字。CSS は .idhx .nm .idn の 1 つ）
-const identHeadHtml = (p, { L, side, cls, tag, st }) => {
+const ID_GO = `<svg class="idnavc" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>`;
+const identHeadHtml = (p, { L, side, cls, tag, reg, go }) => {
   const t = typeOf(p), sp = p.screen?.sp;
-  return `<div class="idh"><span class="idhw"><img class="idhp${cls}" src="${pkImg(p)}" alt="">${t ? `<img class="idht" src="${iconSrc(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}</span>
-    <div class="idhx"><span class="sp">SP <b>${sp == null ? "—" : Number(sp).toLocaleString("ja-JP")}</b>${st ? `<span class="idst">${st}</span>` : ""}</span>
-      <div class="nm"><span class="lv">Lv.${esc(p.level ?? "—")}</span><${tag} class="idn">${esc(identName(p))}</${tag}>${identSpecies(p) ? `<span class="spn">${esc(identSpecies(p))}</span>` : ""}${identSx(p)}</div>
-      <span class="sub">${specTag(p)}${p.nature ? `<span>${esc(p.nature)}</span>` : ""}${identIngs(p, L)}${identGolds(p, L)}</span></div>${side ? `<span class="idhs">${side}</span>` : ""}</div>`;
+  return `<div class="idh${go ? " go" : ""}"><span class="idhw"><img class="idhp${cls}" src="${pkImg(p)}" alt="">${t ? `<img class="idht" src="${iconSrc(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}${reg && !isCand(p) ? regIcon("idhr") : ""}</span>
+    <div class="idhx"><span class="sp"><span class="lv">Lv.${esc(p.level ?? "—")}</span><span class="sep" aria-hidden="true">/</span><span>SP <b>${sp == null ? "—" : Number(sp).toLocaleString("ja-JP")}</b></span>${identSx(p)}</span>
+      <div class="nm"><${tag} class="idn">${esc(identName(p))}</${tag}>${p.nature ? `<span class="na">${esc(p.nature)}</span>` : ""}</div>
+      <span class="sub">${specTag(p)}${identIngs(p, L)}${identGolds(p, L)}</span></div>${side ? `<span class="idhs">${side}</span>` : ""}${go ? `<button type="button" class="idnav" data-act="${go}" aria-label="${esc(identName(p))}の個体情報">${ID_GO}</button>` : ""}</div>`;
 };
-function identHead(p, { L = p.level, side = "", cls = "" } = {}) {
-  return identHeadHtml(p, { L, side, cls, tag: "h2", st: isCand(p) ? "育成候補" : "レギュラー" });
+function identHead(p, { L = p.level, side = "", cls = "", go = "" } = {}) {
+  return identHeadHtml(p, { L, side, cls, tag: "h2", reg: true, go });
 }
 // 個体の行の見出し：
-//  個体の見出しと同じ形・同じ情報で、違いは 2 つだけ。名前は見出し（h2）でなく文字（新規の行の頭はボタンで、中に見出しを置けない）。
-//  今の区分は出さない（行の区切りのボタン「育成候補｜レギュラー｜除外」が同じことを言う。利用者の引き算の方針）。右上の操作も持たない
+//  個体の見出しと同じ形・同じ情報で、違いは 3 つだけ。名前は見出し（h2）でなく文字（新規の行の頭はボタンで、中に見出しを置けない）。
+//  レギュラーの印は出さない（行の区切りのボタン「育成候補｜レギュラー｜除外」が同じことを言う。利用者の引き算の方針）。右上の操作も持たない
 function identRowHead(p, { L = p.level } = {}) {
-  return identHeadHtml(p, { L, side: "", cls: "", tag: "span", st: "" });
+  return identHeadHtml(p, { L, side: "", cls: "", tag: "span", reg: false, go: "" });
 }
