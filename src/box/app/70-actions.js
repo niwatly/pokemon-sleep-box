@@ -311,7 +311,7 @@ async function start() {
     const pre = pendingRead().catch(() => null); // DB の束は、データと同時に読み始める
     // 計算の部品はまとめて読む。
     //  skill-ja：比較の面の軸の絵（比べる種族のメインスキルの日本語名。35-cand.js の candAxes）。uc5data：食材活用に育成後のエースを渡すときと、育成計画の食材セレクトの候補
-    const [db, species, evolution, img, u, g, py, skj, d5, rz] = await Promise.all([get("data/my-pokemon.json"), get("data/species.json"), get("data/evolution.json"), get("img/index.json").then(async (j) => { await loadSheets(j); return j; }),
+    const [db, species, evolution, img, u, g, py, skj, d5, rz] = await Promise.all([get("data/my-pokemon.json"), get("data/species.json"), get("data/evolution.json"), get("img/index.json").then(async (j) => { bootMark("絵の一覧"); await loadPack(j); bootMark("絵の束"); return j; }),
       import("./calc/uc1.js"), import("./calc/growth.js"), import("./calc/py.js"), import("./calc/skill-ja.js").catch(() => null), import("./calc/uc5data.js").catch(() => null), import("./calc/resolver.js")]); // resolver：進化のたどり方（evoReachKeys。uc1.js が読むものと同じ module）
     bootMark("データと計算");
     setSKJ(skj?.skillJa ?? null); setUc5({ D5: d5 });
