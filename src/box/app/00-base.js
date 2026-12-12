@@ -226,35 +226,39 @@ function blocker(p) {
 }
 // 画像を入れ替えても同じパスで公開するので、端末に残った前の画像を使わないよう、版の印（build が画像の中身から作る）を付ける
 const IV = "__IMG_V__";
-// 絵のシート：ポケモン、色違い、料理、食材、きのみの絵は、種類ごとに 64 枚を 1 枚にまとめたシート（img/sheet/。build が scripts/lib/img-sheets.mjs で作る）で届く
-//  起動のとき（70-actions.js の start）に
-//  シートを読んで 1 枚ずつ切り分け、blob の URL にしておく（切り出しは拡大縮小せず PNG にする。シートは WebP の画質 90 なので、1 枚ずつの絵とは画素がわずかに違う）。
-//  imgUrl は img/ からのパス（「pk/0001.webp」）から URL を返す。シートに無い絵（アイテム）と、シートを持たない build は 1 枚ずつのファイル
-const SHEET_URL = new Map();
-let IMG_LISTED;
+// 絵の束：ポケモン、色違い、料理、食材、きのみの絵は、1 つの JSON（img/sheet/pack-<ハッシュ>.json。build が scripts/lib/img-pack.mjs で作る）に
+//  WebP の中身を base64 で並べて届く。起動のとき（70-actions.js の start）に束を読むだけにし、絵は imgUrl で初めて要ったときに 1 枚ずつ blob の URL にする
+//  （前はシートを canvas で切り出して PNG にしていて、スマホの起動で約 5 秒かかった。全部を先に URL にしても 0.5 秒ほどかかる）。
+//  imgUrl は img/ からのパス（「pk/0001.webp」）から URL を返す。束に無い絵（アイテム、スキル）と、束を持たない build は 1 枚ずつのファイル
+let PACK = null;
+const PACK_URL = new Map();
+let IMG_LISTED, IMG_PACKED;
 const imgListed = () => IMG_LISTED ||= new Set(IMG.files.map((e) => (typeof e === "string" ? e : e.path)));
+const imgPacked = () => IMG_PACKED ||= new Set(IMG?.packed || []);
+const b64bytes = (s) => {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
+  const t = atob(s), u = new Uint8Array(t.length);
+  for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i);
+  return u;
+};
 const imgUrl = (rel) => {
   const r = String(rel).replace(/^img\//, "").replace(/\?.*$/, "");
-  // index.json の files（置いた絵の一覧。項目は文字列か { path }）がある build では、一覧に無い絵を取りに行かない（無い絵は空の src で、CSS が隠す）
-  return SHEET_URL.get(r) || (IMG?.sheet?.[r] || (IMG?.files && !imgListed().has(r)) ? "" : `img/${r}?v=${IV}`);
+  let u = PACK_URL.get(r);
+  if (u) return u;
+  if (PACK?.[r]) {
+    try { u = URL.createObjectURL(new Blob([b64bytes(PACK[r])], { type: "image/webp" })); } catch (e) { u = ""; }
+    PACK_URL.set(r, u);
+    return u;
+  }
+  // 束にあるはずの絵（束を読めなかった）と、index.json の files（置いた絵の一覧。項目は文字列か { path }）に無い絵は取りに行かない（無い絵は空の src で、CSS が隠す）
+  return imgPacked().has(r) || (IMG?.files && !imgListed().has(r)) ? "" : `img/${r}?v=${IV}`;
 };
-const loadSheets = async (idx) => {
-  const by = new Map();
-  for (const [rel, [name, c, r, px]] of Object.entries(idx?.sheet || {})) { if (!by.has(name)) by.set(name, []); by.get(name).push({ rel, c, r, px }); }
-  await Promise.all([...by].map(async ([name, items]) => {
-    try {
-      const res = await fetch(`img/sheet/${name}.webp?v=${IV}`); if (!res.ok) throw new Error(`img/sheet/${name}.webp: ${res.status}`);
-      // 切り出しはいつも同じ画素にする：canvas はソフトウェアで描く
-      const bmp = await createImageBitmap(await res.blob(), { premultiplyAlpha: "none", colorSpaceConversion: "none" });
-      await Promise.all(items.map(async ({ rel, c, r, px }) => {
-        const cv = document.createElement("canvas"); cv.width = cv.height = px;
-        cv.getContext("2d", { willReadFrequently: true }).drawImage(bmp, c * px, r * px, px, px, 0, 0, px, px);
-        const b = await new Promise((ok) => cv.toBlob(ok, "image/png"));
-        if (b) SHEET_URL.set(rel, URL.createObjectURL(b));
-      }));
-      bmp.close?.();
-    } catch (e) { console.error(e); } // 読めないシートの絵は出さない（ページは止めない）
-  }));
+const loadPack = async (idx) => {
+  if (!idx?.pack) return;
+  try {
+    const res = await fetch(`img/${idx.pack}`); if (!res.ok) throw new Error(`img/${idx.pack}: ${res.status}`);
+    PACK = await res.json();
+  } catch (e) { console.error(e); } // 読めない束の絵は出さない（ページは止めない）
 };
 // タイプの絵は、img/index.json の svg に SVG で持ち、data URL で描く（rel は img/ からのパス「type/fire.webp」。ファイルは無く、svg を引く名前）。
 // メインスキルの絵は webp のファイル（skill/<名前>.webp）。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う

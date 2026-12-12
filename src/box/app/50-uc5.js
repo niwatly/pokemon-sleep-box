@@ -108,7 +108,7 @@ function uc5Open(p) {
       ident: identUc5,
       // 色違いの個体の絵（食材活用のメンバーは個体 id を持つ。ボックスの個体が色違いなら、写しの種族（育成後の種族を含む）の色違いの絵）
       pkShiny: (m) => { const q = data.db.pokemon.find((x) => x.id === m.id); const f = q?.shiny === true && IMG.shiny?.[m.species]; return f ? imgUrl(f) : null; },
-      img: imgUrl, // 絵のシートから切り分けた絵の URL（00-base.js の imgUrl。UC5IMG のパスを替える）
+      img: imgUrl, // 絵の束から作った絵の URL（00-base.js の imgUrl。UC5IMG のパスを替える）
       sli: { html: stackedItemHtml, attach: stackedItem, check: stackedItemCheck }, // check：オンの ✓（チームにいる個体、当てているおまかせ）
       order: kit.order, sk: kit.sk, // 反映待ちを重ねた個体の並びとスキル（無ければ食材活用は build のもの）
       // 食材活用の中でいいキャンプチケットを切り替えたら、全体の値にそろえ、おてつだいの面を描き直す

@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 import * as D from "../calc/js/uc5data.js";
 import { mealsJs } from "../calc/js/meals.js";
 import { boxCss } from "./lib/box-css.mjs";
-import { packSheets, SHEET_KINDS } from "./lib/img-sheets.mjs";
+import { packImages, PACK_KINDS } from "./lib/img-pack.mjs";
 import { prepareImages } from "./fetch-img.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -110,23 +110,27 @@ export async function files({ name, out, dataDir, built }) {
   // 一括登録の照合（src/lib/intake/engine.js。ページにそのまま入る形）と図鑑（dex.json）。engine は window.ENGINE に置く
   await writeFile(new URL("lib/engine.js", out), readFileSync(at("src/lib/intake/engine.js"), "utf8").replace(/\nif \(typeof module[^\n]*/, "") + "\nwindow.ENGINE = ENGINE;\n");
   await cp(at("src/lib/intake/dex.json"), new URL("lib/dex.json", out));
-  // 色違いの絵（img/pk-shiny/）は、ボックスに色違いの個体がいる系統の分だけ公開する。
-  //  1 つの Artifact に置けるファイルは 512 まで（公開が「manifest exceeds 512 entries」で断られた）で、全種族の 244 枚は入らない。
-  //  img/index.json の shiny も同じ種族だけに絞り、ほかの種族の色違いの個体はふつうの絵（新しく色違いと読んだ個体は、次の公開から色違いの絵）
   const idxUrl = new URL("img/index.json", out);
   await rm(new URL("img/svg.json", out), { force: true }); // svg は一覧（index.json）の svg に入れる
   if (existsSync(idxUrl)) {
+    // 色違いの絵（img/pk-shiny/）は、ボックスに色違いの個体がいる系統の分だけ載せる（全部入れると束が 2.3MB から 3.6MB になる）。
+    //  img/index.json の shiny も同じ種族だけに絞り、ほかの種族の色違いの個体はふつうの絵（新しく色違いと読んだ個体は、次の公開から色違いの絵）
     const idx = imgIndex(), dexSp = JSON.parse(readFileSync(at("src/lib/intake/dex.json"), "utf8")).species;
     const fams = new Set(JSON.parse(readFileSync(new URL("my-pokemon.json", dataDir), "utf8")).pokemon.filter((p) => p.shiny === true).map((p) => dexSp.find((x) => x.n === p.species_ja)?.fam).filter((f) => f != null));
     const keep = Object.fromEntries(Object.entries(idx.shiny || {}).filter(([ja]) => fams.has(dexSp.find((x) => x.n === ja)?.fam)));
-    const files = new Set(Object.values(keep));
-    // 絵は 1 枚ずつ写さず、種類ごとに 64 枚をまとめたシート（img/sheet/。scripts/lib/img-sheets.mjs）だけを載せる。
-    //  シートは build のたびに 1 枚ずつの絵（public/img/<種類>/）から作る。色違いは、載せる色違いの絵だけをシートにする
-    //  ページは起動のときにシートを読んで 1 枚ずつの絵に切り分ける（src/box/app/00-base.js の loadSheets）
-    const sheet = await packSheets({ imgDir: at("public/img/"), outDir: new URL("img/sheet/", out), keep: (kind, f) => kind !== "pk-shiny" || files.has(`pk-shiny/${f}`) });
-    // files は公開に要るパスだけにする（sha256 は upstream の一覧にだけ置く。imgIndex がパスだけにしている）
-    await writeFile(idxUrl, JSON.stringify({ ...idx, shiny: keep, sheet }));
-    for (const k of SHEET_KINDS) await rm(new URL(`img/${k}/`, out), { recursive: true, force: true });
+    const shiny = new Set(Object.values(keep));
+    // 絵は 1 枚ずつ写さず、1 つの束（img/sheet/pack-<ハッシュ>.json。scripts/lib/img-pack.mjs）だけを載せる。束は build のたびに 1 枚ずつの絵（public/img/<種類>/）から作る。
+    //  置き場を img/sheet/ にしているのは、公開の前の確かめ（scripts/publish-files.mjs。テンプレートのファイル）が「前に公開した絵が img/sheet/ にあるか」を見るため。
+    //  束の名前は中身で決まり、絵が変わらなければ同じ名前のままなので、毎日の公開で束を載せ直さない
+    const pack = await packImages({ imgDir: at("public/img/"), keep: (kind, f) => kind !== "pk-shiny" || shiny.has(`pk-shiny/${f}`) });
+    const packed = Object.keys(pack.body);
+    if (packed.length) {
+      await mkdir(new URL("img/sheet/", out), { recursive: true });
+      await writeFile(new URL(`img/sheet/${pack.name}`, out), pack.text);
+    }
+    // files は公開に要るパスだけにする（sha256 は upstream の一覧にだけ置く。imgIndex がパスだけにしている）。pack は束を引く名前、packed は束にある絵のパス
+    await writeFile(idxUrl, JSON.stringify({ ...idx, shiny: keep, pack: packed.length ? `sheet/${pack.name}` : null, packed }));
+    for (const k of PACK_KINDS) await rm(new URL(`img/${k}/`, out), { recursive: true, force: true });
   }
 }
 
