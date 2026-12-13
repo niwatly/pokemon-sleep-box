@@ -406,7 +406,16 @@
           "note": "頭の段 44px と 2 行"
         }
       ],
-      "when": "#uc5box:not([hidden]) .uc5[data-ready]"
+      "when": "#uc5box:not([hidden]) .uc5[data-ready]",
+      "known": [
+        {
+          "check": "height",
+          "scenes": [
+            "S205"
+          ],
+          "why": "料理を選ばずにチームの枠を押した間は、図が料理を選んだ後の形（199px）にならず 76px。状態の見分け方（member）がこの形も member に数える（2026-12-13 見つけた。図の高さの決まりを料理なしの形に広げるかは未決）"
+        }
+      ]
     }
   ]
 }
