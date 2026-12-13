@@ -77,7 +77,9 @@ test("pokesleep.mjs uc1 でミミッキュが止まらない", () => {
 });
 
 test("ボックスの helpBand は 1 日の上乗せを時間帯に割って渡す", () => {
-  const src = readFileSync(new URL("src/box/app/30-growth.js", root), "utf8");
-  assert.match(src, /function helpSum\(a, z, cands, per, gb = U\.greatBerry\(a, z\)\.day\)/);
-  assert.match(src, /const g = U\.greatBerry\(a, z\); return \{ day: helpSum\(a, z, cands, per, g\.day\), aw: helpSum\(a, SIM0, cands, per, g\.aw\), sl: helpSum\(SIM0, z, cands, per, g\.sl\) \}/);
+  const src = readFileSync(new URL("calc/js/box.js", root), "utf8");
+  assert.match(src, /export function helpSum\(\{ U \}, a, z, cands, per, gb = U\.greatBerry\(a, z\)\.day\)/);
+  assert.match(src, /const g = ctx\.U\.greatBerry\(a, z\);\n  return \{ day: helpSum\(ctx, a, z, cands, per, g\.day\), aw: helpSum\(ctx, a, SIM0, cands, per, g\.aw\), sl: helpSum\(ctx, SIM0, z, cands, per, g\.sl\) \}/);
+  // ページは box.js の helpBand を使う
+  assert.match(readFileSync(new URL("src/box/app/30-growth.js", root), "utf8"), /const helpBand = \(a, z, cands, per\) => BX\.helpBand\(bxCtx\(\), a, z, cands, per\);/);
 });

@@ -10,15 +10,7 @@ const pmSleepMin = (v) => (v === "now" ? null : v * 60);
 
 // 進化の行き先（解決層と同じたどり方。calc/js/resolver.js の evoReachKeys を U から使う）。
 //  個体の種族から進化でたどれる種族を、最終の段（finals）と途中の段（mids）に分けて返す（日本語名）。進化しない・もう最終なら両方空
-function evoReach(p) {
-  const ev = data.evolution.species, k = keyOf(p);
-  if (!ev[k]) return { finals: [], mids: [], known: false };
-  const { reach: all, nexts } = U.evoReachKeys(ev, k);
-  // 性別で決まる進化先（evolution.json の sex。エルレイドは ♂ だけ）：性別が分かっていて違う個体には出さない。分からない個体は今までどおり出す
-  const reach = all.filter((x) => !ev[x].sex || !p.gender || ev[x].sex === p.gender);
-  const ja = (x) => spk()[x]?.name_ja;
-  return { finals: reach.filter((x) => !nexts(x).length).map(ja).filter(Boolean), mids: reach.filter((x) => nexts(x).length).map(ja).filter(Boolean), known: true };
-}
+const evoReach = (p) => FM().evoReach(p); // 中身は calc/js/box.js の familyModel
 // 育成計画の進化の選び肢。値は進化先の種族（日本語名）で、今の種族が「進化させない」。既定は、最終進化が 1 つならそれ、複数（イーブイなど）なら進化させない
 function growthEvo(p) {
   const r = evoReach(p);

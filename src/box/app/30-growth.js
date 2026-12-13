@@ -4,18 +4,15 @@
 
 // 到達地点（目標 Lv、道の始まり）。サブスキルの枠が開く 10、50、食材の枠が開く 30、60、上限の 70。
 // 道は、現在の Lv 以下で最も大きい到達地点から始まる
-const MILESTONES = [10, 30, 50, 60, 70];
+const MILESTONES = [10, 30, 50, 60, 70]; // calc/js/box.js の MILESTONES と同じ
 // Lv80 はゲームの上限（70）の外の仮定。
 //  おてつだい結果は Lv80 で計算する（calc/js/resolver.js の LEVEL_MAX_BEYOND）が、アメと EXP は Lv71 から先の表が無いので出さない
 const LV_BEYOND = 80, LV_CAP = 70;
-const goalsOf = (p) => [...MILESTONES, LV_BEYOND].filter((t) => t > p.level);
-function growthPlan(p, t) {
-  const etn = p.exp_to_next ?? G.expBetween(p.level, p.level + 1, p.exp_type);
-  const a = [p.level, etn, t, p.exp_type, p.nature];
-  return { c: G.planCandy(...a), s: G.planSleep(...a, { expBonusCount: sleepBonus(p) }), nap: G.planNap(...a), k: G.planNapPickup(...a) };
-}
+const goalsOf = (p) => BX.goalsOf(p);
+// 目標 t までの 4 つの道（アメだけ、睡眠だけ、おひるね島だけ、おひるね島＋ものひろい。中身は calc/js/box.js）
+const growthPlan = (p, t) => BX.growthPlan(G, p, t, sleepBonus(p));
 // 睡眠EXPボーナスを持つチームの人数（0〜5）。既定は、本人が今の Lv で開いた枠に持っていれば 1、なければ 0
-const ownSleepBonus = (p) => (p.subskills || []).some((x) => x && /睡眠EXPボーナス/.test(x.name) && x.unlock_level <= p.level) ? 1 : 0;
+const ownSleepBonus = (p) => BX.ownSleepBonus(p);
 const sleepBonus = (p) => cond(p.id).sb ?? ownSleepBonus(p);
 
 // スキルで得る食材の割り方。食材セレクトは候補の食材（英語の key）の配列（calc/js/uc5data.js の analyze と同じ決め方）、食材ゲットは { any: 食材の種類の数 }、ほかは null
@@ -23,66 +20,17 @@ function drawCands(id, lv) {
   if (!D5) return null;
   try { return drawCandsOf(loadInd(id, lv)[0]); } catch (e) { return null; }
 }
-// 個体（Individual）から引く形。育成候補の比較（35-cand.js）は、おてつだいの面の条件ではなく比較の面の前提で作った個体を渡す
-function drawCandsOf(ind) {
-  if (!D5) return null;
-  try {
-    const en = ind.base.skill;
-    // 食材ゲット：1 回で入手済みの食材から 3 種類が均等に出る。すべての食材を入手済みとみなし、1 種類あたり全体の 1/食材の種類の数。
-    //  産量に出すのは個体の食材の並びにある食材だけ（並びにない食材は食材活用に使える印象を与えるので出さない）
-    if (/^Ingredient Magnet S|^Cooking Assist S \(Bulk Up\)/.test(en)) return { any: Object.keys(U.INGREDIENT_JA).length };
-    if (D5.skillKind(en) !== "draw") return null;
-    const spByName = Object.fromEntries(data.species.species.map((x) => [x.name, x]));
-    const fam = en === "Ingredient Draw S (Super Luck)" ? 198 : en === "Ingredient Draw S (Hyper Cutter)" ? 303 : D5.familyRoot(data.evolution, spByName, ind.base.name);
-    return D5.DRAW_CANDS[fam] ?? null;
-  } catch (e) { return null; }
-}
+// 個体（Individual）から引く形。育成候補の比較（35-cand.js）は、おてつだいの面の条件ではなく比較の面の前提で作った個体を渡す（中身は calc/js/box.js）
+const bxCtx = () => ({ U, D5, data });
+const drawCandsOf = (ind) => BX.drawCandsOf(bxCtx(), ind);
 // おてつだいサポート・ブーストの 1 回の発動で、自分に当たるおてつだいの回数。どちらでもなければ 0（calc/js/uc5data.js の表）
 function extraHelps(id, lv) {
   if (!D5) return 0;
   try { return extraHelpsOf(loadInd(id, lv)[0]); } catch (e) { return 0; }
 }
-function extraHelpsOf(ind) {
-  if (!D5) return 0;
-  try {
-    const kind = D5.skillKind(ind.base.skill), sl = ind.main_skill?.level;
-    if (!sl || (kind !== "support" && kind !== "boost")) return 0;
-    // いやしのはどうは、5 体のうち 2 匹（本人も入る）に当たる。回数はボックスの前提（TEAM_BOX.pair。ラティオスと一緒の編成）で引く。
-    //  D5 は起動時に withTeam(TEAM_BOX) を重ねてあるので、食材活用（uc5data.js の analyze の ind.pair）と同じ前提
-    if (ind.base.skill === "Energizing Cheer S (Heal Pulse)") return (D5.healPulse(sl, U.TEAM_BOX?.pair ?? true) ?? 0) * 2 / 5;
-    const t = kind === "support" ? D5.supportTable(ind.base.skill) : D5.HELPER_BOOST[3]; // ブーストはチームに同じタイプ 3 体の前提
-    return kind === "support" ? t[Math.min(sl, t.length) - 1] / 5 : t[Math.min(sl, t.length) - 1];
-  } catch (e) { return 0; }
-}
-// 1 日のおてつだいの足し合わせ（起床中 a と睡眠中 z の simulate の結果から）。育成計画（helpBands）と育成候補の比較（35-cand.js の candDay）が同じものを使う
-// gb：スキルの大成功の上乗せのきのみ（ばけのかわ。1 日に 1 回まで。calc/js/uc1.js の greatBerry）。既定は a と z の 1 日の分。時間帯ごとの分は helpBand が渡す
-function helpSum(a, z, cands, per, gb = U.greatBerry(a, z).day) {
-  const sum = (o) => Object.values(o).reduce((x, y) => x + y, 0);
-  const byKind = {};
-  for (const o of [a.ing_from_help, z.ing_from_help]) for (const [k, v] of Object.entries(o)) byKind[k] = (byKind[k] ?? 0) + v;
-  // 食材セレクトで得る食材は、候補の食材に均等に割って足す
-  //  食材ゲットは、個体の食材の並びにある食材（その時間帯におてつだいで持ってくる食材）にだけ、1 種類あたり 1/食材の種類の数 を足す（drawFor。並びにない食材の分は足さない）
-  const pool = (a.ing_from_skill_total ?? 0) + (z.ing_from_skill_total ?? 0), ks = Array.isArray(cands) ? cands : cands?.any ? Object.keys(byKind) : [];
-  const each = Array.isArray(cands) ? pool / cands.length : cands?.any ? pool / cands.any : 0, drawn = each * ks.length;
-  if (each > 0) for (const k of ks) byKind[k] = (byKind[k] ?? 0) + each;
-  // おてつだいサポートとブーストは、自分に当たる分のおてつだいを足す。1 回あたりは、その日のおてつだいの平均（いつのまに育成で持ってこない回も含めて割る）。足したおてつだいでスキルの抽選はしない（食材活用と同じ）
-  // サポートはチームが 5 体いる前提で自分に当たる 1/5、ブーストはチームに同じタイプ 3 体の数
-  const xh = per * (a.skill_count + z.skill_count), nh = a.helps + z.helps;
-  let xberry = 0;
-  if (xh > 0 && nh > 0) {
-    xberry = xh * (a.berry_from_help + z.berry_from_help) / nh;
-    for (const o of [a.ing_from_help, z.ing_from_help]) for (const [k, v] of Object.entries(o)) byKind[k] += xh * v / nh;
-  }
-  const xing = xh > 0 && nh > 0 ? xh * (sum(a.ing_from_help) + sum(z.ing_from_help)) / nh : 0;
-  // きのみはスキル（きのみバーストなど、自分が得る分）も足す
-  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind };
-}
-
-// 時間帯ごとの足し合わせ：1 日（day）、起床中だけ（aw）、睡眠中だけ（sl）。もう片方の時間帯を空の結果にして helpSum に通す。
-//  おてつだいサポート・ブーストの自分に当たる分は、その時間帯の発動回数とおてつだいの平均で足すので、aw と sl の和は day とわずかに違うことがある
-const SIM0 = { ing_from_help: {}, berry_from_help: 0, berry_from_skill: 0, skill_count: 0, helps: 0, ing_from_skill_total: 0 };
-//  大成功の上乗せ（greatBerry）は 1 日の分を時間帯の確率の比で割って渡す（aw と sl の和が day と同じで、1 日に 1 回までの上限を超えない）
-const helpBand = (a, z, cands, per) => { const g = U.greatBerry(a, z); return { day: helpSum(a, z, cands, per, g.day), aw: helpSum(a, SIM0, cands, per, g.aw), sl: helpSum(SIM0, z, cands, per, g.sl) }; };
+const extraHelpsOf = (ind) => BX.extraHelpsOf(bxCtx(), ind);
+// 1 日のおてつだいの足し合わせと、時間帯ごとの分（day、aw、sl）。育成計画（helpBands）と育成候補の比較（35-cand.js の candDay）が同じものを使う（中身は calc/js/box.js）
+const helpBand = (a, z, cands, per) => BX.helpBand(bxCtx(), a, z, cands, per);
 const bandMemo = new Map();
 function helpBands(id, lv) {
   const c = cond(id), key = `${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}`;
@@ -90,7 +38,7 @@ function helpBands(id, lv) {
   return bandMemo.get(key);
 }
 // 産量の値を 1 つ引く。k：b（きのみ）、s（スキル）、ほかは食材の key
-const bandVal = (h, k) => (k === "b" ? h.berry : k === "s" ? h.skill : h.byKind[k] ?? 0);
+const bandVal = (h, k) => (k === "b" ? h.berry : k === "s" ? h.skill : h.byKind[k] ?? 0); // calc/js/box.js の bandVal と同じ（i の食材の合計は 35-cand.js の candVal）
 // 育成計画の面：道（グラフ）で計算レベルを選び、選んだ Lv の中身（アメ、日数、育成後のおてつだい）を 1 枚で見せる。
 // 点を選ぶと、おてつだいの面がその Lv の育成後（最終進化、銀種フル）で計算し直す。計算できない Lv は中身だけ見せる
 // 計算の前提。中は、その画面に固有の条件だけ。
@@ -152,11 +100,12 @@ function growthView(p) {
   //  計算の設定は、睡眠のものとおひるね島のものを組の見出しで分け、左右 2 列に置く。増減は名前を中に持つ札（前の週の増減と同じ形）
   const t = view, idx = t == null ? -1 : gs.indexOf(t), x = idx < 0 ? null : xs[idx];
   const ws = c.ws ?? 0, wn = c.wn ?? 0, dv = (days) => `${(+days.toFixed(1)).toLocaleString("en-US")}d`;
-  let shards = "—", full = true;
+  let shards = "—", full = true, L = null;
   if (x) {
-    const w = G.planWeeks(p.level, etn, t, p.exp_type, p.nature, { sleepWeeks: ws, napWeeks: wn, expBonusCount: sleepBonus(p), tickets, pickup: napCandy });
-    full = w.candy_all === 0;
-    shards = n(w.shards);
+    // 結果の数は calc/js/box.js の levelingResult（チャットの uc3 のコマンドも同じものを使う）。Lv80 の仮定は x が無い
+    L = BX.levelingResult(G, p, t, { ws, wn, sb: sleepBonus(p), tickets, pickup: napCandy });
+    full = L.full;
+    shards = n(L.shards);
   }
   let res, need;
   // 見本：
@@ -167,10 +116,8 @@ function growthView(p) {
     let reach = cell("到達レベル", "—", "res") + cell("アメの不足", "—", "res") + cell("使うゆめのかけら", "—", "res"); // 結果の値（b.res）
     let to = cell("アメだけ", "—") + cell("睡眠だけ", "—") + cell("おひるね島だけ", "—"); // 組の見出しは「必要なリソース」
     if (x && !(t > LV_CAP)) {
-      const wo = { sleepWeeks: ws, napWeeks: wn, expBonusCount: sleepBonus(p), tickets, pickup: napCandy }, r = G.planResult(p.level, etn, t, p.exp_type, p.nature, { ...wo, owned: has ? p.candy : 0 });
-      const nap = G.planNap(p.level, etn, t, p.exp_type, p.nature, { tickets }), pk = G.planNapPickup(p.level, etn, t, p.exp_type, p.nature, { tickets });
-      reach = cell("到達レベル", `Lv${r.level}`, r.reached ? "res ok" : "res") + (r.reached ? cell("アメの残り", n(r.left), "res ok") : cell("アメの不足", n(r.short), "res warn")) + cell("使うゆめのかけら", shards, "res");
-      to = cell("アメだけ", n(x.c.candy)) + cell("睡眠だけ", dv(x.s.days)) + cell("おひるね島だけ", napCandy ? (pk ? dv(pk.days) : "—") : dv(Math.max(7, Math.ceil(nap.days * 10 - 1e-9) / 10)));
+      reach = cell("到達レベル", `Lv${L.level}`, L.reached ? "res ok" : "res") + (L.reached ? cell("アメの残り", n(L.left), "res ok") : cell("アメの不足", n(L.short), "res warn")) + cell("使うゆめのかけら", shards, "res");
+      to = cell("アメだけ", n(L.candyOnly)) + cell("睡眠だけ", dv(L.sleepDays)) + cell("おひるね島だけ", L.napDays == null ? "—" : dv(L.napDays));
     }
     res = `<div class="vrow vals" role="group" aria-label="到達レベル" data-v="res">${reach}</div>`; // 組の見出しは付けない
     need = `<div class="ggrp" role="group" aria-label="必要なリソース"><h4 class="gh">必要なリソース</h4><div class="vrow vals sub" data-v="need">${to}</div></div>`;

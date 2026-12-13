@@ -8,9 +8,8 @@ import { readFileSync } from "node:fs";
 
 const read = (f) => readFileSync(new URL(`../src/box/app/${f}`, import.meta.url), "utf8");
 const cand = read("35-cand.js");
-const src = cand.match(/^function sleptFloor\(.*$/m)?.[0];
-assert.ok(src, "35-cand.js に sleptFloor がある");
-const sleptFloor = new Function(`${src}\nreturn sleptFloor;`)();
+import { sleptFloor } from "../calc/js/box.js";
+assert.match(cand, /^const sleptFloor = \(v, p\) => BX\.sleptFloor\(v, p\);$/m, "35-cand.js は calc/js/box.js の sleptFloor を使う");
 
 test("今の値より少ない時間は「今」にする（p001 パーモット 68055 分に 500h）", () => {
   const p = { sleep_together_minutes: 68055 };
@@ -26,7 +25,7 @@ test("今の値が無い個体は、選んだ時間のまま", () => {
 });
 
 test("比較の計算、写すとき、おてつだいの面の選び肢が sleptFloor を使う", () => {
-  assert.match(cand, /sleepMinutes: pmSleepMin\(sleptFloor\(c\.sleep, p\)\)/, "candDay");
+  assert.match(readFileSync(new URL("../calc/js/box.js", import.meta.url), "utf8"), /const sl = sleptFloor\(c\.sleep, p\);/, "candDay（calc/js/box.js）");
   assert.match(cand, /slept: sleptFloor\(C\.sleep, p\)/, "openDetailFromCand（candInherit）");
   assert.match(read("20-detail.js"), /simSlept\("data-slept", c\.slept, p, \(v\) => sleptFloor\(v, p\) !== v[,)]/, "condView");
 });

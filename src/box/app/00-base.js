@@ -5,7 +5,7 @@
 // 状態の持ち主。最上段の let は、宣言したファイル（持ち主）だけが名前に代入する。
 //  ほかのファイルは持ち主の置いた関数を呼ぶ（読むのは名前のまま）。数えるのは scripts/state-owners.mjs、0 を確かめるのは test/state-owners.test.mjs（npm test）。
 //  名前の先のプロパティ（data.db、candCond.lv、cond(id) の中身）を書くのは数えない。下は、外から書く口と、それを呼ぶ所（ファイルの番号）
-//  U G P data IMG SP_BY（00）：setBase。70 の start（起動で 1 回）。data.db は反映待ちの重ね・取り消しで 70（overlayPending）、37（candRegular）、47（一括登録）、48（askRemove）が置き換える
+//  U G P BX data IMG SP_BY（00）：setBase。70 の start（起動で 1 回）。data.db は反映待ちの重ね・取り消しで 70（overlayPending）、37（candRegular）、47（一括登録）、48（askRemove）が置き換える
 //  rows（00）：sortRows（00。47 48 70 が呼ぶ）
 //  current（00）：setCurrent。05 の navApply、35 の openDetailFromCand、70 の一覧のタイルの click
 //  third（00）：setThird。05、35 の openDetailFromCand、70 の data-act の skill・uc5・info
@@ -94,7 +94,7 @@ const hm = (min) => `${(min / 60).toFixed(1)}h`; // 時間の長さはいつも�
 
 let third = "info"; // 3 枚目の掘り下げの種類：skill（確率分布）、uc5（食材活用）、info
 let cumul = false; // 確率分布の見せ方：累積か、ちょうどその回数か // 3 枚目の面に出すもの：growth（育成計画）か skill（スキルの確率分布）
-let U, G, P, data, IMG, SP_BY, rows = [], current = null, tickets = 0, napCandy = false; // napCandy：おひるね島でものひろいのアメを使うか // おひるねリラックスチケットの枚数（全個体で共通）
+let U, G, P, BX, data, IMG, SP_BY, rows = [], current = null, tickets = 0, napCandy = false; // napCandy：おひるね島でものひろいのアメを使うか // おひるねリラックスチケットの枚数（全個体で共通）
 const st = {}; // 個体ごとの条件：キャンチケ、日中と睡眠の稼働時間（分）、計算レベル（null は今の Lv）
 // いいキャンプチケットは、アプリ全体で値 1 つ。
 //  効く面（おてつだい、確率分布、食材活用、育成計画）のどこで切り替えても、全部の面が変わる
@@ -117,8 +117,6 @@ function condMigrate(c) {
   delete o.silverNow; delete o.goldNow; delete o.fevoNow;
   return o;
 }
-// 育成後の仮定の toggle chip。計算レベルを選んだときだけ効く
-const seedsOf = (id) => ({ silver: cond(id).silver, gold: cond(id).gold });
 const seedKey = (id) => { const c = cond(id); return `${c.silver ? "s" : ""}${c.gold ? "g" : ""}${c.fevo ? "F" : ""}${c.mint ? "M" : ""}|${c.evo ?? ""}|${c.slept}|${c.hb ?? ""}`; };
 // おてつだい結果の時間帯。見せ方の選びなので、個体によらず 1 つ
 let LVSEC = "sim"; // おてつだいの面の計算レベルの道の下：sim（シミュレーション設定。最初）、lv（レベリング）。個体を開き直すと sim
@@ -130,6 +128,7 @@ function setBase(o) { // 起動（70 の start）で置く計算の部品とデ�
   if ("U" in o) U = o.U;
   if ("G" in o) G = o.G;
   if ("P" in o) P = o.P;
+  if ("BX" in o) BX = o.BX; // 画面と同じ数を出す計算（calc/js/box.js）。チャットの scripts/pokesleep.mjs も同じものを使う
   if ("data" in o) data = o.data;
   if ("IMG" in o) { IMG = o.IMG; IMG_LISTED = undefined; }
   if ("SP_BY" in o) SP_BY = o.SP_BY;
@@ -159,7 +158,7 @@ const sortRows = () => {
   const spOf = (p) => p.screen?.sp ?? null;
   rows = data.db.pokemon.map((p) => ({ p, block: blocker(p) })).sort((a, b) => (spOf(a.p) == null) - (spOf(b.p) == null) || (spOf(b.p) ?? 0) - (spOf(a.p) ?? 0) || b.p.level - a.p.level);
 };
-const MINT_NATURE = "まじめ"; // 真っ白ミントで替えるせいかく（補正なし）
+const MINT_NATURE = "まじめ"; // 真っ白ミントで替えるせいかく（補正なし。calc/js/box.js の MINT_NATURE と同じ）
 // 銀種・金種の toggle chip の値（計算レベルによらず 1 つ。育成計画と同じ値）
 const seedOn = (id, k) => !!cond(id)[k];
 // たねを使う余地があるか：
@@ -175,7 +174,7 @@ function seedRoom(id, k) {
 // おてつだいボーナスの数（チームの数。自分の分を含む）：
 //  中立は個体自身の開放分（計算する Lv とたねで開いているサブスキルにおてつだいボーナスがあれば 1、なければ 0）。cond の hb は中立と違う数を選んだときだけ持つ。
 //  自分の分より少なくはできない（自分はチームにいる）。上限はチームの 5 体
-const ownHelpBonus = (ind) => (ind.activeSubskills.includes("おてつだいボーナス") ? 1 : 0);
+const ownHelpBonus = (ind) => BX.ownHelpBonus(ind);
 const helpBonusOf = (id, ind) => Math.min(U.HELP_BONUS_MAX, Math.max(ownHelpBonus(ind), cond(id).hb ?? 0));
 // 個体を読み、おてつだいボーナスの数を当てる（おてつだいの面の条件。食材活用はチームを自分で組むので 50-uc5.js が 0 に戻す）
 function loadInd(id, lv = cond(id).lv) {
@@ -187,29 +186,9 @@ function loadInd(id, lv = cond(id).lv) {
 // 育成の条件の進化（evo：進化先の種族。今の種族なら進化させない）と眠った時間も当てる。たねは Lv も進化も変えないとき（Lv70 の個体など）も当てる（seeds.always）。
 // 進化先を選んでいない（既定）で 1 つに決まらない系統（イーブイなど）は進化させない
 function loadIndBase(id, lv = cond(id).lv) {
-  // 真っ白ミント：せいかくの補正なしのせいかく（まじめ）で計算する。どの Lv でも効く
-  const camp = { campTicket: CAMP, speedDown: SPD, ...(cond(id).mint ? { nature: MINT_NATURE } : {}) };
-  if (lv == null) {
-    // 今の Lv でも、たね（銀種・金種）と眠った時間を当てる。どれも既定なら今の個体のまま
-    const c = cond(id);
-    if (!c.silver && !c.gold && !c.fevo && c.slept === "now") return U.loadIndividual(data, id, camp);
-    const p = rows.find((r) => r.p.id === id)?.p, o = { ...camp, seeds: { silver: c.silver, gold: c.gold, always: true }, sleepMinutes: pmSleepMin(c.slept) };
-    // 進化ブースト（今の Lv）：オンなら最終進化（進化先が 1 つに決まらない系統は進化させない）、オフなら今の種族のまま
-    if (!c.fevo) return U.loadIndividual(data, id, { ...o, evolveTo: p?.species_ja ?? null });
-    try { return U.loadIndividual(data, id, { ...o, assumedLevel: p?.level ?? null, evolveTo: c.evo ?? null }); }
-    catch (e) { if (!/進化先が1つに決まらない/.test(e?.message)) throw e; return U.loadIndividual(data, id, { ...o, evolveTo: p?.species_ja ?? null }); }
-  }
-  const c = cond(id), seeds = { ...seedsOf(id), always: true, beyond: lv > 70 }, sleepMinutes = pmSleepMin(c.slept); // beyond：Lv80
-  // 進化ブースト（目標レベル）：既定オンで最終進化（育成計画の前提）。オフなら今の種族のまま育てる
-  if (!c.fevo) return U.loadIndividual(data, id, { ...camp, assumedLevel: lv, evolveTo: rows.find((r) => r.p.id === id).p.species_ja, seeds, sleepMinutes });
-  try { return U.loadIndividual(data, id, { ...camp, assumedLevel: lv, evolveTo: c.evo ?? null, seeds, sleepMinutes }); }
-  catch (e) {
-    if (c.evo != null || !/進化先が1つに決まらない/.test(e?.message)) throw e;
-    const p = rows.find((r) => r.p.id === id).p;
-    const [ind, r] = U.loadIndividual(data, id, { ...camp, assumedLevel: lv, evolveTo: p.species_ja, seeds, sleepMinutes });
-    r.assumptions = r.assumptions.map((a) => a === "進化なし" ? "進化なし（進化先が決まらない）" : a);
-    return [ind, r];
-  }
+  // 中身は calc/js/box.js の detailIndividualBase（チャットの uc1 のコマンドも同じものを使う）
+  const p = rows.find((r) => r.p.id === id)?.p ?? data.db.pokemon.find((x) => x.id === id) ?? { id };
+  return BX.detailIndividualBase({ U, data }, p, lv, cond(id), { camp: CAMP, spd: SPD });
 }
 
 // 一覧の欠けの判定：解決層と、メインスキルの効果量が引けるかだけを見る（重い計算はしない）

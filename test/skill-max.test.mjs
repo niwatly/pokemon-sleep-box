@@ -8,6 +8,7 @@ import { skillMaxLevel, skillFamily, SKILL_MAX_LEVEL } from "../calc/js/resolver
 import { skillJa } from "../calc/js/skill-ja.js";
 import { MAIN_SKILLS } from "../calc/js/uc1.js";
 import * as D from "../calc/js/uc5data.js";
+import { DS_PER } from "../calc/js/box.js";
 
 const root = new URL("../", import.meta.url);
 const json = (f) => JSON.parse(readFileSync(new URL(f, root), "utf8"));
@@ -49,12 +50,8 @@ test("効果量の表の長さが最大 Lv とそろう", () => {
   const g = skillMaxLevel("いやしのはどう (げんきエールS)");
   assert.deepEqual(lvs(D.HEAL_PULSE), Array.from({ length: g }, (_, i) => i + 1), "HEAL_PULSE は Lv1〜最大");
   assert.deepEqual(lvs(D.HEAL_PULSE_PAIR), Array.from({ length: g }, (_, i) => i + 1), "HEAL_PULSE_PAIR は Lv1〜最大");
-  // ページのかけらの量（src/box/app/20-detail.js の DS_PER）
-  const src = readFileSync(new URL("src/box/app/20-detail.js", root), "utf8");
-  const body = src.match(/const DS_PER = \{([\s\S]*?)\n\};/)[1];
-  for (const m of body.matchAll(/"([^"]+)": \[([^\]]*)\]/g)) {
-    assert.equal(m[2].split(",").length, skillMaxLevel(skillJa(m[1])), `20-detail.js DS_PER ${m[1]}`);
-  }
+  // ページとチャットのかけらの量（calc/js/box.js の DS_PER）
+  for (const [en, vals] of Object.entries(DS_PER)) assert.equal(vals.length, skillMaxLevel(skillJa(en)), `box.js DS_PER ${en}`);
 });
 
 test("いやしのはどうの回数（ラティオスなし・あり）", () => {

@@ -53,54 +53,24 @@ const EVO_NOW = "now", EVO_NOW_L = "なし（今の姿で比べる）", EVO_NOW_
 // 比較の条件の中立（仮定の印の基準で、戻すアイコンが戻す値）。計算レベルと時間帯は仮定に数えず戻さない
 const CAND_NEUTRAL = { lv: 70, silver: false, gold: false, evo: EVO_NOW, sleep: "now", aw: null, sl: null, hb: 0 };
 function candEvo(fi, list) {
-  const rs = new Map(list.map((p) => [p.id, evoReach(p)]));
-  const ev = data.evolution.species, stOf = (ja) => ev[SP_BY[ja]?.name]?.stage ?? 0;
-  const names = new Set(list.flatMap((p) => [p.species_ja, ...rs.get(p.id).mids, ...rs.get(p.id).finals]));
-  const sp = fi.keys.map((k) => spk()[k]?.name_ja).filter((n) => names.has(n)); // 系統の種族の順（段の順）
-  const fits = (p, v) => v === EVO_NOW || p.species_ja === v || rs.get(p.id).finals.includes(v) || rs.get(p.id).mids.includes(v);
-  const to = (p, v) => (v !== EVO_NOW && fits(p, v) ? v : p.species_ja);
-  if (sp.length <= 1) return { opts: null, def: sp[0] ?? fi.root?.name_ja, to, fits: () => true };
-  const maxSt = Math.max(...sp.map(stOf)), finals = sp.filter((n) => stOf(n) === maxSt);
-  const regFinal = list.filter((p) => !isCand(p)).map((p) => p.species_ja).find((n) => finals.includes(n));
-  const def = finals.length === 1 ? finals[0] : regFinal ?? sp.find((n) => stOf(n) === 0) ?? sp[0];
-  // 名前だけ（進化前を選ぶ＝進化させない。区切りのボタンが 1 行に収まるように）。先頭に「そのまま」
-  const opts = [[EVO_NOW, EVO_NOW_L], ...sp.map((n) => [n, n])];
-  return { opts, def, to, fits };
+  // 中身は calc/js/box.js の familyModel の candEvo（チャットの選抜のコマンドも同じものを使う）。選び肢は名前だけ（進化前を選ぶ＝進化させない）。先頭に「なし」
+  const e = FM().candEvo(fi, list);
+  return { ...e, opts: e.sp.length <= 1 ? null : [[EVO_NOW, EVO_NOW_L], ...e.sp.map((n) => [n, n])] };
 }
 
-// 1 体の産量。比較の条件（Lv、進化先、銀種・金種、眠った時間）で個体を作り、起床中と睡眠中を simulate して、育成計画と同じ helpBand で足す。
+// 1 体の産量。比較の条件（Lv、進化先、銀種・金種、眠った時間）で個体を作り、起床中と睡眠中を simulate して、育成計画と同じ helpBand で足す（中身は calc/js/box.js の candDay。チャットの選抜のコマンドも同じものを使う）。
 //  今の Lv の方が高い子は今の Lv のまま（下げない）。計算が止まるときは { why }（行に出す短い理由）を返す（長い計算の文はおてつだいの面の注意書きに出る）
-// 「想定Lv60で開く食材Lv30枠・サブスキルLv50枠が未登録」→「食材とサブスキルの枠が未登録」
-function blankWhy(m) {
-  const ks = new Set([...(m.match(/開く(.+?)が未登録/)?.[1] ?? "").matchAll(/(食材|サブスキル)Lv\d+枠/g)].map((x) => x[1]));
-  return ks.size ? `${["食材", "サブスキル"].filter((k) => ks.has(k)).join("と")}の枠が未登録` : "枠が未登録";
-}
-// 比較の面は回数の平均しか使わないので、simulate を平均だけの形で呼ぶ
-const MEAN = { dist: false };
 const candKey = (p, evolveTo, c = candCond) => `${p.id}|${Math.max(c.lv, p.level)}|${evolveTo}|${c.silver}|${c.gold}|${c.sleep}|${CAMP}|${c.aw}|${c.sl}|${SNEAKY}|${SPD}|${c.hb ?? 0}`;
-// 眠った時間の仮定の下限：個体の今の値（sleep_together_minutes）より少ない時間は「今」にする。
+// 眠った時間の仮定の下限：個体の今の値（sleep_together_minutes）より少ない時間は「今」にする（calc/js/box.js の sleptFloor）。
 //  比較の計算（candDay）、選抜からおてつだいへ写すとき（openDetailFromCand）、おてつだいの面の押せない選び肢（20-detail.js の condView）が使う
-function sleptFloor(v, p) { return v !== "now" && p?.sleep_together_minutes != null && v * 60 < p.sleep_together_minutes ? "now" : v; }
+const sleptFloor = (v, p) => BX.sleptFloor(v, p);
 function candDay(p, evolveTo, c = candCond) {
-  const lv = Math.max(c.lv, p.level), key = candKey(p, evolveTo, c);
-  if (candMemo.has(key)) return candMemo.get(key);
-  let out;
-  try {
-    const [ind] = U.loadIndividual(data, p.id, { assumedLevel: lv, evolveTo, seeds: { silver: c.silver, gold: c.gold, always: true, beyond: lv > 70 }, sleepMinutes: pmSleepMin(sleptFloor(c.sleep, p)), campTicket: CAMP, speedDown: SPD });
-    // おてつだいボーナス：chip の数と、この個体自身の開放分（計算する Lv とたねで開いていれば 1）の大きい方。chip が 0 でも自分の分は効く（おてつだいの面と同じ値）
-    ind.help_bonus = Math.min(U.HELP_BONUS_MAX, Math.max(c.hb ?? 0, ownHelpBonus(ind)));
-    const ms = ind.main_skill, vt = U.versatileTarget(ms);
-    U.skillItems(vt ? `オールマイティー（${vt}）` : ms.name, ms.level); // スキル Lv が分からなければ止める（一覧の欠けの判定 blocker と同じ）
-    // おてつだいサポート・ブースト（サンダース、エルレイドなど）は自分の産出に入らないが、1 日の数に自分に当たる分を足す（extraHelpsOf）。その量は Lv で決まるので、Lv が分からなければ止める
-    if (ms.level == null && D5 && ["support", "boost"].includes(D5.skillKind(ind.base.skill))) throw new Error(`メインスキル（${ms.name}）のLvが未登録。おてつだいの回数に効くので、Lvを確認してから計算する`);
-    const a = U.simulate(ind, "awake", (c.aw ?? U.DEFAULTS.awake_min) * 60, null, undefined, { ...MEAN, sneaky: SNEAKY }), z = U.simulate(ind, "sleep", (c.sl ?? U.DEFAULTS.sleep_min) * 60, null, U.DEFAULTS.sleep_energy, { ...MEAN, sneaky: SNEAKY });
-    out = { h: helpBand(a, z, drawCandsOf(ind), extraHelpsOf(ind)) };
-  } catch (e) {
-    const m = String(e?.message || e);
-    out = { why: /Lvが未登録/.test(m) ? "スキル Lv 未登録" : /せいかく/.test(m) ? "せいかく未登録" : /枠が未登録/.test(m) ? blankWhy(m) : /メインスキルが変わる/.test(m) ? "進化後のスキルが分からない" : /未対応/.test(m) ? "スキルの効果が計算に未対応" : "計算できない" };
+  const key = candKey(p, evolveTo, c);
+  if (!candMemo.has(key)) {
+    const r = BX.candDay(bxCtx(), p, evolveTo, c, { camp: CAMP, sneaky: SNEAKY, spd: SPD });
+    candMemo.set(key, r.why ? { why: r.why } : { h: r.h });
   }
-  candMemo.set(key, out);
-  return out;
+  return candMemo.get(key);
 }
 
 // 比較の面
