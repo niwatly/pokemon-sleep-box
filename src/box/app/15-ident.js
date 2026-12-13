@@ -16,16 +16,15 @@ const identName = (p) => p.nickname || p.species_ja;
 // 名前の横に添える種族名：ニックネームがあり、種族名と違うときだけ（ニックネームの無い個体と、種族名と同じニックネームの個体で、同じ名前を 2 回並べない）。
 //  個体の見出しには添えない（2026-12-11 利用者）。比較の面の「ほかの種族」の行が使う
 const identSpecies = (p) => (p.nickname && p.nickname !== p.species_ja ? p.species_ja : "");
-// 性別と色違いのアイコン。描き方は 64 の升目
-const SX_GLYPH = {
-  m: `<g class="gl"><circle cx="27" cy="37" r="9.5"/><path d="M34 30 L44 20 M35 20 H44 V29"/></g>`,
-  f: `<g class="gl"><circle cx="32" cy="25" r="9"/><path d="M32 34 V48 M25 42 H39"/></g>`,
-  s: `<g class="gs"><path d="M25 22 Q27 35 38 37 Q27 39 25 52 Q23 39 12 37 Q23 35 25 22Z"/><path d="M42 13 Q43 21 50 22 Q43 23 42 31 Q41 23 34 22 Q41 21 42 13Z"/></g>`,
+// 性別と色違いのアイコン：ゲームの絵（束の mark/<m|f|u|s>.webp。m ♂、f ♀、u 性別不明、s 色違い）。絵の無い build では空の絵で、CSS が隠す
+const SX_NAME = { m: "オス", f: "メス", u: "性別不明", s: "色違い" };
+const sxIcon = (k) => `<img class="sx" src="${imgUrl(`mark/${k}.webp`)}" alt="${SX_NAME[k]}">`;
+// 個体の見出しの 1 行目（SP の右）に添える、性別と色違い。性別の無い種族（data/game/species.json の genderless）は性別不明の印。
+//  性別のある種族で性別をまだ読み取っていない個体は、性別の印を出さない
+const identSx = (p) => {
+  const g = p.gender === "♂" ? sxIcon("m") : p.gender === "♀" ? sxIcon("f") : SP_BY[p.species_ja]?.genderless ? sxIcon("u") : "", s = p.shiny === true ? sxIcon("s") : "";
+  return g || s ? `<span class="sxs">${g}${s}</span>` : "";
 };
-const SX_NAME = { m: "オス", f: "メス", s: "色違い" };
-const sxIcon = (k) => `<svg class="sx sx-${k}" viewBox="0 0 64 64" role="img" aria-label="${SX_NAME[k]}"><circle class="bg" cx="32" cy="32" r="29"/>${SX_GLYPH[k]}</svg>`;
-// 個体の見出しの 1 行目（SP の右）に添える、性別と色違い（分からない・性別の無い個体は出さない）
-const identSx = (p) => { const g = p.gender === "♂" ? sxIcon("m") : p.gender === "♀" ? sxIcon("f") : "", s = p.shiny === true ? sxIcon("s") : ""; return g || s ? `<span class="sxs">${g}${s}</span>` : ""; };
 // 食材の並び：絵だけ（数なし）。L で開いていない枠は薄く。読めていない枠は「?」
 const identIngs = (p, L = p.level) => `<span class="idig">${(p.ingredients || []).map((g) => (g?.key
   ? `<img class="${L < (g.slot_level ?? 1) ? "lock" : ""}" src="${imgUrl(`ing/${g.key}.webp`)}" alt="${esc(U.INGREDIENT_JA[g.key] || g.key)}">`
@@ -70,7 +69,7 @@ function identUc5(m, extra = "", mark = "") {
 const ID_GO = `<svg class="idnavc" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>`;
 const identHeadHtml = (p, { L, side, cls, tag, reg, go }) => {
   const t = typeOf(p), sp = p.screen?.sp;
-  return `<div class="idh${go ? " go" : ""}"><span class="idhw"><img class="idhp${cls}" src="${pkImg(p)}" alt="">${t ? `<img class="idht" src="${iconSrc(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}${reg && !isCand(p) ? regIcon("idhr") : ""}</span>
+  return `<div class="idh${go ? " go" : ""}"><span class="idhw"><img class="idhp${cls}" src="${pkImg(p)}" alt="">${t ? `<img class="idht" src="${imgUrl(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}${reg && !isCand(p) ? regIcon("idhr") : ""}</span>
     <div class="idhx"><span class="sp"><span class="lv">Lv.${esc(p.level ?? "—")}</span><span class="sep" aria-hidden="true">/</span><span>SP <b>${sp == null ? "—" : Number(sp).toLocaleString("ja-JP")}</b></span>${identSx(p)}</span>
       <div class="nm"><${tag} class="idn">${esc(identName(p))}</${tag}>${p.nature ? `<span class="na">${esc(p.nature)}</span>` : ""}</div>
       <span class="sub">${specTag(p)}${identIngs(p, L)}${identGolds(p, L)}</span></div>${side ? `<span class="idhs">${side}</span>` : ""}${go ? `<button type="button" class="idnav" data-act="${go}" aria-label="${esc(identName(p))}の個体情報">${ID_GO}</button>` : ""}</div>`;

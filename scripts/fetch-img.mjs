@@ -1,5 +1,5 @@
 // ゲームの絵を build の前に用意する（2026-12-06。絵は repository に置かず、配信の Worker から取る）。
-// 絵（public/img/<種類>/*.webp と public/img/svg.json）は git に入れない（.gitignore）。一覧（public/img/index.json）だけを置き、
+// 絵（public/img/<種類>/*.webp）は git に入れない（.gitignore）。一覧（public/img/index.json）だけを置き、
 // その bundle に書いた名前の束（tar.gz）を IMG_BASE から取り、一覧の sha256 と照らしてから public/img/ に開く。
 // 取れないとき（通信の許可が無い、配信が止まった）は絵なしで続ける。ページは、無い絵を名前とタイプの色の印で描く。
 //
@@ -29,7 +29,6 @@ export function imgKey() {
 
 // 一覧の絵がそろっているか（中身まで照らす）
 function complete(idx) {
-  if (!existsSync(new URL("svg.json", IMG))) return false;
   return (idx.files || []).every((e) => { const f = new URL(e.path, IMG); return existsSync(f) && sha(readFileSync(f)) === e.sha256; });
 }
 
@@ -85,14 +84,14 @@ export async function fetchImages({ log = console.error } = {}) {
   clear();
   let n = 0;
   for (const [name, body] of untar(gunzipSync(buf))) {
-    if (name !== "svg.json" && want.get(name) !== sha(body)) continue; // 一覧に無い、中身の違う絵は置かない
+    if (want.get(name) !== sha(body)) continue; // 一覧に無い、中身の違う絵は置かない
     mkdirSync(new URL(name.replace(/[^/]+$/, ""), IMG), { recursive: true });
     writeFileSync(new URL(name, IMG), body); n++;
   }
   log(`絵：${n} 個を用意しました`);
 }
 
-// 仮の絵：一覧の絵と同じ名前と大きさの、色の丸（色は名前から決める）。タイプとスキルも仮の SVG
+// 仮の絵：一覧の絵と同じ名前と大きさの、色の丸（色は名前から決める）
 const PX = { pk: 128, "pk-shiny": 128, meal: 64, ing: 64, berry: 48, item: 64 };
 export async function fakeImages() {
   const { default: sharp } = await import("sharp");
@@ -105,9 +104,6 @@ export async function fakeImages() {
     mkdirSync(new URL(e.path.replace(/[^/]+$/, ""), IMG), { recursive: true });
     await sharp(Buffer.from(svg)).webp({ quality: 90 }).toFile(fileURLToPath(new URL(e.path, IMG)));
   }
-  const icon = (n) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="hsl(${hue(n)},50%,50%)"/></svg>`;
-  const svg = Object.fromEntries(["type", "skill"].map((k) => [k, Object.fromEntries((idx.svg_names?.[k] || []).map((n) => [n, icon(`${k}/${n}`)]))]));
-  writeFileSync(new URL("svg.json", IMG), JSON.stringify(svg));
 }
 
 // build が呼ぶ：SLEEPBOX_IMG と CI で振り分ける

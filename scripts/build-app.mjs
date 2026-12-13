@@ -27,14 +27,13 @@ const at = (p) => new URL(p, root);
 // ゲームの絵は repository に無く、build の前に配信から取って public/img/ に開く。取れなければ絵なしで作る。
 //  build（scripts/build.mjs）から読まれたときだけ。試験がこのファイルを import しても取りに行かない
 if (/scripts[\\/]build\.mjs$/.test(process.argv[1] || "")) await prepareImages();
-// 絵の一覧：public/img/index.json に、取って開いたタイプとスキルの SVG（public/img/svg.json）を svg として足す。files は public/img/ に今ある絵だけにする
+// 絵の一覧：public/img/index.json の files を、public/img/ に今ある絵だけにする
 //  （絵が無い build で、ページが無い絵を取りに行かないように）
 export const imgIndex = () => {
   const idx = JSON.parse(readFileSync(at("public/img/index.json"), "utf8"));
-  const svg = existsSync(at("public/img/svg.json")) ? JSON.parse(readFileSync(at("public/img/svg.json"), "utf8")) : {};
   const files = (idx.files || []).map((e) => (typeof e === "string" ? e : e.path)).filter((f) => existsSync(at(`public/img/${f}`)));
   const { bundle, bundle_sha256, svg_names, ...rest } = idx;
-  return { ...rest, svg, files };
+  return { ...rest, files };
 };
 const hasImg = (rel) => existsSync(at(`public/img/${rel}`));
 
@@ -64,16 +63,9 @@ export async function page({ name, html, tools }) {
     html = html.replace("<!-- @box-css -->", () => css(boxCss(root)))
       .replace("<!-- @bulk-css -->", () => css(readFileSync(at("src/box/bulk.css"), "utf8")))
       .replace("<!-- @info-css -->", () => css(readFileSync(at("src/box/info.css"), "utf8")));
-    // タイプの絵はファイルを持たず public/img/index.json の svg だけ。カタログの src="img/type/<英名>.webp" はボックスの iconSrc と同じ data URL に替える
-    //  （スキルの絵は webp のファイル。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う）
-    const { svg, files: have } = imgIndex();
-    html = html.replace(/src="img\/(type|skill)\/([^"/?]+)\.webp(?:\?v=__IMG_V__)?"/g, (all, k, n) => {
-      const s = !(k === "skill" && have.includes(`skill/${n}.webp`)) && svg[k]?.[n]; if (!s) return k === "type" ? `src=""` : all; // タイプの絵がまだ無い。ページと同じく、空の絵は印で描く
-      return `src="data:image/svg+xml,${encodeURIComponent(s).replace(/"/g, "%22")}"`;
-    });
-    // ほかの絵（img/pk、img/skill など）は、一覧（public/img/index.json の files）に無ければ空にする（404 を出さない）
+    // 絵（img/pk、img/type など）は、一覧（public/img/index.json の files）に無ければ空にする（404 を出さない）
     const files = new Set(imgIndex().files); // public/img/ に今ある絵だけ
-    html = html.replace(/src="img\/((?!type\/)[^"?]+)(?:\?v=__IMG_V__)?"/g, (all, f) => (files.has(f) ? all : `src=""`));
+    html = html.replace(/src="img\/([^"?]+)(?:\?v=__IMG_V__)?"/g, (all, f) => (files.has(f) ? all : `src=""`));
   }
   // __VERSION__：一覧の下の「版」に出す版（VERSION の中身に v を付けたもの）。前は build の日時（__BUILD__）を出していた
   const ver = existsSync(at("VERSION")) ? `v${readFileSync(at("VERSION"), "utf8").trim()}` : "—";
@@ -111,7 +103,7 @@ export async function files({ name, out, dataDir, built }) {
   await writeFile(new URL("lib/engine.js", out), readFileSync(at("src/lib/intake/engine.js"), "utf8").replace(/\nif \(typeof module[^\n]*/, "") + "\nwindow.ENGINE = ENGINE;\n");
   await cp(at("src/lib/intake/dex.json"), new URL("lib/dex.json", out));
   const idxUrl = new URL("img/index.json", out);
-  await rm(new URL("img/svg.json", out), { force: true }); // svg は一覧（index.json）の svg に入れる
+  await rm(new URL("img/svg.json", out), { force: true }); // 前の束（タイプの SVG を持っていた）の残り
   if (existsSync(idxUrl)) {
     // 色違いの絵（img/pk-shiny/）は、ボックスに色違いの個体がいる系統の分だけ載せる（全部入れると束が 2.3MB から 3.6MB になる）。
     //  img/index.json の shiny も同じ種族だけに絞り、ほかの種族の色違いの個体はふつうの絵（新しく色違いと読んだ個体は、次の公開から色違いの絵）

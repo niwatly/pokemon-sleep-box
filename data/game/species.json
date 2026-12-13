@@ -1527,6 +1527,7 @@
 },
 {
 "id": 81,
+"genderless": true,
 "name": "Magnemite",
 "type": "steel",
 "specialty": "Skills",
@@ -1554,6 +1555,7 @@
 },
 {
 "id": 82,
+"genderless": true,
 "name": "Magneton",
 "type": "steel",
 "specialty": "Skills",
@@ -1965,6 +1967,7 @@
 },
 {
 "id": 132,
+"genderless": true,
 "name": "Ditto",
 "type": "normal",
 "specialty": "Ingredients",
@@ -2265,6 +2268,7 @@
 },
 {
 "id": 150,
+"genderless": true,
 "name": "Mewtwo",
 "type": "psychic",
 "specialty": "Skills",
@@ -2295,6 +2299,7 @@
 },
 {
 "id": 151,
+"genderless": true,
 "name": "Mew",
 "type": "psychic",
 "specialty": "All",
@@ -3437,6 +3442,7 @@
 },
 {
 "id": 243,
+"genderless": true,
 "name": "Raikou",
 "type": "electric",
 "specialty": "Skills",
@@ -3467,6 +3473,7 @@
 },
 {
 "id": 244,
+"genderless": true,
 "name": "Entei",
 "type": "fire",
 "specialty": "Skills",
@@ -3497,6 +3504,7 @@
 },
 {
 "id": 245,
+"genderless": true,
 "name": "Suicune",
 "type": "water",
 "specialty": "Skills",
@@ -5651,6 +5659,7 @@
 },
 {
 "id": 462,
+"genderless": true,
 "name": "Magnezone",
 "type": "steel",
 "specialty": "Skills",
@@ -5828,6 +5837,7 @@
 },
 {
 "id": 491,
+"genderless": true,
 "name": "Darkrai",
 "type": "dark",
 "specialty": "All",
