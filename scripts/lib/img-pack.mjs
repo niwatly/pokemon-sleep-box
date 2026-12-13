@@ -1,4 +1,4 @@
-// 絵の束（build の一部）：ボックスに載せる絵（ポケモン、色違い、料理、食材、きのみ）を、1 つの JSON にまとめる。
+// 絵の束（build の一部）：ボックスに載せる絵（ポケモン、色違い、料理、食材、きのみ、メインスキル、アイテム）を、1 つの JSON にまとめる。
 // 1 つの Artifact に置けるファイルは 512 までで、絵を 1 枚ずつ公開すると入らない。Artifact は画像でないバイナリのファイルを置けないので、
 // 絵の中身（WebP のバイト）は base64 の文字にして入れる。値に data: の頭は付けない（data URI を数百含むファイルは、組織の外への共有の審査を通らない）。
 // git には 1 枚ずつの絵（public/img/<種類>/）と一覧（public/img/index.json）だけを置き、束は build のたびにここで作る。
@@ -9,7 +9,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 
-export const PACK_KINDS = ["pk", "pk-shiny", "meal", "ing", "berry"];
+export const PACK_KINDS = ["pk", "pk-shiny", "meal", "ing", "berry", "skill", "item"];
 
 // imgDir：URL。keep(kind, file)：載せる絵だけ true（色違いはボックスにいる系統の分だけ）。並びはパスの順（同じ絵なら同じ中身になる）
 export async function packImages({ imgDir, keep = () => true }) {

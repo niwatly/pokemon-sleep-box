@@ -226,10 +226,10 @@ function blocker(p) {
 }
 // 画像を入れ替えても同じパスで公開するので、端末に残った前の画像を使わないよう、版の印（build が画像の中身から作る）を付ける
 const IV = "__IMG_V__";
-// 絵の束：ポケモン、色違い、料理、食材、きのみの絵は、1 つの JSON（img/sheet/pack-<ハッシュ>.json。build が scripts/lib/img-pack.mjs で作る）に
+// 絵の束：ポケモン、色違い、料理、食材、きのみ、メインスキル、アイテムの絵は、1 つの JSON（img/sheet/pack-<ハッシュ>.json。build が scripts/lib/img-pack.mjs で作る）に
 //  WebP の中身を base64 で並べて届く。起動のとき（70-actions.js の start）に束を読むだけにし、絵は imgUrl で初めて要ったときに 1 枚ずつ blob の URL にする
 //  （前はシートを canvas で切り出して PNG にしていて、スマホの起動で約 5 秒かかった。全部を先に URL にしても 0.5 秒ほどかかる）。
-//  imgUrl は img/ からのパス（「pk/0001.webp」）から URL を返す。束に無い絵（アイテム、スキル）と、束を持たない build は 1 枚ずつのファイル
+//  imgUrl は img/ からのパス（「pk/0001.webp」）から URL を返す。束を持たない build は 1 枚ずつのファイル
 let PACK = null;
 const PACK_URL = new Map();
 let IMG_LISTED, IMG_PACKED;
@@ -261,7 +261,7 @@ const loadPack = async (idx) => {
   } catch (e) { console.error(e); } // 読めない束の絵は出さない（ページは止めない）
 };
 // タイプの絵は、img/index.json の svg に SVG で持ち、data URL で描く（rel は img/ からのパス「type/fire.webp」。ファイルは無く、svg を引く名前）。
-// メインスキルの絵は webp のファイル（skill/<名前>.webp）。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う
+// メインスキルの絵は webp（skill/<名前>.webp。束に入っている）。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う
 const svgUrl = new Map();
 const iconSrc = (rel) => {
   const r = String(rel).replace(/^img\//, "").replace(/\?.*$/, ""), m = r.match(/^(type|skill)\/([^/]+)\.webp$/);
