@@ -1,6 +1,6 @@
 // UC4: アメブースト計画の表を作る。calc/py/boost_table.py を移したもの
 //
-// - 計画データ（方針・目標・アメの数・手持ち資源）は boost-plan-2026.json、個体は解決層（resolveFrom）を通して個体の DB から受け取る
+// - 計画データ（方針・目標・アメの数・手持ち資源）は利用者のデータの boost-plan.json（形は docs/uc/uc4-boost-plan.md）、個体は解決層（resolveFrom）を通して個体の DB から受け取る
 // - 各行は「その個体だけを単独で目標まで上げる場合」の値。配分（かけらをどの順で使うか）はしない
 // - 方針: 残したい／ゴール／ブーストのみ
 // - アメの数は計画の members[].candy を読む（旧版と同じ）。個体の DB の candy を使うときは withDbCandy で計画に写してから渡す（R22。
@@ -132,7 +132,7 @@ export function solve(m, univ, budget, find, K) {
 }
 
 /** 表（Markdown）。boost_table.py の標準出力と一字一句同じ文字列（末尾の改行を含む）。
- *  plan: boost-plan-2026.json、db: my-pokemon.json、species: species.json */
+ *  plan: boost-plan.json、db: my-pokemon.json、species: species.json */
 export function boostTable({ plan, db, species }) {
   const K = planConsts(plan);
   const find = finder(db, species);

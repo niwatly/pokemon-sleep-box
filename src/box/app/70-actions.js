@@ -261,13 +261,14 @@ async function overlayPending(json, pre = pendingRead()) {
     const x = await pre;
     if (!x) return json;
     const { cdb, wb, bundles, applied } = x;
-    const r = wb.overlay({ [WB_FILE]: json }, bundles, applied.ids || []);
-    for (const b of r.pending) for (const o of b.ops) { const id = o.op === "add" ? o.value?.id : o.at?.[1]?.id; if (id && o.op !== "remove") PENDING.add(id); }
+    // 重ね方は calc/js/box.js の overlayDb（チャットの scripts/pokesleep.mjs の --pending も同じものを使う）
+    const r = BX.overlayDb(wb, json, bundles, applied.ids || []);
+    for (const id of r.changed) PENDING.add(id);
     // 削除の束（48-remove.js）：消した個体を、一覧の後ろの「削除待ち」に残す（取り消せるように）
-    for (const b of r.pending) for (const o of b.ops) { const id = o.op === "remove" ? o.at?.[1]?.id : null; if (id && o.from) { REMOVED.set(id, { p: o.from, bundle: b, was: PENDING.has(id) }); PENDING.add(id); } }
+    for (const [id, x] of r.removed) { REMOVED.set(id, { ...x, was: PENDING.has(id) }); PENDING.add(id); }
     bulkNote(r.pending);
     WB = { db: cdb, wb, pending: r.pending, failed: r.failed };
-    return r.data[WB_FILE];
+    return r.db;
   } catch (e) { return json; }
 }
 // 反映待ちの束があるときは、食材活用の個体の写しも、重ねた個体から作り直す。
@@ -311,13 +312,13 @@ async function start() {
     const pre = pendingRead().catch(() => null); // DB の束は、データと同時に読み始める
     // 計算の部品はまとめて読む。
     //  skill-ja：比較の面の軸の絵（比べる種族のメインスキルの日本語名。35-cand.js の candAxes）。uc5data：食材活用に育成後のエースを渡すときと、育成計画の食材セレクトの候補
-    const [db, species, evolution, img, u, g, py, skj, d5, rz] = await Promise.all([get("data/my-pokemon.json"), get("data/species.json"), get("data/evolution.json"), get("img/index.json").then(async (j) => { bootMark("絵の一覧"); await loadPack(j); bootMark("絵の束"); return j; }),
-      import("./calc/uc1.js"), import("./calc/growth.js"), import("./calc/py.js"), import("./calc/skill-ja.js").catch(() => null), import("./calc/uc5data.js").catch(() => null), import("./calc/resolver.js")]); // resolver：進化のたどり方（evoReachKeys。uc1.js が読むものと同じ module）
+    const [db, species, evolution, img, u, g, py, skj, d5, rz, bx] = await Promise.all([get("data/my-pokemon.json"), get("data/species.json"), get("data/evolution.json"), get("img/index.json").then(async (j) => { bootMark("絵の一覧"); await loadPack(j); bootMark("絵の束"); return j; }),
+      import("./calc/uc1.js"), import("./calc/growth.js"), import("./calc/py.js"), import("./calc/skill-ja.js").catch(() => null), import("./calc/uc5data.js").catch(() => null), import("./calc/resolver.js"), import("./calc/box.js")]); // box：画面と同じ数を出す計算（チャットも使う）。resolver：進化のたどり方（evoReachKeys。uc1.js が読むものと同じ module）
     bootMark("データと計算");
     setSKJ(skj?.skillJa ?? null); setUc5({ D5: d5 });
     BASE_DB = structuredClone(db);
     // ラティオスとラティアスを一緒に編成する前提。チームの条件 TEAM_BOX（calc/js/uc1.js）を既定にした関数に差し替える（build とチャットも同じ条件を渡す）
-    setBase({ U: { ...u, ...u.withTeam(u.TEAM_BOX), evoReachKeys: rz.evoReachKeys } }); if (D5) setUc5({ D5: { ...D5, ...D5.withTeam(u.TEAM_BOX) } }); setBase({ G: g, P: py }); setBase({ data: { db: await overlayPending(structuredClone(db), pre), species, evolution } }); setBase({ IMG: img }); clearMemos();
+    setBase({ U: { ...u, ...u.withTeam(u.TEAM_BOX), evoReachKeys: rz.evoReachKeys } }); if (D5) setUc5({ D5: { ...D5, ...D5.withTeam(u.TEAM_BOX) } }); setBase({ G: g, P: py, BX: bx }); setBase({ data: { db: await overlayPending(structuredClone(db), pre), species, evolution } }); setBase({ IMG: img }); clearMemos();
     bootMark("重ねた");
     setBase({ SP_BY: Object.fromEntries(species.species.map((s) => [s.name_ja, s])) });
     // 並び順の既定は SP 順。SP（ゲーム画面の値）の無い個体は後ろに Lv 順

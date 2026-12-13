@@ -1,18 +1,15 @@
 // 姿の系統（issue #21）：別々に進化する姿違い（ロコンとアローラのロコンなど）を、ボックスの図鑑とレギュラー選抜で別の系統にする。
-//  ボックスの src/box/app/33-fam.js（famOfKey、famInfo、candyRoot）と、一括更新の図鑑（src/lib/intake/dex.json の line）が同じ分け方かを確かめる。
+//  ボックスの系統（calc/js/box.js の familyModel。src/box/app/33-fam.js が使う famOfKey、famInfo、candyRoot）と、一括更新の図鑑（src/lib/intake/dex.json の line）が同じ分け方かを確かめる。
 //   node --test test/form-line.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { familyModel } from "../calc/js/box.js";
+import { evoReachKeys } from "../calc/js/resolver.js";
 
 const text = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const read = (f) => JSON.parse(text(f));
-// 33-fam.js はページの 1 つの script に入る形なので、使う値（data、SP_BY）を渡して関数にする
-const fam = (dir) => {
-  const data = { evolution: read(`${dir}/evolution.json`), species: read(`${dir}/species.json`) };
-  const SP_BY = Object.fromEntries(data.species.species.map((s) => [s.name_ja, s]));
-  return new Function("data", "SP_BY", `${text("src/box/app/33-fam.js")}\nreturn { famOfKey, famOf, famInfo, candyRoot };`)(data, SP_BY);
-};
+const fam = (dir) => familyModel({ evolution: read(`${dir}/evolution.json`), species: read(`${dir}/species.json`) }, { evoReachKeys });
 
 test("姿違い：別々に進化する姿は別の系統。図鑑のタイルの名前と選抜の見出しはその姿の進化前", () => {
   const F = fam("data/game");

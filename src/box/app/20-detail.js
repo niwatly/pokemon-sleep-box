@@ -39,16 +39,8 @@ function skillCtx(id) {
 //  条件（時間帯、稼働、いいキャンプチケット、銀種ブースト・金種ブースト、眠った時間）はカードの下
 const fmtQ = (v, d = 1) => (v < 0.05 ? "—" : v >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, d)); // 0 は「—」。100 以上は小数を落とす
 const fmtS = (v) => (v < 0.005 ? "—" : v >= 10 ? P.pyFixed(v, 1) : P.pyFixed(v, 2));
-// ゆめのかけらを持ってくるスキル：
-//  スキル Lv ごとの 1 回の量（出典：nitoyon/pokesleep-tool の src/util/MainSkill.ts。getSkillValue と getSkillSubValue）。
-//  ランダムは期待値。きょううんは、かけらが ×1 で出る確率 0.112 と ×5 で出る確率 0.028 を掛けた期待値（0.112 + 0.028 × 5 = 0.252）
-const DS_PER = {
-  "Dream Shard Magnet S": [240, 340, 480, 670, 920, 1260, 1800, 2500],
-  "Dream Shard Magnet S (Aura Sphere)": [240, 340, 480, 670, 920, 1260, 1800, 2500],
-  "Dream Shard Magnet S (Random)": [300, 425, 600, 837.5, 1150, 1575, 2250, 2875],
-  "Ingredient Draw S (Super Luck)": [500, 720, 1030, 1440, 2000, 2800, 4000].map((x) => x * 0.252),
-};
-const dsPer = (ctx) => DS_PER[ctx.ind.base.skill]?.[Math.max(1, ctx.lv ?? 1) - 1] ?? null;
+// ゆめのかけらを持ってくるスキルの 1 回の量（表は calc/js/box.js の DS_PER）
+const dsPer = (ctx) => BX.dsPer(ctx.ind.base.skill, ctx.lv);
 // ── おてつだいの面──
 //  上から、個体の頭 → ステータスの帯 → 産量 → 条件 → 育成計画の入口（条件 → 能力値 → 結果の真ん中を見せる。操作は変わる値の下）
 const SUN = `<svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>`;
