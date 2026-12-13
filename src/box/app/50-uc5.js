@@ -52,7 +52,7 @@ function uc5Kit5() {
   try {
     if (!D5?.boxOrder || !D5?.skillKit) return { order: null, sk: null };
     const sk = D5.skillKit({ db: data.db, species: data.species, skIdx: IMG?.skill || {}, v: IV });
-    for (const g of [sk.box, sk.dex]) for (const x of Object.values(g)) if (x.img) x.img = iconSrc(x.img); // メインスキルの絵は SVG（00-base.js の iconSrc）
+    for (const g of [sk.box, sk.dex]) for (const x of Object.values(g)) if (x.img) x.img = imgUrl(x.img); // メインスキルの絵は束の webp（00-base.js の imgUrl）
     return { order: D5.boxOrder(data.db), sk };
   } catch (e) { return { order: null, sk: null }; }
 }

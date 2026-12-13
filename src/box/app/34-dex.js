@@ -36,7 +36,7 @@ function dexView() {
       return o ? `<button class="tile ftile" type="button" data-fam="${esc(f)}"${to ? ` data-fto="${esc(to)}"` : ""} aria-current="${on && candFam === f && (candTo ?? "") === (to ?? "")}" aria-label="${esc(r.name_ja)}の系統、手持ち ${o.reg + o.cand} 体">${inner}${!extra ? `<span class="mks"><span class="tag">${o.reg + o.cand}体</span></span>` : ""}</button>`
         : `<div class="tile off" role="img" aria-label="${esc(r.name_ja)}の系統、手持ちなし">${inner}</div>`;
     }).join("");
-    return `<div class="gh"><img src="${iconSrc(`type/${t}.webp`)}" alt="">${esc(TYPE_JA[t])}<small>${n}／${ts.length}</small></div><div class="grid c5">${html}</div>`;
+    return `<div class="gh"><img src="${imgUrl(`type/${t}.webp`)}" alt="">${esc(TYPE_JA[t])}<small>${n}／${ts.length}</small></div><div class="grid c5">${html}</div>`;
   }).join("");
 }
 
