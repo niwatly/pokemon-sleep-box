@@ -82,7 +82,7 @@ const skillImg = (name, px) => {
   const sk = IMG.skill || {}, raw = String(name ?? "");
   const inner = raw.match(/[（(]([^）)]+)[）)]/)?.[1];
   const key = [raw.startsWith("オールマイティー") ? "オールマイティー" : null, inner && inner !== "ランダム" ? fam(inner) : null, fam(raw.replace(/\s*[（(][^）)]*[）)]/, ""))].find((k) => k && sk[k]);
-  return key ? `<img src="${iconSrc(sk[key])}" alt="" style="width:${px}px;height:${px}px;flex:none">` : "";
+  return key ? `<img src="${imgUrl(sk[key])}" alt="" style="width:${px}px;height:${px}px;flex:none">` : "";
 };
 // スキル名の括弧書き（「りゅうせいぐん (きのみバースト)」の系統、「(ランダム)」）は長いので画面では省く。
 // オールマイティーの括弧は、いま指している効果なので残す
@@ -259,16 +259,6 @@ const loadPack = async (idx) => {
     const res = await fetch(`img/${idx.pack}`); if (!res.ok) throw new Error(`img/${idx.pack}: ${res.status}`);
     PACK = await res.json();
   } catch (e) { console.error(e); } // 読めない束の絵は出さない（ページは止めない）
-};
-// タイプの絵は、img/index.json の svg に SVG で持ち、data URL で描く（rel は img/ からのパス「type/fire.webp」。ファイルは無く、svg を引く名前）。
-// メインスキルの絵は webp（skill/<名前>.webp。束に入っている）。一覧の files に無く svg にスキルの SVG がある一覧（前の形）では SVG を使う
-const svgUrl = new Map();
-const iconSrc = (rel) => {
-  const r = String(rel).replace(/^img\//, "").replace(/\?.*$/, ""), m = r.match(/^(type|skill)\/([^/]+)\.webp$/);
-  const s = m && !(m[1] === "skill" && IMG?.files && imgListed().has(r)) && IMG?.svg?.[m[1]]?.[m[2]];
-  if (!s) return m?.[1] === "type" ? "" : imgUrl(r);
-  if (!svgUrl.has(s)) svgUrl.set(s, `data:image/svg+xml,${encodeURIComponent(s)}`);
-  return svgUrl.get(s);
 };
 // 色違いの個体は色違いの絵
 // 絵の無い種族は、種族の名前の頭 2 文字を丸に書いた印で代わりに描く。色はトークンから読む（テーマごとに作り直す）

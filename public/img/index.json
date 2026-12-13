@@ -1,6 +1,6 @@
 {
- "bundle": "img-0c2ea030.tar.gz",
- "bundle_sha256": "0c2ea0300fc6eefcde7fea11528df69e8ec1b5a716c8d7bf577c24243b697ca9",
+ "bundle": "img-1739c2b1.tar.gz",
+ "bundle_sha256": "1739c2b1638ff7b00cc5c48d6e011de16b7cb060eb311eb70f1bbc236b253dbf",
  "files": [
   {
    "path": "berry/bug.webp",
@@ -157,6 +157,22 @@
   {
    "path": "item/shard.webp",
    "sha256": "98b1793b66f9574ca73d606754605a40a66a818c4e87e7f82a94ca2bf0d1d0a9"
+  },
+  {
+   "path": "mark/f.webp",
+   "sha256": "9ef167f18031befee2b38b1200c21836cab1c3e9cad38ed06154e95303090fdc"
+  },
+  {
+   "path": "mark/m.webp",
+   "sha256": "5052352ad5f7174b025033d1f113391b402c27fe075bb0b6e6465495661bbaf9"
+  },
+  {
+   "path": "mark/s.webp",
+   "sha256": "ef385af6854525799519f9f42eda05bd9ef642aa3cc456476488e9a7db2054e9"
+  },
+  {
+   "path": "mark/u.webp",
+   "sha256": "6f247fa6af8936ac4a8b08f94adf3b436eb9b10053c88c57ca52a5aca976354c"
   },
   {
    "path": "meal/1000.webp",
@@ -2549,6 +2565,78 @@
   {
    "path": "skill/versatile.webp",
    "sha256": "2656a50c784b544f77470e93a97ca99bf86d9974ab14762e42f23eb486470243"
+  },
+  {
+   "path": "type/bug.webp",
+   "sha256": "48c602a00fcd2c42ab1bfa86fe84e915162eebb03d3b968638b0d15e07b625da"
+  },
+  {
+   "path": "type/dark.webp",
+   "sha256": "01aa100cbd4a8a88aaed71398d443649c88d678da89baa1bdfc310e9e1ca3e81"
+  },
+  {
+   "path": "type/dragon.webp",
+   "sha256": "182423396dc28770637f89778b21529a6c3bde4f3bc8aced534c871c86ccc8ac"
+  },
+  {
+   "path": "type/electric.webp",
+   "sha256": "94e3cbe4edb733ee62a59e2a1d278fd42255ac6aea66abc885e82ac6c2a96be6"
+  },
+  {
+   "path": "type/fairy.webp",
+   "sha256": "effe4fcc9b96a01d5244a074d6d8f2726d9df2095d4805b9275ed3d431bdc990"
+  },
+  {
+   "path": "type/fighting.webp",
+   "sha256": "c3477aa9e425ffcf6c0f8cb8be7ac279effa780362ee91fe3f27e3e4634cbc3a"
+  },
+  {
+   "path": "type/fire.webp",
+   "sha256": "9239fb0ebea0d21697641b513f55a37bf09346dc082e1d9e517a17724f8efa20"
+  },
+  {
+   "path": "type/flying.webp",
+   "sha256": "d4f2ea814cd1ec0146ef0eb5902f1b9be7a24c610ad6e1571ba18d888b8529b6"
+  },
+  {
+   "path": "type/ghost.webp",
+   "sha256": "f5fe5f616a852454f4b83e2a76a60dde8564a24329e127356ff1979ebb9a1ec6"
+  },
+  {
+   "path": "type/grass.webp",
+   "sha256": "fe1ed9ca68b37727a406029623126ccce820d7e38933000df2219a926f0b141e"
+  },
+  {
+   "path": "type/ground.webp",
+   "sha256": "a3d82938641eb4b39d4fb2bcee0b5b2a50a8b38e2cbc534034da78ba144817bf"
+  },
+  {
+   "path": "type/ice.webp",
+   "sha256": "4b3725e2dfa676dd7d1169e5a9e22b8778bb7e9255e9861b5b9130e4eb60bfb6"
+  },
+  {
+   "path": "type/normal.webp",
+   "sha256": "a1c2bdc9ae313a368295eff4c372eb5861e1a11001e63899e4a690c265011936"
+  },
+  {
+   "path": "type/poison.webp",
+   "sha256": "0bced7f75fa57da30ec665db4e49939c6cbdc796825234f4774c57bf431a92c8"
+  },
+  {
+   "path": "type/psychic.webp",
+   "sha256": "46c14ea81f18cc9f90e90fe744dfe70560df68bdd12779193c4e1e313a3b4a19"
+  },
+  {
+   "path": "type/rock.webp",
+   "sha256": "de27a6d0f7afcd85a31f047aa94c3362c657224b5a0e0925fe4412d1facfee4d"
+  },
+  {
+   "path": "type/steel.webp",
+   "sha256": "6807a9fe5fe77ca20361091f60c3c4bf1e1222e99a780699401c15ecf4e661f1"
+  },
+  {
+   "path": "type/water.webp",
+   "sha256": "7476a524db8a2a96cf5e1df4c3b9349de867049a3cd1ff9ddb191acd27173a02"
   }
  ],
  "meal": {
@@ -3172,27 +3260,5 @@
   "料理パワーアップ": "skill/cooking-powerup.webp",
   "食材ゲット": "skill/ingredient-magnet.webp",
   "食材セレクト": "skill/ingredient-draw.webp"
- },
- "svg_names": {
-  "type": [
-   "bug",
-   "dark",
-   "dragon",
-   "electric",
-   "fairy",
-   "fighting",
-   "fire",
-   "flying",
-   "ghost",
-   "grass",
-   "ground",
-   "ice",
-   "normal",
-   "poison",
-   "psychic",
-   "rock",
-   "steel",
-   "water"
-  ]
  }
 }

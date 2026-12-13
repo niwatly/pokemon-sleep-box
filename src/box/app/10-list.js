@@ -40,7 +40,7 @@ function renderList() {
     // 反映待ち（DB の束で変わり、まだバックアップに入っていない）の印：「!」と同じ 16px の丸に時計の絵。ほかの印の左に並べる
     const pend = PENDING.has(p.id) ? `<span class="tag ic" role="img" aria-label="反映待ち">${CLOCK}</span>` : "";
     return `<button class="tile ${p.verified ? "" : "unv"}" type="button" data-id="${esc(p.id)}" aria-current="${current === p.id}">
-      ${t ? `<img class="ty" src="${iconSrc(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}<span class="pkw"><img class="pk" src="${pkImg(p)}" alt=""></span>
+      ${t ? `<img class="ty" src="${imgUrl(`type/${t}.webp`)}" alt="${esc(TYPE_JA[t] || t)}">` : ""}<span class="pkw"><img class="pk" src="${pkImg(p)}" alt=""></span>
       ${pend || mark || p.shiny === true ? `<span class="mks">${p.shiny === true ? sxIcon("s") : ""}${pend}${mark}</span>` : ""}<span class="lvb">Lv${esc(p.level)}</span><span class="nm"><span>${esc(p.nickname || p.species_ja)}</span></span></button>`;
   }).join("")}${rmR}</div>
   <h2 class="sh">図鑑</h2>${dexView()}${rmC ? `<div class="gh">削除待ち</div><div class="grid">${rmC}</div>` : ""}`;

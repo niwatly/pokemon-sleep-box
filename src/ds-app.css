@@ -17,12 +17,5 @@ html[data-state="signed-out"] .topbar .gear, html[data-state="error"] .topbar .g
 .sptag { position: relative; display: inline-block; box-sizing: border-box; height: 20px; margin-left: 2px; padding: 0 6px; border-radius: var(--radius-round); color: #fff; font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 20px; white-space: nowrap; vertical-align: middle; }
 .sptag-Berries { background: var(--spec-tag-Berries); } .sptag-Ingredients { background: var(--spec-tag-Ingredients); } .sptag-Skills { background: var(--spec-tag-Skills); } .sptag-All { background: var(--spec-tag-All); }
 
-/* 性別と色違いのアイコン：
-   丸の地と縁は --sex-m、--sex-f、--shiny、中の記号は白（地の色がテーマで変わらない部品）。置き場は個体の見出しの名前の行の右（src/box/ident.css）と一覧のタイルの右上（色違いだけ。src/box/list.css） */
+/* 性別と色違いのアイコン：ゲームの絵（色はテーマで変わらない）。置き場は個体の見出しの名前の行の右（src/box/ident.css）と一覧のタイルの右上（色違いだけ。src/box/list.css） */
 .sx { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: -3px; }
-.sx circle.bg { stroke-width: 4; }
-.sx .gl { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.sx .gs { fill: #fff; }
-.sx-m circle.bg { fill: var(--sex-m); stroke: var(--sex-m-edge); }
-.sx-f circle.bg { fill: var(--sex-f); stroke: var(--sex-f-edge); }
-.sx-s circle.bg { fill: var(--shiny); stroke: var(--shiny-edge); }
