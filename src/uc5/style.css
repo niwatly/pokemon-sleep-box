@@ -415,6 +415,7 @@
 .uc5 .tb{padding:0 var(--space-3)}
 .uc5 .tb .seg2 button{padding:0 8px} /* 375px の幅で「起床中 15.5h」と 1 行に収める */
 .uc5 .tbr .qb::before{right:0} /* 頭の段の左右の余白を 0 にしたので、押せる範囲を右へはみ出させない */
+.uc5 .uc5-cap .qb::before{right:0} /* 一覧の頭の段の右端の「?」も同じ。押せる範囲が #uc5list の右にはみ出すと、縦に送る一覧が横にも動く */
 /* 図を薄く出すのは部品の土台の .fin */
 /* スキルで増やした分の札: 点線の枠。スキルの絵、食材の絵、増えた数 */
 .uc5 .vit.ext .skic{display:block;width:16px;height:16px} /* スキルで増やした食材：スキルのアイコンを添えた tag */
