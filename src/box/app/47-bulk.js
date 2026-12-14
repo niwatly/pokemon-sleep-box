@@ -11,7 +11,9 @@
 //  M4 確かめる：ゲームの個体の画面の並びのカード。「更新する」で変更の束を DB に書き（lib/writeback.js の queue）、ボックスに重ねて出す
 // 正本（GitHub）への保存は 1 日 1 回の予定のタスク（docs/writeback-runbook.md）。それまでは一覧の札に「反映待ち」の印
 // 切り出しの決まりと値（見る間隔、変わり目、同じ画面とみなす差）は lib/cut.js（src/lib/intake/cut.js）が持つ
-const BU_PER = 4, BU_PARALLEL = 2;
+// 読み取りの組を並べる数。Claude は 2 組ずつ送り、前面から外れると次を送らない。基盤の窓口（window.claude.hints）が数を出せば、それに従う
+//  （Muse はチャットへ移ると前面から外れるので、組を一度に全部置く）
+const BU_PER = 4, BU_PARALLEL = Math.max(1, Number(window.claude?.hints?.readParallel) || 2);
 const BU_LOCK = [10, 25, 50, 70, 80]; // サブスキルの開放レベル
 // サブスキルの等級（金 1・銀 2・白 3）
 const BU_TIER = { "きのみの数S": 1, "おてつだいボーナス": 1, "睡眠EXPボーナス": 1, "げんき回復ボーナス": 1, "ゆめのかけらボーナス": 1, "リサーチEXPボーナス": 1, "スキルレベルアップM": 1,
@@ -84,8 +86,8 @@ const buSec = () => +((performance.now() - BU_T0) / 1000).toFixed(2);
 const buTrace = (ev, note = "") => { if (bu.trace && bu.trace.length < 400) bu.trace.push([buSec(), ev, note, document.visibilityState]); };
 document.addEventListener("visibilitychange", () => { if (bu.view === "busy") buTrace(document.hidden ? "前面から外れた" : "前面に戻った", bu.prog?.step || ""); });
 
-// canvas を JPEG にする
-const buJpeg = (c) => new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+// canvas を JPEG にする。基盤の窓口が作り方を出せば、それを使う（Muse の Android では toBlob が 1 枚 7 秒ほどかかり、Worker で作る）
+const buJpeg = (c) => (window.claude?.hints?.jpeg ? window.claude.hints.jpeg(c) : new Promise((res) => c.toBlob(res, "image/jpeg", 0.85)));
 
 // ── M1 切り出し ──
 let buWake = null, buHold = 0;

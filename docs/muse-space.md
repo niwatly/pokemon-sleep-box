@@ -2,7 +2,7 @@
 
 Muse（Meta）でボックスを開くには、フルスタックのスペースに、この文書の公開アクションと DB を持たせる。ページ（Muse 用に 1 束にしたボックス）はアクションだけを通してスペースの DB を読み書きし、チャットの Muse も同じアクションで読み取りに答える。スペースを作り直すときは、この文書を Muse に渡して作ってもらう。
 
-この約束は試作のスペースで動いた形を写したもので、ページの窓口（保存、持ち主、読み取り、知らせ、予定）を upstream に入れるときに見直す。
+ページの側は、Claude の Artifact と同じ形の `window.claude` を Muse 用に作る部品 `src/host/muse.js` が、この約束のアクションを呼ぶ。ボックスのほかのコードは Claude と Muse で書き分けない。束は `npm run build:muse` が `dist/muse/`（`index.html` と `box.bundle.js`）に作り、`test/muse.test.mjs` が偽のスペースで開いて確かめる。
 
 ## 前提
 
@@ -47,6 +47,14 @@ Muse（Meta）でボックスを開くには、フルスタックのスペース
 | `get_job` | `{id}` | `{text, images}` | 依頼を読む |
 | `put_answer` | `{id, text}` | なし | 答えを書く。読めない組は読めなかったと書き、推測で埋めない |
 | `list_frames`、`clear_frames` | なし | 絵の id の一覧、なし | 調べるときと片付けるときだけ |
+
+## 束の作り
+
+`scripts/build-muse.mjs` は、Muse の前提に合わせて次の形で 1 束にする。
+
+- ページが fetch するファイル（データの JSON、絵、食材活用の CSS と写し）は、束の中の表に入れ、`src/host/muse.js` の fetch が答える。ページの fetch は起動時に留めたこの fetch を呼ぶ（スペースは束を読んだ後に `window.fetch` を入れ替える）
+- ページが `<script src>` で足すスクリプト（食材活用、一括更新の engine、mp4box）は束に入れ、足されたら読み終えたことにする
+- 中身は、入口が置く `div[data-generated-space-root]` を根にして描く（`src/lib/app-surface.js`）
 
 ## 未決
 
