@@ -223,7 +223,7 @@
 .uc5 .chips{gap:0;align-items:center;flex:1 1 auto}
 
 /* つながった区切り（ボックス｜図鑑、回分｜エナジー）: 札と同じ丸の形を 2 つに分けたもの。オンは札と同じ --act の枠と淡い面（G1） */
-/* 区切りのボタンはデザインシステムの部品 .seg2（src/box/ds.css。.uc5 button の素通しより強いので、色と大きさは ds.css のまま）。ここで違う所だけ（前は .sw2 として丸ごと写していた。
+/* 区切りのボタンはデザインシステムの部品 .seg2（src/ds.css。.uc5 button の素通しより強いので、色と大きさは ds.css のまま）。ここで違う所だけ（前は .sw2 として丸ごと写していた。
    ds.css と同じ値の写し（色、文字の大きさ、選んだときの色）を消した） */
 .uc5 .seg2{margin-right:var(--space-1)}
 .uc5 .seg2 button{text-align:center}

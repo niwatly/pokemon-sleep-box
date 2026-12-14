@@ -142,7 +142,7 @@ function mealList() {
     return `<div class="vcard${on ? ' cur' : ''}"><button class="vmain" data-meal="${esc(m.name)}" aria-pressed="${!!on}" aria-label="${esc(lab)}">${body}</button></div>`;
   };
   // 見出しの行はなくし、区分の札の段の右に「起床中 15:30」
-  // 料理のエナジー（カードの右上の数＝チームの段の合計）が 0 の料理は、一覧の終わりで stacked list item の 1 行にまとめる（2 品以上のとき。持ち主「エナジー0は stackedlist でまとめようか」）。
+  // 料理のエナジー（カードの右上の数＝チームの段の合計）が 0 の料理は、一覧の終わりで stacked list item の 1 行にまとめる（2 品以上のとき）。
   //  代表は選んでいる料理（組の中にあれば）、なければ組の先頭。代表を押す＝その料理を選ぶ（選び直しでも外さない）。開いた中で選ぶ＝その料理を選んで閉じる
   const tot = (r) => r.b.rows.reduce((a, x) => a + x.E, 0);
   const live = rows.filter((r) => tot(r) >= 0.5), zero = rows.filter((r) => tot(r) < 0.5);

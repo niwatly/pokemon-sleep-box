@@ -34,7 +34,7 @@ html[data-state="loading"] .list-pane > .build { visibility: hidden; }
 .tile .mks .tag { box-shadow: 0 0 0 2px var(--cut); }
 /* 削除待ちの個体（48-remove.js）：絵と名前を薄くし、「削除待ち」の札（候補の札と同じ形） */
 .tile.rmv .pk, .tile.rmv .nm, .tile.rmv .lvb { opacity: var(--dim); }
-/* 育成候補。区切りのボタン（seg2）はデザインシステムの部品（src/box/ds.css）。
+/* 育成候補。区切りのボタン（seg2）はデザインシステムの部品（src/ds.css）。
    一覧の頭の段と比較の面と一括登録の区分、食材活用の頭の段で使う */
 .lhead .sp { flex: 1; }
 /* 図鑑：タイプの見出しの下に 5 列。絵は 48px。手持ちの無い系統は押せないので面を付けず、点線の枠と白黒で薄い絵 */
