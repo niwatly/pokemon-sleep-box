@@ -10,7 +10,7 @@
 // ページの fetch は window.__boxFetch に置き換える（esbuild の define）。スペースは束を読んだ後に window.fetch を入れ替えるので、
 //  起動時に留めた muse.js の fetch を通さないと、相対パスのファイルを配信に取りに行って 404 になる。
 // dist/muse/index.html は dist/box/index.html の module を <script src="box.bundle.js"> に替えたもの。
-// 環境変数：DIST_DIR（読む先と書く先の親。既定 dist）
+// 環境変数：DIST_DIR（読む先と書く先の親。既定 dist）、MUSE_PREPEND（束の一番頭に足す JS のパス。測りや調べの部品を実機で使うとき。: で区切って複数）
 import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, relative, extname, resolve } from "node:path";
@@ -67,7 +67,8 @@ const uc5 = await Promise.all(UC5FILES.map((f) => rd(join(box, f))));
 const head = `window.__MUSE_FILES__=${JSON.stringify(files)};\nwindow.__MUSE_SCRIPTS__=${JSON.stringify([MP4BOX_URL, ENGINE, ...UC5FILES])};\n`;
 // スクリプトは 1 つずつ { } で包まず、; で区切ってつなぐ（script で読んだときと同じく、最上段の宣言をほかのスクリプトから見えるようにする）。
 //  engine だけは { } で包む（最上段の名前が食材活用のスクリプトとぶつからないように。ページは window に置いた名前だけを使う）
-const bundle = [head, muse, mp4, `{\n${engine}\n}`, ...uc5, main].join("\n;\n");
+const pre = await Promise.all((process.env.MUSE_PREPEND || "").split(":").filter(Boolean).map((f) => rd(resolve(f))));
+const bundle = [...pre, head, muse, mp4, `{\n${engine}\n}`, ...uc5, main].join("\n;\n");
 
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
