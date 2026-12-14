@@ -81,8 +81,8 @@ function keepMotion(root, id, draw) {
     const [h0, html0] = hs.get(el.dataset.h) ?? [], h1 = el.offsetHeight; if (h0 == null || h0 === h1) continue;
     if (h1 === 0 && !el.innerHTML.trim() && html0) {
       el.innerHTML = html0; el.inert = true;
-      el.animate([{ height: h0 + "px", overflow: "hidden", opacity: 1 }, { height: "0px", overflow: "hidden", opacity: 0 }], { duration: 200, easing: "ease-out" }).onfinish = () => { if (el.inert && el.isConnected) { el.innerHTML = ""; el.inert = false; } };
-    } else el.animate([{ height: h0 + "px", overflow: "hidden" }, { height: h1 + "px", overflow: "hidden" }], { duration: 200, easing: "ease-out" });
+      el.animate([{ height: h0 + "px", overflow: "clip", opacity: 1 }, { height: "0px", overflow: "clip", opacity: 0 }], { duration: 200, easing: "ease-out" }).onfinish = () => { if (el.inert && el.isConnected) { el.innerHTML = ""; el.inert = false; } };
+    } else el.animate([{ height: h0 + "px", overflow: "clip" }, { height: h1 + "px", overflow: "clip" }], { duration: 200, easing: "ease-out" });
   }
   const flip = [];
   for (const el of root.querySelectorAll("[aria-checked], [aria-pressed], [aria-expanded]")) { // aria-expanded：産量の詳細の「▾」が回る

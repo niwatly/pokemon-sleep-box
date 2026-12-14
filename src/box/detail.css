@@ -22,20 +22,20 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 button.yv .chev { width: 16px; height: 16px; fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: -3px 0 -1px; /* 14px から 16px にした分（2px）を上下の余白で吸い、行の高さを変えない*/ transition: transform var(--duration) ease-out; }
 button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .nochev { display: block; height: 12px; }
-.ydetw { overflow: hidden; } .ydetw:empty { display: none; }
+.ydetw { min-width: 0; min-height: 0; overflow: clip; } .ydetw:empty { display: none; }
 .ydet { display: grid; grid-template-rows: 28px 1fr; height: 84px; box-sizing: border-box; margin-top: var(--space-1); padding: var(--space-1) var(--space-3) var(--space-1); background: var(--surface); border-radius: var(--radius-surface); } /* 高さは中身によらず同じ */
 .ydet > .gh > :is(.drill, .dnote) { margin-left: auto; } /* 頭は組の見出し。右の「確率分布 ›」は奥へ進む印の小さい形 .drill.sm */
 .ydet .dings { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--space-5); font-variant-numeric: tabular-nums; } .ydet .dings > span { display: inline-flex; align-items: center; gap: 4px; } .ydet .dings b { font-weight: var(--weight-bold); }
-.ydet .dnote { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ydet .dnote b { color: var(--ink); font-weight: var(--weight-medium); }
+.ydet .dnote { display: inline-flex; align-items: center; gap: 4px; min-width: 0; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; min-height: 0; overflow: clip; text-overflow: ellipsis; } .ydet .dnote b { color: var(--ink); font-weight: var(--weight-medium); }
 .ydet .dsk { display: grid; gap: 3px; align-content: center; }
-.dbar { display: flex; gap: 1px; height: 12px; border-radius: 4px; overflow: hidden; background: var(--surface); }
+.dbar { display: flex; gap: 1px; height: 12px; border-radius: 4px; min-width: 0; min-height: 0; overflow: clip; background: var(--surface); }
 .dbar i { display: block; height: 100%; background: var(--hue); }
 .dlab { position: relative; height: 18px; font-size: var(--text-s); color: var(--ink2); font-variant-numeric: tabular-nums; }
 .dlab span { position: absolute; top: 0; transform: translateX(-50%); display: flex; align-items: baseline; gap: 3px; line-height: 18px; white-space: nowrap; } .dlab b { font-size: var(--text-s); color: var(--ink); font-weight: var(--weight-bold); }
 .ydet.b-aw { --hue: var(--cat3); } .ydet.b-sl { --hue: var(--cat4); } .ydet.b-day { --hue: var(--act); }
 @media (prefers-reduced-motion: reduce) { button.yv .chev { transition: none; } } /* 値の詳細の山だけ */
 .yv > b { font-size: var(--text-l); line-height: 1.3; font-weight: var(--weight-bold); } /* 数は名前より大きくしない */
-.split { display: flex; gap: 1px; width: 64px; max-width: 100%; height: 4px; border-radius: 2px; overflow: hidden; }
+.split { display: flex; gap: 1px; width: 64px; max-width: 100%; height: 4px; border-radius: 2px; min-width: 0; min-height: 0; overflow: clip; }
 .split i { display: block; height: 100%; background: var(--cat3); transition: background var(--duration); } .split i + i { background: var(--cat4); }
 .yvals[data-band-on="aw"] .split i + i, .yvals[data-band-on="sl"] .split i:first-child { background: var(--line); }
 .ywork { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: var(--space-3); min-height: var(--touch); font-size: var(--text-s); color: var(--ink2); }
@@ -51,7 +51,7 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .graph:has(.road.lite) { padding-top: 14px; } .road.lite { margin-bottom: 34px; } button.pt { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; } button.pt:disabled { cursor: default; }
 /* 条件の組（シミュレーション設定と育成計画の設定）：組の見出しの下に chip を折り返して並べる */
 .lvbody { display: grid; gap: var(--space-2); }
-.lvsw { display: grid; overflow: hidden; margin-inline: calc(-1 * var(--space-3)); } .lvsw > .lvp { grid-area: 1 / 1; display: grid; gap: var(--space-2); align-content: start; min-width: 0; padding-inline: var(--space-3); } .lvsw > .lvp[inert] { visibility: hidden; height: 0; overflow: hidden; } /* シミュレーション設定とレベリングの中身を重ねる。横に滑らせるときはカードの端で切る。隠れた方は高さを持たず、card は見えている方の高さ */
+.lvsw { display: grid; min-width: 0; min-height: 0; overflow: clip; margin-inline: calc(-1 * var(--space-3)); } .lvsw > .lvp { grid-area: 1 / 1; display: grid; gap: var(--space-2); align-content: start; min-width: 0; padding-inline: var(--space-3); } .lvsw > .lvp[inert] { visibility: hidden; height: 0; min-width: 0; min-height: 0; overflow: clip; } /* シミュレーション設定とレベリングの中身を重ねる。横に滑らせるときはカードの端で切る。隠れた方は高さを持たず、card は見えている方の高さ */
 .sech h3 { display: flex; align-items: center; gap: 2px; } .lvtg { display: grid; place-items: center; width: var(--touch); height: var(--touch); margin-block: -6px; padding: 4px; background-clip: content-box; border: 0; border-radius: 50%; background-color: transparent; color: var(--ink2); cursor: pointer; -webkit-tap-highlight-color: transparent; } /* シミュレーション設定とレベリングの切り替えのアイコンボタン（見出しのすぐ右） */
 .lvtg svg { width: 22px; height: 22px; fill: currentColor; } /* swap_horiz */
 /* 押せる大きさは 44px、見える丸は 36px。選んでいる状態は持たない */

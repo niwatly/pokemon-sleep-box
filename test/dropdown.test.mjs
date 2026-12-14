@@ -11,9 +11,9 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
-// 部品の JS を素のページに埋める（dropdown.js が import する overlay-back.js も一緒に。import の行は外す）
+// 部品の JS を素のページに埋める（dropdown.js が import する overlay-back.js と app-surface.js も一緒に。import の行は外す）
 const strip = (t) => t.replace(/^import [^\n]*\n/gm, "").replace(/^export /gm, "");
-const JS = strip(read("src/lib/overlay-back.js")) + strip(read("src/lib/dropdown.js"));
+const JS = strip(read("src/lib/overlay-back.js")) + strip(read("src/lib/app-surface.js")) + strip(read("src/lib/dropdown.js"));
 const DS = read("src/ds.css") + (existsSync(new URL("../src/ds-app.css", import.meta.url)) ? read("src/ds-app.css") : "");
 const CSS = DS.slice(DS.indexOf("/* dropdown chip の選ぶ画面"), DS.indexOf("/* choice chip"));
 const TOKENS = read("src/tokens.css");

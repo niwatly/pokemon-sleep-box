@@ -31,7 +31,7 @@ function openCMenu(btn, html = `<button type="button" role="menuitem" data-cm="r
   const m = document.createElement("div");
   m.id = "cmenu"; m.className = "cmenu"; m.setAttribute("role", "menu");
   m.innerHTML = html;
-  document.body.append(m);
+  appRoot().append(m);
   cmenuOv = overlayOpen(() => closeCMenu(true, true));
   const r = btn.getBoundingClientRect(), W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
   const h = m.offsetHeight, top = r.bottom + 4 + h <= H - 8 ? r.bottom + 4 : Math.max(8, r.top - 4 - h);

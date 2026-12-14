@@ -5,6 +5,8 @@
 <!-- @ds-css -->
 <!-- @box-css -->
 
+<!-- 外枠（デザインシステムの「外枠と送れる箱」）：画面いっぱいの外枠は根 1 つ。帯、面、作業の画面と、重なる面（appRoot()）は全部この中に描く -->
+<div class="app-root" id="app-root">
 <div class="topbar" id="topbar"><nav class="crumbs" id="crumbs" aria-label="現在地"><b aria-current="page">ボックス</b></nav><div class="whead" id="whead" inert><b id="wtitle"></b><button type="button" class="endb" id="endb">終了</button></div><button type="button" class="gear" id="gear" aria-haspopup="menu" aria-expanded="false" aria-label="設定"></button></div>
 <div class="panes" id="panes">
   <section class="pane list-pane stack" id="list-pane" aria-label="ボックス">
@@ -25,15 +27,16 @@
 </div>
 <!-- 作業の画面（00-base.js の openWork）：横並びの面を丸ごと置き換える 1 枚。中は作業ごとに 1 つの面（縦にスクロールする） -->
 <div class="work" id="work" inert>
-  <section class="wpane bulk-pane stack" id="bulk-pane" aria-label="ボックス更新">
+  <section class="wpane bulk-pane stack" data-scroller id="bulk-pane" aria-label="ボックス更新">
     <div id="bulk"></div>
   </section>
-  <section class="wpane backup-pane stack" id="backup-pane" aria-label="バックアップ設定">
+  <section class="wpane backup-pane stack" data-scroller id="backup-pane" aria-label="バックアップ設定">
     <div id="backup"></div>
   </section>
-  <section class="wpane license-pane stack" id="license-pane" aria-label="ライセンス">
+  <section class="wpane license-pane stack" data-scroller id="license-pane" aria-label="ライセンス">
     <div id="license"></div>
   </section>
+</div>
 </div>
 
 <script type="module">

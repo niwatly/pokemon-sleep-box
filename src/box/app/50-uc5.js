@@ -79,7 +79,7 @@ const UC5DOM = `<div id="app">
   <section id="mealbar" aria-label="料理"></section>
   <section id="slots" aria-label="チーム"></section>
   <section id="fig" aria-label="食材の届き具合"></section>
-  <div id="uc5list"></div>
+  <div id="uc5list" data-scroller></div>
 </div>`;
 // 食材活用を開く（#uc5box に入れ物を置く。使えるときだけ呼ぶ）。前に開いていた食材活用は捨てる（入れ物に 1 つだけ）。
 //  読み込みと描画が済む（B.ready）までは入れ物を隠し、「読み込み中」を出す
