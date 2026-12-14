@@ -45,7 +45,7 @@
 3. GitHub のコネクタで、利用者のリポジトリの `user/` の下のファイルを全部、`~/workspace/<リポジトリの名前>/user/` に写す
 4. `~/workspace/<リポジトリの名前>/user/` を `~/workspace/box-upstream/user/` に写す
 5. `~/workspace/box-upstream` で `npm ci` と `npm run build:muse` を実行する。`dist/muse/` に `index.html` と `box.bundle.js` ができる
-6. フルスタックのスペースを「ボックス」の名前で作る。サーバーには[公開アクション](muse-space.md#公開アクション)の表のアクションと[DB の置き場](muse-space.md#db-の置き場)を持たせ、クライアントは `dist/muse/` にする。クライアントの入口は、`box.bundle.js` を読む前に、`window.__spaceActions` に SDK の `createActionClient` の呼び出しを置く
+6. フルスタックのスペースを「ボックス」の名前で作る。サーバーには[公開アクション](muse-space.md#公開アクション)の表のアクションと[DB の置き場](muse-space.md#db-の置き場)を持たせ、クライアントは `dist/muse/` にする。クライアントの入口は、`box.bundle.js` を読む前に、`window.__spaceActions` に SDK の `createActionClient` の呼び出しを置く。`box.bundle.js` は JS の部品として import せず（中の部品の `require` を解決できず止まる）、文字のまま classic script として読み込む。絵は DB の表に置いてよい
 7. 確認環境でスペースを開き、一覧（「レギュラー N 体」など）が出るかを確かめる。出なければ、出た文とブラウザのエラーを利用者に伝えて止める
 8. 利用者に、スマホの Muse アプリで「ボックス」を開いて確かめてもらう。あわせて次を伝える
    - 手持ちの登録と更新は、ボックスの「動画・画像で更新」から行う。読み取りは、チャットで「ボックスの読み取りを読んで」と送ると Muse が答える
