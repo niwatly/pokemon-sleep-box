@@ -10,7 +10,7 @@
 //  comments、mcp：無い（画面は「この画面では使えない」の形で出す）
 //  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数）
 //  infra：基盤の名前（進みの面の「基盤の状態」に出す）
-// 束の中のファイル（window.__MUSE_FILES__。build が dist/box の JSON、絵、CSS を入れる）は、相対パスの fetch とリンクに答える。
+// 束の中のファイル（window.__MUSE_FILES__。build が dist/box の JSON、絵、CSS を path → {t: 種類, s: 文字} か {t, d: base64} で入れる）は、相対パスの fetch とリンクに答える。
 //  束に入れたスクリプト（window.__MUSE_SCRIPTS__）は、ページが <script src> を足したときに読み終えたことにする。
 //  ページの束は fetch を window.__boxFetch で呼ぶ（build の define）。スペースは束を読んだ後に window.fetch を入れ替えるので、ここで留める
 (() => {
@@ -47,7 +47,8 @@
     }
   };
   const b64 = (blob) => new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = () => ng(r.error); r.readAsDataURL(blob); });
-  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const unb64 = (s) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  const body = (f) => (f.s != null ? f.s : unb64(f.d)); // 束の中のファイル：文字のファイルは文字のまま（s）、ほかは base64（d）
 
   // ── 束の中のファイルと絵を fetch に答える
   const rel = (u) => { const s = String(u instanceof Request ? u.url : u); try { const x = new URL(s, location.href); return x.origin === location.origin ? x.pathname.replace(/^.*?\/(?=(?:data|calc|lib|img|uc5)\/)/, "") : null; } catch { return null; } };
@@ -59,7 +60,7 @@
       return f && f.b64 ? new Response(unb64(f.b64), { headers: { "content-type": f.mime || "image/jpeg" } }) : new Response("", { status: 404 });
     }
     const p = rel(s), f = p && FILES[p];
-    if (f) return new Response(unb64(f.d), { headers: { "content-type": f.t } });
+    if (f) return new Response(body(f), { headers: { "content-type": f.t } });
     return of(u, o);
   };
   window.__boxFetch = boxFetch;
@@ -67,7 +68,7 @@
   // 束に入れたスクリプトは足さずに読み終えたことにし、束の中の CSS は <style> にして足す
   const pass = (n) => {
     if (n instanceof HTMLScriptElement) { const src = n.getAttribute("src") || ""; if (SCRIPTS.has(src) || [...SCRIPTS].some((x) => src.endsWith("/" + x))) { setTimeout(() => n.onload && n.onload(new Event("load"))); return null; } }
-    if (n instanceof HTMLLinkElement && n.rel === "stylesheet") { const f = FILES[n.getAttribute("href") || ""]; if (f) { const st = document.createElement("style"); st.textContent = new TextDecoder().decode(unb64(f.d)); setTimeout(() => n.onload && n.onload(new Event("load"))); return st; } }
+    if (n instanceof HTMLLinkElement && n.rel === "stylesheet") { const f = FILES[n.getAttribute("href") || ""]; if (f) { const st = document.createElement("style"); st.textContent = f.s != null ? f.s : new TextDecoder().decode(unb64(f.d)); setTimeout(() => n.onload && n.onload(new Event("load"))); return st; } }
     return n;
   };
   for (const proto of [Element.prototype]) {

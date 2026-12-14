@@ -1,6 +1,6 @@
 // ボックス（dist/box）を、Muse（Meta）のフルスタックのスペースに置く形 dist/muse/ にまとめる。npm run build の後に npm run build:muse で作る。
 // スペースはクライアントの JS を 1 束しか受けず、相対パスの fetch と <script src> も届かないので、次の順に 1 つの box.bundle.js へつなぐ：
-//  1. window.__MUSE_FILES__：ページが fetch するファイル（データの JSON、絵、uc5/kit/data.js、uc5/style.css）を base64 で持つ表
+//  1. window.__MUSE_FILES__：ページが fetch するファイル（データの JSON、絵、uc5/kit/data.js、uc5/style.css）を持つ表（文字のファイルは文字のまま、ほかは base64）
 //  2. window.__MUSE_SCRIPTS__：ページが <script src> で足すスクリプトの名前（下の 4〜6 を束に入れたので、足さずに読み終えたことにする）
 //  3. src/host/muse.js：Muse 用の window.claude（基盤の違いはここに閉じる。スペースの約束は docs/muse-space.md）
 //  4. mp4box（frames.js が jsDelivr から読むものと同じ版。node_modules から）
@@ -46,7 +46,8 @@ for (const f of (await walk(box)).sort()) {
   if (extname(p) === ".js" && p !== "uc5/kit/data.js") continue; // data.js だけは fetch して文字で読む（70-actions.js）
   const t = TYPES[extname(p)];
   if (!t) throw new Error(`${p} の種類が分からない（TYPES に足す）`);
-  files[p] = { t, d: (await readFile(f)).toString("base64") };
+  // 文字のファイルは文字のまま入れる（base64 を開くのは遅い。2026-12-14 絵の束 2MB で、手元の Chromium でも 270ms かかった）
+  files[p] = /^(text\/|application\/json)/.test(t) ? { t, s: await readFile(f, "utf8") } : { t, d: (await readFile(f)).toString("base64") };
 }
 
 // 7. ページの module を iife に。entry は dist/box の中に置き、./lib/… と ./calc/… の import を解く
