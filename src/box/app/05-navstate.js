@@ -230,7 +230,7 @@ function workAsk() {
     <h2 id="wk-h">一括更新を中断しますか</h2>
     <p>${bu.view === "busy" ? "読み取りはこのまま続きます。" : ""}読み取った結果は残り、設定のメニューの「ボックス更新」から続けられます。</p>
     <div class="row"><button type="button" class="btn2" data-wk="stay">続ける</button><button type="button" class="btn1" data-wk="abort">中断する</button></div></div></div>`;
-  document.body.append(el);
+  appRoot().append(el);
   requestAnimationFrame(() => el.querySelector('[data-wk="stay"]')?.focus());
 }
 function workAskClose() { $("wkdlg")?.remove(); }

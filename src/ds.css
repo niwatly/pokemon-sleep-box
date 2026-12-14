@@ -8,7 +8,11 @@ html { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none
 img, svg { -webkit-user-drag: none; }
 input, textarea, [contenteditable]:not([contenteditable="false"]), .selectable { -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
 /* 端末の切り欠き（画面の左右の余白と、画面に貼り付く部品が使う） */
-:root { --sa-t: env(safe-area-inset-top, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); }
+:root { --sa-t: env(safe-area-inset-top, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); --sa-r: env(safe-area-inset-right, 0px); --app-h: calc(100dvh - var(--sa-t) - var(--sa-b)); }
+/* 外枠（.claude/rules/design-system.md の「外枠と送れる箱」）：画面いっぱいの外枠は根 1 つ。中身と重なる面は全部この中に描き、根も html も body も送らない。
+   host が根を置くとき（Muse のスペース）は src/lib/app-surface.js がこの class を host の根に移す。撮るときは高さを外して 1 本に並べる */
+.app-root { height: var(--app-h); overflow: clip; }
+html.shoot .app-root { height: auto; overflow: visible; }
 /* ボタン（主・副・文字だけ）。角は両端が半円（stadium。chip と同じ形） */
 .btn1 { min-height: var(--control); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-round); background: var(--act); color: var(--on-act); font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
 .btn2 { min-height: var(--control); padding: 0 var(--space-4); border: var(--hairline) solid var(--line); border-radius: var(--radius-round); background: var(--surface); color: var(--ink); font: inherit; font-weight: var(--weight-medium); cursor: pointer; }
@@ -75,7 +79,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]), .selectable {
 .gh { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; margin: 0; font-size: var(--text-s); font-weight: var(--weight-bold); color: var(--ink2); }
 .gh > :is(img, svg) { display: block; flex: none; width: 16px; height: 16px; } /* 組の絵はアイコンと同じ 16px */
 .gh.warn { color: var(--warn); } /* 注意の形：誤りかもしれないことを知らせる組の頭（色だけに頼らず文言でも言う） */
-.gh > small { margin-left: auto; font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink3); font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gh > small { margin-left: auto; font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink3); font-variant-numeric: tabular-nums; min-width: 0; overflow: clip; text-overflow: ellipsis; white-space: nowrap; }
 /* collapsing tile（.claude/rules/design-system/collapsing-tile.md） */
 .ct-head { position: sticky; top: 0; z-index: 5; height: var(--ct-head-h, 48px); background: var(--surface); border-radius: var(--radius-surface) var(--radius-surface) 0 0; isolation: isolate; }
 .ct-head::before { content: ""; position: absolute; inset: -16px 0 0; z-index: -1; background: var(--bg); border-radius: 0; } .ct-head::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface); border-radius: inherit; } /* 頭の行の後ろに背景色の板を敷き、角の丸みの外に下の表が覗かないように */
@@ -83,7 +87,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]), .selectable {
 .ct-body { position: relative; z-index: 4; }
 .ct-body.ct-det { position: sticky; top: var(--ct-head-h, 48px); transform: translateY(calc(-1 * var(--ct-o, 0px))); } .ct-body.ct-det > :last-child { box-shadow: 0 8px 0 var(--bg); } /* 表の途中で開いたときも、本体の下に背景色の 8px の隙間 */
 .ct-hb { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-2); width: 100%; height: 100%; padding: 0 var(--space-3); border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ct-t { flex: 1; min-width: 0; display: grid; } .ct-t > span { grid-area: 1 / 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--duration); }
+.ct-t { flex: 1; min-width: 0; display: grid; } .ct-t > span { grid-area: 1 / 1; min-width: 0; white-space: nowrap; overflow: clip; text-overflow: ellipsis; transition: opacity var(--duration); }
 .ct-t > span { align-self: center; font-size: var(--text-m); font-weight: var(--weight-bold); } .ct-shut { opacity: 0; } /* 名前と要約は同じ位置で入れ替える */
 .ct-t > .ct-shut { font-size: var(--text-s); font-weight: var(--weight-medium); line-height: 18px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; } /* 要約（仮定を置いた条件の並び）は 13px で 2 行まで。頭の行の高さは変えない（2 行で 36px） */ .ct-head.ct-part .ct-open { opacity: 0; } .ct-head.ct-part .ct-shut { opacity: 1; } /* 閉じ始めたら（本体が一部でも頭の行の下へくぐったら）名前を要約に替える */
 .ct-hb .disc { transform: rotate(180deg); } .ct-head.ct-part .ct-hb .disc { transform: none; } /* 開閉の印（下の「開閉の印」）。開いている＝上向き、一部でも隠れている＝下向き */
@@ -96,7 +100,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]), .selectable {
 .crumbs button { min-height: var(--touch); padding: 0 6px; border: 0; background: none; color: var(--act); font: inherit; cursor: pointer; border-radius: var(--radius-part); white-space: nowrap; }
 .crumbs button:first-child { padding-left: 0; }
 .crumbs button:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
-.crumbs b { padding: 0 6px; color: var(--ink); font-weight: var(--weight-bold); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crumbs b { padding: 0 6px; color: var(--ink); font-weight: var(--weight-bold); min-width: 0; overflow: clip; text-overflow: ellipsis; white-space: nowrap; }
 .crumbs b:first-child { padding-left: 0; }
 /* 帯の右端の歯車（ページ全体のメニューの入口）。どの面でも同じ位置に出し、押すと部品「メニュー」を出す。知らせがあるときは右上に --warn の点（ページの中の知らせは状態の色） */
 .topbar .gear { flex: none; position: relative; width: var(--touch); height: var(--touch); margin-right: -11px; display: grid; place-items: center; border: 0; background: none; color: var(--ink2); cursor: pointer; border-radius: var(--radius-part); }
@@ -110,7 +114,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]), .selectable {
 .topbar { position: relative; transition: background-color 210ms ease-out 90ms; }
 html[data-work] .topbar { background: var(--surface); transition: background-color 210ms ease-out 90ms; }
 .whead { position: absolute; top: 0; bottom: 0; left: max(var(--space-4), var(--sa-l)); right: max(var(--space-4), var(--sa-r)); display: flex; align-items: center; min-width: 0; opacity: 0; visibility: hidden; transition: opacity 90ms ease-in, visibility 0s linear 90ms; }
-.whead b { flex: 1; min-width: 0; font-size: var(--text-m); font-weight: var(--weight-bold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.whead b { flex: 1; min-width: 0; font-size: var(--text-m); font-weight: var(--weight-bold); white-space: nowrap; overflow: clip; text-overflow: ellipsis; }
 .endb { flex: none; min-height: var(--touch); margin-right: -8px; padding: 0 8px; border: 0; background: none; color: var(--act); font: inherit; font-size: var(--text-m); font-weight: var(--weight-bold); cursor: pointer; border-radius: var(--radius-part); }
 .endb:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
 html[data-work] .whead { opacity: 1; visibility: visible; transition: opacity 210ms ease-out 90ms, visibility 0s; }
@@ -189,7 +193,7 @@ html[data-dd] .tchip.sel select { pointer-events: none; }
 .cchip button:active:not(:disabled) { background: var(--act-soft); }
 .cchip button:focus-visible { outline: 2px solid var(--act); outline-offset: 1px; }
 /* stacked list item（.claude/rules/design-system/stacked-list-item.md） */
-.sli { --sli-bg: var(--surface); position: relative; border: var(--hairline) solid var(--line); /* 白い面の上に置く形。地の上に置くときは置き場の CSS で border-color: transparent（一覧の行の枠の決まり） */ border-radius: var(--radius-part); background: var(--sli-bg); overflow: hidden; }
+.sli { --sli-bg: var(--surface); position: relative; border: var(--hairline) solid var(--line); /* 白い面の上に置く形。地の上に置くときは置き場の CSS で border-color: transparent（一覧の行の枠の決まり） */ border-radius: var(--radius-part); background: var(--sli-bg); overflow: clip; }
 .sli-row { display: grid; grid-template-columns: minmax(0, 1fr) 52px; }
 .sli-row.solo { grid-template-columns: minmax(0, 1fr); }
 .sli.open.on > .sli-row { --sli-bg: var(--act-soft); background: var(--act-soft); box-shadow: inset 0 0 0 1px var(--act); } /* 開いている間の選んだ代表は、一覧の行のいま見ている 1 つと同じ形（1px の枠と淡い藍の面） */
@@ -201,7 +205,7 @@ html[data-dd] .tchip.sel select { pointer-events: none; }
 .sli-ic { position: relative; display: block; width: 20px; height: 20px; left: -6px; } /* 山と右下の数を 1 つの塊として区画の真ん中に置く */
 .sli-ic svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sli-ic small { position: absolute; left: 14px; top: 12px; padding: 0 2px; min-width: 8px; white-space: nowrap; font-size: 11px; font-weight: var(--weight-bold); line-height: 12px; color: var(--ink2); background: var(--sli-bg); border-radius: 3px; text-align: center; font-variant-numeric: tabular-nums; }
-.sli-opts { overflow: hidden; border-top: var(--hairline) solid var(--tint); background: var(--surface); }
+.sli-opts { min-height: 0; overflow: clip; border-top: var(--hairline) solid var(--tint); background: var(--surface); }
 .sli-opt + .sli-opt { border-top: var(--hairline) solid var(--tint); }
 .sli-going > .sli-opts { overflow: visible; } /* ほかを選んで閉じる間：選んだ行は入れ物の上へ抜けて代表の位置へ詰まる（外の枠でだけ切る） */
 .sli-opt.sli-sel { z-index: 1; background: var(--act-soft); box-shadow: inset 0 0 0 1px var(--act); }
@@ -247,7 +251,7 @@ button.drill.sm { min-height: 28px; } button.drill.sm::before { content: ""; pos
 .fin { animation: fin var(--duration) ease-out; }
 @media (prefers-reduced-motion: reduce) { .fin, .loading { animation: none; } }
 /* 進みの棒（loading の 1 形）：高さ 4px、--tint の上に --ink3 で塗る（進みは押せず選ばれもしないので藍を使わない）。HTML は <div class="pbar"><i style="width: 40%"></i></div> */
-.pbar { height: 4px; border-radius: var(--radius-round); background: var(--tint); overflow: hidden; }
+.pbar { height: 4px; border-radius: var(--radius-round); background: var(--tint); overflow: clip; }
 .pbar > i { display: block; height: 100%; border-radius: inherit; background: var(--ink3); }
 .tchip { transition: background-color var(--duration), border-color var(--duration), color var(--duration); }
 /* ✓ は縮んだ所から 160ms で現れ、100ms で消える（stacked list item の ✓ と同じ曲線と長さ） */
@@ -302,7 +306,7 @@ button.tchip[aria-pressed="true"]::after { transition: background-color 120ms cu
 @media (prefers-reduced-motion: reduce) { .disc { transition: none; } }
 
 /* 一覧（デザインシステムの「部品」の「一覧」）：角の丸い面に行を並べるときは、面に .rowset を付ける。最初の行は上の角、最後の行は下の角を面と同じ丸みにし
-   （border-radius: inherit）、いま見ている・選んでいる枠（1px の --act）が面の角で切れないようにする（面は overflow: hidden で角を切ることが多い）。
+   （border-radius: inherit）、いま見ている・選んでいる枠（1px の --act）が面の角で切れないようにする（面は overflow: clip で角を切ることが多い）。
    面と行の形（地、区切りの線、高さ）は置き場の CSS が持つ。面に枠（border）があるときは、面の丸みから枠の太さを引いた値を置き場で行に書く */
 .rowset > :first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
 .rowset > :last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }

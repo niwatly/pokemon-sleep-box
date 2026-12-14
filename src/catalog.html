@@ -39,13 +39,13 @@
 .cat-wide > .cat-st { width: 100%; justify-items: stretch; }
 /* 重なる部品（menu、popover、dialog、snackbar、bottom app bar、loading の札）の舞台。contain: layout で position: fixed の基準をこの箱にする。
    transform（前は translateZ(0)）にしない：箱が別の層（コンポジターの層）になり、書体が後から届くと、半透明の暗い面の下の文字の描き直しが撮るたびに揺れた */
-.cat-stage { position: relative; contain: layout paint; overflow: hidden; height: 220px; border-radius: var(--radius-part); background: var(--bg); border: var(--hairline) solid var(--line); }
+.cat-stage { position: relative; contain: layout paint; overflow: hidden; /* 舞台は pane の代わりの送れる箱（中で貼り付く部品が舞台に貼り付く）。HTML で data-scroller を付ける */ height: 220px; border-radius: var(--radius-part); background: var(--bg); border: var(--hairline) solid var(--line); }
 .cat-stage.tall { height: 260px; }
 .cat-stage.menu { height: 290px; }
 /* collapsing tile の頭の行は、上に 16px、下に 8px の地の板を敷く（src/ds.css の .ct-head::before）。見本の名前に重ならないよう、その分を空ける */
 .cat-ct { padding: var(--space-4) 0 var(--space-2); }
 .cat-stage .cat-under { padding: var(--space-3); font-size: var(--text-s); color: var(--ink2); }
-.cat-scroll { overflow: hidden; border-radius: var(--radius-part); }
+.cat-scroll { overflow: clip; border-radius: var(--radius-part); }
 /* stacked list item の見本の行の中身（行の中身は使う側が持つ。ここは見本の並べ方だけ）：絵（✓ を右下に置くので position: relative）、名前と補足、右に値 */
 .cat-sli { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: var(--space-2); align-items: center; min-height: 56px; padding: 6px var(--space-3) 6px var(--space-2); box-sizing: border-box; }
 .cat-sli > i { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--tint); box-shadow: inset 0 0 0 2px var(--c, var(--line)); display: grid; place-items: center; font-style: normal; font-size: var(--text-s); font-weight: var(--weight-bold); color: var(--ink2); }
@@ -58,7 +58,7 @@
 .cat-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-2); }
 .cat-sw > div { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px var(--space-2); align-items: center; font-size: var(--text-xs); color: var(--ink2); }
 .cat-sw i { grid-row: span 2; width: 28px; height: 28px; border-radius: var(--radius-part); border: var(--hairline) solid var(--line); }
-.cat-sw b { font-weight: var(--weight-medium); color: var(--ink); font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; }
+.cat-sw b { font-weight: var(--weight-medium); color: var(--ink); font-size: var(--text-xs); overflow: clip; text-overflow: ellipsis; }
 .cat-sw span { font-variant-numeric: tabular-nums; }
 .cat-rows { display: grid; gap: var(--space-2); }
 .cat-rows > div { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
@@ -67,7 +67,11 @@
 .cat-box { width: 56px; height: 40px; background: var(--surface); border: var(--hairline) solid var(--line); }
 .cat-sq { flex: none; background: var(--tint); border: var(--hairline) dashed var(--ink3); }
 .cat-disc { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-3); border: 0; background: var(--surface); border-radius: var(--radius-part); color: var(--ink); font: inherit; }
+/* 外枠（デザインシステムの「外枠と送れる箱」）：カタログも根の中の 1 枚の面（.cat-pane。アプリの .pane の余白を受けないよう名前を分け、data-scroller で送れる箱にする）だけを縦に送る */
+.cat-pane { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; } .app-root { display: flex; flex-direction: column; }
+html.shoot .cat-pane { overflow: visible; }
 </style>
+<div class="app-root" id="app-root"><div class="cat-pane" data-scroller>
 <main class="cat">
   <header class="cat-top">
     <h1>部品のカタログ</h1>
@@ -556,7 +560,7 @@
       <div class="cat-demo">
         <p class="loading" role="status">計算中…</p>
         <div class="pbar"><i style="width: 40%"></i></div>
-        <div class="cat-stage" style="height: 120px"><div class="cat-under">表の上に重ねる札</div><div class="ccov" role="status" style="left: 50%; top: 60%"><span>計算しています <b>12</b>／40 体</span><div class="pbar"><i style="width: 30%"></i></div></div></div>
+        <div data-scroller class="cat-stage" style="height: 120px"><div class="cat-under">表の上に重ねる札</div><div class="ccov" role="status" style="left: 50%; top: 60%"><span>計算しています <b>12</b>／40 体</span><div class="pbar"><i style="width: 30%"></i></div></div></div>
       </div>
     </article>
   </section>
@@ -568,7 +572,7 @@
       <p class="cat-when">目立たせなくてよい操作（4 つまで）。「⋮」か歯車のそばに出す。重なる面の影（--shadow）。後ろは暗くしない。危険な操作は --err。項目に知らせの点（--warn）と状態の文を添えられる。</p>
       <p class="cat-impl"><code>.cmenu</code>（<code>button.danger</code>、<code>.dot</code>、<code>small</code>）— src/ds.css。開く処理は src/box/app/36-menu.js の openCMenu</p>
       <div class="cat-demo">
-        <div class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem">バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
+        <div data-scroller class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem">バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
         <p class="cat-cap">2 つ目の項目がフォーカス</p>
       </div>
     </article>
@@ -577,7 +581,7 @@
       <p class="cat-when">「?」を押すとそばに出る説明。後ろを黒の 50% で暗くし、どこを押しても閉じる。中は見出しと箇条。操作は置かない。</p>
       <p class="cat-impl"><code>.pop</code> <code>.popbg</code> — src/box/detail.css、src/ds.css、src/box/growth.css（開く処理は src/box/app/00-base.js の openPop）。「?」は <code>.qb</code>（src/ds.css）</p>
       <div class="cat-demo">
-        <div class="cat-stage tall"><div class="cat-under"><div class="sh"><h3>おてつだい<button class="qb" type="button" aria-haspopup="dialog" aria-expanded="true" aria-label="計算の前提"></button></h3></div></div><div class="popbg"></div><div class="pop" role="dialog" aria-label="計算の前提" style="top: 56px; left: 16px"><b>計算の前提</b><ul><li>スキル天井込で計算</li><li>起床中はおてつだいの度に回収する仮定で計算</li></ul></div></div>
+        <div data-scroller class="cat-stage tall"><div class="cat-under"><div class="sh"><h3>おてつだい<button class="qb" type="button" aria-haspopup="dialog" aria-expanded="true" aria-label="計算の前提"></button></h3></div></div><div class="popbg"></div><div class="pop" role="dialog" aria-label="計算の前提" style="top: 56px; left: 16px"><b>計算の前提</b><ul><li>スキル天井込で計算</li><li>起床中はおてつだいの度に回収する仮定で計算</li></ul></div></div>
       </div>
     </article>
     <article class="cat-item" data-ds="計算の前提">
@@ -591,7 +595,7 @@
       <p class="cat-impl"><code>.cdlg</code>（<code>.cdlg .row</code>）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js。更新のダイアログは <code>.cdlg.bu-pv</code> — src/box/bulk.css</p>
       <div class="cat-demo">
         <div class="cat-sts cat-wide">
-          <div class="cat-st"><span class="cat-cap">操作の後</span><div class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="更新しました"><div><h2>更新しました</h2><p>新規 <b>5</b> 体と更新 <b>13</b> 体をボックスに反映しました。</p><div class="row"><button type="button" class="btn1">閉じる</button></div></div></div></div></div>
+          <div class="cat-st"><span class="cat-cap">操作の後</span><div data-scroller class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="更新しました"><div><h2>更新しました</h2><p>新規 <b>5</b> 体と更新 <b>13</b> 体をボックスに反映しました。</p><div class="row"><button type="button" class="btn1">閉じる</button></div></div></div></div></div>
         </div>
       </div>
     </article>
@@ -601,7 +605,7 @@
       <p class="cat-impl">「確かめのダイアログ」と同じ <code>.cdlg</code>、<code>.cdlg .btn2.danger</code> — src/ds.css</p>
       <div class="cat-demo">
         <div class="cat-sts cat-wide">
-          <div class="cat-st"><span class="cat-cap">危険な操作の確認（フォーカスは安全な側）</span><div class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="ボックスから外しますか"><div><h2>ボックスから外しますか</h2><p>くちりをボックスから外します。バックアップに反映されると消えます。</p><div class="row"><button type="button" class="btn2 cat-fv">やめる</button><button type="button" class="btn2 danger">ボックスから外す</button></div></div></div></div></div>
+          <div class="cat-st"><span class="cat-cap">危険な操作の確認（フォーカスは安全な側）</span><div data-scroller class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="ボックスから外しますか"><div><h2>ボックスから外しますか</h2><p>くちりをボックスから外します。バックアップに反映されると消えます。</p><div class="row"><button type="button" class="btn2 cat-fv">やめる</button><button type="button" class="btn2 danger">ボックスから外す</button></div></div></div></div></div>
         </div>
       </div>
     </article>
@@ -611,8 +615,8 @@
       <p class="cat-impl"><code>.toast</code> — src/ds.css（出す処理は src/box/app/00-base.js の toast）。取り消しつきは <code>.toast.ctoast</code> — src/ds.css、src/box/info.css</p>
       <div class="cat-demo">
         <div class="cat-sts cat-wide">
-          <div class="cat-st"><span class="cat-cap">文だけ</span><div class="cat-stage" style="height: 100px"><div class="toast" role="status">保存しました</div></div></div>
-          <div class="cat-st"><span class="cat-cap">取り消しつき</span><div class="cat-stage" style="height: 100px"><div class="toast ctoast" role="status"><span>くちりをレギュラーにしました</span><button type="button">取り消す</button></div></div></div>
+          <div class="cat-st"><span class="cat-cap">文だけ</span><div data-scroller class="cat-stage" style="height: 100px"><div class="toast" role="status">保存しました</div></div></div>
+          <div class="cat-st"><span class="cat-cap">取り消しつき</span><div data-scroller class="cat-stage" style="height: 100px"><div class="toast ctoast" role="status"><span>くちりをレギュラーにしました</span><button type="button">取り消す</button></div></div></div>
         </div>
       </div>
     </article>
@@ -621,7 +625,7 @@
       <p class="cat-when">pane の主なボタンが画面の外に出たときだけ、同じ操作を pane の下に出す帯。地は --bg、上の縁は 1px の --line だけ。</p>
       <p class="cat-impl"><code>.bu .dock</code>（出ているときは <code>.show</code>）— src/box/bulk.css、src/ds.css。出し入れは src/box/app/47-bulk.js。一括更新（<code>.bu</code>）の中だけにある</p>
       <div class="cat-demo">
-        <div class="cat-stage" style="height: 140px"><div class="bu" style="height: 100%; grid-template-rows: 1fr auto; gap: 0"><div class="cat-under">長い一覧の途中</div><div class="dock show"><div class="bu-in"><div class="bu-go"><button type="button" class="btn1">更新する</button></div></div></div></div></div>
+        <div data-scroller class="cat-stage" style="height: 140px"><div class="bu" style="height: 100%; grid-template-rows: 1fr auto; gap: 0"><div class="cat-under">長い一覧の途中</div><div class="dock show"><div class="bu-in"><div class="bu-go"><button type="button" class="btn1">更新する</button></div></div></div></div></div>
       </div>
     </article>
   </section>
@@ -650,6 +654,7 @@
     </article>
   </section>
 </main>
+</div></div>
 <script>
 // カタログの見本を、ライトとダークの 2 列に並べる（同じ HTML を写す）。ボックスの JS は使わない
 {

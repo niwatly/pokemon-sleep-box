@@ -6,7 +6,7 @@
 #cand .cw > * { flex: none; }
 /* 個体の表：列の頭（5 つの産量の絵。押したものが視点）は表の上に貼り付く。視点の列だけ広がり（2.8fr と 1fr）、数を太字で大きく、下に列ごとにそろえた棒。
    ほかの列は数だけ。列の幅と棒は 300ms で動かす（35-cand.js の CAND_MOVE。--duration の例外） */
-.cvt { display: grid; border-radius: var(--radius-surface); background: var(--surface); overflow: hidden; }
+.cvt { display: grid; border-radius: var(--radius-surface); background: var(--surface); min-width: 0; min-height: 0; overflow: clip; }
 .cvr { padding-bottom: var(--space-2); border-top: var(--hairline) solid var(--tint); }
 .cvt > .cvr:first-child { border-top: 0; }
 .cvr.na, .cvr.oth { padding-bottom: 0; }
@@ -26,9 +26,9 @@
 .cvo:disabled { cursor: default; } /* 「〜で比べる」は奥へ進む印の小さい形 */
 .cvo:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; border-radius: var(--radius-part); }
 .cpk { width: 32px; height: 32px; } .cpk.unv { opacity: var(--dim); } .cvr.na .cpk, .cvr.na .idpk { opacity: var(--dim); }
-.cvr .tx { display: grid; min-width: 0; overflow: hidden; }
-.cvr .tx b { line-height: 19px; font-weight: var(--weight-medium); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cvr .tx small { line-height: 17px; font-size: var(--text-s); color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvr .tx { display: grid; min-width: 0; min-height: 0; overflow: clip; }
+.cvr .tx b { line-height: 19px; font-weight: var(--weight-medium); white-space: nowrap; min-width: 0; min-height: 0; overflow: clip; text-overflow: ellipsis; }
+.cvr .tx small { line-height: 17px; font-size: var(--text-s); color: var(--ink3); white-space: nowrap; min-width: 0; min-height: 0; overflow: clip; text-overflow: ellipsis; }
 .cvr .tx small.why { color: var(--warn); }
 .cvn .rk { font-size: var(--text-s); color: var(--ink3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cvc { display: grid; gap: 2px; padding: 0 6px; transition: grid-template-columns var(--duration) ease-out; }
@@ -47,7 +47,7 @@
 .ccov { position: fixed; transform: translate(-50%, -50%); z-index: 3; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-surface); background: var(--surface); border: var(--hairline) solid var(--line); box-shadow: var(--shadow); font-size: var(--text-s); color: var(--ink2); white-space: nowrap; pointer-events: none; animation: ccin var(--duration) ease-out 150ms both; }
 .ccov b { color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .ccov { animation: none; } #cand .clst.calc { transition: none; } }
-.cvv b { text-align: right; line-height: 20px; font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink2); white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.cvv b { text-align: right; line-height: 20px; font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink2); white-space: nowrap; min-width: 0; min-height: 0; overflow: clip; font-variant-numeric: tabular-nums; }
 .cvv.z b { color: var(--ink3); }
 .cvv i { display: block; height: 6px; border-radius: 3px; background: var(--act); transition: width var(--duration) ease-out; }
 /* 視点の升目の選んでいる印は、太字で大きい数だけ */

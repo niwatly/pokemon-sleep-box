@@ -66,7 +66,7 @@ function askRemove(id, { after = null, words = null } = {}) {
 }
 function rmDraw() {
   let el = $("rmdlg");
-  if (!el) { el = document.createElement("div"); el.id = "rmdlg"; document.body.append(el); }
+  if (!el) { el = document.createElement("div"); el.id = "rmdlg"; appRoot().append(el); }
   const p = data.db.pokemon.find((x) => x.id === rmAsk.id);
   el.innerHTML = `<div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="rm-h"><div>
     <h2 id="rm-h">「${esc(rmName(p))}」を${esc(rmAsk.words.ask)}</h2>

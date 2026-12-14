@@ -14,10 +14,10 @@ button.idpb:focus-visible { outline: 2px solid var(--act); outline-offset: -2px;
 button.idpb .idreg { right: 1px; bottom: 2px; }
 .bu .idreg, .uc5 .idreg { display: none; } /* 一括更新と食材活用ではレギュラーの ★ を出さない */
 .idt { display: grid; gap: 4px; min-width: 0; line-height: 1.35; }
-.idt .l1, .idt .l2 { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; }
-.idt .l2 > :not(.idig, .idgo) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.idt .l1, .idt .l2 { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; min-height: 0; overflow: clip; }
+.idt .l2 > :not(.idig, .idgo) { min-width: 0; min-height: 0; overflow: clip; text-overflow: ellipsis; }
 .idt .l1 { align-items: center; height: 20px; line-height: 20px; } /* 縦の中心でそろえる */ .idt .l2 { height: 18px; } /* 行の高さを中身で変えない（金のサブスキルの有無、名前と日付） */
-.idt .l1 b { font-size: var(--text-m); font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.idt .l1 b { font-size: var(--text-m); font-weight: var(--weight-medium); min-height: 0; overflow: clip; text-overflow: ellipsis; min-width: 0; }
 .idt .l1 .dt { font-size: var(--text-s); color: var(--ink2); font-variant-numeric: tabular-nums; }
 .idt .l1 .lv, .idt .l1 .na { flex: none; font-size: var(--text-s); color: var(--ink2); }
 .idig { display: inline-flex; gap: 2px; align-items: center; flex: none; }
@@ -43,7 +43,7 @@ button.idpb .idreg { right: 1px; bottom: 2px; }
 .idhx .sp .lv { font-weight: var(--weight-bold); } .idhx .sp .sep { color: var(--ink3); }
 .idhx .sp b { color: var(--ink); font-size: var(--text-m); font-variant-numeric: tabular-nums; }
 .idhx .nm { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }
-.idhx .nm .idn { margin: 0; font-size: var(--text-l); /* 項目の見出しの名前 */ font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.idhx .nm .idn { margin: 0; font-size: var(--text-l); /* 項目の見出しの名前 */ font-weight: var(--weight-bold); line-height: 1.3; white-space: nowrap; min-height: 0; overflow: clip; text-overflow: ellipsis; min-width: 0; }
 .idhx .nm .na { font-size: var(--text-s); color: var(--ink2); white-space: nowrap; flex: none; } /* せいかく */
 .idhx .sub { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-s); color: var(--ink2); flex-wrap: wrap; margin-top: 2px; }
 .idhx .sub .sptag { margin-left: 0; }

@@ -180,6 +180,28 @@ const slideTo = (to) => {
 
 pane の左右の余白は `env(safe-area-inset-left/right)` を含めて各 pane に付ける（`body` ではなく）。
 
+### 外枠と送れる箱
+
+ページの外枠と、指で送れる箱を決まった所だけに絞る。host がページを置く形（Claude の Artifact、Muse のスペース）が違っても、同じ 1 つの決まりで指の送りが届くようにするため。2026-12-14、Muse のスペースで送りが効かない所が出た。原因は、host が置いた画面いっぱいの箱（`div[data-generated-space-root]`、`position: fixed`、`overflow: auto`）が、その外に描いた中身の絵の無い所に重なって指を取っていたことだった。中身をその箱の中に移すと、Android の実機で 18 回中 18 回送れた（移す前は 13 回送れなかった）。全部の要素に `overscroll-behavior` を付けたときは、文字を「…」で切る `overflow: hidden` の箱が送れる箱として指を止めた。
+
+表：外枠と送れる箱の決まり
+
+| # | 決まり |
+|---|---|
+| 1 | 画面いっぱいの外枠は 1 つだけで、それがアプリの根（以下、根）。中身は全部その中に描く。重なる面（メニュー、説明の吹き出し、確かめのダイアログ、dropdown chip の選ぶ画面、通知）も `document.body` でなく根に足す（`appRoot()`） |
+| 2 | 根は、host が置くならそれを使い、置かなければページが作る。違いは起動の 1 か所（`src/lib/app-surface.js`）だけにし、CSS とこの文書は host で書き分けない |
+| 3 | 縦に送れる箱は pane と、重なる面の中身だけ。ページの一番外側（`html`、`body`、根）と帯は送らない。横に送れる箱は、pane の並びと、横に送る並び（`overflow-x: auto`。縦は書かない）だけ |
+| 4 | 文字を「…」で切る箱、角を丸く切る箱、はみ出しを隠す箱は `overflow: clip` にし、`hidden` を使わない。`hidden` の箱はブラウザから見ると送れる箱で、指の送りを受けたり、フォーカスや `scrollIntoView` で中が動いたりする |
+| 5 | 決まりは体感の決まり（`test/lib/feel.mjs`）が測る。根の外に描いた絵、ページの一番外側が送れること、決めた部品の外の送れる箱を、回帰と通しで失敗にする |
+
+作り方は次のとおり。
+
+- ページは中身を `<div class="app-root" id="app-root">` で包む。根の高さは `--app-h`（画面の高さから上下の安全な範囲を引いたもの）で、`src/ds.css` の `.app-root` が決める。撮るとき（`html.shoot`）は高さを外して 1 本に並べる
+- host が根を置くときは、`src/lib/app-surface.js` がページの根の中身を host の根に移し、host の根に `app-root` の class と id を移す。今の host のうち根を置くのは Muse のスペース（`div[data-generated-space-root]`）だけ
+- 決めた送れる箱は、`src/ds.css` の pane の並び（`.panes`）、pane（`.pane`）、重なる面（`.cmenu`、`.pop`、`.cdlg` とその中の面、`.ddm`）と、アプリが `data-scroller` を付けた箱。アプリの箱に `data-scroller` を付けるのは、上の 3 に当たるもの（full-screen dialog の中の pane、重なる面）だけにし、`design-system-app.md` に書く
+- `hidden` を `clip` に替えるときは、flex と grid の子なら `min-width: 0`（縦に畳むなら `min-height: 0`）を添える。`hidden` の箱は送れる箱なので最小の大きさが 0 になっていたが、`clip` の箱は中身の大きさより縮まない
+- 慣性の送りを止めるため一瞬だけ `overflow-y: hidden` を書く形（`src/lib/collapse.js`）は、送れる箱そのもの（pane）に書くので、4 の例外にする
+
 ### 3 枚目の pane とパンくず
 
 3 枚目の pane は、2 枚目からの入口と、上端の 1 本のパンくずでたどらせる。

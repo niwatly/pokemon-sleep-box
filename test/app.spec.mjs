@@ -16,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import { openApp, waitIdle, READY, IDLE, SETTLED, measureAll, checkZones, runningAnimations, clippedFrames } from "./lib/page.mjs";
 import { animateDurations } from "./lib/motion.mjs";
+import { FRAME, checkFeel } from "./lib/feel.mjs";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 // 場面の偽の予定のタスクの印（__OWNER_TASK_MARK__）は、撮影の build（npm run build:fixed）が使う固定の持ち主の設定（test/fixtures/owner.json）の task_mark に置き換える
@@ -23,6 +24,9 @@ const fixedOwner = JSON.parse(read("./fixtures/owner.json"));
 const scenes = JSON.parse(read("./scenes.json").replaceAll("__OWNER_TASK_MARK__", JSON.stringify(fixedOwner.task_mark).slice(1, -1)));
 const distRoot = fileURLToPath(new URL("./.dist/", import.meta.url));
 const W390 = { width: 390, height: 720 }, W375 = { width: 375, height: 553 };
+// 体感の決まり（test/lib/feel.mjs）のうち、外枠と送れる箱（design-system.md の「外枠と送れる箱」）を測る。今は合っていない違反は test/feel-known.json（無くてよい）
+const feelKnownFile = new URL("./feel-known.json", import.meta.url);
+const feelKnown = existsSync(feelKnownFile) ? JSON.parse(readFileSync(feelKnownFile, "utf8")) : [];
 
 for (const scene of scenes) {
   const shot = scene.shot !== false;
@@ -96,6 +100,9 @@ for (const scene of scenes) {
           shots.push({ act: JSON.stringify(act), m: await measureAll(p, app) });
           for (const m of await clippedFrames(p)) clipped.add(`${JSON.stringify(act)} の後：${m}`);
         }
+        // 外枠と送れる箱：利用者が見る画面のまま（長いページに並べ直す前に）測る
+        const fc = checkFeel(scene.id, await p.evaluate(FRAME), feelKnown);
+        if (fc.known.length) console.log(`${name}：今は合っていない外枠と送れる箱（test/feel-known.json）\n  ${fc.known.join("\n  ")}`);
         if (shot) {
           // 面ごとに縦スクロールするレイアウト（design-system.md の「レイアウト」）は、html.shoot の下で見ている面を 1 本の長いページに並べ直して撮る。raw の場面は画面の大きさのまま撮る
           if (!scene.raw) await p.evaluate(() => document.documentElement.classList.add("shoot"));
@@ -112,6 +119,7 @@ for (const scene of scenes) {
           await expect(p).toHaveScreenshot(`${name}.png`, { fullPage: true, timeout: 20000 });
         }
         expect(errors, "コンソールのエラー").toEqual([]);
+        expect(fc.fails, "外枠と送れる箱（test/lib/feel.mjs の FRAME）に合わない所（根の外の絵、ページの一番外側の送り、決めていない送れる箱）").toEqual([]);
         expect([...clipped], "選んでいる枠が角の丸い面の角で切れる所（端の行の角を面と同じ丸みにする。design-system.md の「一覧」）").toEqual([]);
         // 操作の後の DB（場面の dbAfter：[{ coll: コレクション, count: 文書の数, ops: 各文書の ops の op の並び }]）。偽の DB（mock-claude.js）の中身で確かめる
         for (const want of scene.dbAfter || []) {

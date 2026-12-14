@@ -1,5 +1,6 @@
 // dropdown chip の選ぶ画面。決まり、操作、API は .claude/rules/design-system/dropdown-chip.md にある。
 import { overlayOpen, overlayClosed } from "./overlay-back.js";
+import { appRoot } from "./app-surface.js";
 const KEYS_OPEN = new Set(["Enter", " ", "ArrowDown", "ArrowUp", "F4"]);
 const EDGE = 16, GAP = 4, MAXW = 320;
 
@@ -65,7 +66,7 @@ export function dropdownChip(root) {
     menu.setAttribute("aria-label", sel.getAttribute("aria-label") || chip.textContent.trim());
     menu.innerHTML = opts.map((o) => `<button type="button" class="ddm-opt" role="option" tabindex="-1" data-i="${o.i}" aria-selected="${o.selected}"${o.disabled ? ' aria-disabled="true"' : ""}></button>`).join("");
     menu.querySelectorAll(".ddm-opt").forEach((b, k) => { b.textContent = opts[k].label; });
-    document.body.append(bg, menu);
+    appRoot().append(bg, menu); // 重なる面も根の中に描く（design-system.md の「外枠と送れる箱」）
     cur = { chip, sel, menu, bg, key, sig: sigOf(sel) };
     cur.ov = overlayOpen(() => close(true, true)); // 端末の「戻る」は、面を動かさずにこの選ぶ画面だけを閉じる（src/lib/overlay-back.js）
     raf = requestAnimationFrame(watch);

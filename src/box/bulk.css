@@ -6,7 +6,7 @@
 .bu .how li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-3); align-items: center; }
 .bu .how .pic { display: block; position: relative; width: 72px; height: 128px; background: var(--ink); padding: 4px; box-sizing: border-box; }
 .bu .how .pic::before { position: absolute; top: -6px; left: -6px; z-index: 2; }
-.bu .bu-scr { display: block; width: 100%; height: 100%; background: var(--bg); overflow: hidden; position: relative; }
+.bu .bu-scr { display: block; width: 100%; height: 100%; background: var(--bg); min-width: 0; min-height: 0; overflow: clip; position: relative; }
 .bu .strip { display: flex; height: 100%; }
 .bu .pg { flex: 0 0 100%; height: 100%; box-sizing: border-box; display: grid; grid-template-rows: auto auto 1fr; gap: 4px; padding: 6px 5px; position: relative; }
 .bu .pg .av { display: block; width: 26px; height: 26px; border-radius: 50%; justify-self: center; }
@@ -57,7 +57,7 @@
 .bu .same .bu-row + .bu-row { border-top: var(--hairline) solid var(--tint); }
 .bu .same .bu-row { display: grid; grid-template-columns: 28px auto minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; padding: 4px var(--space-3); min-height: 36px; font-size: var(--text-s); }
 .bu .same .bu-row > img, .bu .same .bu-row > .noimg { width: 28px; height: 28px; }
-.bu .same .bu-row .why2 { color: var(--ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bu .same .bu-row .why2 { color: var(--ink3); min-width: 0; min-height: 0; overflow: clip; text-overflow: ellipsis; white-space: nowrap; }
 /* スキップの個体を画像で読み直す */
 .bu .same .bu-row .shot { min-height: var(--touch); padding: 0 var(--space-3); font-size: var(--text-s); }
 /* 「原因 → 結果」の文は、ボタンと並ぶ行では切らずに折り返す */
@@ -102,7 +102,7 @@
 .bu .plain b { color: var(--ink); }
 /* 違う所ごとに採る値（ボックス｜読んだ値）と、同じ個体｜別の個体：segmented chip（src/ds.css の .seg2）を幅いっぱいに。必ず 1 つを選んでいる組 */
 .bu .bu-seg { display: flex; width: 100%; min-width: 0; }
-.bu .bu-seg button { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bu .bu-seg button { flex: 1 1 0; min-width: 0; min-height: 0; overflow: clip; text-overflow: ellipsis; }
 .bu .chk > .btnt { justify-self: start; margin: calc(-1 * var(--space-2)) 0 calc(-1 * var(--space-2)) calc(-1 * var(--space-2)); font-size: var(--text-s); }
 /* まとめて受け入れる段：見出しの下に内訳の 1 行と 1 体ずつの行 */
 .bu .lst { display: grid; gap: var(--space-2); } /* 組は card に入れない：説明の文は面の外、白い面（.same）は行だけの list */
@@ -121,7 +121,7 @@
 .bu .bu-rn > .bu-ft { margin-top: -6px; }
 .bu .bu-ft .seg2 { margin-left: auto; }
 .bu .bu-rs { flex: 1; min-width: 0; font-size: var(--text-s); color: var(--ink3); line-height: 1.4; overflow-wrap: anywhere; }
-.bu .bu-rb { overflow: hidden; padding: var(--space-2) var(--space-3) var(--space-3); }
+.bu .bu-rb { min-width: 0; min-height: 0; overflow: clip; padding: var(--space-2) var(--space-3) var(--space-3); }
 /* 除外した行：個体の見出し、変わる所、開いた中身を 45% に薄める。区切りのボタン（「除外」を選んでいる）は薄めない */
 .bu .pg .bu-pl i.bu-g1 { background: var(--grade1); }
 .bu .pg .bu-pl i.bu-g2 { background: var(--grade2); }

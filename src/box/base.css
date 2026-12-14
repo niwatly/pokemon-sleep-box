@@ -82,7 +82,7 @@ html.shoot .build { visibility: hidden; } /* 版を上げるたびに変わる�
 /* タイプ：図柄を白に埋め、丸の外の余白を切り落としてある */
 /* 押したときの見え方：端末の灰色の四角（tap highlight。押せる範囲を広げた見えない所まで四角く出ていた）を消し、chip の形のまま少し沈める */
 @scope (:root) to (.uc5 *, .bu *) { .tchip, .ybands button, button.yv, .seg2 button, button.pt, .drill, .chip { -webkit-tap-highlight-color: transparent; } }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* 読み上げだけに渡す文字 */
+.vh { position: absolute; width: 1px; height: 1px; min-width: 0; min-height: 0; overflow: clip; clip-path: inset(50%); white-space: nowrap; } /* 読み上げだけに渡す文字 */
 
 /* 絵がまだ無いとき、空の src の絵は枠ごと隠さず、中身だけを出さない */
 img[src=""] { visibility: hidden; }

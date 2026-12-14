@@ -19,7 +19,7 @@
 //  UC5 D5 DS5（50）：setUc5（70 の start、uc5DataLoad、uc5Pending）
 //  PENDING BULKS BASE_DB WB（70。const の Map と、起動で置く WB）：70 が書く。PENDING は 37 47 48 も足し引きする（Map の中身なので数えない）。REMOVED（48）、bu（47）は持ち主だけが書く
 // ブラウザのメニューと文字の選択を止める（テンプレートの src/lib/app-surface.js と src/ds.css。決まりは design-system.md の「ブラウザのメニューと文字の選択」）
-import "./lib/app-surface.js";
+import { appRoot } from "./lib/app-surface.js"; // 重なる面は document.body でなく根に足す（design-system.md の「外枠と送れる箱」）
 const $ = (id) => document.getElementById(id);
 const setState = (s) => { document.documentElement.dataset.state = s; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -299,7 +299,7 @@ function openPop(btn) {
   d.innerHTML = `<b>${title}</b>${inner}`;
   // 出ている間は、後ろを黒の 50% で覆い、押せないようにする（よくあるダイアログの後ろと同じ）
   const bg = document.createElement("div"); bg.id = "popbg"; bg.className = "popbg";
-  document.body.append(bg, d);
+  appRoot().append(bg, d);
   popOv = overlayOpen(() => closePop(true));
   const r = btn.getBoundingClientRect(), W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
   const below = r.bottom + 6, h = d.offsetHeight, top = below + h <= H - 8 ? below : Math.max(8, r.top - 6 - h);
@@ -346,7 +346,7 @@ function toast(text, { undo = null, link = null, ms = undo || link ? 6000 : 2400
   el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button type="button">取り消す</button>` : link ? `<a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>` : ""}`;
   if (link) el.querySelector("a").addEventListener("click", () => setTimeout(() => el.remove()));
   if (undo) el.querySelector("button").addEventListener("click", async (e) => { e.currentTarget.disabled = true; try { await undo(); } finally { el.remove(); } });
-  document.body.append(el);
+  appRoot().append(el);
   toastT = setTimeout(() => el.remove(), ms);
 }
 // toggle chip の ✓ の出入り（デザインシステムの toggle chip：縮んだ所から 160ms で現れ、100ms で消える）。押した後に面ごと描き直す所では、
