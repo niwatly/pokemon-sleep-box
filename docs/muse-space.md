@@ -9,7 +9,7 @@ Muse（Meta）でボックスを開くには、フルスタックのスペース
 約束は、Muse のスペースの次の性質に乗っている（2026-12-14 に試作で確かめた）。
 
 - クライアントの JS は 1 束だけを受け、相対パスの fetch は止まる。データの JSON は束に入れる
-- ページからアクションを呼ぶ道は、ページ相対の `./actions` への POST（本文 `{action, args, actionCallId}`、応答 `{data}` か `{error}`）だけで、SDK の `createActionClient` も同じ道を使う
+- ページからアクションを呼ぶ道は、SDK の `createActionClient` と、ページ相対の `./actions` への POST（本文 `{action, args, actionCallId}`、応答 `{data}` か `{error}`）の 2 つ。スペースの入口は、束を読む前に `window.__spaceActions` に `createActionClient` の呼び出しを置く（iPhone の Muse アプリはページを独自の scheme で開くので、ページは `window.__spaceActions` があればそちらを使う）
 - 1 回のアクションの引数は、base64 を含めて合計 12MiB まで。DB の合計は 25MB まで入り、上限に当たらなかった
 - スペースからモデルを呼ぶ道も、チャットへ知らせる道も無い。読み取りは、持ち主がチャットで「ボックスの読み取りを読んで」と送ると、チャットの Muse が答える
 - アクションは Muse の VM が起きていないと断られる。ページは断られたら間を空けて 3 回までやり直す

@@ -4,6 +4,7 @@
 //  - 配信は index.html と box.bundle.js と公開アクション（./actions への POST）だけ。相対パスのファイル（data/、calc/、lib/、img/、uc5/）は 404
 //  - 入口の div[data-generated-space-root] が body にあり、ページはその中に描く
 //  - 束を読み終えた後に window.fetch を入れ替える（入れ替えた fetch は ./actions しか通さない）
+//  - 入口が束より先に window.__spaceActions（SDK のアクション呼び出し。ここでは ./actions への POST で真似る）を置く
 //  - 公開アクションは DB（db_load / db_put / db_del）と絵（put_frame / get_frame / del_frame）を、この試験の中の表で答える
 // 確かめること：一覧が描けて（html[data-state]=ready）、エラーが無く、根が入口の div の中にあり、窓口が Muse の名前と値を出し、DB と絵の書き込みがアクションに届く
 import { test } from "node:test";
@@ -53,7 +54,7 @@ test("偽のスペースで開く", async () => {
     const swap = `<script>{const f=window.fetch;window.fetch=(u,o)=>/\\/actions$/.test(String(u))?f(u,o):Promise.resolve(new Response("",{status:404}))}</script>`;
     await p.route("https://space.test/**", async (r) => {
       const u = new URL(r.request().url());
-      if (u.pathname === "/") return r.fulfill({ contentType: "text/html", body: `<!doctype html><html><head><meta charset="utf-8"></head><body><div data-generated-space-root style="position:fixed;inset:0;overflow:auto"></div>${page}${swap}</body></html>` });
+      if (u.pathname === "/") return r.fulfill({ contentType: "text/html", body: `<!doctype html><html><head><meta charset="utf-8"></head><body><script>{const f=window.fetch.bind(window);window.__spaceActions=new Proxy({},{get:(o,k)=>typeof k==="string"?async(a)=>{window.__sa=(window.__sa||0)+1;const j=await (await f("./actions",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:k,args:a,actionCallId:"t"})})).json();if(j.error)throw new Error(j.error.message);return j.data}:undefined})}</script><div data-generated-space-root style="position:fixed;inset:0;overflow:auto"></div>${page}${swap}</body></html>` });
       if (u.pathname === "/box.bundle.js") return r.fulfill({ contentType: "text/javascript", path: join(out, "muse/box.bundle.js") });
       if (u.pathname === "/actions" && r.request().method() === "POST") {
         const { action, args } = r.request().postDataJSON();
@@ -92,6 +93,7 @@ test("偽のスペースで開く", async () => {
     assert.deepEqual(db["test/x"], { v: 1 }, "db の書き込みが db_put に届く");
     assert.deepEqual(frames, {}, "絵は del_frame で消える");
     assert.ok(calls.includes("db_load"), "開くときに db_load を呼ぶ");
+    assert.equal(await p.evaluate(() => window.__sa), calls.length, "アクションは入口が置いた window.__spaceActions を通る");
     assert.deepEqual(miss, [], "相対パスのファイルを配信に取りに行かない");
     assert.deepEqual([...new Set(errors)], [], "コンソールとページのエラー");
   } finally { await browser.close(); }

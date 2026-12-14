@@ -23,7 +23,11 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   // ── 公開アクション。VM が起きていないと断られるので、間を空けて 3 回までやり直し、やり直している間は基盤の状態に出す
+  // スペースの入口が SDK のアクション呼び出し（createActionClient）を window.__spaceActions に置いていれば、それを使う
+  //  （iPhone の Muse アプリはページを独自の scheme で開き、ページ相対の ./actions に届かないことがある）。無ければ ./actions に POST する
   const call0 = async (action, args) => {
+    const sa = window.__spaceActions;
+    if (sa && typeof sa[action] === "function") return sa[action](args);
     const r = await of("./actions", { method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ action, args, actionCallId: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) }) });
     if (!r.ok) throw err("unavailable", `actions ${action} ${r.status}`);
