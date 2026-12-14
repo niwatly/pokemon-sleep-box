@@ -18,8 +18,17 @@ const BU_TIER = { "きのみの数S": 1, "おてつだいボーナス": 1, "睡�
   "おてつだいスピードM": 2, "食材確率アップM": 2, "スキル確率アップM": 2, "スキルレベルアップS": 2, "最大所持数アップM": 2, "最大所持数アップL": 2,
   "おてつだいスピードS": 3, "食材確率アップS": 3, "スキル確率アップS": 3, "最大所持数アップS": 3 };
 const bu = { view: "before", rate: 1, run: null, sel: null, items: [], off: new Set(), skip: new Set(), show: new Set(), rows: new Set(), pv: null, shots: [], dialog: false, saved: null, focus: null, prog: null, error: null, failed: 0, seconds: 0, use: null, prevMed: null, prevRate: null };
-let BU_E = null, BU_DEX = null, BU_READ = null, BU_BATCH = null, BU_RUN = null, buSample = undefined, buAssets = undefined, buVideo = null, buFrames = [], buTiles = [], buGroups = [], buScreens = [], buBatches = [];
+let BU_E = null, BU_DEX = null, BU_READ = null, BU_BATCH = null, BU_RUN = null, BU_ST = null, buSample = undefined, buAssets = undefined, buVideo = null, buFrames = [], buTiles = [], buGroups = [], buScreens = [], buBatches = [];
 
+// 基盤の状態（lib/status.js の形）を key ごとに持ち、進みの表示に出す。ページの外の差し込みは EVENT で、ボックス自身（Claude の読み取り、途中の保存）は直に置く
+const buInfraMap = new Map();
+const buInfra = (key, st) => { if (!key) return; if (st) buInfraMap.set(String(key), st); else buInfraMap.delete(String(key)); if (bu.view === "busy") renderBulkProg(); };
+const buInfraHtml = () => {
+  if (!BU_ST || !buInfraMap.size) return "";
+  return BU_ST.linesOf(buInfraMap).map((l) => l.tone === "neutral" ? `<p class="muted">${esc(l.text)}</p>`
+    : l.copy ? `<div class="note neutral"><p>${esc(l.text)}</p><button type="button" class="btnt" data-bu="copy" data-copy="${esc(l.copy)}">コピー</button></div>`
+    : `<p class="note">${esc(l.text)}</p>`).join("");
+};
 // 部品を読む（初めて開くときだけ）。engine.js は window.ENGINE を置く（build が足す）
 async function buDeps() {
   if (!BU_E) {
@@ -28,6 +37,7 @@ async function buDeps() {
   }
   BU_READ ??= await import("./lib/read.js");
   BU_BATCH ??= await import("./lib/batch.js"); // 断られたときの待ち方、記録の分け方（src/lib/intake/batch.js。node --test で試す）
+  if (!BU_ST) { BU_ST = await import("./lib/status.js"); window.addEventListener(BU_ST.EVENT, (e) => buInfra(e.detail?.key, e.detail?.state)); } // 基盤の状態（src/lib/intake/status.js）
   // 食材の個数の札を見本で読む部品と見本
   if (!BU_TAGS) { BU_TAGS = await import("./lib/tags.js").catch(() => null); BU_TAGT = await fetch("lib/tag-templates.json").then((r) => r.ok ? r.json() : null).then((j) => j?.digits || null, () => null); }
   // 鍵の枠の食材の絵を照らす見本
@@ -102,7 +112,7 @@ const buPick = () => buPickFiles("video/*", false, (fs2) => buStart(fs2[0]));
 const buPickImages = () => buPickFiles("image/*", true, (fs2) => buStartImages(fs2));
 async function buStart(file, rate = 1) {
   bu.src = "video";
-  bu.resume = null; buBatches = []; bu.trace = []; bu.stats = { dec: {}, cut: {} }; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; buTrace("選んだ", `${(file.size / 1e6).toFixed(1)}MB ${file.type}`);
+  bu.resume = null; buBatches = []; bu.trace = []; buInfraMap.clear(); bu.stats = { dec: {}, cut: {} }; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; buTrace("選んだ", `${(file.size / 1e6).toFixed(1)}MB ${file.type}`);
   buLive(true);
   bu.file = file; bu.rate = rate; bu.error = null; bu.view = "busy"; bu.prog = { step: "load" }; bu.off.clear(); bu.skip.clear(); bu.saved = null;
   renderBulk();
@@ -124,7 +134,7 @@ async function buStart(file, rate = 1) {
 const BU_IMG_MAX = 20; // 一度に選べる画像（10 体分）。数体を想定し、利用枠を一度に使いすぎない
 async function buStartImages(files) {
   if (files.length > BU_IMG_MAX) { bu.error = `画像は ${BU_IMG_MAX} 枚（${BU_IMG_MAX / 2} 体）まで選んでください`; renderBulk(); return; }
-  bu.src = "image"; bu.resume = null; bu.trace = []; bu.stats = null; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; bu.cutBy = "image"; buTrace("選んだ", `画像 ${files.length} 枚`);
+  bu.src = "image"; bu.resume = null; bu.trace = []; buInfraMap.clear(); bu.stats = null; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; bu.cutBy = "image"; buTrace("選んだ", `画像 ${files.length} 枚`);
   buLive(true);
   bu.file = null; bu.rate = 1; bu.error = null; bu.shotErr = null; bu.view = "busy"; bu.prog = { step: "load" }; bu.off.clear(); bu.skip.clear(); bu.saved = null;
   busyOn("bulk"); // 撮影は、読み終えて確かめる段を描くまで待つ
@@ -210,7 +220,7 @@ async function buCall(text, images, opts = {}) {
 const buUseLine = () => {
   const u = bu.use; if (!u?.calls) return "";
   const tok = u.tok >= 1e4 ? `${(u.tok / 1e4).toFixed(1)} 万` : u.tok.toLocaleString();
-  return `<p class="muted use">Claude ${u.calls} 回${u.fails ? `（うち失敗 ${u.fails}）` : ""} / 絵 ${u.bytes < 1e6 ? `${Math.round(u.bytes / 1024)}KB` : `${(u.bytes / 1e6).toFixed(1)}MB`} / 返事 ${u.chars.toLocaleString()} 字 / 推定 ${tok} トークン</p>`;
+  return `<p class="muted use">${esc(buInfraWho())} ${u.calls} 回${u.fails ? `（うち失敗 ${u.fails}）` : ""} / 絵 ${u.bytes < 1e6 ? `${Math.round(u.bytes / 1024)}KB` : `${(u.bytes / 1e6).toFixed(1)}MB`} / 返事 ${u.chars.toLocaleString()} 字 / 推定 ${tok} トークン</p>`;
 };
 async function buReadBatch(b) {
   const run = bu.run?.id ?? null; // 読んでいる間に「最初からやり直す」を押したら、返った答えを捨てる
@@ -278,6 +288,13 @@ async function buRead(only = null) {
       // 返った組の後の回し方は lib/batch.js の afterBatch
       const nx = BU_BATCH.afterBatch({ rl: bu.rl, solo: bu.solo }, b);
       bu.rl = nx.rl; bu.solo = nx.solo;
+      // Claude の読み取りの状態を、基盤の状態の形にして進みに出す（断られた、接続が切れてやり直す、呼べない）
+      const own = BU_ST.fromClaudeCode(b.code);
+      buInfra("claude-read", b.state === "done" ? null
+        : nx.act === "stop" ? (own?.kind === "failed" ? own : { what: "read", who: "Claude", kind: "failed", reason: b.code === "rate_limited" ? "断られ続けました" : null })
+        : nx.act === "head" ? BU_ST.fromClaudeCode("rate_limited", { until: Date.now() + nx.wait * 1000 })
+        : nx.act === "tail" ? BU_ST.fromClaudeCode("upstream_error", { n: (b.tries || 1) + 1, max: 2 })
+        : null);
       if (nx.act === "stop") { stop = true; if (!b.stopAll) buTrace("断られ続けたので止めた", `組 ${b.i}`); }
       else if (nx.act === "head") { bu.pauseUntil = Math.max(bu.pauseUntil || 0, performance.now() + nx.wait * 1000); b.state = "wait"; queue.unshift(b); buTrace("断られたので待つ", `組 ${b.i} ${nx.wait} 秒`); }
       else if (nx.act === "tail") { b.state = "wait"; queue.push(b); buTrace("接続が切れた組を列に戻した", `組 ${b.i}`); }
@@ -285,6 +302,7 @@ async function buRead(only = null) {
     }
   }));
   clearInterval(tick);
+  if (buInfraMap.get("claude-read")?.kind !== "failed") buInfra("claude-read", null);
   // 組の答えのうち、まだ保存に書けていないもの（裏で書いている途中）を待つ。失敗した組と、止めて読めなかった組の状態も残す
   for (const b of list) if (b.state !== "done") { if (b.state === "run") b.state = "wait"; if (b.state === "fail") buRunGroup(b); }
   await Promise.all([...buRunWrites]);
@@ -319,7 +337,7 @@ const buCutLeft = (p) => !p.dur ? null : p.at > 0 && bu.cutT0 != null ? (buSec()
 const buMin = (s) => s < 60 ? "1 分ほど" : `${Math.ceil(s / 60)} 分ほど`;
 const buEta = () => {
   const p = bu.prog || {};
-  if (p.step === "read" && bu.pauseUntil > performance.now()) return `呼び出しが多いと断られたので、${Math.ceil((bu.pauseUntil - performance.now()) / 1000)} 秒待ってから続けます`;
+  if (p.step === "read" && bu.pauseUntil > performance.now()) return "断られた後の待ちが明けたら続けます"; // 待ちの秒は基盤の状態の行（buInfraHtml）が出す
   if (p.step === "read") { const r = buReadLeft(p); return r == null ? "見込みを計算中" : `全体であと ${buMin(r)}`; }
   if (p.step !== "cut") return "見込みを計算中";
   const c = buCutLeft(p), r = bu.prevMed && bu.prevRate && p.dur ? bu.prevMed * Math.ceil(p.dur * bu.prevRate) / BU_PARALLEL : null;
@@ -484,8 +502,10 @@ async function buRunStart() {
     }
     head.placed = true;
     await db.doc(BU_RUN.HEAD).update({ placed: true, imgs: head.imgs, updated_at: new Date().toISOString() });
-  } catch (e) { console.warn("途中の保存を書けなかった", e); buTrace("途中の保存を書けなかった", String(e?.message || e)); bu.run = null; }
+  } catch (e) { console.warn("途中の保存を書けなかった", e); buTrace("途中の保存を書けなかった", String(e?.message || e)); bu.run = null; buInfra("box-save", { what: "save", who: buInfraWho(), kind: "failed", reason: String(e?.message || e?.code || e).slice(0, 80) }); }
 }
+// 基盤の名前（状態の行に出す）。差し込みが window.claude.infra に名前を置いていればそれ、無ければ Claude
+const buInfraWho = () => String(window.claude?.infra || "Claude");
 // 組の状態と答えを残す。読み終えるときに、書いている途中のものを待つ（buRunWrites）
 const buRunWrites = new Set();
 function buRunGroup(b) {
@@ -821,14 +841,14 @@ const buProgHtml = () => {
   const cutNow = p.step === "place" ? `<span class="bu-num">保存しています ${p.k || 0} / ${p.n || 0} 組</span>${bar((p.k || 0) / (p.n || 1))}` : bu.cutRedo ? `別の読み方でやり直しています${p.dur ? bar((p.at || 0) / p.dur) : ""}` : p.dur ? `<span class="bu-num">${Math.floor(p.at || 0)} / ${Math.ceil(p.dur)} 秒</span>${bar((p.at || 0) / p.dur)}` : "動画を開いています";
   if (bu.src === "image") return `<div class="kv">${row("cut", "画像", at > 1 ? `<span class="bu-num">済み（${buFrames.length || "—"} 枚）</span>` : p.step === "place" ? cutNow : "画像を開いています")
     + row("read", "読み取り", at === 2 ? buReadProg(p, bar) : "画像を開いた後")}</div>`
-    + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
+    + buInfraHtml() + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
   return `<div class="kv">${row("cut", "切り出し", at > 1 ? `<span class="bu-num">${buFrames.length ? `済み（${buFrames.length} 枚）` : "済み"}</span>` : at === 1 ? cutNow : "動画を開いています")
     + row("read", "読み取り", at === 2 ? buReadProg(p, bar) : "切り出しの後")}</div>`
-    + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
+    + buInfraHtml() + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
 };
 const buViewBusy = () => bu.prog?.step === "shot" ? `
   <section class="wsec"><h2 class="sh">画像を読み取っています</h2><div class="panel">
-    <p class="muted"><span role="status">${bu.prog.n} 枚の画像を Claude が読んでいます。このページを前面に開いたままにしてください。</span> <span class="bu-num" id="bu-shot-sec">${buMmss(bu.prog.start)}</span></p>
+    <p class="muted"><span role="status">${bu.prog.n} 枚の画像を ${esc(buInfraWho())} が読んでいます。このページを前面に開いたままにしてください。</span> <span class="bu-num" id="bu-shot-sec">${buMmss(bu.prog.start)}</span></p>
   </div></section>` : `
   <section class="wsec"><h2 class="sh">読み取っています</h2><div class="panel">
     <div class="prog" id="bu-prog" data-step="${bu.prog?.step || ""}">${buProgHtml()}</div>
@@ -1027,6 +1047,7 @@ document.addEventListener("click", async (e) => {
   else if (a === "pick-img") buPickImages();
   else if (a === "reread") { bu.dialog = false; bu.stopRead = false; bu.off.clear(); bu.skip.clear(); await buHoldScreen(); try { bu.view = "busy"; renderBulk(); await buRead(buBatches.filter((x) => x.state !== "done")); buLog(); buDecide(buScreens, bu.seconds); } catch (e2) { bu.error = String(e2?.message || e2); bu.view = "before"; renderBulk(); } finally { buRelease(); } }
   else if (a === "go") buSave();
+  else if (a === "copy") { const t = b.dataset.copy || ""; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch {} toast(ok ? "コピーしました" : "コピーできませんでした"); }
   else if (a === "again" || a === "restart") buRestart();
   else if (a === "tobox") { bu.saved = null; bu.view = "before"; bu.items = []; renderBulk(); closeWork(); } // 書き終えたら、作業の画面を閉じて開く前の面へ
 });
