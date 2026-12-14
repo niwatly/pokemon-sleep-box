@@ -23,6 +23,7 @@
    "sample": {
     "images": true
    },
+   "assets": {},
    "mcp": {
     "servers": [
      {

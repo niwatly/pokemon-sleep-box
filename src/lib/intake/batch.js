@@ -1,7 +1,7 @@
 // 一括更新の読み取りの、画面を撮らなくても試せる判断。
 //  - afterBatch：1 組の読み取りが返った後、列をどう回すか（断られたときの待ち方、接続が切れた組の戻し方、1 組ずつ送るか）
 //  - splitLog：読み取りの記録を DB の 1 文書の上限に収める。収まらなければ画面の中身を別の文書に分ける
-//  - joinParts：分けて残した画面の中身を、記録の文書に戻す（前回の読み取り結果から続けるとき）
+//  - joinParts：分けて残した画面の中身を、記録の文書に戻す（記録を調べるとき）
 // ボックス（src/box/app/47-bulk.js）が lib/batch.js として import し、node --test（test/intake-batch.test.mjs）が試す
 
 // 断られた（rate_limited）ときの待ちの秒。1 回目 30 秒、2 回目 60 秒、3 回目 120 秒、4 回目 240 秒。5 回続けて断られたら止める
@@ -33,7 +33,7 @@ export const LOG_MAX = 240000, PART_MAX = 200000;
 const bytes = (x) => new TextEncoder().encode(JSON.stringify(x)).length;
 
 // doc：記録の文書（screens に画面の中身の全部を持つ）。返す値：{ doc, parts }。parts は別の文書に書く画面の配列の配列
-//  1) 大きすぎるときは、調べるためだけの欄（組、時刻の記録、絵の時刻）から外す。screens は「前回の読み取り結果から続ける」に使うので最後まで残す
+//  1) 大きすぎるときは、調べるためだけの欄（組、時刻の記録、絵の時刻）から外す。screens は調べるときの中心なので最後まで残す
 //  2) それでも大きいとき（長い動画）は、画面の中身を PART_MAX ほどずつ分け、この文書には要約と分けた数（parts）を残す。まだ大きければ reads も外す
 export function splitLog(doc0, { max = LOG_MAX, part = PART_MAX } = {}) {
   const doc = { ...doc0 }, screens = doc0.screens || [];

@@ -1474,7 +1474,7 @@
  },
  {
   "id": "S48",
-  "title": "DB に前回の読み取り結果（intake/last-<端末>）が残っていて、まだ更新に使っていない：「前回の読み取り結果から続ける」を押すと、LLM を呼ばずに照合して個体を選ぶ画面になる（2026-11-08。3 体分）",
+  "title": "DB に途中から戻す保存（intake/run）があり、全部の組を読み終えている：ボックス更新を開くと、LLM を呼ばずに照合して確かめる画面から始まる（3 体分）",
   "user": {
    "id": "u_owner",
    "isOwner": true,
@@ -1483,9 +1483,25 @@
   },
   "db": {
    "docs": {
-    "intake/last-other": {
-     "at": "2099-11-08T13:15:34.708Z",
+    "intake/run": {
+     "v": 1,
+     "id": "r_test",
+     "batch": "b_test",
+     "stamp": "s1",
+     "src": "video",
      "seconds": 46.8,
+     "groups": 1,
+     "imgs": true,
+     "placed": true,
+     "written": false,
+     "created_at": "2099-11-08T13:15:34.708Z",
+     "updated_at": "2099-11-08T13:15:34.708Z"
+    },
+    "intake/run-0": {
+     "run": "r_test",
+     "i": 0,
+     "tiles": [],
+     "state": "done",
      "screens": [
       {
        "batch": 0,
@@ -1728,12 +1744,6 @@
    },
    {
     "click": "#cmenu [data-act=\"bulk\"]"
-   },
-   {
-    "waitFor": ".bu [data-bu=resume]"
-   },
-   {
-    "click": ".bu [data-bu=resume]"
    },
    {
     "waitFor": ".bu [data-bu=go]"
@@ -3300,7 +3310,7 @@
  },
  {
   "id": "S126",
-  "title": "S125 で「取り消す」：束を DB から消し、正本に重ね直す。取り消しの行と反映待ちの印が消える（確認は出さない）",
+  "title": "S125 で「取り消す」：確認「一括登録を取り消しますか」で「取り消す」を押すと、束を DB から消し、正本に重ね直す。取り消しの行と反映待ちの印が消える",
   "user": {
    "id": "u_owner",
    "isOwner": true,
@@ -3340,6 +3350,12 @@
     "click": "#list [data-bulkundo]"
    },
    {
+    "waitFor": "#budlg [data-budlg=ok]"
+   },
+   {
+    "click": "#budlg [data-budlg=ok]"
+   },
+   {
     "check": "new Promise((ok) => { const t = setInterval(() => { if (!document.querySelector('#list .undo')) { clearInterval(t); ok(true); } }, 50); })"
    }
   ],
@@ -3356,7 +3372,7 @@
  },
  {
   "id": "S127",
-  "title": "「前回の読み取り結果から続ける」で、動画の結果と一緒に、画像で読み直した結果（記録の shots）も戻す：上の画面だけだったぬっのが、画像の 2 画面で更新に入る（2026-11-11 利用者「やり直しデータの範囲に画像登録の結果も含めたい」）",
+  "title": "途中から戻す保存に、画像で読み直した結果（intake/run-sel の shots）があると、開いたときに同じ個体（読んだ名前と画面の時刻）に当て直す：上の画面だけだったにるたが、画像の 2 画面で更新に入る（2026-11-11 利用者「やり直しデータの範囲に画像登録の結果も含めたい」）",
   "user": {
    "id": "u_owner",
    "isOwner": true,
@@ -3365,9 +3381,25 @@
   },
   "db": {
    "docs": {
-    "intake/last-other": {
-     "at": "2099-01-01T00:00:00.000Z",
+    "intake/run": {
+     "v": 1,
+     "id": "r_test",
+     "batch": "b_test",
+     "stamp": "s1",
+     "src": "video",
      "seconds": 47,
+     "groups": 1,
+     "imgs": true,
+     "placed": true,
+     "written": false,
+     "created_at": "2099-01-01T00:00:00.000Z",
+     "updated_at": "2099-01-01T00:00:00.000Z"
+    },
+    "intake/run-0": {
+     "run": "r_test",
+     "i": 0,
+     "tiles": [],
+     "state": "done",
      "screens": [
       {
        "batch": 0,
@@ -5589,10 +5621,14 @@
        ],
        "t": 45.21
       }
-     ],
+     ]
+    },
+    "intake/run-sel": {
+     "run": "r_test",
+     "sels": [],
      "shots": [
       {
-       "target": 20,
+       "key": "にるた|15.33|",
        "screens": [
         {
          "nickname": "にるた",
@@ -5656,7 +5692,8 @@
         }
        ]
       }
-     ]
+     ],
+     "at": "2099-01-01T00:00:00.000Z"
     }
    }
   },
@@ -5669,12 +5706,6 @@
    },
    {
     "click": "#cmenu [data-act=\"bulk\"]"
-   },
-   {
-    "waitFor": "#bulk [data-bu=\"resume\"]"
-   },
-   {
-    "click": "#bulk [data-bu=\"resume\"]"
    },
    {
     "waitFor": "#bulk .vals"
