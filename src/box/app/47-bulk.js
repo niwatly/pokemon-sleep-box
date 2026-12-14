@@ -11,7 +11,9 @@
 //  M4 確かめる：ゲームの個体の画面の並びのカード。「更新する」で変更の束を DB に書き（lib/writeback.js の queue）、ボックスに重ねて出す
 // 正本（GitHub）への保存は 1 日 1 回の予定のタスク（docs/writeback-runbook.md）。それまでは一覧の札に「反映待ち」の印
 // 切り出しの決まりと値（見る間隔、変わり目、同じ画面とみなす差）は lib/cut.js（src/lib/intake/cut.js）が持つ
-const BU_PER = 4, BU_PARALLEL = 2;
+// 読み取りの組を並べる数。Claude は 2 組ずつ送り、前面から外れると次を送らない。基盤の窓口（window.claude.hints）が数を出せば、それに従う
+//  （Muse はチャットへ移ると前面から外れるので、組を一度に全部置く）
+const BU_PER = 4, BU_PARALLEL = Math.max(1, Number(window.claude?.hints?.readParallel) || 2);
 const BU_LOCK = [10, 25, 50, 70, 80]; // サブスキルの開放レベル
 // サブスキルの等級（金 1・銀 2・白 3）
 const BU_TIER = { "きのみの数S": 1, "おてつだいボーナス": 1, "睡眠EXPボーナス": 1, "げんき回復ボーナス": 1, "ゆめのかけらボーナス": 1, "リサーチEXPボーナス": 1, "スキルレベルアップM": 1,
@@ -84,8 +86,8 @@ const buSec = () => +((performance.now() - BU_T0) / 1000).toFixed(2);
 const buTrace = (ev, note = "") => { if (bu.trace && bu.trace.length < 400) bu.trace.push([buSec(), ev, note, document.visibilityState]); };
 document.addEventListener("visibilitychange", () => { if (bu.view === "busy") buTrace(document.hidden ? "前面から外れた" : "前面に戻った", bu.prog?.step || ""); });
 
-// canvas を JPEG にする
-const buJpeg = (c) => new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+// canvas を JPEG にする。基盤の窓口が作り方を出せば、それを使う（Muse の Android では toBlob が 1 枚 7 秒ほどかかり、Worker で作る）
+const buJpeg = (c) => (window.claude?.hints?.jpeg ? window.claude.hints.jpeg(c) : new Promise((res) => c.toBlob(res, "image/jpeg", 0.85)));
 
 // ── M1 切り出し ──
 let buWake = null, buHold = 0;
@@ -99,9 +101,11 @@ document.addEventListener("visibilitychange", () => {
   buLock();
   if (buVideo && buVideo.paused && !buVideo.ended && bu.prog?.step === "cut" && bu.cutBy === "play") buVideo.play().catch(() => {});
 });
+let buPickInp = null;
 // ファイルを選ぶ画面を開く（動画、画像、確かめる段の画像で読み直すで共通）。onFiles は選んだファイルの配列を受け取る
 function buPickFiles(accept, multiple, onFiles, onNoPicker) {
   const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.multiple = multiple;
+  buPickInp = inp; // 選ぶ画面が開いている間、入力欄を持っておく（文書に足さない入力欄は、選ぶ画面の間に片付けられると change が届かない、とみて）
   inp.addEventListener("change", () => { const fs2 = [...inp.files]; if (fs2.length) onFiles(fs2); }, { once: true });
   // Android の Claude アプリの閲覧画面は、ファイルを選ぶ画面を開かずに、すぐ取り消し（cancel）を返す。人が取り消すには 0.5 秒より長くかかるので、それより早い取り消しは「この画面では選べない」とみて、Chrome で開くよう案内する
   const t0 = performance.now();
@@ -110,7 +114,10 @@ function buPickFiles(accept, multiple, onFiles, onNoPicker) {
 }
 const buPick = () => buPickFiles("video/*", false, (fs2) => buStart(fs2[0]));
 const buPickImages = () => buPickFiles("image/*", true, (fs2) => buStartImages(fs2));
+// 読み取りの回の番号（bu.gen）。始め直す、選び直す、続けるたびに増やす。前の回の処理が後から返っても、番号が変わっていれば画面と状態に触らない
+//  （前の回の読み取りが止まった後に、新しく選んだ回の画面を「選ぶ所」に戻していた）
 async function buStart(file, rate = 1) {
+  const g = bu.gen = (bu.gen || 0) + 1;
   bu.src = "video";
   bu.resume = null; buBatches = []; bu.trace = []; buInfraMap.clear(); bu.stats = { dec: {}, cut: {} }; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; buTrace("選んだ", `${(file.size / 1e6).toFixed(1)}MB ${file.type}`);
   buLive(true);
@@ -123,17 +130,18 @@ async function buStart(file, rate = 1) {
     buTrace("切り出し済み", `${buFrames.length} 枚（${bu.cutBy}）`);
     await buRunStart();
     await buRead();
-    if (bu.stopRead) return;
+    if (bu.stopRead || g !== bu.gen) return;
     buTrace("読み取り済み", `${buScreens.length} 画面`);
     buLog();
     buDecide(buScreens, bu.seconds);
-  } catch (e) { bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
-  finally { buRelease(); buLive(false); }
+  } catch (e) { if (g !== bu.gen) return; bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
+  finally { buRelease(); if (g === bu.gen) buLive(false); }
 }
 // 画像（スクリーンショット）から読む。動画の buStart と同じ段を通り、切り出し（buCut）の代わりに画像を画面にする（buImgFrames、buImgTiles）
 const BU_IMG_MAX = 20; // 一度に選べる画像（10 体分）。数体を想定し、利用枠を一度に使いすぎない
 async function buStartImages(files) {
   if (files.length > BU_IMG_MAX) { bu.error = `画像は ${BU_IMG_MAX} 枚（${BU_IMG_MAX / 2} 体）まで選んでください`; renderBulk(); return; }
+  const g = bu.gen = (bu.gen || 0) + 1;
   bu.src = "image"; bu.resume = null; bu.trace = []; buInfraMap.clear(); bu.stats = null; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; bu.cutBy = "image"; buTrace("選んだ", `画像 ${files.length} 枚`);
   buLive(true);
   bu.file = null; bu.rate = 1; bu.error = null; bu.shotErr = null; bu.view = "busy"; bu.prog = { step: "load" }; bu.off.clear(); bu.skip.clear(); bu.saved = null;
@@ -148,12 +156,12 @@ async function buStartImages(files) {
     buTrace("画像を画面にした", `${buFrames.length} 枚`);
     await buRunStart();
     await buRead();
-    if (bu.stopRead) return;
+    if (bu.stopRead || g !== bu.gen) return;
     buTrace("読み取り済み", `${buScreens.length} 画面`);
     buLog();
     buDecide(buScreens, 0);
-  } catch (e) { bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
-  finally { buRelease(); buLive(false); busyOff("bulk"); }
+  } catch (e) { if (g !== bu.gen) return; bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
+  finally { buRelease(); if (g === bu.gen) buLive(false); busyOff("bulk"); }
 }
 // デコーダで取り出す形を先に試し、使えなければ（形式に対応しない、途中で失敗した）再生して読む形でやり直す
 let BU_FR = null, BU_CUT = null, BU_TAGS = null, BU_TAGT = null, BU_TAGR = null;
@@ -257,6 +265,7 @@ const buScreensOf = (tl, arr, batch) => tl.flatMap((t, j) => t.fr.map((f, k) => 
 async function buRead(only = null) {
   if (!buSample) throw new Error(`この画面ではページの Claude を呼べないので、${bu.src === "image" ? "画像" : "動画"}を読めません`);
   bu.rl = 0; bu.pauseUntil = 0; // 断られた回数と待ち（下の列の回し方）
+  const g0 = bu.gen;
   if (!only) { if (!buBatches.length) buMakeBatches(); buScreens = []; bu.reads = []; }
   bu.reads ??= [];
   const list = only || buBatches;
@@ -274,7 +283,7 @@ async function buRead(only = null) {
   bu.solo = false;
   await Promise.all(Array.from({ length: BU_PARALLEL }, async () => {
     while (!stop && queue.length) {
-      if (bu.stopRead) { stop = true; break; } // 「最初からやり直す」
+      if (bu.stopRead || bu.gen !== g0) { stop = true; break; } // 「最初からやり直す」、別の回が始まった
       // 前面に戻った直後と、失敗した直後は、1 組ずつ送る。1 組が読めたら並べて送るのに戻す
       if (document.hidden) { await buFront(); bu.solo = true; }
       while (bu.solo && soloBusy) await new Promise((ok) => setTimeout(ok, 200));
@@ -520,6 +529,7 @@ const buImgGet = (ref) => fetch(`/_blob/${ref}`).then((r) => { if (!r.ok) throw 
 // 開いたときに保存があれば、そこから続ける。読んでいない組があれば読み取りの画面から自動で続け、無ければ確かめる画面
 async function buResume() {
   const r = bu.resume; bu.resume = null; if (!r) return;
+  const g = bu.gen = (bu.gen || 0) + 1;
   const h = r.head;
   Object.assign(bu, { run: h, src: h.src || "video", seconds: h.seconds || 0, file: null, cutBy: null, rate: 1, error: null, shotErr: null, saved: null, trace: [], reads: [], use: null, stopRead: false, sel: r.sel?.run === h.id ? r.sel : null });
   bu.off.clear(); bu.skip.clear();
@@ -533,11 +543,11 @@ async function buResume() {
   try {
     if (!buSample) throw new Error("この画面ではページの Claude を呼べないので、続きを読めません");
     await buRead(buBatches.filter((b) => b.state === "wait"));
-    if (bu.stopRead) return;
+    if (bu.stopRead || g !== bu.gen) return;
     buLog();
     buDecide(buScreens, bu.seconds);
-  } catch (e) { bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
-  finally { buRelease(); buLive(false); }
+  } catch (e) { if (g !== bu.gen) return; bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
+  finally { buRelease(); if (g === bu.gen) buLive(false); }
 }
 // 確かめる画面で選んだ内容（勧めから変えた行だけ）と、画像で読み直した結果
 const buSelJson = () => !BU_RUN ? "" : JSON.stringify({
@@ -572,14 +582,19 @@ function buSelApply(sel) {
   }
   if (dropped) buTrace("選んだ内容を勧めに戻した", `${dropped} 体`);
 }
+// 読み取りの答えを基盤が取っておく形（Muse は指示と絵が同じなら頼まずに前の答えを返す）では、その答えも捨てる。基盤の窓口（window.claude.hints）に
+//  forgetReads があれば呼ぶ。開き直して続けるときの使い回しは残し、始め直すと一括登録の取り消しでだけ捨てる（2026-12-14 持ち主「始め直すで捨てる」）
+const buForget = () => Promise.resolve(window.claude?.hints?.forgetReads?.()).catch((e) => console.warn("読み取りの答えを捨てられなかった", e));
 // 最初からやり直す：保存と画像を捨て、動画・画像を選ぶ所に戻る。読み取りの途中なら、残りを送らずに止める（返ってきた答えは捨てる）
 async function buRestart() {
   if (bu.run && !(await buConfirm({ title: "最初からやり直しますか", body: "読み取った結果と選んだ内容を捨てて、動画・画像を選ぶ所に戻ります。", ok: "やり直す" }))) return;
   const old = bu.run;
+  bu.gen = (bu.gen || 0) + 1;
   bu.run = null; bu.stopRead = bu.view === "busy"; bu.resume = null; bu.sel = null; bu.shots = [];
   bu.view = "before"; bu.items = []; bu.error = null; bu.shotErr = null; bu.selErr = false; bu.prog = null; buBatches = []; buScreens = []; bu.off.clear(); bu.skip.clear();
   renderBulk();
   if (old) await buRunClean(old).catch((e) => console.warn("途中の保存を消せなかった", e));
+  await buForget();
 }
 // 戻せない操作の前の確認（デザインシステムの「確認」。形は .cdlg）。やめる・Esc・端末の「戻る」で false
 function buConfirm({ title, body, ok }) {

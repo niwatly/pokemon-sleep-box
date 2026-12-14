@@ -210,6 +210,7 @@ function bulkNote(bundles) {
 async function bulkUndo(k) {
   const x = BULKS.get(k); if (!x || !WB?.db) return;
   for (const id of x.ids) await WB.db.collection(WB.wb.COLLECTION).doc(id).delete();
+  await buForget(); // 読み取りの答えも捨てる（47-bulk.js）。選び直した同じ動画を、前の答えで済ませない
   bu.resume = undefined; bu.saved = null; bu.view = "before"; bu.items = [];
   PENDING.clear(); REMOVED.clear(); BULKS.clear();
   data.db = await overlayPending(structuredClone(BASE_DB));
