@@ -8,7 +8,7 @@
 //  sample：読み取りの依頼を put_job で置き、チャットの Muse が put_answer で書いた答えを get_answer で拾う。同じ指示と絵には同じ id を付ける
 //  assets：絵を put_frame / get_frame / del_frame で置く。/_blob/<id> の fetch をそこから返す
 //  comments、mcp：無い（画面は「この画面では使えない」の形で出す）
-//  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数）
+//  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数、forgetReads：取っておいた読み取りの答えを捨てる関数）
 //  infra：基盤の名前（進みの面の「基盤の状態」に出す）
 // 束の中のファイル（window.__MUSE_FILES__。build が dist/box の JSON、絵、CSS を path → {t: 種類, s: 文字} か {t, d: base64} で入れる）は、相対パスの fetch とリンクに答える。
 //  束に入れたスクリプト（window.__MUSE_SCRIPTS__）は、ページが <script src> を足したときに読み終えたことにする。
@@ -130,6 +130,7 @@
 
   // ── sample：DB を通してチャットの Muse に読んでもらう。待つ間は「チャットに送る文」を基盤の状態に出す
   const waiting = new Set();
+  let gen = 0; // forgetReads で増やす。待っている読み取りは、増えたら答えを待つのをやめる
   const badge = () => say("muse-ask", waiting.size ? { what: "read", who: WHO, kind: "ask", copy: ASK, n: waiting.size } : null);
   const done = (text, opts) => { if (opts.onText) opts.onText({ text, delta: text }); return { text, truncated: false, modelTierApplied: "muse" }; };
   const sample = Object.assign(async (text, opts = {}) => {
@@ -139,11 +140,13 @@
     const id = "h" + [...new Uint8Array(h)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
     const a0 = await call("get_answer", { id }).catch(() => null);
     if (a0 && a0.text != null) return done(a0.text, opts);
+    const g = gen;
     await call("put_job", { id, text, images });
     waiting.add(id); badge();
     try {
       for (;;) {
         await wait(3000);
+        if (g !== gen) throw err("aborted", "読み取りを捨てた");
         const a = await call("get_answer", { id }).catch(() => null);
         if (a && a.text != null) return done(a.text, opts);
       }
@@ -179,10 +182,13 @@
     return new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
   };
 
+  // hints.forgetReads：取っておいた読み取りの依頼と答えを全部捨てる（ページが始め直すときと一括登録を取り消すときに呼ぶ）
+  const forgetReads = async () => { gen++; waiting.clear(); badge(); await call("clear_jobs", {}); };
+
   const ns = { user, sample, assets, comments: null, mcp: null };
   window.claude = {
     infra: WHO,
-    hints: { readParallel: 64, jpeg },
+    hints: { readParallel: 64, jpeg, forgetReads },
     use: async (name) => (name === "db" ? (dbReady ??= openDb().catch((e) => { dbReady = null; throw e; })) : ns[name] ?? null),
   };
 })();

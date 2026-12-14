@@ -574,6 +574,9 @@ function buSelApply(sel) {
   }
   if (dropped) buTrace("選んだ内容を勧めに戻した", `${dropped} 体`);
 }
+// 読み取りの答えを基盤が取っておく形（Muse は指示と絵が同じなら頼まずに前の答えを返す）では、その答えも捨てる。基盤の窓口（window.claude.hints）に
+//  forgetReads があれば呼ぶ。開き直して続けるときの使い回しは残し、始め直すと一括登録の取り消しでだけ捨てる（2026-12-14 持ち主「始め直すで捨てる」）
+const buForget = () => Promise.resolve(window.claude?.hints?.forgetReads?.()).catch((e) => console.warn("読み取りの答えを捨てられなかった", e));
 // 最初からやり直す：保存と画像を捨て、動画・画像を選ぶ所に戻る。読み取りの途中なら、残りを送らずに止める（返ってきた答えは捨てる）
 async function buRestart() {
   if (bu.run && !(await buConfirm({ title: "最初からやり直しますか", body: "読み取った結果と選んだ内容を捨てて、動画・画像を選ぶ所に戻ります。", ok: "やり直す" }))) return;
@@ -582,6 +585,7 @@ async function buRestart() {
   bu.view = "before"; bu.items = []; bu.error = null; bu.shotErr = null; bu.selErr = false; bu.prog = null; buBatches = []; buScreens = []; bu.off.clear(); bu.skip.clear();
   renderBulk();
   if (old) await buRunClean(old).catch((e) => console.warn("途中の保存を消せなかった", e));
+  await buForget();
 }
 // 戻せない操作の前の確認（デザインシステムの「確認」。形は .cdlg）。やめる・Esc・端末の「戻る」で false
 function buConfirm({ title, body, ok }) {

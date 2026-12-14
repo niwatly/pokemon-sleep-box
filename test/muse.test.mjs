@@ -42,6 +42,7 @@ test("偽のスペースで開く", async () => {
     del_frame: ({ id }) => { delete frames[id]; return { ok: true }; },
     get_answer: () => null,
     put_job: () => ({ ok: true }),
+    clear_jobs: () => ({ ok: true }),
   };
   try {
     const p = await (await browser.newContext({ locale: "ja-JP", timezoneId: "Asia/Tokyo", deviceScaleFactor: 1 })).newPage();
@@ -78,6 +79,7 @@ test("偽のスペースで開く", async () => {
       const up = await a.upload(new Blob([new Uint8Array([1, 2, 3])], { type: "image/jpeg" }));
       const back = new Uint8Array(await (await window.__boxFetch(up.url)).arrayBuffer());
       await a.delete(up.id);
+      await c.hints.forgetReads();
       return { infra: c.infra, par: c.hints.readParallel, jpeg: typeof c.hints.jpeg, comments: await c.use("comments"), back: [...back] };
     });
     assert.deepEqual(w, { infra: "Muse", par: 64, jpeg: "function", comments: null, back: [1, 2, 3] });
@@ -93,6 +95,7 @@ test("偽のスペースで開く", async () => {
     assert.deepEqual(db["test/x"], { v: 1 }, "db の書き込みが db_put に届く");
     assert.deepEqual(frames, {}, "絵は del_frame で消える");
     assert.ok(calls.includes("db_load"), "開くときに db_load を呼ぶ");
+    assert.ok(calls.includes("clear_jobs"), "forgetReads は clear_jobs を呼ぶ");
     assert.equal(await p.evaluate(() => window.__sa), calls.length, "アクションは入口が置いた window.__spaceActions を通る");
     assert.deepEqual(miss, [], "相対パスのファイルを配信に取りに行かない");
     assert.deepEqual([...new Set(errors)], [], "コンソールとページのエラー");
