@@ -205,11 +205,11 @@ let BASE_DB = null; // 正本の写し（取り消した後に、残りの束を
 function bulkNote(bundles) {
   for (const b of bundles || []) { if (b.kind !== "bulk") continue; const k = b.batch || b.id, x = BULKS.get(k) || { ids: [], counts: b.counts || null, dev: b.dev || null }; if (!x.ids.includes(b.id)) x.ids.push(b.id); BULKS.set(k, x); }
 }
-// 束を DB から消し、正本に残りの束を重ね直す（新しい画面は作らない。確認も出さない：取り消した後も「前回の読み取り結果から続ける」で戻れる）
+// 束を DB から消し、正本に残りの束を重ね直す（新しい画面は作らない）。
+//  更新し終えた時点で読み取り結果は消しているので、取り消すと戻れない。押したときに確認を出す（47-bulk.js の buConfirm）
 async function bulkUndo(k) {
   const x = BULKS.get(k); if (!x || !WB?.db) return;
   for (const id of x.ids) await WB.db.collection(WB.wb.COLLECTION).doc(id).delete();
-  if (x.dev) Promise.resolve().then(() => WB.db.doc(`intake/last-${x.dev}`).update({ saved_at: null })).catch(() => {}); // 読み取り結果を、また続きの候補にする
   bu.resume = undefined; bu.saved = null; bu.view = "before"; bu.items = [];
   PENDING.clear(); REMOVED.clear(); BULKS.clear();
   data.db = await overlayPending(structuredClone(BASE_DB));
@@ -218,6 +218,7 @@ async function bulkUndo(k) {
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-bulkundo]"); if (!b) return;
+  if (!(await buConfirm({ title: "一括登録を取り消しますか", body: "読み取った結果は残っていないので、もう一度登録するときは動画・画像を選び直します。", ok: "取り消す" }))) return;
   b.disabled = true;
   try { await bulkUndo(b.dataset.bulkundo); } catch (e2) { b.disabled = false; console.warn("一括登録を取り消せなかった", e2); }
 });

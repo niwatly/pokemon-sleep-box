@@ -17,9 +17,18 @@ const BU_LOCK = [10, 25, 50, 70, 80]; // サブスキルの開放レベル
 const BU_TIER = { "きのみの数S": 1, "おてつだいボーナス": 1, "睡眠EXPボーナス": 1, "げんき回復ボーナス": 1, "ゆめのかけらボーナス": 1, "リサーチEXPボーナス": 1, "スキルレベルアップM": 1,
   "おてつだいスピードM": 2, "食材確率アップM": 2, "スキル確率アップM": 2, "スキルレベルアップS": 2, "最大所持数アップM": 2, "最大所持数アップL": 2,
   "おてつだいスピードS": 3, "食材確率アップS": 3, "スキル確率アップS": 3, "最大所持数アップS": 3 };
-const bu = { view: "before", rate: 1, items: [], off: new Set(), skip: new Set(), show: new Set(), rows: new Set(), pv: null, shots: [], dialog: false, saved: null, focus: null, prog: null, error: null, failed: 0, seconds: 0, use: null, prevMed: null, prevRate: null };
-let BU_E = null, BU_DEX = null, BU_READ = null, BU_BATCH = null, buSample = undefined, buVideo = null, buFrames = [], buTiles = [], buGroups = [], buScreens = [], buBatches = [];
+const bu = { view: "before", rate: 1, run: null, sel: null, items: [], off: new Set(), skip: new Set(), show: new Set(), rows: new Set(), pv: null, shots: [], dialog: false, saved: null, focus: null, prog: null, error: null, failed: 0, seconds: 0, use: null, prevMed: null, prevRate: null };
+let BU_E = null, BU_DEX = null, BU_READ = null, BU_BATCH = null, BU_RUN = null, BU_ST = null, buSample = undefined, buAssets = undefined, buVideo = null, buFrames = [], buTiles = [], buGroups = [], buScreens = [], buBatches = [];
 
+// 基盤の状態（lib/status.js の形）を key ごとに持ち、進みの表示に出す。ページの外の差し込みは EVENT で、ボックス自身（Claude の読み取り、途中の保存）は直に置く
+const buInfraMap = new Map();
+const buInfra = (key, st) => { if (!key) return; if (st) buInfraMap.set(String(key), st); else buInfraMap.delete(String(key)); if (bu.view === "busy") renderBulkProg(); };
+const buInfraHtml = () => {
+  if (!BU_ST || !buInfraMap.size) return "";
+  return BU_ST.linesOf(buInfraMap).map((l) => l.tone === "neutral" ? `<p class="muted">${esc(l.text)}</p>`
+    : l.copy ? `<div class="note neutral"><p>${esc(l.text)}</p><button type="button" class="btnt" data-bu="copy" data-copy="${esc(l.copy)}">コピー</button></div>`
+    : `<p class="note">${esc(l.text)}</p>`).join("");
+};
 // 部品を読む（初めて開くときだけ）。engine.js は window.ENGINE を置く（build が足す）
 async function buDeps() {
   if (!BU_E) {
@@ -28,6 +37,7 @@ async function buDeps() {
   }
   BU_READ ??= await import("./lib/read.js");
   BU_BATCH ??= await import("./lib/batch.js"); // 断られたときの待ち方、記録の分け方（src/lib/intake/batch.js。node --test で試す）
+  if (!BU_ST) { BU_ST = await import("./lib/status.js"); window.addEventListener(BU_ST.EVENT, (e) => buInfra(e.detail?.key, e.detail?.state)); } // 基盤の状態（src/lib/intake/status.js）
   // 食材の個数の札を見本で読む部品と見本
   if (!BU_TAGS) { BU_TAGS = await import("./lib/tags.js").catch(() => null); BU_TAGT = await fetch("lib/tag-templates.json").then((r) => r.ok ? r.json() : null).then((j) => j?.digits || null, () => null); }
   // 鍵の枠の食材の絵を照らす見本
@@ -40,27 +50,26 @@ async function buDeps() {
     buSample = await within(window.claude.use("sample"), 5000).catch(() => null);
     if (buSample) { const lim = await buSample.limits().catch(() => null); if (!lim?.images) buSample = null; else bu.maxImages = Math.min(4, lim.images.maxCount || 4); }
   }
-  // 前回の読み取り結果が残っていて、まだ更新に使っていなければ、そこから続けられるようにする
+  BU_RUN ??= await import("./lib/run.js"); // 途中から戻す保存の決まり（src/lib/intake/run.js。node --test で試す）
+  // 画像の置き場（Claude の Artifact の assets）。使えない（宣言していない、編集できない人）ときは画像を残さず、読み終えた後からだけ戻す
+  if (buAssets === undefined) buAssets = await within(window.claude.use("assets"), 5000).catch(() => null);
+  // 途中から戻す保存を読む（開いて初めの 1 回だけ。同じページの中で開き直したときは、ページが持つ状態を正とする）
   if (bu.resume === undefined) {
     bu.resume = null;
-    // ボックスの DB の準備（WB）を待たずに、DB を直接取る（WB がまだ無いと、残っている結果を見落とした）
+    // ボックスの DB の準備（WB）を待たずに、DB を直接取る（WB がまだ無いと、残っている保存を見落とした）
     const cdb = await within(window.claude.use("db"), 5000).catch(() => null);
+    bu.cdb = cdb;
+    // 残りの見込みの初めの値は、調べるための記録（intake/last-<端末>）の reads から取る
     const d = cdb ? await within(cdb.doc(`intake/last-${buDev()}`).get(), 5000).catch(() => null) : null;
-    let v = d?.exists ? d.data() : null;
-    // 長い動画の画面の中身は、別の文書に分けて残している（buLog）。あれば戻して、続きから使えるようにする
-    if (v?.parts > 0 && cdb) {
-      const ps = await Promise.all(Array.from({ length: v.parts }, (_, k) => within(cdb.doc(`intake/last-${buDev()}-${k + 1}`).get(), 5000).then((x) => (x?.exists ? x.data() : null), () => null)));
-      v = BU_BATCH.joinParts(v, ps);
-    }
-    buPrev(v);
-    if (v && !v.saved_at && Array.isArray(v.screens) && v.screens.length && v.screens.some((x) => x.ingredients || x.subskills) && Date.now() - Date.parse(v.at) < 7 * 864e5) bu.resume = { at: v.at, n: v.screens.length, seconds: v.seconds || 0, screens: v.screens, shots: Array.isArray(v.shots) ? v.shots : [], src: v.src || "video", failed: v.failed_batches || 0 };
+    buPrev(d?.exists ? d.data() : null);
+    if (cdb) bu.resume = await buRunLoad(cdb).catch((e) => { console.warn("途中の保存を読めなかった", e); return null; });
   }
 }
 // 作業の画面を開いたときに呼ばれる。
 //  閉じても bu は消さないので、読み取り中や確かめる段で閉じて開き直すと、同じ段から続く
 function openBulk() {
   renderBulk();
-  buDeps().then(() => { renderBulk(); if (window.__BULK__ && bu.view === "before") buDecide(window.__BULK__.screens, window.__BULK__.seconds || 0); }, (e) => { bu.error = String(e?.message || e); renderBulk(); });
+  buDeps().then(() => { renderBulk(); if (window.__BULK__ && bu.view === "before") buDecide(window.__BULK__.screens, window.__BULK__.seconds || 0); else if (bu.resume && bu.view === "before") buResume(); }, (e) => { bu.error = String(e?.message || e); renderBulk(); });
 }
 
 // ボックスの個体を、読み取りと同じ形の写しにする（照合の相手）
@@ -103,7 +112,7 @@ const buPick = () => buPickFiles("video/*", false, (fs2) => buStart(fs2[0]));
 const buPickImages = () => buPickFiles("image/*", true, (fs2) => buStartImages(fs2));
 async function buStart(file, rate = 1) {
   bu.src = "video";
-  bu.resume = null; bu.trace = []; bu.stats = { dec: {}, cut: {} }; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; buTrace("選んだ", `${(file.size / 1e6).toFixed(1)}MB ${file.type}`);
+  bu.resume = null; buBatches = []; bu.trace = []; buInfraMap.clear(); bu.stats = { dec: {}, cut: {} }; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; buTrace("選んだ", `${(file.size / 1e6).toFixed(1)}MB ${file.type}`);
   buLive(true);
   bu.file = file; bu.rate = rate; bu.error = null; bu.view = "busy"; bu.prog = { step: "load" }; bu.off.clear(); bu.skip.clear(); bu.saved = null;
   renderBulk();
@@ -112,7 +121,9 @@ async function buStart(file, rate = 1) {
     bu.seconds = 0;
     await buCut();
     buTrace("切り出し済み", `${buFrames.length} 枚（${bu.cutBy}）`);
+    await buRunStart();
     await buRead();
+    if (bu.stopRead) return;
     buTrace("読み取り済み", `${buScreens.length} 画面`);
     buLog();
     buDecide(buScreens, bu.seconds);
@@ -123,7 +134,7 @@ async function buStart(file, rate = 1) {
 const BU_IMG_MAX = 20; // 一度に選べる画像（10 体分）。数体を想定し、利用枠を一度に使いすぎない
 async function buStartImages(files) {
   if (files.length > BU_IMG_MAX) { bu.error = `画像は ${BU_IMG_MAX} 枚（${BU_IMG_MAX / 2} 体）まで選んでください`; renderBulk(); return; }
-  bu.src = "image"; bu.resume = null; bu.trace = []; bu.stats = null; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; bu.cutBy = "image"; buTrace("選んだ", `画像 ${files.length} 枚`);
+  bu.src = "image"; bu.resume = null; bu.trace = []; buInfraMap.clear(); bu.stats = null; bu.use = null; bu.cutRedo = false; bu.cutT0 = null; bu.cutBy = "image"; buTrace("選んだ", `画像 ${files.length} 枚`);
   buLive(true);
   bu.file = null; bu.rate = 1; bu.error = null; bu.shotErr = null; bu.view = "busy"; bu.prog = { step: "load" }; bu.off.clear(); bu.skip.clear(); bu.saved = null;
   busyOn("bulk"); // 撮影は、読み終えて確かめる段を描くまで待つ
@@ -133,9 +144,11 @@ async function buStartImages(files) {
     bu.seconds = 0;
     await buDeps();
     if (!buSample) throw new Error("この画面ではページの Claude を呼べないので、画像を読めません");
-    buFrames = await buImgFrames(files); buTiles = buImgTiles(buFrames); buGroups = [];
+    buFrames = await buImgFrames(files); buTiles = buImgTiles(buFrames); buGroups = []; buBatches = [];
     buTrace("画像を画面にした", `${buFrames.length} 枚`);
+    await buRunStart();
     await buRead();
+    if (bu.stopRead) return;
     buTrace("読み取り済み", `${buScreens.length} 画面`);
     buLog();
     buDecide(buScreens, 0);
@@ -207,16 +220,18 @@ async function buCall(text, images, opts = {}) {
 const buUseLine = () => {
   const u = bu.use; if (!u?.calls) return "";
   const tok = u.tok >= 1e4 ? `${(u.tok / 1e4).toFixed(1)} 万` : u.tok.toLocaleString();
-  return `<p class="muted use">Claude ${u.calls} 回${u.fails ? `（うち失敗 ${u.fails}）` : ""} / 絵 ${u.bytes < 1e6 ? `${Math.round(u.bytes / 1024)}KB` : `${(u.bytes / 1e6).toFixed(1)}MB`} / 返事 ${u.chars.toLocaleString()} 字 / 推定 ${tok} トークン</p>`;
+  return `<p class="muted use">${esc(buInfraWho())} ${u.calls} 回${u.fails ? `（うち失敗 ${u.fails}）` : ""} / 絵 ${u.bytes < 1e6 ? `${Math.round(u.bytes / 1024)}KB` : `${(u.bytes / 1e6).toFixed(1)}MB`} / 返事 ${u.chars.toLocaleString()} 字 / 推定 ${tok} トークン</p>`;
 };
 async function buReadBatch(b) {
+  const run = bu.run?.id ?? null; // 読んでいる間に「最初からやり直す」を押したら、返った答えを捨てる
   b.state = "run"; b.tries = (b.tries || 0) + 1; buTrace("読み取りの組を送った", `組 ${b.i}`);
   // 1 組の時刻の記録（読み取りの記録の reads。秒は trace と同じ物差し）：sent 組を始めた、tiled 絵（JPEG）を作り終えた、call / first / end Claude を呼んだ、最初の文字、終えた。
   //  kb 送った絵の大きさ、lag 前面にある間に 1 秒の刻みが遅れた最大（ミリ秒。ページの処理が詰まっていたか）。読み方は scripts/intake-timing.mjs
   const rec = { i: b.i, n: b.tl.reduce((n, tl) => n + tl.fr.length, 0), sent: buSec(), tiled: null, kb: null, lag: 0 };
   b.rec = rec; bu.reads?.push(rec);
   try {
-    for (const tl of b.tl) if (!tl.blob) tl.blob = await buTile(tl.fr);
+    // 絵は、切り出したときに作ったもの。開き直して続きを読むときは、置き場に残した絵を取り出す
+    for (const tl of b.tl) if (!tl.blob) tl.blob = tl.ref ? await buImgGet(tl.ref) : await buTile(tl.fr);
     rec.tiled = buSec(); rec.kb = Math.round(b.tl.reduce((n, tl) => n + (tl.blob?.size || 0), 0) / 1024);
     // 返事を少しずつ受け取り、書き終えた画面（"pos" の数）を数えて進みに出す
     //  読み直す組は、前に受け取った数より下げない（棒が戻って見えないように）
@@ -224,11 +239,14 @@ async function buReadBatch(b) {
     const { res, rec: r } = await buCall(buPrompt(b.tl.length), b.tl.map((tl) => tl.blob), {
       onText: ({ text }) => { const n = Math.min(b.size, (String(text).match(/"pos"\s*:/g) || []).length); if (n > (b.got || 0)) { b.got = n; renderBulkProg(); } } });
     Object.assign(rec, r);
+    if ((bu.run?.id ?? null) !== run) return;
     const out = buParse(res.text);
     const arr = Array.isArray(out) ? out : [out];
     buScreens = buScreens.filter((r) => r.batch !== b.i).concat(buScreensOf(b.tl, arr, b.i));
     b.state = "done"; b.got = b.size; buTrace("読み取りの組が返った", `組 ${b.i}`);
-  } catch (e) { if (e?.rec) Object.assign(rec, e.rec, { code: e?.code || "error" }); buTrace("読み取りの組の失敗", `組 ${b.i} ${e?.code || ""} ${e?.message || e}`); b.state = "fail"; b.code = e?.code || null; if (["not_granted", "sampling_disabled", "images_unavailable"].includes(e?.code)) b.stopAll = true; }
+    buRunGroup(b);
+  } catch (e) {
+    if ((bu.run?.id ?? null) !== run) return; if (e?.rec) Object.assign(rec, e.rec, { code: e?.code || "error" }); buTrace("読み取りの組の失敗", `組 ${b.i} ${e?.code || ""} ${e?.message || e}`); b.state = "fail"; b.code = e?.code || null; if (["not_granted", "sampling_disabled", "images_unavailable"].includes(e?.code)) b.stopAll = true; }
 }
 // 返事（画面ごとの JSON の配列）を、並べた絵の画面（tl[].fr[]）に当てる。動画、画像、画像で読み直すで共通
 //  食材の個数は、札を見本で読めた枠だけ札の数にする（lib/read.js の applyTags）。画像の画面は組の番号 pair を持ち越す
@@ -239,12 +257,8 @@ const buScreensOf = (tl, arr, batch) => tl.flatMap((t, j) => t.fr.map((f, k) => 
 async function buRead(only = null) {
   if (!buSample) throw new Error(`この画面ではページの Claude を呼べないので、${bu.src === "image" ? "画像" : "動画"}を読めません`);
   bu.rl = 0; bu.pauseUntil = 0; // 断られた回数と待ち（下の列の回し方）
-  if (!only) {
-    const tiles = buTiles; // 切り出し（lib/cut.js）が BU_PER 画面ずつ並べた絵
-    buBatches = []; buScreens = []; bu.reads = [];
-    // 組の i は通し番号
-    for (let i = 0; i < tiles.length; i += bu.maxImages) buBatches.push({ i: buBatches.length, tl: tiles.slice(i, i + bu.maxImages), state: "wait" });
-  }
+  if (!only) { if (!buBatches.length) buMakeBatches(); buScreens = []; bu.reads = []; }
+  bu.reads ??= [];
   const list = only || buBatches;
   for (const b of list) { b.got = 0; b.tries = 0; b.state = "wait"; } // 進みの表示は、読む組だけを 0 から数える（「失敗した所を読み直す」で分子と分母がずれた）
   bu.prog = { step: "read", list, frames: list.reduce((n, b) => n + b.tl.reduce((m, tl) => m + tl.fr.length, 0), 0), start: performance.now() };
@@ -260,6 +274,7 @@ async function buRead(only = null) {
   bu.solo = false;
   await Promise.all(Array.from({ length: BU_PARALLEL }, async () => {
     while (!stop && queue.length) {
+      if (bu.stopRead) { stop = true; break; } // 「最初からやり直す」
       // 前面に戻った直後と、失敗した直後は、1 組ずつ送る。1 組が読めたら並べて送るのに戻す
       if (document.hidden) { await buFront(); bu.solo = true; }
       while (bu.solo && soloBusy) await new Promise((ok) => setTimeout(ok, 200));
@@ -273,6 +288,13 @@ async function buRead(only = null) {
       // 返った組の後の回し方は lib/batch.js の afterBatch
       const nx = BU_BATCH.afterBatch({ rl: bu.rl, solo: bu.solo }, b);
       bu.rl = nx.rl; bu.solo = nx.solo;
+      // Claude の読み取りの状態を、基盤の状態の形にして進みに出す（断られた、接続が切れてやり直す、呼べない）
+      const own = BU_ST.fromClaudeCode(b.code);
+      buInfra("claude-read", b.state === "done" ? null
+        : nx.act === "stop" ? (own?.kind === "failed" ? own : { what: "read", who: "Claude", kind: "failed", reason: b.code === "rate_limited" ? "断られ続けました" : null })
+        : nx.act === "head" ? BU_ST.fromClaudeCode("rate_limited", { until: Date.now() + nx.wait * 1000 })
+        : nx.act === "tail" ? BU_ST.fromClaudeCode("upstream_error", { n: (b.tries || 1) + 1, max: 2 })
+        : null);
       if (nx.act === "stop") { stop = true; if (!b.stopAll) buTrace("断られ続けたので止めた", `組 ${b.i}`); }
       else if (nx.act === "head") { bu.pauseUntil = Math.max(bu.pauseUntil || 0, performance.now() + nx.wait * 1000); b.state = "wait"; queue.unshift(b); buTrace("断られたので待つ", `組 ${b.i} ${nx.wait} 秒`); }
       else if (nx.act === "tail") { b.state = "wait"; queue.push(b); buTrace("接続が切れた組を列に戻した", `組 ${b.i}`); }
@@ -280,6 +302,10 @@ async function buRead(only = null) {
     }
   }));
   clearInterval(tick);
+  if (buInfraMap.get("claude-read")?.kind !== "failed") buInfra("claude-read", null);
+  // 組の答えのうち、まだ保存に書けていないもの（裏で書いている途中）を待つ。失敗した組と、止めて読めなかった組の状態も残す
+  for (const b of list) if (b.state !== "done") { if (b.state === "run") b.state = "wait"; if (b.state === "fail") buRunGroup(b); }
+  await Promise.all([...buRunWrites]);
   buScreens.sort((x, y) => x.t - y.t);
   bu.failed = buBatches.filter((b) => b.state !== "done").length; // 止まって読めなかった残り（wait）も数える
 }
@@ -311,7 +337,7 @@ const buCutLeft = (p) => !p.dur ? null : p.at > 0 && bu.cutT0 != null ? (buSec()
 const buMin = (s) => s < 60 ? "1 分ほど" : `${Math.ceil(s / 60)} 分ほど`;
 const buEta = () => {
   const p = bu.prog || {};
-  if (p.step === "read" && bu.pauseUntil > performance.now()) return `呼び出しが多いと断られたので、${Math.ceil((bu.pauseUntil - performance.now()) / 1000)} 秒待ってから続けます`;
+  if (p.step === "read" && bu.pauseUntil > performance.now()) return "断られた後の待ちが明けたら続けます"; // 待ちの秒は基盤の状態の行（buInfraHtml）が出す
   if (p.step === "read") { const r = buReadLeft(p); return r == null ? "見込みを計算中" : `全体であと ${buMin(r)}`; }
   if (p.step !== "cut") return "見込みを計算中";
   const c = buCutLeft(p), r = bu.prevMed && bu.prevRate && p.dur ? bu.prevMed * Math.ceil(p.dur * bu.prevRate) / BU_PARALLEL : null;
@@ -334,7 +360,7 @@ function buLive(on) {
 document.addEventListener("visibilitychange", () => { if (buLiveTimer) buLiveWrite(); });
 
 // 直近の読み取りの記録を、端末の種類ごとに DBに 1 件ずつ残す。端末によって画面が欠ける原因を、チャットの Claude が ArtifactData で読んで調べるため
-//  絵は残さない。書けなくても止めない
+//  調べるためだけの記録で、途中から戻すことには使わない（戻すのは intake/run の保存。下の「途中から戻す保存」）。書けなくても止めない
 function buLog() {
   const db = WB?.db;
   if (!db?.doc) return;
@@ -345,10 +371,6 @@ function buLog() {
     for (let k = 0; k < parts.length; k++) await db.doc(`intake/last-${buDev()}-${k + 1}`).set(BU_BATCH.partDoc(doc, parts, k));
     await db.doc(`intake/last-${buDev()}`).set(doc);
   }).catch((e) => console.warn("読み取りの記録を書けなかった", e));
-  // 書いた読み取り結果を、続きの候補にする（ページが開き直されなかったときに「別の動画で始め直す」から戻っても選べる）
-  bu.shots = []; // 新しい読み取りの記録には、まだ画像の結果は無い
-  const full = parts.length ? buScreens : doc.screens;
-  if (Array.isArray(full) && full.some((x) => x.ingredients || x.subskills)) bu.resume = { at: doc.at, n: full.length, seconds: doc.seconds || 0, screens: full, shots: [], src: doc.src, failed: doc.failed_batches || 0 };
 }
 
 // ── 個別登録：スクリーンショット（上と下の画面の 2 枚）から 1 体を読む ──
@@ -391,7 +413,7 @@ function buShotApply(screens, target) {
   const made = recs.map((r) => { const r0 = structuredClone(r), j = BU_E.judge(BU_DEX, r, bx); return { r, r0, j }; });
   made.forEach(({ r, r0, j }, k) => {
     const i = k === 0 ? target : next++;
-    const it = { ...buItem(r, j, i, bx), r0, cands: j.status === "要選択" ? j.cands : null, pickWhy: j.status === "要選択" ? j.issues[0] : null, chosen: null, shot: true };
+    const it = buKeyed({ ...buItem(r, j, i, bx), r0, cands: j.status === "要選択" ? j.cands : null, pickWhy: j.status === "要選択" ? j.issues[0] : null, chosen: null, shot: true });
     const at = bu.items.findIndex((x) => x.i === i);
     if (at >= 0) { bu.items[at] = it; bu.off.delete(i); for (const key of [...bu.skip]) if (key.startsWith(`${i}:`)) bu.skip.delete(key); } else bu.items.push(it);
     buAsk(bu.items.findIndex((x) => x.i === i), bx);
@@ -410,13 +432,169 @@ async function buShotStart(files, target) {
     await buDeps();
     if (!buSample) throw new Error("この画面ではページの Claude を呼べないので、画像を読めません");
     const screens = await buShotRead(await buImgFrames(files));
+    const key = bu.items.find((x) => x.i === target)?.key ?? null;
     buShotApply(screens, target);
-    // 画像で読んだ結果も読み取りの記録に足す。「前回の読み取り結果から続ける」で、動画の分と一緒に戻す
-    bu.shots.push({ target, screens: screens.map(({ blob, ...x }) => x) });
-    if (WB?.db?.doc) Promise.resolve().then(() => WB.db.doc(`intake/last-${buDev()}`).update({ shots: bu.shots })).catch(() => {});
+    // 画像で読んだ結果も、確かめる画面の選択と一緒に保存する。開き直すと、同じ個体（読んだ名前と画面の時刻）に当て直す
+    bu.shots.push({ key, screens: screens.map(({ blob, ...x }) => x) });
     bu.view = "done"; bu.dialog = false;
   } catch (e) { bu.shotErr = String(e?.message || e?.code || e); bu.view = back; }
   finally { clearInterval(tick); buRelease(); bu.prog = null; renderBulk(); if (sc) sc.scrollTop = y; busyOff("shot"); }
+}
+
+// ── 途中から戻す保存 ──
+// 区切りごとに DB へ保存を残し（決まりと形は lib/run.js）、開いたときはこの保存だけを見て、どの画面から始めるかを決める（buRunLoad、buResume）。
+//  切り出しを終えたら頭と組と画像（buRunStart）、組が返るたびに答え（buRunGroup）、確かめる画面で選ぶたびに選択（buSelSave）を残す。
+//  「更新する」で頭に「書いた」の印を付けてからボックスに書き、画像と保存を消す（buSave、buRunClean）。保存は 1 つだけで、端末で分けない
+const buDb = () => WB?.db || bu.cdb || null;
+// 個体を言い当てる鍵と、照合の判定を付ける（選んだ内容を、開き直した後も同じ個体に当てるため）
+const buKeyed = (it) => { it.key = BU_RUN ? BU_RUN.itemKey(it.r0) : null; it.verdict = BU_RUN ? BU_RUN.verdictOf(it) : null; return it; };
+async function buRunLoad(db) {
+  const get = (path) => within(db.doc(path).get(), 5000).then((d) => (d?.exists ? d.data() : null));
+  const head = await get(BU_RUN.HEAD);
+  if (!head) return null;
+  const groups = await Promise.all(Array.from({ length: Math.max(0, head.groups | 0) }, (_, k) => get(BU_RUN.grp(k)).catch(() => null)));
+  const sv = BU_RUN.startView(head, groups);
+  if (sv.clean) { await buRunClean(head, groups, db).catch((e) => console.warn("途中の保存を消せなかった", e)); return null; }
+  if (sv.view === "pick") return null;
+  const sel = await get(BU_RUN.SEL).catch(() => null);
+  return { head, groups, sel, view: sv.view };
+}
+// 画像を先に消し、次に保存を消す（保存を先に消すと、画像の id を知る手がかりが無くなる）。頭はほかの回に替わっていなければ消す
+async function buRunClean(head, groups = null, db = buDb()) {
+  if (!head || !db) return;
+  const n = Math.max(0, head.groups | 0);
+  groups ??= await Promise.all(Array.from({ length: n }, (_, k) => db.doc(BU_RUN.grp(k)).get().then((d) => (d?.exists ? d.data() : null), () => null)));
+  if (buAssets) for (const g of groups) if (g?.run === head.id) for (const t of g.tiles || []) if (t.ref) await buAssets.delete(t.ref).catch(() => {});
+  for (let k = 0; k < n; k++) await db.doc(BU_RUN.grp(k)).delete().catch(() => {});
+  await db.doc(BU_RUN.SEL).delete().catch(() => {});
+  const h = await db.doc(BU_RUN.HEAD).get().catch(() => null);
+  if (!h?.exists || h.data()?.id === head.id) await db.doc(BU_RUN.HEAD).delete().catch(() => {});
+}
+// 読み取りの組（1 回に Claude へ渡す絵の束）を作る。組の i は通し番号
+function buMakeBatches() {
+  buBatches = [];
+  const per = bu.maxImages || 4;
+  for (let i = 0; i < buTiles.length; i += per) buBatches.push({ i: buBatches.length, tl: buTiles.slice(i, i + per), state: "wait" });
+}
+// 切り出しを終えたら、回の頭（id は 1 度だけ決める）と、組ごとの画面と画像を置く。全部置き終えたら頭に「置き終えた」の印を付ける。
+//  印が付くまでに閉じた回は、開き直すと選び直しになる。画像の置き場が無い、置けなかったときは、画像なしで進める（読み終えた後からだけ戻せる）
+async function buRunStart() {
+  buMakeBatches();
+  bu.run = null; bu.stopRead = false; bu.shots = []; bu.sel = null;
+  const db = buDb(); if (!db || !BU_RUN) return;
+  // 前の回が残っていれば消す（新しく動画・画像を選んだら、前の回は捨てる）
+  const old = await db.doc(BU_RUN.HEAD).get().then((d) => (d?.exists ? d.data() : null), () => null);
+  if (old) await buRunClean(old, null, db).catch(() => {});
+  const nid = () => (WB?.wb?.newId ? WB.wb.newId() : null);
+  const head = BU_RUN.newHead({ id: nid() || `r${Date.now().toString(36)}`, batch: nid(), stamp: Date.now().toString(36), src: bu.src || "video", seconds: bu.seconds, groups: buBatches.length, imgs: !!buAssets });
+  try {
+    await db.doc(BU_RUN.HEAD).set(head);
+    bu.run = head;
+    bu.prog = { step: "place", k: 0, n: buBatches.length }; renderBulkProg();
+    for (const b of buBatches) {
+      const refs = await Promise.all(b.tl.map(async (tl) => {
+        tl.blob ??= await buTile(tl.fr);
+        if (!buAssets || !head.imgs) return null;
+        try { return (tl.ref = (await buAssets.upload(tl.blob)).id); } catch (e) { head.imgs = false; buTrace("画像を置けなかった", String(e?.message || e?.code || e)); return null; }
+      }));
+      await db.doc(BU_RUN.grp(b.i)).set(BU_RUN.groupDoc(head.id, b.i, b.tl.map((tl) => tl.fr), refs));
+      bu.prog.k++; renderBulkProg();
+    }
+    head.placed = true;
+    await db.doc(BU_RUN.HEAD).update({ placed: true, imgs: head.imgs, updated_at: new Date().toISOString() });
+  } catch (e) { console.warn("途中の保存を書けなかった", e); buTrace("途中の保存を書けなかった", String(e?.message || e)); bu.run = null; buInfra("box-save", { what: "save", who: buInfraWho(), kind: "failed", reason: String(e?.message || e?.code || e).slice(0, 80) }); }
+}
+// 基盤の名前（状態の行に出す）。差し込みが window.claude.infra に名前を置いていればそれ、無ければ Claude
+const buInfraWho = () => String(window.claude?.infra || "Claude");
+// 組の状態と答えを残す。読み終えるときに、書いている途中のものを待つ（buRunWrites）
+const buRunWrites = new Set();
+function buRunGroup(b) {
+  const db = buDb(); if (!db || !bu.run || !BU_RUN) return;
+  const st = b.state === "done" || b.state === "fail" ? b.state : "wait";
+  const p = Promise.resolve().then(() => db.doc(BU_RUN.grp(b.i)).update({ state: st, screens: st === "done" ? buScreens.filter((x) => x.batch === b.i) : [] }))
+    .catch((e) => console.warn("組の答えを保存できなかった", e)).finally(() => buRunWrites.delete(p));
+  buRunWrites.add(p);
+}
+// 置き場に残した画像を取り出す（Artifact の assets は、id を /_blob/<id> で配る）
+const buImgGet = (ref) => fetch(`/_blob/${ref}`).then((r) => { if (!r.ok) throw new Error(`画像を取り出せませんでした（${r.status}）`); return r.blob(); });
+// 開いたときに保存があれば、そこから続ける。読んでいない組があれば読み取りの画面から自動で続け、無ければ確かめる画面
+async function buResume() {
+  const r = bu.resume; bu.resume = null; if (!r) return;
+  const h = r.head;
+  Object.assign(bu, { run: h, src: h.src || "video", seconds: h.seconds || 0, file: null, cutBy: null, rate: 1, error: null, shotErr: null, saved: null, trace: [], reads: [], use: null, stopRead: false, sel: r.sel?.run === h.id ? r.sel : null });
+  bu.off.clear(); bu.skip.clear();
+  buFrames = []; buTiles = []; buGroups = [];
+  buBatches = r.groups.map((g) => ({ i: g.i, state: g.state === "done" || g.state === "fail" ? g.state : "wait", tl: (g.tiles || []).map((t) => ({ fr: t.fr, ref: t.ref })) }));
+  buScreens = r.groups.flatMap((g) => (g.state === "done" ? g.screens || [] : [])).sort((x, y) => x.t - y.t);
+  buTrace("途中から続ける", `${r.view} ${buBatches.length} 組`);
+  if (r.view !== "read") { bu.failed = buBatches.filter((b) => b.state !== "done").length; buDecide(buScreens, bu.seconds); return; }
+  bu.view = "busy"; bu.prog = { step: "load" }; renderBulk();
+  buLive(true); await buHoldScreen();
+  try {
+    if (!buSample) throw new Error("この画面ではページの Claude を呼べないので、続きを読めません");
+    await buRead(buBatches.filter((b) => b.state === "wait"));
+    if (bu.stopRead) return;
+    buLog();
+    buDecide(buScreens, bu.seconds);
+  } catch (e) { bu.error = String(e?.message || e); bu.view = "before"; renderBulk(); }
+  finally { buRelease(); buLive(false); }
+}
+// 確かめる画面で選んだ内容（勧めから変えた行だけ）と、画像で読み直した結果
+const buSelJson = () => !BU_RUN ? "" : JSON.stringify({
+  sels: bu.items.map((it) => BU_RUN.selOf(it, { off: bu.off.has(it.i), kind: it.kind, chosen: it.chosen, skip: [...bu.skip].filter((k) => k.startsWith(`${it.i}:`)).map((k) => k.slice(k.indexOf(":") + 1)) })).filter(Boolean),
+  shots: bu.shots || [] });
+// 選んだ内容を、少し待ってまとめて保存する（続けて触ったときに、触るたびに書かない）。書けなかったら画面に小さく出す
+let buSelTimer = null;
+function buSelSave() {
+  if (!bu.run || bu.view !== "done" || bu.saved || bu.saving) return;
+  if (buSelJson() === bu.selLast) return;
+  clearTimeout(buSelTimer);
+  buSelTimer = setTimeout(async () => {
+    const db = buDb(), run = bu.run; if (!db || !run || bu.view !== "done") return;
+    const j = buSelJson();
+    try { await db.doc(BU_RUN.SEL).set({ run: run.id, ...JSON.parse(j), at: new Date().toISOString() }); bu.selLast = j; if (bu.selErr) { bu.selErr = false; renderBulk(); } }
+    catch (e) { console.warn("選んだ内容を保存できなかった", e); if (!bu.selErr) { bu.selErr = true; renderBulk(); } }
+  }, 800);
+}
+// 保存した選択を、照合し直した行に当てる。画像で読み直した結果を先に当て、次に選択。判定が変わった行（ボックスが変わった）は勧めのまま
+function buSelApply(sel) {
+  for (const x of sel.shots || []) {
+    const it = bu.items.find((y) => y.key === x.key); if (!it) continue;
+    try { buShotApply(x.screens, it.i); bu.shots.push(x); } catch (e) { /* 当てられない画像の結果は飛ばす */ }
+  }
+  const { apply, dropped } = BU_RUN.matchSel(bu.items, sel.sels || []);
+  for (const { i, sel: s } of apply) {
+    if (s.chosen) buChoose(i, s.chosen);
+    const it = bu.items.find((x) => x.i === i); if (!it) continue;
+    if (s.kind) it.kind = s.kind;
+    if (s.off) bu.off.add(i);
+    for (const k of s.skip || []) bu.skip.add(`${i}:${k}`);
+  }
+  if (dropped) buTrace("選んだ内容を勧めに戻した", `${dropped} 体`);
+}
+// 最初からやり直す：保存と画像を捨て、動画・画像を選ぶ所に戻る。読み取りの途中なら、残りを送らずに止める（返ってきた答えは捨てる）
+async function buRestart() {
+  if (bu.run && !(await buConfirm({ title: "最初からやり直しますか", body: "読み取った結果と選んだ内容を捨てて、動画・画像を選ぶ所に戻ります。", ok: "やり直す" }))) return;
+  const old = bu.run;
+  bu.run = null; bu.stopRead = bu.view === "busy"; bu.resume = null; bu.sel = null; bu.shots = [];
+  bu.view = "before"; bu.items = []; bu.error = null; bu.shotErr = null; bu.selErr = false; bu.prog = null; buBatches = []; buScreens = []; bu.off.clear(); bu.skip.clear();
+  renderBulk();
+  if (old) await buRunClean(old).catch((e) => console.warn("途中の保存を消せなかった", e));
+}
+// 戻せない操作の前の確認（デザインシステムの「確認」。形は .cdlg）。やめる・Esc・端末の「戻る」で false
+function buConfirm({ title, body, ok }) {
+  return new Promise((done) => {
+    const back = document.activeElement, el = document.createElement("div"); el.id = "budlg";
+    el.innerHTML = `<div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="budlg-h"><div><h2 id="budlg-h">${esc(title)}</h2><p>${esc(body)}</p>
+      <div class="row"><button type="button" class="btn2" data-budlg="no">やめる</button><button type="button" class="btn2 danger" data-budlg="ok">${esc(ok)}</button></div></div></div>`;
+    let ov = null;
+    const end = (v) => { if (!el.isConnected) return; el.remove(); document.removeEventListener("keydown", key); overlayClosed(ov); if (back?.isConnected) back.focus({ preventScroll: true }); done(v); };
+    const key = (e) => { if (e.key === "Escape") end(false); };
+    el.addEventListener("click", (e) => { const b = e.target.closest("[data-budlg]"); if (b) end(b.dataset.budlg === "ok"); });
+    document.addEventListener("keydown", key); document.body.append(el);
+    ov = overlayOpen(() => end(false));
+    requestAnimationFrame(() => el.querySelector('[data-budlg="no"]')?.focus());
+  });
 }
 
 // ── M3 決める ──
@@ -425,15 +603,19 @@ function buDecide(screens, seconds) {
   const bx = buBox(), E = BU_E, dex = BU_DEX;
   // judge は rec を書き換えるので、候補を選び直すとき（buChoose）のために、照合の前の写しを残す
   const res = E.toRecords(dex, screens.map((x) => ({ ...x })), E.hintFrom(bx)).map((r) => { const r0 = structuredClone(r); return { r, r0, j: E.judge(dex, r, bx) }; });
-  bu.stamp = Date.now().toString(36);
-  bu.batch = WB?.wb?.newId ? WB.wb.newId() : null; // この照合から書く束の id（押し直しても同じ文書に書く）
-  bu.items = res.map(({ r, r0, j }, i) => ({ ...buItem(r, j, i, bx), r0, cands: j.status === "要選択" ? j.cands : null, pickWhy: j.status === "要選択" ? j.issues[0] : null, chosen: null }));
+  // 束の id と新規の個体の id の元は、回の頭に 1 度だけ決めたもの（開き直して照合し直しても同じ。「更新する」を 2 回押しても同じ束と同じ個体になる）
+  bu.stamp = bu.run?.stamp ?? Date.now().toString(36);
+  bu.batch = bu.run?.batch ?? (WB?.wb?.newId ? WB.wb.newId() : null);
+  bu.items = res.map(({ r, r0, j }, i) => buKeyed({ ...buItem(r, j, i, bx), r0, cands: j.status === "要選択" ? j.cands : null, pickWhy: j.status === "要選択" ? j.issues[0] : null, chosen: null }));
   // 読み取りに失敗した組があれば、上か下の画面が欠けた個体は「読み取れなかった」として今回の更新から外す（確かめるにもスキップにも出さない）。
   //  失敗は Claude の応答の側の一時的なもので、利用者が判断することではない。取りこぼしは次の一括更新で拾う
   bu.unread = 0;
   if (bu.failed) { const n = bu.items.length; bu.items = bu.items.filter((x) => x.screens.top && x.screens.bottom); bu.unread = n - bu.items.length; }
   buDup();
   bu.items.forEach((_, k) => buAsk(k, bx));
+  bu.shots = [];
+  if (bu.sel) { buSelApply(bu.sel); bu.sel = null; }
+  bu.selLast = buSelJson();
   bu.rows.clear(); bu.pv = null;
   // 読み終えた後の「N 体は決まりませんでした」のダイアログはやめた
   bu.view = "done"; bu.dialog = false;
@@ -489,7 +671,7 @@ function buChoose(i, pick) {
   const r = structuredClone(old.r0), j = BU_E.judge(BU_DEX, r, bx, { pick });
   // 画面が片方しか無いことは、利用者が選んだので止めない（読めなかった値は、更新ではボックスの値のまま、新規では空のまま書く）
   r.flags = r.flags.filter((f) => f.field !== "screens");
-  bu.items[k] = { ...buItem(r, j, i, bx), r0: old.r0, cands: old.cands, pickWhy: old.pickWhy, chosen: pick, q: old.q ?? null, kind: old.kind, shot: old.shot, vp: old.vp, opt: old.opt };
+  bu.items[k] = { ...buItem(r, j, i, bx), r0: old.r0, cands: old.cands, pickWhy: old.pickWhy, chosen: pick, q: old.q ?? null, kind: old.kind, shot: old.shot, vp: old.vp, opt: old.opt, key: old.key, verdict: old.verdict };
   bu.off.delete(i); for (const key of [...bu.skip]) if (key.startsWith(`${i}:`)) bu.skip.delete(key);
   buDup();
 }
@@ -643,7 +825,6 @@ const buViewBefore = () => `
     </ol>
     <p class="muted">ボックスの全員を 1 本の動画で撮ってかまいません。数体だけなら、1 体につき詳細の画面の上と下のスクリーンショット 2 枚を、上・下の順に選んでもかまいません。動画と画像は端末の外に出しません。</p>
     <div class="picks"><button type="button" class="btn1" data-bu="pick"${BU_E && (buSample || window.__BULK__) ? "" : " disabled"}>動画を選ぶ</button><button type="button" class="btn2" data-bu="pick-img"${BU_E && (buSample || window.__BULK__) ? "" : " disabled"}>スクリーンショットを選ぶ</button></div>
-    ${bu.resume && BU_E ? `<button type="button" class="btn2" data-bu="resume">前回の読み取り結果から続ける（${esc(new Date(bu.resume.at).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }))}、${bu.resume.n} 画面）</button>` : ""}
   </div></section>`;
 // 経過（m:ss）
 const buMmss = (t0) => { const s = Math.floor((performance.now() - (t0 ?? performance.now())) / 1000); return `経過 ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
@@ -653,25 +834,26 @@ const buReadProg = (p, bar) => {
   return `<span class="bu-num">${got} / ${p.frames} 画面・${buMmss(p.start)}</span>${bar(got / (p.frames || 1))}`;
 };
 const buProgHtml = () => {
-  const p = bu.prog || {}, order = ["load", "cut", "read"], at = order.indexOf(p.step);
+  const p = bu.prog || {}, order = ["load", "cut", "read"], at = p.step === "place" ? 1 : order.indexOf(p.step);
   const row = (k, name, body) => { const i = order.indexOf(k); return `<div${i > at ? ' class="wait"' : ""}><span class="k">${name}</span><span class="v${i < at ? " ok" : ""}">${body}</span></div>`; }; // 名前と値の並び
   const bar = (r) => `<div class="pbar"><i style="width:${Math.round(Math.min(1, r) * 100)}%"></i></div>`;
   // 切り出し：箱を解く（onInfo）までは動画の長さが分からないので「動画を開いています」。デコーダの形が途中で失敗したら「別の読み方でやり直しています」
-  const cutNow = bu.cutRedo ? `別の読み方でやり直しています${p.dur ? bar((p.at || 0) / p.dur) : ""}` : p.dur ? `<span class="bu-num">${Math.floor(p.at || 0)} / ${Math.ceil(p.dur)} 秒</span>${bar((p.at || 0) / p.dur)}` : "動画を開いています";
-  if (bu.src === "image") return `<div class="kv">${row("cut", "画像", at > 1 ? `<span class="bu-num">済み（${buFrames.length} 枚）</span>` : "画像を開いています")
+  const cutNow = p.step === "place" ? `<span class="bu-num">保存しています ${p.k || 0} / ${p.n || 0} 組</span>${bar((p.k || 0) / (p.n || 1))}` : bu.cutRedo ? `別の読み方でやり直しています${p.dur ? bar((p.at || 0) / p.dur) : ""}` : p.dur ? `<span class="bu-num">${Math.floor(p.at || 0)} / ${Math.ceil(p.dur)} 秒</span>${bar((p.at || 0) / p.dur)}` : "動画を開いています";
+  if (bu.src === "image") return `<div class="kv">${row("cut", "画像", at > 1 ? `<span class="bu-num">済み（${buFrames.length || "—"} 枚）</span>` : p.step === "place" ? cutNow : "画像を開いています")
     + row("read", "読み取り", at === 2 ? buReadProg(p, bar) : "画像を開いた後")}</div>`
-    + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
-  return `<div class="kv">${row("cut", "切り出し", at > 1 ? `<span class="bu-num">済み（${buFrames.length} 枚）</span>` : at === 1 ? cutNow : "動画を開いています")
+    + buInfraHtml() + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
+  return `<div class="kv">${row("cut", "切り出し", at > 1 ? `<span class="bu-num">${buFrames.length ? `済み（${buFrames.length} 枚）` : "済み"}</span>` : at === 1 ? cutNow : "動画を開いています")
     + row("read", "読み取り", at === 2 ? buReadProg(p, bar) : "切り出しの後")}</div>`
-    + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
+    + buInfraHtml() + `<p class="muted">${buEta()}。ほかのアプリに移ると止まるので、このページを前面に開いたままにしてください。</p>${buUseLine()}`;
 };
 const buViewBusy = () => bu.prog?.step === "shot" ? `
   <section class="wsec"><h2 class="sh">画像を読み取っています</h2><div class="panel">
-    <p class="muted"><span role="status">${bu.prog.n} 枚の画像を Claude が読んでいます。このページを前面に開いたままにしてください。</span> <span class="bu-num" id="bu-shot-sec">${buMmss(bu.prog.start)}</span></p>
+    <p class="muted"><span role="status">${bu.prog.n} 枚の画像を ${esc(buInfraWho())} が読んでいます。このページを前面に開いたままにしてください。</span> <span class="bu-num" id="bu-shot-sec">${buMmss(bu.prog.start)}</span></p>
   </div></section>` : `
   <section class="wsec"><h2 class="sh">読み取っています</h2><div class="panel">
     <div class="prog" id="bu-prog" data-step="${bu.prog?.step || ""}">${buProgHtml()}</div>
-  </div></section>`;
+  </div></section>
+  ${bu.run && bu.prog?.step === "read" ? `<button type="button" class="btnt" data-bu="restart">最初からやり直す</button>` : ""}`;
 const renderBulkProg = () => { const el = $("bu-prog"); if (el) { el.dataset.step = bu.prog?.step || ""; el.innerHTML = buProgHtml(); } else if (bu.view === "busy") renderBulk(); };
 // 「更新する」は 1 回押しで DB に書く
 const buGo = (c) => `<div class="bu-go"><button type="button" class="btn1" data-bu="go"${c.add + c.upd && !bu.saving ? "" : " disabled"}>${bu.saving ? "更新しています…" : "更新する"}</button></div>`;
@@ -736,6 +918,7 @@ const buViewDone = () => {
   ${grp("新規", news, buFold("new", news, (x) => isAsk(x) ? buAskRow(x) : buNewRow(x)), [["育成候補", nCand], ["レギュラー", nReg], ["更新", nUp]])}
   ${grp("更新", upds, buFold("upd", upds, buUpdRow), [["増えた値", uk.grow], ["未確認を直す", uk.fix], ["名前", uk.name]])}
   ${same.length ? `<p class="plain">変わる所なし <b>${same.length}</b> 体</p>` : ""}
+  ${bu.selErr ? `<p class="muted">選んだ内容を保存できませんでした。閉じると、選ぶ前の形に戻ります。</p>` : ""}
   <button type="button" class="btnt" data-bu="again">別の動画・画像で始め直す</button>`;
 };
 const buSavedDialog = () => `<div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="bu-sh"><div><h2 id="bu-sh">更新しました</h2>
@@ -748,6 +931,7 @@ function renderBulk() {
   const v = { before: buViewBefore, busy: buViewBusy, done: buViewDone }[bu.view];
   el.innerHTML = `<div class="bu">${v()}${bu.saved ? buSavedDialog() : ""}${bu.pv ? buPvDialog() : ""}<div class="dock" id="bu-dock" inert><div class="bu-in">${bu.view === "done" ? buGo(buCounts()) : ""}</div></div></div>`;
   buWatch(); buMarkDif(el);
+  buSelSave();
 }
 // 更新のダイアログ：今と更新した後で違う所に、両方の層で注意の枠を付ける
 function buMarkDif(root) {
@@ -829,6 +1013,13 @@ async function buSave() {
     const { ops, ids } = buOps();
     if (!WB?.db) throw new Error("この画面では DB に書けません");
     const counts = buCounts();
+    // ほかの画面（別の端末、別のタブ）で同じ回が先に進んでいないかを、書く直前に確かめ、書く前に頭へ「書いた」の印を付ける。
+    //  書いてから保存を消し終える前に閉じても、開き直したときは消す続きだけをする（同じ個体を 2 度足さない）
+    if (bu.run) {
+      const h = await WB.db.doc(BU_RUN.HEAD).get().catch(() => null), v = h?.exists ? h.data() : null;
+      if (!v || v.id !== bu.run.id || v.written) throw new Error("ほかの画面で進みました。この画面を閉じて、開き直してください");
+      await WB.db.doc(BU_RUN.HEAD).update({ written: true, updated_at: new Date().toISOString() });
+    }
     // 一括登録の束には印（kind、数、端末）を付ける。毎朝の反映までは、一覧の頭から束ごと取り消せる
     const bundles = await WB.wb.queue(WB.db, WB_FILE, ops, new Date(), bu.batch || undefined, { kind: "bulk", counts: { add: counts.add, upd: counts.upd }, dev: buDev() });
     bulkNote(bundles);
@@ -839,8 +1030,9 @@ async function buSave() {
     renderList();
     await uc5Pending(); // 食材活用の写しも、書いた値で作り直す
     bu.saved = counts;
-    // 更新に使った読み取り結果は、続きの候補から外す
-    WB.db.doc(`intake/last-${buDev()}`).update({ saved_at: new Date().toISOString() }).catch(() => {}); bu.resume = null;
+    // 更新し終えたら、途中から戻す保存を画像ごと消す（取り消しても読み取り結果には戻れない。一覧の「取り消す」が確かめる）
+    const old = bu.run; bu.run = null; bu.resume = null;
+    buRunClean(old).catch((e) => console.warn("途中の保存を消せなかった", e));
   } catch (e) { bu.error = String(e?.message || e?.code || e); }
   finally { bu.saving = false; renderBulk(); if (bu.saved) requestAnimationFrame(() => $("bulk").querySelector(".cdlg .btn1")?.focus()); }
 }
@@ -853,16 +1045,10 @@ document.addEventListener("click", async (e) => {
   const a = b.dataset.bu;
   if (a === "pick") buPick();
   else if (a === "pick-img") buPickImages();
-  else if (a === "resume" && bu.resume) {
-    const r = bu.resume; bu.src = r.src || "video"; bu.file = null; bu.cutBy = null; bu.rate = 1; bu.failed = r.failed || 0; buBatches = []; bu.error = null; bu.off.clear(); bu.skip.clear(); bu.saved = null; buScreens = r.screens; bu.seconds = r.seconds;
-    buDecide(buScreens, bu.seconds);
-    // 画像で読み直した結果も、同じ順に当て直す（読み取りの結果と同じ照合なので、同じ個体に当たる）
-    bu.shots = [...(r.shots || [])]; for (const x of bu.shots) { try { buShotApply(x.screens, x.target); } catch (e2) { /* 当てられない画像の結果は飛ばす */ } }
-    if (bu.shots.length) renderBulk();
-  }
-  else if (a === "reread") { bu.dialog = false; bu.off.clear(); bu.skip.clear(); await buHoldScreen(); try { bu.view = "busy"; renderBulk(); await buRead(buBatches.filter((x) => x.state !== "done")); buLog(); buDecide(buScreens, bu.seconds); } catch (e2) { bu.error = String(e2?.message || e2); bu.view = "before"; renderBulk(); } finally { buRelease(); } }
+  else if (a === "reread") { bu.dialog = false; bu.stopRead = false; bu.off.clear(); bu.skip.clear(); await buHoldScreen(); try { bu.view = "busy"; renderBulk(); await buRead(buBatches.filter((x) => x.state !== "done")); buLog(); buDecide(buScreens, bu.seconds); } catch (e2) { bu.error = String(e2?.message || e2); bu.view = "before"; renderBulk(); } finally { buRelease(); } }
   else if (a === "go") buSave();
-  else if (a === "again") { bu.view = "before"; bu.items = []; bu.error = null; bu.shotErr = null; renderBulk(); }
+  else if (a === "copy") { const t = b.dataset.copy || ""; let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch {} toast(ok ? "コピーしました" : "コピーできませんでした"); }
+  else if (a === "again" || a === "restart") buRestart();
   else if (a === "tobox") { bu.saved = null; bu.view = "before"; bu.items = []; renderBulk(); closeWork(); } // 書き終えたら、作業の画面を閉じて開く前の面へ
 });
 document.addEventListener("click", (e) => {

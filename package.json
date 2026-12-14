@@ -21,7 +21,7 @@
     "calc:js": "node scripts/calc-check.mjs uc1 uc3 uc4 uc5",
     "calc:ds": "node scripts/calc-check.mjs uc5ds",
     "test:writeback": "node --test test/writeback.test.mjs",
-    "test:intake": "node --test test/intake-batch.test.mjs",
+    "test:intake": "node --test test/intake-batch.test.mjs test/intake-run.test.mjs test/intake-status.test.mjs",
     "test:calc": "node --test test/simulate-mean.test.mjs",
     "test:judge": "node --test test/judge.test.mjs",
     "test:navfresh": "node --test test/navfresh.test.mjs",

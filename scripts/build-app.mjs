@@ -96,7 +96,7 @@ export async function files({ name, out, dataDir, built }) {
   await cp(dexOf(dataDir), new URL("calc/uc5-dex.json", out)); // uc5-dex.json：反映待ちがあるときに食材活用の写しを作り直す（70-actions.js の uc5Pending）
   // 一括更新の部品（src/lib/intake。テンプレートの build が写す src/lib/*.js（書き戻しの writeback.js など）の外）。ES module のまま 47-bulk.js が import する
   await mkdir(new URL("lib/", out), { recursive: true });
-  for (const f of ["frames.js", "cut.js", "read.js", "tags.js", "batch.js"]) await writeFile(new URL(`lib/${f}`, out), readFileSync(at(`src/lib/intake/${f}`), "utf8"));
+  for (const f of ["frames.js", "cut.js", "read.js", "tags.js", "batch.js", "run.js", "status.js"]) await writeFile(new URL(`lib/${f}`, out), readFileSync(at(`src/lib/intake/${f}`), "utf8"));
   if (existsSync(at("src/lib/intake/tag-templates.json"))) await writeFile(new URL("lib/tag-templates.json", out), readFileSync(at("src/lib/intake/tag-templates.json"), "utf8")); // 食材の個数の札の見本
   if (existsSync(at("src/lib/intake/shiny-pal.json"))) await writeFile(new URL("lib/shiny-pal.json", out), readFileSync(at("src/lib/intake/shiny-pal.json"), "utf8")); // 色違いを読む見本
   // 一括登録の照合（src/lib/intake/engine.js。ページにそのまま入る形）と図鑑（dex.json）。engine は window.ENGINE に置く
