@@ -513,8 +513,8 @@ async function buRunStart() {
     await db.doc(BU_RUN.HEAD).update({ placed: true, imgs: head.imgs, updated_at: new Date().toISOString() });
   } catch (e) { console.warn("途中の保存を書けなかった", e); buTrace("途中の保存を書けなかった", String(e?.message || e)); bu.run = null; buInfra("box-save", { what: "save", who: buInfraWho(), kind: "failed", reason: String(e?.message || e?.code || e).slice(0, 80) }); }
 }
-// 基盤の名前（状態の行に出す）。差し込みが window.claude.infra に名前を置いていればそれ、無ければ Claude
-const buInfraWho = () => String(window.claude?.infra || "Claude");
+// 基盤の名前（状態の行に出す）。差し込みが window.claude.infra に名前を置いていればそれ、無ければ Claude（00-base.js の infraWho）
+const buInfraWho = infraWho;
 // 組の状態と答えを残す。読み終えるときに、書いている途中のものを待つ（buRunWrites）
 const buRunWrites = new Set();
 function buRunGroup(b) {
