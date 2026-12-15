@@ -1,1 +1,316 @@
-<mxfile host="Claude"><diagram id="arch" name="構成図"><mxGraphModel grid="0" page="0" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="c1" value="" style="rounded=1;absoluteArcSize=1;arcSize=32;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="900" height="592" as="geometry"/></mxCell><mxCell id="c2" value="Box for Pokémon Sleep のしくみ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=19;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="28" y="22" width="700" height="26" as="geometry"/></mxCell><mxCell id="c3" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;html=0;fillColor=#F6F8FA;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="28" y="64" width="280" height="396" as="geometry"/></mxCell><mxCell id="c4" value="GitHub" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=12;fontColor=#656D76;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="44" y="76" width="200" height="18" as="geometry"/></mxCell><mxCell id="c5" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="44" y="98" width="248" height="44" as="geometry"/></mxCell><mxCell id="c6" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="44" y="108.0" width="3" height="24" as="geometry"/></mxCell><mxCell id="c7" value="元のリポジトリ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="60" y="98" width="220" height="44" as="geometry"/></mxCell><mxCell id="c8" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="262" y="112" width="16" height="16" as="geometry"/></mxCell><mxCell id="c9" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="266.5" y="112" width="7" height="16" as="geometry"/></mxCell><mxCell id="c10" value="" style="rounded=1;absoluteArcSize=1;arcSize=0;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="262" y="119.5" width="16" height="1" as="geometry"/></mxCell><mxCell id="c11" value="" style="rounded=1;absoluteArcSize=1;arcSize=36;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.5;dashed=1;dashPattern=7 5;" vertex="1" parent="1"><mxGeometry x="16" y="170" width="700" height="410" as="geometry"/></mxCell><mxCell id="c12" value="" style="rounded=1;absoluteArcSize=1;arcSize=12;html=0;fillColor=#FFFFFF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="34" y="159" width="28" height="22" as="geometry"/></mxCell><mxCell id="c13" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=2.2;" vertex="1" parent="1"><mxGeometry x="41" y="160" width="13" height="14" as="geometry"/></mxCell><mxCell id="c14" value="" style="rounded=1;absoluteArcSize=1;arcSize=6;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="38" y="167" width="19" height="12" as="geometry"/></mxCell><mxCell id="c15" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFFFFF;strokeColor=#0969DA;strokeWidth=1.5;" vertex="1" parent="1"><mxGeometry x="44" y="206" width="248" height="238" as="geometry"/></mxCell><mxCell id="c16" value="自分のリポジトリ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="58" y="216" width="220" height="20" as="geometry"/></mxCell><mxCell id="c17" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;html=0;fillColor=#F6F8FA;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="58" y="248" width="220" height="84" as="geometry"/></mxCell><mxCell id="c18" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#0969DA;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="58" y="260" width="3" height="22" as="geometry"/></mxCell><mxCell id="c19" value="プログラム一式" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="72" y="260" width="200" height="22" as="geometry"/></mxCell><mxCell id="c20" value="UI" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#0969DA;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="72" y="298" width="34" height="20" as="geometry"/></mxCell><mxCell id="c21" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="112" y="298" width="48" height="20" as="geometry"/></mxCell><mxCell id="c22" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;html=0;fillColor=#F6F8FA;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="58" y="344" width="220" height="84" as="geometry"/></mxCell><mxCell id="c23" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#9A6700;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="58" y="356" width="3" height="22" as="geometry"/></mxCell><mxCell id="c24" value="バックアップデータ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="72" y="356" width="200" height="22" as="geometry"/></mxCell><mxCell id="c25" value="データ" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#9A6700;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="72" y="394" width="60" height="20" as="geometry"/></mxCell><mxCell id="c26" value="セットアップ&#xa;アップデートの取り込み" style="endArrow=blockThin;endFill=1;endSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c5" target="c15"><mxGeometry relative="1" as="geometry"><mxPoint y="6" as="offset"/></mxGeometry></mxCell><mxCell id="c27" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;html=0;fillColor=#F6F8FA;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="380" y="180" width="320" height="186" as="geometry"/></mxCell><mxCell id="c28" value="" style="rounded=1;absoluteArcSize=1;arcSize=9.0;html=0;fillColor=#D97757;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="396" y="196" width="9" height="9" as="geometry"/></mxCell><mxCell id="c29" value="Claude" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=12;fontColor=#656D76;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="412" y="192" width="260" height="18" as="geometry"/></mxCell><mxCell id="c30" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="396" y="216" width="288" height="44" as="geometry"/></mxCell><mxCell id="c31" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#D97757;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="396" y="226.0" width="3" height="24" as="geometry"/></mxCell><mxCell id="c32" value="チャット" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="412" y="216" width="260" height="44" as="geometry"/></mxCell><mxCell id="c33" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="622" y="228.0" width="48" height="20" as="geometry"/></mxCell><mxCell id="c34" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="396" y="306" width="288" height="44" as="geometry"/></mxCell><mxCell id="c35" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#D97757;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="396" y="316.0" width="3" height="24" as="geometry"/></mxCell><mxCell id="c36" value="Artifact" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="412" y="306" width="260" height="44" as="geometry"/></mxCell><mxCell id="c37" value="UI" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#0969DA;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="516" y="318.0" width="34" height="20" as="geometry"/></mxCell><mxCell id="c38" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="556" y="318.0" width="48" height="20" as="geometry"/></mxCell><mxCell id="c39" value="データ" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#9A6700;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="610" y="318.0" width="60" height="20" as="geometry"/></mxCell><mxCell id="c40" value="アプリの作成&#xa;データの読み取り" style="endArrow=blockThin;endFill=1;endSize=6;startArrow=blockThin;startFill=1;startSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c30" target="c34"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c41" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;html=0;fillColor=#F6F8FA;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="380" y="380" width="320" height="186" as="geometry"/></mxCell><mxCell id="c42" value="" style="rounded=1;absoluteArcSize=1;arcSize=9.0;html=0;fillColor=#8250DF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="396" y="396" width="9" height="9" as="geometry"/></mxCell><mxCell id="c43" value="Muse（Meta）" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fontSize=12;fontColor=#656D76;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="412" y="392" width="260" height="18" as="geometry"/></mxCell><mxCell id="c44" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="396" y="416" width="288" height="44" as="geometry"/></mxCell><mxCell id="c45" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#8250DF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="396" y="426.0" width="3" height="24" as="geometry"/></mxCell><mxCell id="c46" value="チャット" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="412" y="416" width="260" height="44" as="geometry"/></mxCell><mxCell id="c47" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="622" y="428.0" width="48" height="20" as="geometry"/></mxCell><mxCell id="c48" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1"><mxGeometry x="396" y="506" width="288" height="44" as="geometry"/></mxCell><mxCell id="c49" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#8250DF;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="396" y="516.0" width="3" height="24" as="geometry"/></mxCell><mxCell id="c50" value="スペース" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=14;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="412" y="506" width="260" height="44" as="geometry"/></mxCell><mxCell id="c51" value="UI" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#0969DA;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="516" y="518.0" width="34" height="20" as="geometry"/></mxCell><mxCell id="c52" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="556" y="518.0" width="48" height="20" as="geometry"/></mxCell><mxCell id="c53" value="データ" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#9A6700;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="610" y="518.0" width="60" height="20" as="geometry"/></mxCell><mxCell id="c54" value="アプリの作成&#xa;データの読み取り" style="endArrow=blockThin;endFill=1;endSize=6;startArrow=blockThin;startFill=1;startSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c44" target="c48"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c55" value="組み立てる&#xa;バックアップ" style="endArrow=blockThin;endFill=1;endSize=6;startArrow=blockThin;startFill=1;startSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=1;exitY=0.13445378151260504;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c15" target="c30"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c56" value="組み立てる&#xa;バックアップ" style="endArrow=blockThin;endFill=1;endSize=6;startArrow=blockThin;startFill=1;startSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=1;exitY=0.9747899159663865;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c15" target="c44"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c57" value="" style="rounded=1;absoluteArcSize=1;arcSize=0;html=0;fillColor=none;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="784" y="236" width="64" height="86" as="geometry"/></mxCell><mxCell id="c58" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="804" y="240" width="24" height="24" as="geometry"/></mxCell><mxCell id="c59" value="" style="rounded=1;absoluteArcSize=1;arcSize=26;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="794" y="268" width="44" height="26" as="geometry"/></mxCell><mxCell id="c60" value="利用者" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=center;verticalAlign=top;spacing=0;fontSize=13;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="776" y="298" width="80" height="18" as="geometry"/></mxCell><mxCell id="c61" value="" style="endArrow=blockThin;endFill=1;endSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c57" target="c30"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c62" value="" style="endArrow=blockThin;endFill=1;endSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c57" target="c34"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c63" value="" style="rounded=1;absoluteArcSize=1;arcSize=0;html=0;fillColor=none;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="784" y="436" width="64" height="86" as="geometry"/></mxCell><mxCell id="c64" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="804" y="440" width="24" height="24" as="geometry"/></mxCell><mxCell id="c65" value="" style="rounded=1;absoluteArcSize=1;arcSize=26;html=0;fillColor=#57606A;strokeColor=none;strokeWidth=0;" vertex="1" parent="1"><mxGeometry x="794" y="468" width="44" height="26" as="geometry"/></mxCell><mxCell id="c66" value="利用者" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=center;verticalAlign=top;spacing=0;fontSize=13;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;" vertex="1" parent="1"><mxGeometry x="776" y="498" width="80" height="18" as="geometry"/></mxCell><mxCell id="c67" value="" style="endArrow=blockThin;endFill=1;endSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c63" target="c44"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell><mxCell id="c68" value="" style="endArrow=blockThin;endFill=1;endSize=6;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#656D76;fontSize=12;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Hiragino Kaku Gothic ProN,Meiryo,Noto Sans JP,IPAGothic,sans-serif;exitX=0;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c63" target="c48"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell></root></mxGraphModel></diagram></mxfile>
+<mxfile host="draw.io">
+  <diagram id="arch" name="構成図">
+    <mxGraphModel grid="0" page="0" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 背景キャンバス（ライト／ダーク両対応の白地） -->
+        <mxCell id="bg" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="900" height="624" as="geometry"/>
+        </mxCell>
+
+        <!-- タイトル -->
+        <mxCell id="title_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#0969DA;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="4" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="title_txt" value="Box for Pokémon Sleep のしくみ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=19;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="54" y="21" width="600" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- GitHub コンテナ -->
+        <mxCell id="gh_box" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#F6F8FA;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="64" width="246" height="534" as="geometry"/>
+        </mxCell>
+        <!-- Git ブランチアイコン -->
+        <mxCell id="gh_ic1" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="76" width="5" height="5" as="geometry"/>
+        </mxCell>
+        <mxCell id="gh_ic2" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="86" width="5" height="5" as="geometry"/>
+        </mxCell>
+        <mxCell id="gh_ic3" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="63" y="79" width="5" height="5" as="geometry"/>
+        </mxCell>
+        <mxCell id="gh_ic4" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#57606A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="56.8" y="81" width="1.5" height="5" as="geometry"/>
+        </mxCell>
+        <mxCell id="gh_ic5" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#57606A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="58" y="83.5" width="7" height="1.5" as="geometry"/>
+        </mxCell>
+        <mxCell id="gh_txt" value="GitHub" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=12;fontColor=#57606A;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="74" y="74" width="160" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- 元のリポジトリ（公開） -->
+        <mxCell id="orig_repo" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#FFFFFF;strokeColor=#D0D7DE;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="54" y="98" width="218" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="orig_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#57606A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="54" y="109" width="3.5" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="orig_txt" value="元のリポジトリ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="68" y="98" width="160" height="44" as="geometry"/>
+        </mxCell>
+        <!-- 地球アイコン（公開） -->
+        <mxCell id="globe_1" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.4;" vertex="1" parent="1">
+          <mxGeometry x="241" y="112" width="16" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="globe_2" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#57606A;strokeWidth=1.2;" vertex="1" parent="1">
+          <mxGeometry x="245.5" y="112" width="7" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="globe_3" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#57606A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="241" y="119.4" width="16" height="1.2" as="geometry"/>
+        </mxCell>
+
+        <!-- 非公開境界（自分のリポジトリ + Claude + Muse の中身） -->
+        <mxCell id="priv_zone" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;html=0;fillColor=none;strokeColor=#475569;strokeWidth=1.5;dashed=1;dashPattern=6 5;" vertex="1" parent="1">
+          <mxGeometry x="22" y="198" width="728" height="408" as="geometry"/>
+        </mxCell>
+        <!-- 非公開境界の南京錠バッジ -->
+        <mxCell id="priv_badge" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#334155;strokeColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="26" y="184" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="priv_shackle" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#FFFFFF;strokeWidth=1.8;" vertex="1" parent="1">
+          <mxGeometry x="35.5" y="190" width="9" height="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="priv_body" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="33.5" y="196" width="13" height="9.5" as="geometry"/>
+        </mxCell>
+        <mxCell id="priv_hole" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#334155;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="38.8" y="199.5" width="2.4" height="2.4" as="geometry"/>
+        </mxCell>
+
+        <!-- 自分のリポジトリ（非公開） -->
+        <mxCell id="my_repo" value="" style="rounded=1;absoluteArcSize=1;arcSize=16;html=0;fillColor=#FFFFFF;strokeColor=#0969DA;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="54" y="214" width="218" height="372" as="geometry"/>
+        </mxCell>
+        <mxCell id="my_repo_txt" value="自分のリポジトリ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="68" y="223" width="165" height="22" as="geometry"/>
+        </mxCell>
+        <!-- 小さな錠前アイコン（非公開） -->
+        <mxCell id="my_lock_s" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=none;strokeColor=#0969DA;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="245.5" y="227" width="7" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="my_lock_b" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#0969DA;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="243.5" y="232" width="11" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="my_div" value="" style="rounded=1;absoluteArcSize=1;arcSize=1;html=0;fillColor=#E2E8F0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="68" y="254" width="190" height="1" as="geometry"/>
+        </mxCell>
+
+        <!-- プログラム一式 -->
+        <mxCell id="prog_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="68" y="270" width="190" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="prog_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#0969DA;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="68" y="292" width="3.5" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="prog_txt" value="プログラム一式" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="82" y="292" width="164" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="prog_p_ui" value="UI" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#0969DA;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="82" y="346" width="34" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="prog_p_calc" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="122" y="346" width="46" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- バックアップデータ -->
+        <mxCell id="bk_card" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="68" y="424" width="190" height="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="bk_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#9A6700;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="68" y="446" width="3.5" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="bk_txt" value="バックアップデータ" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="82" y="446" width="164" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="bk_p_data" value="データ" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#9A6700;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="82" y="500" width="56" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- Claude プラットフォーム -->
+        <mxCell id="cl_box" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FFF8F6;strokeColor=#F2C6B6;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="408" y="214" width="322" height="178" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_dot" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#D97757;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="424" y="226" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_dot_in" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="428" y="230" width="4" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_title" value="Claude" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=12.5;fontColor=#7C2D12;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="442" y="223" width="200" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- Claude: チャット -->
+        <mxCell id="cl_chat" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#FFFFFF;strokeColor=#E7C5B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="424" y="248" width="290" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_chat_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#D97757;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="424" y="257" width="3.5" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_chat_txt" value="チャット" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="438" y="248" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_chat_calc" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="656" y="258" width="46" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Claude: Artifact -->
+        <mxCell id="cl_app" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#FFFFFF;strokeColor=#E7C5B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="424" y="338" width="290" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_app_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#D97757;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="424" y="347" width="3.5" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_app_txt" value="Artifact" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="438" y="338" width="110" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_app_ui" value="UI" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#0969DA;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="554" y="348" width="34" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_app_calc" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="594" y="348" width="46" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="cl_app_data" value="データ" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#9A6700;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="646" y="348" width="56" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Claude: チャット ↔ Artifact -->
+        <mxCell id="e_cl_in" value="アプリの作成&#xa;データの読み取り" style="endArrow=blockThin;endFill=1;endSize=5;startArrow=blockThin;startFill=1;startSize=5;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#57606A;fontSize=11;labelBackgroundColor=#FFF8F6;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cl_chat" target="cl_app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Muse（Meta）プラットフォーム -->
+        <mxCell id="mu_box" value="" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#FAF8FF;strokeColor=#D8C7F7;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="408" y="408" width="322" height="178" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_dot" value="" style="rounded=1;absoluteArcSize=1;arcSize=4;html=0;fillColor=#8250DF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="424" y="420" width="12" height="12" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_dot_in" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="428" y="424" width="4" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_title" value="Muse（Meta）" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=12.5;fontColor=#4C1D95;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="442" y="417" width="200" height="18" as="geometry"/>
+        </mxCell>
+
+        <!-- Muse: チャット -->
+        <mxCell id="mu_chat" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#FFFFFF;strokeColor=#D5C5F3;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="424" y="442" width="290" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_chat_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#8250DF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="424" y="451" width="3.5" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_chat_txt" value="チャット" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="438" y="442" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_chat_calc" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="656" y="452" width="46" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Muse: スペース -->
+        <mxCell id="mu_app" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#FFFFFF;strokeColor=#D5C5F3;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="424" y="532" width="290" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_app_bar" value="" style="rounded=1;absoluteArcSize=1;arcSize=3;html=0;fillColor=#8250DF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="424" y="541" width="3.5" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_app_txt" value="スペース" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;spacing=0;fontSize=13.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="438" y="532" width="110" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_app_ui" value="UI" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#0969DA;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="554" y="542" width="34" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_app_calc" value="計算" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#1A7F37;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="594" y="542" width="46" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="mu_app_data" value="データ" style="rounded=1;absoluteArcSize=1;arcSize=20;html=0;fillColor=#9A6700;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="646" y="542" width="56" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Muse: チャット ↔ スペース -->
+        <mxCell id="e_mu_in" value="アプリの作成&#xa;データの読み取り" style="endArrow=blockThin;endFill=1;endSize=5;startArrow=blockThin;startFill=1;startSize=5;html=0;strokeColor=#8C959F;strokeWidth=1.5;fontColor=#57606A;fontSize=11;labelBackgroundColor=#FAF8FF;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="mu_chat" target="mu_app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 元のリポジトリ → 自分のリポジトリ -->
+        <mxCell id="e_setup" value="セットアップ&#xa;アップデートの取り込み" style="endArrow=blockThin;endFill=1;endSize=6;html=0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#475569;fontSize=11.5;labelBackgroundColor=#F6F8FA;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="orig_repo" target="my_repo">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-8" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 自分のリポジトリ ↔ 各チャット（水平直結） -->
+        <mxCell id="e_sync_cl" value="組み立てる&#xa;バックアップ" style="endArrow=blockThin;endFill=1;endSize=6;startArrow=blockThin;startFill=1;startSize=6;html=0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#475569;fontSize=11.5;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;exitX=1;exitY=0.14516;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="my_repo" target="cl_chat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_sync_mu" value="組み立てる&#xa;バックアップ" style="endArrow=blockThin;endFill=1;endSize=6;startArrow=blockThin;startFill=1;startSize=6;html=0;strokeColor=#64748B;strokeWidth=1.5;fontColor=#475569;fontSize=11.5;labelBackgroundColor=#FFFFFF;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;exitX=1;exitY=0.66667;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="my_repo" target="mu_chat">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 利用者（Claude 側） -->
+        <mxCell id="u1_ring" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="806" y="289" width="48" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="u1_head" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="823" y="298" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="u1_body" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="817" y="315" width="26" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="u1_txt" value="利用者" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=center;verticalAlign=top;spacing=0;fontSize=12.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="790" y="342" width="80" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_u1_chat" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;absoluteArcSize=1;arcSize=10;endArrow=blockThin;endFill=1;endSize=5;html=0;strokeColor=#8C959F;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="u1_ring" target="cl_chat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="776" y="313"/>
+              <mxPoint x="776" y="268"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u1_app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;absoluteArcSize=1;arcSize=10;endArrow=blockThin;endFill=1;endSize=5;html=0;strokeColor=#8C959F;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="u1_ring" target="cl_app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="776" y="313"/>
+              <mxPoint x="776" y="358"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 利用者（Muse 側） -->
+        <mxCell id="u2_ring" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="806" y="483" width="48" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="u2_head" value="" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="823" y="492" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="u2_body" value="" style="rounded=1;absoluteArcSize=1;arcSize=14;html=0;fillColor=#475569;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="817" y="509" width="26" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="u2_txt" value="利用者" style="text;fillColor=none;strokeColor=none;html=0;whiteSpace=wrap;align=center;verticalAlign=top;spacing=0;fontSize=12.5;fontColor=#1F2328;fontStyle=1;fontFamily=Hiragino Sans,Noto Sans JP,sans-serif;" vertex="1" parent="1">
+          <mxGeometry x="790" y="536" width="80" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_u2_chat" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;absoluteArcSize=1;arcSize=10;endArrow=blockThin;endFill=1;endSize=5;html=0;strokeColor=#8C959F;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="u2_ring" target="mu_chat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="776" y="507"/>
+              <mxPoint x="776" y="462"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_u2_app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;absoluteArcSize=1;arcSize=10;endArrow=blockThin;endFill=1;endSize=5;html=0;strokeColor=#8C959F;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="u2_ring" target="mu_app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="776" y="507"/>
+              <mxPoint x="776" y="552"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
