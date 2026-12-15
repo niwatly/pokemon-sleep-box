@@ -52,7 +52,7 @@ const stripX = () => (docMode() ? stripPos : panes.scrollLeft);
 function setStripX(x) {
   if (!docMode()) { panes.scrollLeft = x; return; }
   stripPos = Math.max(0, Math.min(x, stripMax()));
-  panes.style.setProperty("--sx", `${stripPos}px`);
+  panes.style.setProperty("--sx", `${stripPos}px`); paneVar("--sx", `${stripPos}px`);
 }
 // 横の位置の上限（右端の面の左端）。送れる箱でないときは scrollWidth を使えないので、見えている面の左端の一番右
 function stripMax() {
@@ -100,7 +100,7 @@ function docSet(on) {
     const y = Math.round(scrollY);
     h.classList.remove("docscroll");
     for (const p of panes.children) p.classList.remove("pane-cur");
-    panes.style.removeProperty("--sx"); paneVar("--oy", null); oyNow = "";
+    panes.style.removeProperty("--sx"); paneVar("--sx", null); paneVar("--oy", null); oyNow = "";
     if (el) el.scrollTop = y;
     panes.scrollLeft = paneX(name);
   }
@@ -125,12 +125,13 @@ function slideTo(to) {
   let from = stripX();
   if (slide) { from -= new DOMMatrixReadOnly(getComputedStyle(listPane).transform).m41; slide.anims.forEach((a) => a.cancel()); clearTimeout(slide.t); }
   slide = null;
-  const end = () => { panes.style.scrollSnapType = ""; };
+  const end = () => { panes.style.scrollSnapType = ""; panes.classList.remove("swiping"); };
   setStripX(to);
   const dx = stripX() - from; // 端では行き先まで移れないことがあるので、実際に移った量で動かす
   if (reduceMotion() || Math.abs(dx) < 1) { end(); return; }
   const DUR = durationMs();
   panes.style.scrollSnapType = "none"; // 動かす間は吸い付きを止める（面を transform で動かすと、吸い付いた面を追ってスクロールが動いた）
+  panes.classList.add("swiping");
   const anims = [...panes.children].map((el) => el.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: DUR, easing: "ease-out" }));
   const s = slide = { to: stripX(), anims, t: 0 };
   // 終わったら、吸い付きを戻す前に動きを外す（面が動いたまま吸い付きを戻すと、動いている面を追ってスクロールが戻ることがあった）
@@ -139,12 +140,15 @@ function slideTo(to) {
   s.t = setTimeout(done, DUR); // 終わりの知らせが来ないとき（撮影で動きを止めたとき）のため
 }
 // 滑りを止めて、行き先に置いたままにする（読み込み直しで滑らせずに置くとき。05-navstate.js の navApply）
-function stopSlide() { if (slide) { slide.anims.forEach((a) => a.cancel()); clearTimeout(slide.t); slide = null; panes.style.scrollSnapType = ""; } }
+function stopSlide() { if (slide) { slide.anims.forEach((a) => a.cancel()); clearTimeout(slide.t); slide = null; panes.style.scrollSnapType = ""; } panes.classList.remove("swiping"); }
 // 横の指（1 枚ずつの幅。試作）：面の並びは touch-action: pan-y なので、縦の指はブラウザが送り、横の指はページに届く。
 //  10px を越えて横が縦より大きくなったら、指に合わせて面を動かす（--dx）。離したとき、幅の 3 分の 1 を越えたか、その向きに速く払ったら隣の面へ、
 //  そうでなければ今の面へ、ボタンと同じ滑り（slideTo）で送る。面を替えるのは showPane（履歴は navHist が html[data-pane] を見て合わせる）。
 //  中に横に送れる箱（chip の並びなど）や slider がある所から始めた指は、その部品に任せる
-const SW = { id: null, x0: 0, y0: 0, on: false, dx: 0, lx: 0, lt: 0, v: 0, prev: null, next: null, at: -1e9 };
+const SW = { id: null, x0: 0, y0: 0, on: false, dx: 0, lx: 0, lt: 0, v: 0, prev: null, next: null, at: -1e9, w: 0, raf: 0 };
+// 指の動きはコマに 1 回だけ書く（pointermove はコマに何回も来る）。動かす間は面を別の層にする（.swiping、base.css）。
+//  動きの最中に大きさを読まない（書いた直後に読むと、コマごとに形の計算をやり直す）
+const swDraw = () => { SW.raf = 0; paneVar("--dx", `${SW.dx}px`); };
 const swHas = (name) => name === "list" ? true : name === "detail" ? current != null && $("detail").childElementCount > 0 : name === "growth" ? current != null && ($("growth").childElementCount > 0 || !$("uc5box").hidden) : name === "cand" ? $("cand").childElementCount > 0 : false;
 const swInner = (t) => {
   for (let el = t; el && el !== panes; el = el.parentElement) {
@@ -165,14 +169,14 @@ panes.addEventListener("pointermove", (e) => {
   const dx = e.clientX - SW.x0, dy = e.clientY - SW.y0;
   if (!SW.on) {
     if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
-    SW.on = true;
+    SW.on = true; SW.w = panes.clientWidth;
     try { panes.setPointerCapture(e.pointerId); } catch (err) { /* 取れなくても動かせる */ }
-    docOffs();
+    docOffs(); panes.classList.add("swiping");
   }
-  const w = panes.clientWidth;
+  const w = SW.w;
   let d = dx; if ((d > 0 && !SW.prev) || (d < 0 && !SW.next)) d /= 4; // 隣が無い向きは重く
   d = Math.max(-w, Math.min(w, d));
-  SW.dx = d; paneVar("--dx", `${d}px`);
+  SW.dx = d; if (!SW.raf) SW.raf = requestAnimationFrame(swDraw);
   const dt = e.timeStamp - SW.lt; if (dt > 0) SW.v = 0.7 * ((e.clientX - SW.lx) / dt) + 0.3 * SW.v;
   SW.lx = e.clientX; SW.lt = e.timeStamp;
 });
@@ -181,12 +185,13 @@ function swEnd(e, cancel) {
   SW.id = null;
   if (!SW.on) return;
   SW.on = false; SW.at = performance.now();
-  const w = panes.clientWidth, d = SW.dx, v = e.timeStamp - SW.lt > 100 ? 0 : SW.v;
+  cancelAnimationFrame(SW.raf); SW.raf = 0;
+  const w = SW.w, d = SW.dx, v = e.timeStamp - SW.lt > 100 ? 0 : SW.v;
   let go = null;
   if (!cancel && d > 0 && SW.prev && (d > w / 3 || v > 0.5)) go = SW.prev;
   else if (!cancel && d < 0 && SW.next && (-d > w / 3 || v < -0.5)) go = SW.next;
   // 指の分を帯の位置に畳み込んでから滑らせる（slideTo は今の見た目の位置から動かす）
-  stripPos -= d; panes.style.setProperty("--sx", `${stripPos}px`); paneVar("--dx", null); SW.dx = 0;
+  stripPos -= d; panes.style.setProperty("--sx", `${stripPos}px`); paneVar("--sx", `${stripPos}px`); paneVar("--dx", null); SW.dx = 0;
   if (go) showPane(go); else slideTo(paneX(document.documentElement.dataset.pane || "list"));
 }
 panes.addEventListener("pointerup", (e) => swEnd(e, false));

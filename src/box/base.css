@@ -93,6 +93,8 @@ img[src=""] { visibility: hidden; }
    根（Muse では入口の箱）は高さを持たずふつうの流れに戻し、帯は上に貼り付ける。横の指はページが受ける（touch-action: pan-y） */
 @property --oy { syntax: "<length>"; inherits: false; initial-value: 0px; } /* 面ごとに書く（00-base.js の paneVar）。面の中へ受け継がせない */
 @property --dx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --sx { syntax: "<length>"; inherits: false; initial-value: 0px; } /* 面ごとに書く。並びにも写すが（撮影の待ちが読む）、受け継がせない */
+html.docscroll:not(.shoot) .panes.swiping > .pane { will-change: translate, transform; } /* 指で動かす間と滑る間だけ、面を別の層にして描き直さずに動かす */
 html.docscroll:not(.shoot) .app-root { position: static !important; inset: auto !important; height: auto !important; overflow: visible !important; }
 html.docscroll:not(.shoot) .topbar { position: sticky; top: 0; z-index: 3; }
 html.docscroll:not(.shoot) .panes { height: auto; overflow-x: clip; overflow-y: visible; scroll-snap-type: none; touch-action: pan-y; align-items: flex-start; }
