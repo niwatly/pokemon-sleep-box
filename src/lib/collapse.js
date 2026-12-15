@@ -13,11 +13,16 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
   let o = 0, sPrev = 0, hPrev = 0, anim = 0, stop = 0, prog = false, touching = false, pend = 0, det = false, quiet = false; // quiet：開閉の動きの後、利用者がまだ送っていない（指・ホイール・キーが触れていない）
   // Chrome のスクロールの位置合わせ（scroll anchoring）を切る。本体の形が変わるたびにブラウザが scrollTop を直し、その scroll を「下へ送った」と数えて、開いた直後に閉じうる
   pane.style.overflowAnchor = "none";
-  const sNow = () => Math.max(0, Math.min(pane.scrollTop, pane.scrollHeight - pane.clientHeight));
+  // 面が送れる箱でない（overflow-y: visible）ときは、文書が送る形（1 枚ずつの幅で文書が縦に送る面）。位置と受け手は文書から取る
+  const docOf = () => getComputedStyle(pane).overflowY === "visible" && !document.documentElement.classList.contains("shoot");
+  const S = () => (docOf() ? document.scrollingElement : pane);
+  const sNow = () => { const sc = S(); return Math.max(0, Math.min(sc.scrollTop, sc.scrollHeight - sc.clientHeight)); };
   const measure = () => {
     if (!head?.isConnected || !body?.isConnected) { G = null; return; }
     const mark = head.previousElementSibling, T = head.offsetHeight, B = body.offsetHeight;
-    const base = mark ? mark.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - parseFloat(getComputedStyle(pane).paddingTop || 0) : 0;
+    const base = !mark ? 0 : docOf()
+      ? mark.getBoundingClientRect().top + S().scrollTop - (parseFloat(getComputedStyle(head).top) || 0) // 文書：頭が貼り付く高さ（帯の下）に印が来た所
+      : mark.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - parseFloat(getComputedStyle(pane).paddingTop || 0);
     G = { T, B, H: T + B, Hc: B, base };
     room();
   };
@@ -27,7 +32,7 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
     if (!box || !G) return;
     let sp = box.querySelector(":scope > .ct-room");
     const h0 = sp ? sp.offsetHeight : 0;
-    const need = /auto|scroll/.test(getComputedStyle(pane).overflowY) ? Math.max(0, Math.ceil(G.base + G.Hc - (pane.scrollHeight - h0 - pane.clientHeight))) : 0;
+    const sc = S(), need = docOf() || /auto|scroll/.test(getComputedStyle(pane).overflowY) ? Math.max(0, Math.ceil(G.base + G.Hc - (sc.scrollHeight - h0 - sc.clientHeight))) : 0;
     if (!need) { sp?.remove(); return; }
     if (!sp) { sp = document.createElement("div"); sp.className = "ct-room"; sp.setAttribute("aria-hidden", "true"); box.append(sp); }
     if (Math.abs(need - h0) > 0.5) sp.style.height = `${need}px`;
@@ -62,18 +67,19 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
     const g = live(); if (!g) return;
     cancelAnimationFrame(anim);
     // 慣性で流れている途中なら止める（iOS は慣性スクロールの途中の scrollTop の書き換えを無視し、流れ続けた分で閉じてしまう。WebKit 187449）：スクロールを一瞬止めて戻す
-    pane.style.overflowY = "hidden"; void pane.offsetHeight; pane.style.overflowY = "";
-    const s0 = sNow(), o0 = o, max = pane.scrollHeight - pane.clientHeight;
+    const sc = S();
+    sc.style.overflowY = "hidden"; void sc.offsetHeight; sc.style.overflowY = "";
+    const s0 = sNow(), o0 = o, max = sc.scrollHeight - sc.clientHeight;
     const sT = Math.max(0, Math.min(max, s0 + (oT - o0))); oT = o0 + (sT - s0); // 下に送る余地が無ければ、閉じられる分だけ
     if (Math.abs(oT - o0) < 0.5) return;
-    const done = () => { anim = 0; prog = false; quiet = true; sPrev = sNow(); hPrev = pane.scrollHeight; flush(true); };
+    const done = () => { anim = 0; prog = false; quiet = true; sPrev = sNow(); hPrev = S().scrollHeight; flush(true); };
     prog = true; setDet(true);
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { o = oT; pane.scrollTop = sT; return done(); }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { o = oT; sc.scrollTop = sT; return done(); }
     const dur = Math.min(600, (Math.abs(oT - o0) / Math.max(1, g.H) + 1) * 150), t0 = performance.now();
     const step = (t) => {
       // rAF の t はそのコマの始まりの時刻で、t0（押したときの performance.now()）より前になりうる。k を 0〜1 に収める（マイナスの k で逆向きに動き、閉じた形と見なされて貼り付きが外れた）
       const k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - (1 - k) * (1 - k);
-      o = o0 + (oT - o0) * e; pane.scrollTop = s0 + (sT - s0) * e; flush(true);
+      o = o0 + (oT - o0) * e; sc.scrollTop = s0 + (sT - s0) * e; flush(true);
       if (k < 1) anim = requestAnimationFrame(step); else done();
     };
     anim = requestAnimationFrame(step);
@@ -83,10 +89,10 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
     const g = live(); if (!g || o <= 0.5 || o >= g.Hc - 0.5) return;
     animateTo(o < g.Hc / 2 ? 0 : g.Hc);
   };
-  pane.addEventListener("scroll", () => {
+  const onScroll = () => {
     if (prog) return;
     const g = live(); if (!g) { sPrev = sNow(); return; }
-    const s = sNow(), h = pane.scrollHeight, ds = h === hPrev ? s - sPrev : 0; sPrev = s; hPrev = h; // 中身の高さが変わった（描き直した）ときのスクロールは数えない
+    const s = sNow(), h = S().scrollHeight, ds = h === hPrev ? s - sPrev : 0; sPrev = s; hPrev = h; // 中身の高さが変わった（描き直した）ときのスクロールは数えない
     if (!det && !(enterAlways && ds < 0)) o = tied(g); // くっついている：o はスクロールで決まる（動かすのはブラウザ）
     else if (quiet) { sPrev = s; /* 開閉の後、利用者がまだ送っていない間に届いたスクロール（ブラウザの位置合わせ、止めきれなかった慣性）は数えない（時間で区切らない） */ }
     else {
@@ -96,9 +102,13 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
     }
     flush(false);
     clearTimeout(stop); if (!touching) stop = setTimeout(doSnap, 140); // 止まりの検出：scrollend が来なければ、最後の scroll から 140ms
-  }, { passive: true });
-  pane.addEventListener("scrollend", () => { clearTimeout(stop); doSnap(); });
-  const halt = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; prog = false; sPrev = sNow(); hPrev = pane.scrollHeight; } };
+  };
+  // 面が送る形なら面の、文書が送る形なら文書の送りだけを受ける
+  pane.addEventListener("scroll", () => { if (!docOf()) onScroll(); }, { passive: true });
+  document.addEventListener("scroll", () => { if (docOf()) onScroll(); }, { passive: true });
+  pane.addEventListener("scrollend", () => { if (!docOf()) { clearTimeout(stop); doSnap(); } });
+  document.addEventListener("scrollend", () => { if (docOf()) { clearTimeout(stop); doSnap(); } });
+  const halt = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; prog = false; sPrev = sNow(); hPrev = S().scrollHeight; } };
   const user = () => { quiet = false; }; // 利用者が送り始めた：ここからのスクロールは数える
   pane.addEventListener("touchstart", () => { touching = true; user(); clearTimeout(stop); halt(); }, { passive: true });
   pane.addEventListener("keydown", user, { passive: true });
@@ -110,11 +120,11 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
       const was = det; // 描き直す前の形を引き継ぐ（くっついていたなら、スクロールの位置が変わっていても、くっついたまま）
       ro.disconnect(); box = el; head = el?.querySelector(".ct-head") ?? null; body = el?.querySelector(".ct-body") ?? null; det = false;
       measure(); if (head && body) { ro.observe(head); ro.observe(body); ro.observe(pane); }
-      sPrev = sNow(); hPrev = pane.scrollHeight;
+      sPrev = sNow(); hPrev = S().scrollHeight;
       const g = live(); if (g) { if (was && o < tied(g) - 0.5) setDet(true); else o = tied(g); }
       flush(true);
     },
-    reset() { halt(); setDet(false); measure(); const g = live(); o = g ? tied(g) : 0; sPrev = sNow(); hPrev = pane.scrollHeight; flush(true); },
+    reset() { halt(); setDet(false); measure(); const g = live(); o = g ? tied(g) : 0; sPrev = sNow(); hPrev = S().scrollHeight; flush(true); },
     expand() { animateTo(0); },
     collapse() { const g = live(); if (g) animateTo(g.Hc); },
     toggle() { if (!det) { measure(); const g0 = live(); if (g0) o = tied(g0); } const g = live(); if (g) animateTo(o > 0.5 ? 0 : g.Hc); }, // 一部でも隠れていれば開く、開ききっていれば閉じる

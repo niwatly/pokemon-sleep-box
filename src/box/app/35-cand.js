@@ -198,7 +198,7 @@ function openCand(fam, to = null) {
   document.documentElement.dataset.flow = "cand";
   for (const el of $("list").querySelectorAll(".ftile")) el.setAttribute("aria-current", String(el.dataset.fam === fam && (el.dataset.fto ?? null) === to));
   setCrumb();
-  afterSlide(showPane("cand"), () => { renderCand(); $("cand-pane").scrollTop = 0; candCt.reset(); }, ["cand"]);
+  afterSlide(showPane("cand"), () => { renderCand(); setPaneTop($("cand-pane"), 0); candCt.reset(); }, ["cand"]);
 }
 // 比較の面の操作：比較の条件（25-premise.js）、「⋮」、ほかの種族の行（その種族で比べ直す）、列の頭の絵（視点。いまの視点をもう一度押すと既定に戻す）、時間帯。
 //  行のほかの所（順位など）は押しても何も起きない。絵と個体の情報（.cvp）はおてつだいへ
@@ -293,7 +293,7 @@ function candEvent(e) {
   const io = t.closest("[data-iopen]");
   if (io) { openDetailFromCand(io.dataset.iopen); return; }
   const ce = t.closest("[data-cevo]");
-  if (ce) { candCond.evo = ce.dataset.cevo; renderCand(); $("cand-pane").scrollTop = 0; candCt.reset(); return; } // 比べる姿を替えたら一番上へ（面全体のスクロール。条件も開いた形）
+  if (ce) { candCond.evo = ce.dataset.cevo; renderCand(); setPaneTop($("cand-pane"), 0); candCt.reset(); return; } // 比べる姿を替えたら一番上へ（面全体のスクロール。条件も開いた形）
   const l = t.closest("[data-lens]");
   if (l) { const k2 = l.dataset.lens, rid = l.closest("[data-id]")?.dataset.id; candLens = k2 === candLensNow || k2 === candDefNow ? null : k2; renderCand(true); again(`[data-id="${CSS.escape(rid ?? "")}"] [data-lens="${CSS.escape(k2)}"]`); return; }
   const b = t.closest("[data-band]");
@@ -358,6 +358,7 @@ function openDetailFromCand(id, { info = false } = {}) {
 // 並びが変わって開いている行が見えなくなったら、見える位置へ送る
 function candKeepOpen() {
   const l = $("cand-pane"), r = $("cand").querySelector('.cvr[aria-current="true"]'); if (!r) return; // 面全体のスクロール。上に貼り付く要約・時間帯・列の頭の分（約 130px）を除いた所に見せる
-  const lb = l.getBoundingClientRect(), rb = r.getBoundingClientRect(), top = lb.top + 130;
-  if (rb.top < top) l.scrollTop += rb.top - top; else if (rb.bottom > lb.bottom) l.scrollTop += Math.min(rb.top - top, rb.bottom - lb.bottom);
+  const doc = docMode() && l.classList.contains("pane-cur"), lb = doc ? { top: 0, bottom: innerHeight } : l.getBoundingClientRect(), rb = r.getBoundingClientRect(), top = lb.top + 130 + (doc ? $("topbar").offsetHeight : 0);
+  const d = rb.top < top ? rb.top - top : rb.bottom > lb.bottom ? Math.min(rb.top - top, rb.bottom - lb.bottom) : 0;
+  if (d) { if (doc) scrollBy(0, d); else l.scrollTop += d; }
 }

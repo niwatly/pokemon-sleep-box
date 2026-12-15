@@ -45,6 +45,7 @@ function distChart(id) {
   // 面が縦に送る入れ物のとき（ふつう）だけ面の高さを測る。撮影（html.shoot）で面の高さが中身に任されている間は、前に測った幅と高さを使う
   const gp = $("growth-pane"), paneFixed = getComputedStyle(gp).overflowY !== "visible";
   if (paneFixed && gp.clientHeight) skillPane = { w: gp.clientWidth, h: gp.clientHeight };
+  else if (docMode() && gp.clientWidth) skillPane = { w: gp.clientWidth, h: innerHeight - $("topbar").offsetHeight }; // 1 枚ずつの幅で文書が送るとき：見える高さは画面から帯を引いた分
   const paneW = Math.max(200, ((paneFixed ? gp.clientWidth : skillPane.w) || 390) - 56), availH = (skillPane.h || window.innerHeight || 720) - 248; // グラフのカードまで 1 画面に収める。引く 203px は、スキルの行・見出し・カードの上の行・スライダー（44px）・余白。一番下の「計算の前提」の行をやめ、面の下の端まで広げた
   // T（上の余白）は、軸の名前「確率」と「100%」が重ならないよう 24 にした
   const W = 334, H = Math.max(170, Math.round(availH * W / paneW)), L = 38, R = 6, B = 34, T = 24; // L は 13px の「100%」が左にはみ出さない幅、B は目盛りと「経過時間」が離れる高さ

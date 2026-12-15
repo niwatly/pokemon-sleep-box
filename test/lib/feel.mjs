@@ -52,10 +52,12 @@ export const FRAME = () => {
   if (!root) out.push({ kind: "外枠", what: "根（#app-root）が無い" });
   else for (const e of document.body.children) if (e !== root && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(e.tagName) && vis(e)) out.push({ kind: "外枠", what: `${name(e)}を根の外に描いた` });
   const se = document.scrollingElement;
-  if (se.scrollHeight - se.clientHeight > 1) out.push({ kind: "外枠", what: `ページの一番外側が縦に ${se.scrollHeight - se.clientHeight}px 送れる` });
+  // 1 枚ずつの幅で文書が縦に送る形（html.docscroll）では、ページの一番外側が縦に送るのが正しい形
+  const doc = document.documentElement.classList.contains("docscroll") && !document.documentElement.classList.contains("shoot");
+  if (!doc && se.scrollHeight - se.clientHeight > 1) out.push({ kind: "外枠", what: `ページの一番外側が縦に ${se.scrollHeight - se.clientHeight}px 送れる` });
   if (se.scrollWidth - se.clientWidth > 1) out.push({ kind: "外枠", what: `ページの一番外側が横に ${se.scrollWidth - se.clientWidth}px 送れる` });
   const box = (v) => !/^(visible|clip)$/.test(v), move = (v) => /^(auto|scroll)$/.test(v);
-  for (const e of [document.documentElement, ...document.querySelectorAll("body, body *")]) {
+  for (const e of [...(doc ? [] : [document.documentElement]), ...document.querySelectorAll("body, body *")]) {
     if (!e.getClientRects().length || e.closest("[hidden]")) continue;
     const c = getComputedStyle(e);
     if (!box(c.overflowX) && !box(c.overflowY)) continue;

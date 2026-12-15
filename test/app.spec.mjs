@@ -94,7 +94,8 @@ for (const scene of scenes) {
           if (act.tickUntil) { for (let i = 0; i < 3000 && !(await p.locator(act.tickUntil).count()); i++) { await p.clock.runFor(2); await p.waitForTimeout(5); } await p.waitForSelector(act.tickUntil, { timeout: 1000 }); }
           // 見ている面を切り替える（撮るときだけ。指で横に滑らせる代わり）
           if (act.pane) await p.evaluate((n) => { document.documentElement.dataset.pane = n; }, act.pane);
-          if (act.scroll) await p.locator(act.scroll).evaluate((el) => { el.scrollTop = el.scrollHeight; });
+          // 1 枚ずつの幅で文書が縦に送る形（html.docscroll）では、今の面（.pane-cur）の送りは文書を送る
+          if (act.scroll) await p.locator(act.scroll).evaluate((el) => { if (document.documentElement.classList.contains("docscroll") && el.classList.contains("pane-cur")) scrollTo(0, document.scrollingElement.scrollHeight); else el.scrollTop = el.scrollHeight; });
           // 要素が面の上端に来るまで面を縦に送る（画面の大きさで撮る場面で、面の途中を見せる）
           if (act.scrollTo) await p.locator(act.scrollTo).first().evaluate((el) => el.scrollIntoView({ block: "start" }));
           shots.push({ act: JSON.stringify(act), m: await measureAll(p, app) });
@@ -105,7 +106,7 @@ for (const scene of scenes) {
         if (fc.known.length) console.log(`${name}：今は合っていない外枠と送れる箱（test/feel-known.json）\n  ${fc.known.join("\n  ")}`);
         if (shot) {
           // 面ごとに縦スクロールするレイアウト（design-system.md の「レイアウト」）は、html.shoot の下で見ている面を 1 本の長いページに並べ直して撮る。raw の場面は画面の大きさのまま撮る
-          if (!scene.raw) await p.evaluate(() => document.documentElement.classList.add("shoot"));
+          if (!scene.raw) await p.evaluate(() => { document.documentElement.classList.add("shoot"); scrollTo(0, 0); }); // 文書が縦に送る形で送っていた分は戻す（貼り付く見出しが途中に出ないように）
           // 版の時刻（.build）は作るたびに変わるので、画面のまま撮る場面でも隠す
           else await p.addStyleTag({ content: ".build { visibility: hidden !important; }" });
           // 絵は届くのに加えて decode まで待ち、2 コマ描かせてから撮る
@@ -116,7 +117,7 @@ for (const scene of scenes) {
             await Promise.all([...document.images].map((i) => (i.currentSrc ? i.decode().catch(() => {}) : null)));
             if (!fakeClock) await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
           }, !!scene.clock);
-          await expect(p).toHaveScreenshot(`${name}.png`, { fullPage: true, timeout: 20000 });
+          await expect(p).toHaveScreenshot(`${name}.png`, { fullPage: !scene.raw, timeout: 20000 }); // 画面のまま撮る場面は、文書が縦に送る形でも画面の大きさで
         }
         expect(errors, "コンソールのエラー").toEqual([]);
         expect(fc.fails, "外枠と送れる箱（test/lib/feel.mjs の FRAME）に合わない所（根の外の絵、ページの一番外側の送り、決めていない送れる箱）").toEqual([]);

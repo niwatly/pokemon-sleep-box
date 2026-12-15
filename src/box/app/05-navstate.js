@@ -17,6 +17,11 @@ const NAV_V = 1;
 let navReady = false, navT = 0;
 // 読み込んだらまず一覧の位置に置く（持ち越した横の位置で、描いていない面を見せない）
 panes.scrollLeft = 0;
+// 1 枚ずつの幅では文書で縦に送る（00-base.js の docSet）。幅が変わったら形を替える
+// 縦の位置は面ごとにページが控えて戻す。ブラウザが履歴の項目ごとに文書の位置を戻すと、面を移した後で控えの位置を上書きする
+try { history.scrollRestoration = "manual"; } catch (e) { /* 戻せなければブラウザ任せ */ }
+docSet(DOC_MQ.matches);
+DOC_MQ.addEventListener("change", (e) => docSet(e.matches));
 const navStore = (k) => { try { return k === "s" ? sessionStorage : localStorage; } catch (e) { return null; } };
 function navRead() {
   for (const k of ["s", "l"]) {
@@ -33,7 +38,7 @@ function navSnap() {
   if (workOpen && workSaved) return { ...workSaved, at: new Date().toISOString(), work: workOpen };
   const h = document.documentElement.dataset;
   const scroll = {};
-  for (const el of panes.children) if (el.id && el.scrollTop) scroll[el.id] = Math.round(el.scrollTop);
+  for (const el of panes.children) { const y = paneTop(el); if (el.id && y) scroll[el.id] = Math.round(y); }
   return { v: NAV_V, at: new Date().toISOString(), flow: h.flow || "ind", pane: h.pane || "list", ind: current, cond: current != null && st[current] ? { ...st[current] } : null,
     third, tickets, napCandy, cumul, camp: CAMP, sneaky: SNEAKY, spd: SPD, scroll, fam: candFam, fto: candTo, cc: { ...candCond }, ck: candLens, cls: Math.round($("cand").querySelector(".clst")?.scrollTop ?? 0) };
 }
@@ -114,9 +119,11 @@ function navApply(s) {
   // 滑らせずに置く（開く関数が滑らせ始めていたら止める）
   stopSlide();
   h.pane = pane;
-  panes.scrollLeft = paneX(pane);
+  docSwap($(`${pane}-pane`));
+  setStripX(paneX(pane));
   setCrumb();
-  for (const [id, y] of Object.entries(s.scroll || {})) { const el = $(id); if (el && el.parentElement === panes) el.scrollTop = y; }
+  // 控えに無い面は 0（控えは 0 を書かない）。1 枚ずつの幅の今の面は文書を送る（setPaneTop）
+  for (const el of panes.children) if (el.id) setPaneTop(el, Number(s.scroll?.[el.id]) || 0);
   if (s.cls > 0) { const l = $("cand").querySelector(".clst"); if (l) l.scrollTop = s.cls; } // 比較の面の個体の一覧の縦の位置
 }
 
@@ -179,6 +186,7 @@ function openWork(name, { instant = false } = {}) {
   $("wtitle").textContent = WORKS[name];
   $(`${name}-pane`).scrollTop = 0;
   h.dataset.work = name;
+  if (docMode()) scrollTo(0, 0); // 1 枚ずつの幅：作業の面は文書で送る
   panes.inert = true; workEl.inert = false; $("whead").inert = false; $("crumbs").inert = true; $("gear").inert = true;
   // 履歴：作業の画面の項目を 1 つだけ積む（同じタブの読み込み直しで、もう積んであればそのまま）
   if (navReady && !(history.state && history.state[NAV_WORK])) { try { history.pushState({ [NAV_HIST]: navDepth, [NAV_WORK]: name }, ""); } catch (e) { /* 積めなければ「戻る」で閉じるだけ */ } }

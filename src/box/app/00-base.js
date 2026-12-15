@@ -37,14 +37,75 @@ const paneX = (name) => {
   const two = matchMedia("(min-width: 720px) and (max-width: 1079px), (horizontal-viewport-segments: 2)").matches, wide = !two && matchMedia("(min-width: 1080px)").matches;
   const seq = flowSeq(), i = Math.max(0, seq.indexOf(name));
   const el = $(`${seq[paneStart(seq, i, wide ? 3 : two ? 2 : 1)]}-pane`);
-  return Math.min(el.offsetLeft, panes.scrollWidth - panes.clientWidth);
+  return Math.min(el.offsetLeft, stripMax());
 };
+// ── 1 枚ずつの幅（720px 未満）：文書で縦に送る（試作。設計は「ボックスを文書で縦に送る形にする設計案」）──
+//  html.docscroll のとき、面の並び（.panes）は送れる箱にせず（overflow-x: clip）、横の位置は --sx（面を translate で動かす）で決める。
+//  今の面（.pane.pane-cur）だけが高さを持ち、文書（window）が縦に送る。隣の面は画面 1 枚分の窓（overflow: hidden で、scrollTop が控えた位置）にし、
+//  top: --oy（文書の今の送りの量）で画面の上端にそろえる。面を移すときは docSwap が「離れる面へ文書の位置を写し、着いた面の控えへ文書を送る」を 1 コマで行う
+const DOC_MQ = matchMedia("(max-width: 719.98px) and (not (horizontal-viewport-segments: 2))");
+const docMode = () => { const c = document.documentElement.classList; return c.contains("docscroll") && !c.contains("shoot"); }; // 撮るときは面を 1 本に並べ直すので外す
+let stripPos = 0;
+const stripX = () => (docMode() ? stripPos : panes.scrollLeft);
+function setStripX(x) {
+  if (!docMode()) { panes.scrollLeft = x; return; }
+  stripPos = Math.max(0, Math.min(x, stripMax()));
+  panes.style.setProperty("--sx", `${stripPos}px`);
+}
+// 横の位置の上限（右端の面の左端）。送れる箱でないときは scrollWidth を使えないので、見えている面の左端の一番右
+function stripMax() {
+  if (!docMode()) return panes.scrollWidth - panes.clientWidth;
+  let m = 0; // paneX と同じく offsetLeft（transform を含まない）で測る
+  for (const el of panes.children) if (getComputedStyle(el).display !== "none") m = Math.max(m, el.offsetLeft);
+  return m;
+}
+// 面の縦の位置を読む・書く。今の面は文書、隣の面と広い幅は面の scrollTop
+const paneTop = (el) => (docMode() && el.classList.contains("pane-cur") ? (document.scrollingElement?.scrollTop ?? scrollY) : el.scrollTop);
+function setPaneTop(el, y) { if (docMode() && el.classList.contains("pane-cur")) scrollTo(0, y); else el.scrollTop = y; }
+// 隣の面を画面の上端にそろえる量（文書の今の送りの量）
+const docOffs = () => { if (docMode()) panes.style.setProperty("--oy", `${Math.round(scrollY)}px`); };
+addEventListener("scroll", docOffs, { passive: true });
+// 今の面を替える。離れる面には文書の位置を写し、着いた面の控えへ文書を送る（同じコマなので見た目は動かない）
+function docSwap(el) {
+  if (!docMode() || !el) return;
+  const old = panes.querySelector(":scope > .pane.pane-cur");
+  if (old === el) return;
+  const y = Math.round(scrollY), yNew = el.scrollTop;
+  if (old) { old.classList.remove("pane-cur"); old.scrollTop = y; }
+  el.classList.add("pane-cur");
+  scrollTo(0, yNew);
+  docOffs();
+}
+// 幅が変わって 1 枚ずつの形に出入りしたとき：位置を写し替えて、今の面に置き直す
+function docSet(on) {
+  const h = document.documentElement;
+  if (on === docMode()) return;
+  const name = h.dataset.pane || "list", el = $(`${name}-pane`);
+  if (on) {
+    const y = el ? el.scrollTop : 0;
+    h.classList.add("docscroll");
+    for (const p of panes.children) p.classList.remove("pane-cur");
+    if (el) { el.classList.add("pane-cur"); }
+    stopSlide();
+    setStripX(paneX(name));
+    scrollTo(0, y); docOffs();
+  } else {
+    const y = Math.round(scrollY);
+    h.classList.remove("docscroll");
+    for (const p of panes.children) p.classList.remove("pane-cur");
+    panes.style.removeProperty("--sx"); panes.style.removeProperty("--oy");
+    if (el) el.scrollTop = y;
+    panes.scrollLeft = paneX(name);
+  }
+}
+
 const showPane = (name) => {
   document.documentElement.dataset.pane = name;
   // 動かす先。滑らないときは false を返す
   const to = paneX(name);
+  docSwap($(`${name}-pane`)); // 1 枚ずつの幅：今の面を替え、文書をその面の控えへ
   if (slide && Math.abs(slide.to - to) < 1) return true; // もうそこへ滑っている
-  if (!slide && Math.abs(panes.scrollLeft - to) < 1) return false;
+  if (!slide && Math.abs(stripX() - to) < 1) return false;
   slideTo(to);
   return true;
 };
@@ -54,17 +115,17 @@ const showPane = (name) => {
 let slide = null;
 const durationMs = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--duration")) || 200;
 function slideTo(to) {
-  let from = panes.scrollLeft;
+  let from = stripX();
   if (slide) { from -= new DOMMatrixReadOnly(getComputedStyle(listPane).transform).m41; slide.anims.forEach((a) => a.cancel()); clearTimeout(slide.t); }
   slide = null;
   const end = () => { panes.style.scrollSnapType = ""; };
-  panes.scrollLeft = to;
-  const dx = panes.scrollLeft - from; // 端では行き先まで移れないことがあるので、実際に移った量で動かす
+  setStripX(to);
+  const dx = stripX() - from; // 端では行き先まで移れないことがあるので、実際に移った量で動かす
   if (reduceMotion() || Math.abs(dx) < 1) { end(); return; }
   const DUR = durationMs();
   panes.style.scrollSnapType = "none"; // 動かす間は吸い付きを止める（面を transform で動かすと、吸い付いた面を追ってスクロールが動いた）
   const anims = [...panes.children].map((el) => el.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], { duration: DUR, easing: "ease-out" }));
-  const s = slide = { to: panes.scrollLeft, anims, t: 0 };
+  const s = slide = { to: stripX(), anims, t: 0 };
   // 終わったら、吸い付きを戻す前に動きを外す（面が動いたまま吸い付きを戻すと、動いている面を追ってスクロールが戻ることがあった）
   const done = () => { if (slide !== s) return; slide = null; clearTimeout(s.t); anims.forEach((a) => a.cancel()); end(); };
   anims[0].finished.then(done, () => {});
@@ -72,6 +133,59 @@ function slideTo(to) {
 }
 // 滑りを止めて、行き先に置いたままにする（読み込み直しで滑らせずに置くとき。05-navstate.js の navApply）
 function stopSlide() { if (slide) { slide.anims.forEach((a) => a.cancel()); clearTimeout(slide.t); slide = null; panes.style.scrollSnapType = ""; } }
+// 横の指（1 枚ずつの幅。試作）：面の並びは touch-action: pan-y なので、縦の指はブラウザが送り、横の指はページに届く。
+//  10px を越えて横が縦より大きくなったら、指に合わせて面を動かす（--dx）。離したとき、幅の 3 分の 1 を越えたか、その向きに速く払ったら隣の面へ、
+//  そうでなければ今の面へ、ボタンと同じ滑り（slideTo）で送る。面を替えるのは showPane（履歴は navHist が html[data-pane] を見て合わせる）。
+//  中に横に送れる箱（chip の並びなど）や slider がある所から始めた指は、その部品に任せる
+const SW = { id: null, x0: 0, y0: 0, on: false, dx: 0, lx: 0, lt: 0, v: 0, prev: null, next: null, at: -1e9 };
+const swHas = (name) => name === "list" ? true : name === "detail" ? current != null && $("detail").childElementCount > 0 : name === "growth" ? current != null && ($("growth").childElementCount > 0 || !$("uc5box").hidden) : name === "cand" ? $("cand").childElementCount > 0 : false;
+const swInner = (t) => {
+  for (let el = t; el && el !== panes; el = el.parentElement) {
+    if (el.matches?.("input[type=range], .uc5")) return true;
+    if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+  }
+  return false;
+};
+panes.addEventListener("pointerdown", (e) => {
+  SW.id = null;
+  if (!docMode() || e.pointerType !== "touch" || !e.isPrimary || slide || document.documentElement.dataset.work || swInner(e.target)) return;
+  const seq = flowSeq(), i = seq.indexOf(document.documentElement.dataset.pane || "list");
+  if (i < 0) return;
+  Object.assign(SW, { id: e.pointerId, x0: e.clientX, y0: e.clientY, on: false, dx: 0, lx: e.clientX, lt: e.timeStamp, v: 0, prev: i > 0 ? seq[i - 1] : null, next: i < seq.length - 1 && swHas(seq[i + 1]) ? seq[i + 1] : null });
+});
+panes.addEventListener("pointermove", (e) => {
+  if (e.pointerId !== SW.id) return;
+  const dx = e.clientX - SW.x0, dy = e.clientY - SW.y0;
+  if (!SW.on) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
+    SW.on = true;
+    try { panes.setPointerCapture(e.pointerId); } catch (err) { /* 取れなくても動かせる */ }
+    docOffs();
+  }
+  const w = panes.clientWidth;
+  let d = dx; if ((d > 0 && !SW.prev) || (d < 0 && !SW.next)) d /= 4; // 隣が無い向きは重く
+  d = Math.max(-w, Math.min(w, d));
+  SW.dx = d; panes.style.setProperty("--dx", `${d}px`);
+  const dt = e.timeStamp - SW.lt; if (dt > 0) SW.v = 0.7 * ((e.clientX - SW.lx) / dt) + 0.3 * SW.v;
+  SW.lx = e.clientX; SW.lt = e.timeStamp;
+});
+function swEnd(e, cancel) {
+  if (e.pointerId !== SW.id) return;
+  SW.id = null;
+  if (!SW.on) return;
+  SW.on = false; SW.at = performance.now();
+  const w = panes.clientWidth, d = SW.dx, v = e.timeStamp - SW.lt > 100 ? 0 : SW.v;
+  let go = null;
+  if (!cancel && d > 0 && SW.prev && (d > w / 3 || v > 0.5)) go = SW.prev;
+  else if (!cancel && d < 0 && SW.next && (-d > w / 3 || v < -0.5)) go = SW.next;
+  // 指の分を帯の位置に畳み込んでから滑らせる（slideTo は今の見た目の位置から動かす）
+  stripPos -= d; panes.style.setProperty("--sx", `${stripPos}px`); panes.style.removeProperty("--dx"); SW.dx = 0;
+  if (go) showPane(go); else slideTo(paneX(document.documentElement.dataset.pane || "list"));
+}
+panes.addEventListener("pointerup", (e) => swEnd(e, false));
+panes.addEventListener("pointercancel", (e) => swEnd(e, true));
+// 滑らせた指の後に来る click は捨てる（離した所のタイルやボタンを押さない）
+panes.addEventListener("click", (e) => { if (performance.now() - SW.at < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
 const empty = (title, body, err = false) => `<div class="empty${err ? " err" : ""}"><b>${esc(title)}</b><p>${esc(body)}</p></div>`;
 // きのみは、その個体が集めるきのみ（タイプで決まる）の絵。タイプが分からなければ絵を出さない
 const berryImg = (p, px) => { const t = SP_BY[p.species_ja]?.type; return t ? `<img src="${imgUrl(`berry/${t}.webp`)}" alt="" style="width:${px}px;height:${px}px">` : ""; };

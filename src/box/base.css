@@ -86,3 +86,24 @@ html.shoot .build { visibility: hidden; } /* 版を上げるたびに変わる�
 
 /* 絵がまだ無いとき、空の src の絵は枠ごと隠さず、中身だけを出さない */
 img[src=""] { visibility: hidden; }
+
+/* ── 1 枚ずつの幅（720px 未満）：文書で縦に送る（試作。00-base.js の docSet が html.docscroll を付ける）──
+   今の面（.pane.pane-cur）だけが高さを持ち、文書が縦に送る。面の並びは送れる箱にせず（overflow-x: clip）、面を translate（--sx は帯の位置、--dx は指の分）で横に動かす。
+   隣の面は画面 1 枚分の窓（overflow: hidden。scrollTop が控えた位置）で、top: --oy（文書の今の送りの量）で画面の上端にそろえる。
+   根（Muse では入口の箱）は高さを持たずふつうの流れに戻し、帯は上に貼り付ける。横の指はページが受ける（touch-action: pan-y） */
+html.docscroll:not(.shoot) .app-root { position: static !important; inset: auto !important; height: auto !important; overflow: visible !important; }
+html.docscroll:not(.shoot) .topbar { position: sticky; top: 0; z-index: 3; }
+html.docscroll:not(.shoot) .panes { height: auto; overflow-x: clip; overflow-y: visible; scroll-snap-type: none; touch-action: pan-y; align-items: flex-start; }
+html.docscroll:not(.shoot) .pane { position: relative; top: var(--oy, 0px); height: calc(var(--app-h) - var(--touch)); overflow: hidden; translate: calc(var(--dx, 0px) - var(--sx, 0px)) 0; }
+html.docscroll:not(.shoot) .pane.pane-cur { top: 0; height: auto; min-height: calc(var(--app-h) - var(--touch)); overflow: visible; }
+html.docscroll:not(.shoot):not([data-work]) .work { display: none; }
+html.docscroll:not(.shoot)[data-work] .panes { height: 0; overflow: clip; } /* 作業の間は面の並びを高さ 0 に（中身と隣の面の位置は残す） */
+html.docscroll:not(.shoot) .work { position: static; height: auto; }
+html.docscroll:not(.shoot) .wpane { height: auto; min-height: calc(var(--app-h) - var(--touch)); overflow: visible; }
+/* 貼り付く見出しは、画面の上端でなく帯の下に貼り付く */
+html.docscroll:not(.shoot) { --bu-stick: var(--touch); }
+html.docscroll:not(.shoot) .ct-head { top: var(--touch); }
+html.docscroll:not(.shoot) .ct-body.ct-det { top: calc(var(--touch) + var(--ct-head-h, 48px)); }
+/* 文書が送れるように、html と body の高さと overflow を外から決められていても戻す（Muse のスペースの枠が何を置いても文書で送る） */
+html.docscroll:not(.shoot) { height: auto !important; overflow-y: auto !important; scroll-padding-top: var(--touch); } /* 送って見せるとき（scrollIntoView）は帯の下に */
+html.docscroll:not(.shoot) body { height: auto !important; overflow: visible !important; }

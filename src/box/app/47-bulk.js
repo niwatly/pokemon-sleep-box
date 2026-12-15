@@ -1115,7 +1115,7 @@ document.addEventListener("click", (e) => {
   for (const j of [...bu.rows]) { bu.rows.delete(j); const r = $("bulk").querySelector(`.bu-r[data-brow="${j}"]`), jt = bu.items.find((x) => x.i === j); if (r && jt) r.replaceWith(buRowNode(jt)); }
   bu.rows.add(i);
   const nr = buRowNode(it); row.replaceWith(nr);
-  if (pane) pane.scrollTop += nr.getBoundingClientRect().top - y0;
+  if (pane) { const d = nr.getBoundingClientRect().top - y0; if (docMode()) scrollBy(0, d); else pane.scrollTop += d; } // 1 枚ずつの幅は文書で送る
   nr.querySelector(".bu-rh").focus({ preventScroll: true });
   const body = nr.querySelector(".bu-rb");
   if (body && !calm) body.animate([{ height: "0px", opacity: 0 }, { height: `${body.offsetHeight}px`, opacity: 1 }], { duration: 200, easing: "ease-out" });

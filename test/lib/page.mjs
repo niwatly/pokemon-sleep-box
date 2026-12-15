@@ -78,7 +78,9 @@ export const SETTLED = () => {
   if (!["ready", "signed-out", "error"].includes(d.dataset.state) || d.dataset.busy || window.__busy?.()) return false;
   const panes = document.querySelector(".panes"), n = d.dataset.pane;
   const el = n && (document.getElementById(`${n}-pane`) || document.querySelector(`.${CSS.escape(n)}-pane`));
-  return innerWidth >= 720 || !panes || !el || !el.offsetWidth || Math.abs(panes.scrollLeft - el.offsetLeft) < 1;
+  // 1 枚ずつの幅で文書が縦に送る形（html.docscroll）は、面の並びを送らず、横の位置を --sx に持つ
+  const x = d.classList.contains("docscroll") && !d.classList.contains("shoot") ? parseFloat(panes?.style.getPropertyValue("--sx")) || 0 : panes?.scrollLeft;
+  return innerWidth >= 720 || !panes || !el || !el.offsetWidth || Math.abs(x - el.offsetLeft) < 1;
 };
 
 // 区画の決まり（test/zones.json。無くてよい。設計書「検証」の区画の表と 1 対 1 にそろえる）。形は zones.json の "_" に書く：
@@ -96,7 +98,9 @@ const appOf = (s) => s.app || firstApp;
 const MEASURE = (scr) => {
   if (scr.when && !document.querySelector(scr.when)) return null;
   const state = (scr.states || []).find(([, sel]) => document.querySelector(sel))?.[0] ?? "default";
-  const place = (e) => { const r = e.getBoundingClientRect(), sc = e.closest(".pane"); return { top: Math.round(r.top + (sc ? sc.scrollTop - sc.getBoundingClientRect().top : scrollY)), h: Math.round(r.height) }; };
+  // 1 枚ずつの幅で文書が縦に送る形（html.docscroll）では、面の外（上に貼り付く帯など）は画面の中の位置で測る
+  const doc = document.documentElement.classList.contains("docscroll") && !document.documentElement.classList.contains("shoot");
+  const place = (e) => { const r = e.getBoundingClientRect(), sc = e.closest(".pane"); return { top: Math.round(r.top + (sc ? sc.scrollTop - sc.getBoundingClientRect().top : doc ? 0 : scrollY)), h: Math.round(r.height) }; };
   const zones = {}, missing = [], bad = [];
   for (const z of scr.zones) {
     let els;
