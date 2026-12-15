@@ -152,7 +152,7 @@ const swDraw = () => { SW.raf = 0; paneVar("--dx", `${SW.dx}px`); };
 const swHas = (name) => name === "list" ? true : name === "detail" ? current != null && $("detail").childElementCount > 0 : name === "growth" ? current != null && ($("growth").childElementCount > 0 || !$("uc5box").hidden) : name === "cand" ? $("cand").childElementCount > 0 : false;
 const swInner = (t) => {
   for (let el = t; el && el !== panes; el = el.parentElement) {
-    if (el.matches?.("input[type=range], .uc5")) return true;
+    if (el.matches?.("input[type=range], [data-drag]")) return true; // 指で値を動かす部品（slider、食材活用の図の横のドラッグ）
     if (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
   }
   return false;
