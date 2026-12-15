@@ -59,7 +59,14 @@ for (const scene of scenes) {
         const clipped = new Set((await clippedFrames(p)).map((m) => `読み込み：${m}`));
         for (const act of scene.actions || []) {
           // 押して、計算が終わる（html[data-busy] が外れ、食材活用の料理の一覧の裏の計算が済む）のを待つ
-          if (act.click) { await p.locator(act.click).first().click(); await waitIdle(p); }
+          // 文書が縦に送る形（html.docscroll）で上に貼り付く帯の中を押すときは、画面の位置を押す。Playwright の click は押す前に要素を見える所へ送り、
+          //  貼り付いた要素では文書を元の位置（一番上）へ送ってしまう（端末の指では起きない）
+          if (act.click) {
+            const el = p.locator(act.click).first();
+            const box = await el.evaluate((e) => (document.documentElement.classList.contains("docscroll") && e.closest(".topbar") ? (({ x, y, width, height }) => ({ x: x + width / 2, y: y + height / 2 }))(e.getBoundingClientRect()) : null));
+            if (box) await p.mouse.click(box.x, box.y); else await el.click();
+            await waitIdle(p);
+          }
           if (act.fill) await p.locator(act.fill[0]).fill(act.fill[1]);
           if (act.select) { await p.locator(act.select[0]).first().selectOption(String(act.select[1])); await waitIdle(p); } // 選ぶ札（<select>）の値を選ぶ
           // ファイルを選ぶ画面に、test/ の下のファイルを渡す（[押す選び方, ファイル か ファイルの配列]。押すとページが選ぶ画面を開く）。
@@ -106,7 +113,8 @@ for (const scene of scenes) {
         if (fc.known.length) console.log(`${name}：今は合っていない外枠と送れる箱（test/feel-known.json）\n  ${fc.known.join("\n  ")}`);
         if (shot) {
           // 面ごとに縦スクロールするレイアウト（design-system.md の「レイアウト」）は、html.shoot の下で見ている面を 1 本の長いページに並べ直して撮る。raw の場面は画面の大きさのまま撮る
-          if (!scene.raw) await p.evaluate(() => { document.documentElement.classList.add("shoot"); scrollTo(0, 0); }); // 文書が縦に送る形で送っていた分は戻す（貼り付く見出しが途中に出ないように）
+          // 文書が縦に送る形（html.docscroll）で送っていた分は、文書を戻して今の面の scrollTop に写す（面ごとに送る形と同じ所から並べ直す）
+          if (!scene.raw) await p.evaluate(() => { const cur = document.querySelector(".pane-cur"), y = scrollY; document.documentElement.classList.add("shoot"); scrollTo(0, 0); if (cur) cur.scrollTop = y; });
           // 版の時刻（.build）は作るたびに変わるので、画面のまま撮る場面でも隠す
           else await p.addStyleTag({ content: ".build { visibility: hidden !important; }" });
           // 絵は届くのに加えて decode まで待ち、2 コマ描かせてから撮る

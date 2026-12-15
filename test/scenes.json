@@ -2152,7 +2152,7 @@
     "reload": true
    },
    {
-    "check": "document.getElementById(\"list-pane\").scrollTop>0"
+    "check": "(e=>e.classList.contains('pane-cur')?scrollY:e.scrollTop)(document.getElementById('list-pane'))>0"
    }
   ],
   "shot": false
@@ -6233,7 +6233,7 @@
     "scroll": "#detail-pane"
    },
    {
-    "check": "(window.__y = document.getElementById('detail-pane').scrollTop) > 0"
+    "check": "(window.__y = (e=>e.classList.contains('pane-cur')?scrollY:e.scrollTop)(document.getElementById('detail-pane'))) > 0"
    },
    {
     "click": "#gear"
@@ -6248,7 +6248,7 @@
     "click": "#endb"
    },
    {
-    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && document.getElementById('detail-pane').scrollTop===window.__y && history.state && history.state.boxPane===1 && !history.state.boxWork"
+    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && Math.abs((e=>e.classList.contains('pane-cur')?scrollY:e.scrollTop)(document.getElementById('detail-pane'))-window.__y)<1 && history.state && history.state.boxPane===1 && !history.state.boxWork"
    }
   ],
   "raw": true
@@ -6286,7 +6286,7 @@
     "scroll": "#detail-pane"
    },
    {
-    "check": "(window.__y = document.getElementById('detail-pane').scrollTop) > 0"
+    "check": "(window.__y = (e=>e.classList.contains('pane-cur')?scrollY:e.scrollTop)(document.getElementById('detail-pane'))) > 0"
    },
    {
     "click": "#gear"
@@ -6298,7 +6298,7 @@
     "back": 1
    },
    {
-    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && document.getElementById('detail-pane').scrollTop===window.__y && history.state && history.state.boxPane===1 && !history.state.boxWork"
+    "check": "document.documentElement.dataset.pane===\"detail\" && !document.documentElement.dataset.work && document.querySelector('#list .tile[aria-current=\"true\"]')?.dataset.id===\"p053\" && Math.abs((e=>e.classList.contains('pane-cur')?scrollY:e.scrollTop)(document.getElementById('detail-pane'))-window.__y)<1 && history.state && history.state.boxPane===1 && !history.state.boxWork"
    }
   ],
   "shot": false
@@ -7412,6 +7412,9 @@
    },
    {
     "click": "#detail [data-act=\"camp\"]"
+   },
+   {
+    "back": 1
    },
    {
     "click": ".tile[data-id=\"p053\"]"

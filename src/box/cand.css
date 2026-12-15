@@ -55,6 +55,7 @@
 @media (prefers-reduced-motion: reduce) { .cvc, .cvv i { transition: none; } }
 #cand .cw { gap: 0; } #cand .ct-body { margin-bottom: 6px; }
 html.shoot .ct-head, html.shoot .ct-body.ct-det { position: relative; top: auto; } /* 撮るときは面のスクロールを外して 1 本に並べるので、貼り付くとページ全体の上に重なる */
+html.shoot .ct-room { display: none; } /* 撮るときは 1 本に並べるので、閉じるための送りの余白は要らない（文書が送る形から撮るとき、面の大きさが変わらず collapse.js が余白を外さない） */
 #cand .ct-body .ccard { border-radius: 0 0 var(--radius-surface) var(--radius-surface); }
 #cand .cbands { margin-block: 0 6px; } /* 時間帯の切り替えは貼り付けず、表と一緒に流れる */
 @keyframes ccin { from { opacity: 0; } }

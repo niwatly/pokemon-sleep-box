@@ -27,12 +27,13 @@ export function collapsingTile(pane, { enterAlways = false, snap = true, gap = 8
     room();
   };
   // 閉じるのに要る送りの余地：表が短く、面を送れる量が本体の高さに足りないと閉じきれない（animateTo は送れる分だけ閉じる）。
-  //  入れ物の最後に余白の要素（.ct-room）を置き、面をいつも「印の位置＋本体の高さ」まで送れるようにする。面が縦に送れないとき（撮影の 1 本に並べた形など）は置かない
+  //  入れ物の最後に余白の要素（.ct-room）を置き、面をいつも「印の位置＋本体の高さ」まで送れるようにする。面が縦に送れないとき（撮影の 1 本に並べた形など）は置かない。
+  //  overflow: hidden の面（文書が送る形の隣の面。scrollTop が控えの位置）にも置く（外すと控えの位置が縮んだ高さに切られる）
   const room = () => {
     if (!box || !G) return;
     let sp = box.querySelector(":scope > .ct-room");
     const h0 = sp ? sp.offsetHeight : 0;
-    const sc = S(), need = docOf() || /auto|scroll/.test(getComputedStyle(pane).overflowY) ? Math.max(0, Math.ceil(G.base + G.Hc - (sc.scrollHeight - h0 - sc.clientHeight))) : 0;
+    const sc = S(), need = docOf() || /auto|scroll|hidden/.test(getComputedStyle(pane).overflowY) ? Math.max(0, Math.ceil(G.base + G.Hc - (sc.scrollHeight - h0 - sc.clientHeight))) : 0;
     if (!need) { sp?.remove(); return; }
     if (!sp) { sp = document.createElement("div"); sp.className = "ct-room"; sp.setAttribute("aria-hidden", "true"); box.append(sp); }
     if (Math.abs(need - h0) > 0.5) sp.style.height = `${need}px`;
