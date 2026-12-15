@@ -8,7 +8,8 @@
 //  sample：読み取りの依頼を put_job で置き、チャットの Muse が put_answer で書いた答えを get_answer で拾う。同じ指示と絵には同じ id を付ける
 //  assets：絵を put_frame / get_frame / del_frame で置く。/_blob/<id> の fetch をそこから返す
 //  comments、mcp：無い（画面は「この画面では使えない」の形で出す）
-//  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数、forgetReads：取っておいた読み取りの答えを捨てる関数）
+//  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数、forgetReads：取っておいた読み取りの答えを捨てる関数、
+//   ask：スペースからチャットへ知らせる道が無いので、人がチャットに送る文。consult は相談の写しを読む文、backup はバックアップを頼む文。チャットの側の手順は docs/muse-runbook.md）
 //  infra：基盤の名前（進みの面の「基盤の状態」に出す）
 // 画面の行き来（下の「履歴」）：Muse では履歴を積まない。端末の「戻る」はスペースを閉じ、面の行き来はパンくずと横の払いだけで行う
 // 束の中のファイル（window.__MUSE_FILES__。build が dist/box の JSON、絵、CSS を path → {t: 種類, s: 文字} か {t, d: base64} で入れる）は、相対パスの fetch とリンクに答える。
@@ -201,7 +202,7 @@
   const ns = { user, sample, assets, comments: null, mcp: null };
   window.claude = {
     infra: WHO,
-    hints: { readParallel: 64, jpeg, forgetReads },
+    hints: { readParallel: 64, jpeg, forgetReads, ask: { consult: "ボックスの相談を読んで", backup: "ボックスをバックアップして" } },
     use: async (name) => (name === "db" ? (dbReady ??= openDb().catch((e) => { dbReady = null; throw e; })) : ns[name] ?? null),
   };
 })();
