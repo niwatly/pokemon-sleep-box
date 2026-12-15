@@ -2,7 +2,7 @@
 
 upstream（このリポジトリ、niwatly/pokemon-sleep-box）の main で版を上げると、その版が、利用者が「アップデートして」と頼んだときに取る版になる。そのため main はいつでも届けられる状態に保ち、確かめていない版は開発者のボックスにだけ届ける。この決まりは、upstream に Pull Request を出す開発者と Claude に当たる。
 
-コードの決まり（個体のデータを入れない、色はトークンを使うなど）は [CLAUDE.md](CLAUDE.md) にある。
+コードの決まり（個体のデータを入れない、色はトークンを使うなど）は [CLAUDE.md](CLAUDE.md) にある。ボックスが動くプラットフォーム（Claude の Artifact と Muse のスペース）の差と、それぞれの確かめ方は [プラットフォーム対応表](docs/platform-features.md) にある。
 
 ## 前提
 
