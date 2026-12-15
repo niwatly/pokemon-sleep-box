@@ -43,7 +43,9 @@ const paneX = (name) => {
 //  html.docscroll のとき、面の並び（.panes）は送れる箱にせず（overflow-x: clip）、横の位置は --sx（面を translate で動かす）で決める。
 //  今の面（.pane.pane-cur）だけが高さを持ち、文書（window）が縦に送る。隣の面は画面 1 枚分の窓（overflow: hidden で、scrollTop が控えた位置）にし、
 //  top: --oy（文書の今の送りの量）で画面の上端にそろえる。面を移すときは docSwap が「離れる面へ文書の位置を写し、着いた面の控えへ文書を送る」を 1 コマで行う
-const DOC_MQ = matchMedia("(max-width: 719.98px) and (not (horizontal-viewport-segments: 2))");
+// 1 枚ずつの幅か。「not (horizontal-viewport-segments: 2)」を 1 つの式に入れると、その特徴を知らないブラウザでは式全体が偽になる（Muse の WebView で文書の形に入らなかった）ので、分けて調べる
+const DOC_NARROW = matchMedia("(max-width: 719.98px)"), DOC_SEG2 = matchMedia("(horizontal-viewport-segments: 2)");
+const docWanted = () => DOC_NARROW.matches && !DOC_SEG2.matches;
 const docMode = () => { const c = document.documentElement.classList; return c.contains("docscroll") && !c.contains("shoot"); }; // 撮るときは面を 1 本に並べ直すので外す
 let stripPos = 0;
 const stripX = () => (docMode() ? stripPos : panes.scrollLeft);

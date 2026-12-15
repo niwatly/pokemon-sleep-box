@@ -20,8 +20,8 @@ panes.scrollLeft = 0;
 // 1 枚ずつの幅では文書で縦に送る（00-base.js の docSet）。幅が変わったら形を替える
 // 縦の位置は面ごとにページが控えて戻す。ブラウザが履歴の項目ごとに文書の位置を戻すと、面を移した後で控えの位置を上書きする
 try { history.scrollRestoration = "manual"; } catch (e) { /* 戻せなければブラウザ任せ */ }
-docSet(DOC_MQ.matches);
-DOC_MQ.addEventListener("change", (e) => docSet(e.matches));
+docSet(docWanted());
+for (const mq of [DOC_NARROW, DOC_SEG2]) mq.addEventListener("change", () => docSet(docWanted()));
 const navStore = (k) => { try { return k === "s" ? sessionStorage : localStorage; } catch (e) { return null; } };
 function navRead() {
   for (const k of ["s", "l"]) {
