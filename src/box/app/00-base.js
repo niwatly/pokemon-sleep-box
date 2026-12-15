@@ -67,7 +67,10 @@ function setPaneTop(el, y) { if (docMode() && el.classList.contains("pane-cur"))
 // 1 枚ずつの幅で別の個体を開くとき：おてつだいと 3 枚目の面は一番上から出す（前の個体の位置を引き継ぐと、頭が帯の下に隠れたまま開く）
 function docFresh(prev, id) { if (docMode() && prev !== id) for (const n of ["detail", "growth"]) setPaneTop($(`${n}-pane`), 0); }
 // 隣の面を画面の上端にそろえる量（文書の今の送りの量）
-const docOffs = () => { if (docMode()) panes.style.setProperty("--oy", `${Math.round(scrollY)}px`); };
+// 毎コマ変わる値（--oy、--dx）は面ごとに書く（並びに書くと面の中の全部の要素の形を計算し直し、送りと指の動きがカクついた。base.css の @property で受け継がない）
+function paneVar(n, v) { for (const el of panes.children) if (v == null) el.style.removeProperty(n); else el.style.setProperty(n, v); }
+let oyNow = "";
+const docOffs = () => { if (!docMode()) return; const v = `${Math.round(scrollY)}px`; if (v !== oyNow) { oyNow = v; paneVar("--oy", v); } };
 addEventListener("scroll", docOffs, { passive: true });
 // 今の面を替える。離れる面には文書の位置を写し、着いた面の控えへ文書を送る（同じコマなので見た目は動かない）
 function docSwap(el) {
@@ -97,7 +100,7 @@ function docSet(on) {
     const y = Math.round(scrollY);
     h.classList.remove("docscroll");
     for (const p of panes.children) p.classList.remove("pane-cur");
-    panes.style.removeProperty("--sx"); panes.style.removeProperty("--oy");
+    panes.style.removeProperty("--sx"); paneVar("--oy", null); oyNow = "";
     if (el) el.scrollTop = y;
     panes.scrollLeft = paneX(name);
   }
@@ -169,7 +172,7 @@ panes.addEventListener("pointermove", (e) => {
   const w = panes.clientWidth;
   let d = dx; if ((d > 0 && !SW.prev) || (d < 0 && !SW.next)) d /= 4; // 隣が無い向きは重く
   d = Math.max(-w, Math.min(w, d));
-  SW.dx = d; panes.style.setProperty("--dx", `${d}px`);
+  SW.dx = d; paneVar("--dx", `${d}px`);
   const dt = e.timeStamp - SW.lt; if (dt > 0) SW.v = 0.7 * ((e.clientX - SW.lx) / dt) + 0.3 * SW.v;
   SW.lx = e.clientX; SW.lt = e.timeStamp;
 });
@@ -183,7 +186,7 @@ function swEnd(e, cancel) {
   if (!cancel && d > 0 && SW.prev && (d > w / 3 || v > 0.5)) go = SW.prev;
   else if (!cancel && d < 0 && SW.next && (-d > w / 3 || v < -0.5)) go = SW.next;
   // 指の分を帯の位置に畳み込んでから滑らせる（slideTo は今の見た目の位置から動かす）
-  stripPos -= d; panes.style.setProperty("--sx", `${stripPos}px`); panes.style.removeProperty("--dx"); SW.dx = 0;
+  stripPos -= d; panes.style.setProperty("--sx", `${stripPos}px`); paneVar("--dx", null); SW.dx = 0;
   if (go) showPane(go); else slideTo(paneX(document.documentElement.dataset.pane || "list"));
 }
 panes.addEventListener("pointerup", (e) => swEnd(e, false));
