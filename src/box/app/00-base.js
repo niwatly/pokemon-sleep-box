@@ -64,6 +64,8 @@ function stripMax() {
 // 面の縦の位置を読む・書く。今の面は文書、隣の面と広い幅は面の scrollTop
 const paneTop = (el) => (docMode() && el.classList.contains("pane-cur") ? (document.scrollingElement?.scrollTop ?? scrollY) : el.scrollTop);
 function setPaneTop(el, y) { if (docMode() && el.classList.contains("pane-cur")) scrollTo(0, y); else el.scrollTop = y; }
+// 1 枚ずつの幅で別の個体を開くとき：おてつだいと 3 枚目の面は一番上から出す（前の個体の位置を引き継ぐと、頭が帯の下に隠れたまま開く）
+function docFresh(prev, id) { if (docMode() && prev !== id) for (const n of ["detail", "growth"]) setPaneTop($(`${n}-pane`), 0); }
 // 隣の面を画面の上端にそろえる量（文書の今の送りの量）
 const docOffs = () => { if (docMode()) panes.style.setProperty("--oy", `${Math.round(scrollY)}px`); };
 addEventListener("scroll", docOffs, { passive: true });

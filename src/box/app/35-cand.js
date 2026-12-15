@@ -339,6 +339,7 @@ function candInherit(p) {
 }
 function openDetailFromCand(id, { info = false } = {}) {
   if (!rows.some((r) => r.p.id === id)) return;
+  docFresh(current, id);
   setCurrent(id);
   // 選抜の条件を引き継ぐ：
   //  計算レベル（今の Lv 以下なら「今」）、たね、進化（この子の行き先）、眠った時間、稼働時間、時間帯。キャンチケと常時いつのまに育成はもともとアプリ全体で 1 つ

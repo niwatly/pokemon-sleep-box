@@ -73,6 +73,7 @@ $("list").addEventListener("click", (e) => {
   // 受けるのは個体のタイル（data-id を持つボタン）だけ。系統のタイル（.ftile）は 35-cand.js が受ける。図鑑の押せないタイル（div.tile.off）と
   //  読み込み中の札（div.tile.skel）は受けない
   const b = e.target.closest("button.tile[data-id]:not(.ftile)"); if (!b) return;
+  docFresh(current, b.dataset.id);
   setCurrent(b.dataset.id);
   delete st[current]; envReset(); lvReset(current); setDet(null); setLvsec("sim"); setBand("aw"); // 開き直すと初めの値。産量の詳細は閉じる
   document.documentElement.dataset.flow = "ind";
