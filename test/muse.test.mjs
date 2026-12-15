@@ -97,6 +97,16 @@ test("偽のスペースで開く", async () => {
     assert.ok(calls.includes("db_load"), "開くときに db_load を呼ぶ");
     assert.ok(calls.includes("clear_jobs"), "forgetReads は clear_jobs を呼ぶ");
     assert.equal(await p.evaluate(() => window.__sa), calls.length, "アクションは入口が置いた window.__spaceActions を通る");
+    // Muse では履歴を積まない：面を開いて戻しても履歴の数は変わらず、html にだけ overscroll-behavior-y: contain
+    const hist = await p.evaluate(async () => {
+      const n0 = history.length, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      document.querySelector("#list .tile").click(); await sleep(800);
+      const pane = document.documentElement.dataset.pane;
+      document.querySelector("#crumbs button, #crumbs a")?.click(); await sleep(800);
+      return { pane, grew: history.length - n0, state: history.state, ob: getComputedStyle(document.documentElement).overscrollBehaviorY, body: getComputedStyle(document.body).overscrollBehaviorY };
+    });
+    assert.notEqual(hist.pane, "list", "タイルでおてつだいへ進む");
+    assert.deepEqual({ grew: hist.grew, state: hist.state, ob: hist.ob, body: hist.body }, { grew: 0, state: null, ob: "contain", body: "auto" });
     assert.deepEqual(miss, [], "相対パスのファイルを配信に取りに行かない");
     assert.deepEqual([...new Set(errors)], [], "コンソールとページのエラー");
   } finally { await browser.close(); }
