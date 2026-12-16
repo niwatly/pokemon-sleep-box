@@ -7,7 +7,7 @@
 
 <!-- 外枠（デザインシステムの「外枠と送れる箱」）：画面いっぱいの外枠は根 1 つ。帯、面、作業の画面と、重なる面（appRoot()）は全部この中に描く -->
 <div class="app-root" id="app-root">
-<div class="topbar" id="topbar"><nav class="crumbs" id="crumbs" aria-label="現在地"><b aria-current="page">ボックス</b></nav><div class="whead" id="whead" inert><b id="wtitle"></b><button type="button" class="endb" id="endb">終了</button></div><button type="button" class="gear" id="gear" aria-haspopup="menu" aria-expanded="false" aria-label="設定"></button></div>
+<div class="topbar" id="topbar"><nav class="crumbs" id="crumbs" aria-label="現在地"><b aria-current="page">ボックス</b></nav><div class="whead" id="whead" inert><b id="wtitle"></b><button type="button" class="endb" id="endb">終了</button></div><button type="button" class="trialb" id="trialb" data-act="backup" hidden aria-label="お試しモード（手持ちはボックスの中だけ）"><span class="tag warn">お試し</span></button><button type="button" class="gear" id="gear" aria-haspopup="menu" aria-expanded="false" aria-label="設定"></button></div>
 <div class="panes" id="panes">
   <section class="pane list-pane stack" id="list-pane" aria-label="ボックス">
     <!-- 読み込むまでは、並ぶ札と同じ大きさの空の札を置く（読み込み後に札が間に割り込んで、下の案内が押し下げられないように。） -->

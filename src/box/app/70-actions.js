@@ -58,10 +58,13 @@ function renderGear() {
   g.innerHTML = `${GEAR}${bad ? `<i class="dot"></i>` : ""}`;
   g.setAttribute("aria-label", `設定${bad ? "（保存できなかった変更があります）" : ""}`);
 }
+// お試しモードの印：帯の歯車の左に「お試し」の札。押すとバックアップの面（自分専用モードへの案内）を開く。
+//  歯車の注意の点（保存できなかった変更、--warn）とは分ける（Fable のレビュー 2026-12-16）
+$("trialb").hidden = !TRIAL;
 $("gear").addEventListener("click", (e) => {
   const bad = !!WB?.failed?.length;
   const st = bu.view === "busy" ? "読み取り中" : bu.view === "done" && !bu.saved && bu.items.length ? "確かめ待ち" : "";
-  openCMenu(e.currentTarget, `${consultItem()}<button type="button" role="menuitem" data-act="bulk">ボックス更新${st ? `<small>${st}</small>` : ""}</button><button type="button" role="menuitem" data-act="backup">バックアップ設定${bad ? `<i class="dot" aria-hidden="true"></i>` : ""}</button><button type="button" role="menuitem" data-act="license">ライセンス</button>`);
+  openCMenu(e.currentTarget, `${consultItem()}<button type="button" role="menuitem" data-act="bulk">ボックス更新${st ? `<small>${st}</small>` : ""}</button><button type="button" role="menuitem" data-act="backup">${TRIAL ? "お試しモード" : "バックアップ設定"}${bad ? `<i class="dot" aria-hidden="true"></i>` : ""}</button><button type="button" role="menuitem" data-act="license">ライセンス</button>`);
 });
 new MutationObserver(renderTopbar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-pane", "data-flow"] });
 addEventListener("resize", renderTopbar);
@@ -194,7 +197,9 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-go
 
 // 反映待ちの変更。DB の changes/<id> の束を、正本（同梱した data/my-pokemon.json）の上に重ねて出す。
 //  重ねた束が触る個体は PENDING に入れ、一覧の札に「反映待ち」の印を付ける。error のある束（当てられなかった）は WB.failed に置く。
-//  DB が使えない（能力が渡らない、読めない、5 秒で答えない）ときは、正本のまま出す
+//  DB が使えない（能力が渡らない、読めない、5 秒で答えない）ときは、正本のまま出す。
+//  お試しモード（TRIAL）では正本は空の雛形なので、正本のまま出すと手持ちが 0 体に見え、登録し直すと重複する。読めなければ投げて、start が読めない面を出す
+//  （束が多いと読むのに時間がかかるので、お試しでは 20 秒まで待つ）
 const WB_FILE = "user/my-pokemon.json";
 const PENDING = new Set();
 let WB = null;
@@ -203,7 +208,7 @@ renderGear(); // 読み込む前から帯に歯車を出す（点は WB が決�
 const BULKS = new Map();
 let BASE_DB = null; // 正本の写し（取り消した後に、残りの束を重ね直す）
 function bulkNote(bundles) {
-  for (const b of bundles || []) { if (b.kind !== "bulk") continue; const k = b.batch || b.id, x = BULKS.get(k) || { ids: [], counts: b.counts || null, dev: b.dev || null }; if (!x.ids.includes(b.id)) x.ids.push(b.id); BULKS.set(k, x); }
+  for (const b of bundles || []) { if (b.kind !== "bulk") continue; const k = b.batch || b.id, x = BULKS.get(k) || { ids: [], counts: b.counts || null, dev: b.dev || null, at: b.created_at || null }; if (!x.ids.includes(b.id)) x.ids.push(b.id); BULKS.set(k, x); }
 }
 // 束を DB から消し、正本に残りの束を重ね直す（新しい画面は作らない）。
 //  更新し終えた時点で読み取り結果は消しているので、取り消すと戻れない。押したときに確認を出す（47-bulk.js の buConfirm）
@@ -254,14 +259,14 @@ async function pendingRead() {
   const [wb, applied] = await Promise.all([import("./lib/writeback.js"),
     fetch("data/applied-changes.json").then((x) => (x.ok ? x.json() : { ids: [] })).catch(() => ({ ids: [] }))]);
   bootMark("writeback.js");
-  const bundles = (await within(wb.pending(cdb), 5000)).filter((b) => b.file === WB_FILE);
+  const all = await within(wb.pending(cdb), TRIAL ? 20000 : 5000), bundles = all.filter((b) => b.file === WB_FILE);
   bootMark("束を読んだ");
-  return { cdb, wb, bundles, applied };
+  return { cdb, wb, bundles, applied, all };
 }
 async function overlayPending(json, pre = pendingRead()) {
   try {
     const x = await pre;
-    if (!x) return json;
+    if (!x) { if (TRIAL) throw new Error("お試しモードで DB を使えない"); return json; }
     const { cdb, wb, bundles, applied } = x;
     // 重ね方は calc/js/box.js の overlayDb（チャットの scripts/pokesleep.mjs の --pending も同じものを使う）
     const r = BX.overlayDb(wb, json, bundles, applied.ids || []);
@@ -269,9 +274,40 @@ async function overlayPending(json, pre = pendingRead()) {
     // 削除の束（48-remove.js）：消した個体を、一覧の後ろの「削除待ち」に残す（取り消せるように）
     for (const [id, x] of r.removed) { REMOVED.set(id, { ...x, was: PENDING.has(id) }); PENDING.add(id); }
     bulkNote(r.pending);
-    WB = { db: cdb, wb, pending: r.pending, failed: r.failed };
+    WB = { db: cdb, wb, pending: r.pending, failed: r.failed, raw: bundles };
     return r.db;
-  } catch (e) { return json; }
+  } catch (e) { if (TRIAL) throw e; return json; }
+}
+// 手持ちの指紋（calc/js/box.js の stateSum）を DB の meta/state に書く。一覧を描き直すたびに呼ぶ（10-list.js の renderList）。
+//  変えたことは束になって一覧の描き直しに届くので、1 秒待ってまとめ、前に書いた指紋と同じなら書かない。
+//  バックアップと自分専用モードへの移行は、束を当てた後の user/ の指紋がこれと合うときだけ束を消す（docs/writeback-runbook.md、docs/user-runbook.md）
+let stateT = 0, stateLast = null;
+function stateMark() {
+  if (!WB?.db || !data?.db || !BX?.stateSum) return;
+  clearTimeout(stateT);
+  stateT = setTimeout(async () => {
+    try {
+      const s = await BX.stateSum(data.db);
+      if (s.hash === stateLast) return;
+      await within(WB.db.doc("meta/state").set({ at: new Date().toISOString(), ...s }), 5000);
+      stateLast = s.hash;
+    } catch (e) { /* 書けない画面（閲覧だけ）では書かない。次の描き直しで書き直す */ }
+  }, 1000);
+}
+// お試しモードでは束が DB にたまり続ける（バックアップが無い）。開いたときに、7 日より前の束を少ない束に畳む（src/lib/writeback.js の fold。中身の結果は同じ）。
+//  一括登録の束は一覧の頭から取り消せるよう畳まない。畳んだ束を書き終えてから元の束を消す（途中で止まっても、元の束は畳んだ束の folded で重ねない）。
+//  消すのは 1 回に 300 件まで（DB の呼び出しの回数の上限に当たらないよう）。残りは次に開いたときに消す
+const FOLD_MIN = 300, FOLD_DAYS = 7, FOLD_DEL = 300;
+async function foldOld() {
+  if (!TRIAL || !WB?.db || (WB.raw?.length ?? 0) < FOLD_MIN) return;
+  try {
+    const cutoff = new Date(Date.now() - FOLD_DAYS * 864e5).toISOString();
+    const left = new Set(WB.raw.flatMap((b) => b.folded || []).filter((id) => WB.raw.some((b) => b.id === id)));
+    const { folds, gone } = WB.wb.fold(WB.raw, cutoff, { file: WB_FILE, keep: (b) => b.kind === "bulk" });
+    const coll = WB.db.collection(WB.wb.COLLECTION);
+    for (const f of folds) await within(coll.doc(f.id).set(f), 5000);
+    for (const id of [...left, ...gone].slice(0, FOLD_DEL)) await within(coll.doc(id).delete(), 5000);
+  } catch (e) { console.warn("束を畳めなかった", e); }
 }
 // 反映待ちの束があるときは、食材活用の個体の写しも、重ねた個体から作り直す。
 //  写しは build のときの正本から作る（uc5/kit/data.js）。作り直しには図鑑（calc/uc5-dex.json、約 290KB）が要るので、反映待ちがあるときだけ読む
@@ -326,7 +362,9 @@ async function start() {
     // 並び順の既定は SP 順。SP（ゲーム画面の値）の無い個体は後ろに Lv 順
     sortRows(); // 00-base.js
   } catch (e) {
-    $("list").innerHTML = empty("読み込み失敗", "個体のデータを読み込めませんでした。開き直しても直らなければ、チャットで知らせてください。", true);
+    // お試しモードでは手持ちが DB の中にだけあるので、読めないことをはっきり出し、空のボックスとして使わせない
+    $("list").innerHTML = TRIAL ? `<div class="empty err"><b>ボックスの中のデータを読めませんでした</b><p>お試しモードの手持ちは、このボックスの中にだけあります。読めないまま開くと手持ちが空に見えるので、ここで止めています。少し待ってから読み直してください。</p><button type="button" class="btn2" data-act="reload">読み直す</button></div>`
+      : empty("読み込み失敗", "個体のデータを読み込めませんでした。開き直しても直らなければ、チャットで知らせてください。", true);
     setState("error"); return;
   }
   // 読み込み中の札（.tile.skel）とタイルは同じ位置なので、薄くせずにそのまま差し替える。「読み込み中…」の行も同じ位置で「93 体・SP 順」に替わる
@@ -345,7 +383,9 @@ async function start() {
   consultInit(); // 送れるかを確かめる（歯車のメニューの「チャットで相談」。38-consult.js）
   uc5DataLoad(); // 一覧を描き終えた後で読む
   bootSave();
+  foldOld();
 }
+document.addEventListener("click", (e) => { if (e.target.closest("[data-act='reload']")) location.reload(); });
 setState("loading");
 document.documentElement.dataset.pane = "list"; // 最初は一覧（撮るときに、ほかの面の案内の文が混ざらないように）
 start();

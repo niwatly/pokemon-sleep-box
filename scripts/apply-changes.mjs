@@ -7,6 +7,8 @@
 //   （ページも retry の束は重ね、error の束は重ねない）
 // 落とした op と failed の束は user/dropped-changes.json に足す（手順書の 8 で DB の束を消した後も、git に残る。同じ id は 1 回だけ）
 // 正本の JSON は、元の字下げ（1 か 2）と末尾の改行をそのまま保つ。当てた束の id は user/applied-changes.json に足す（控えにある束は noop）。
+// 畳んだ束（ページが古い束を詰め直したもの。folded に元の束の id）を当てたら、元の束の id も控えに足す。元の束が残っていても当てない（noop）。
+// 正本と控えは、全部の束を当て終えてから 1 回だけ書く（束ごとに書き直すと、束が数千件のとき遅い）
 // 終了コードは、failed か partial の束があれば 1（ほかの束は続ける）
 import fs from "node:fs";
 import { applyOps, bundleError, checkBundle, order, outcome } from "../src/lib/writeback.js";
@@ -29,6 +31,9 @@ const now = new Date().toISOString();
 const docs = new Map(); // --check のときは、写しの上で順に当てる（後の束は前の束を前提にしている）
 const bundles = order(files.map((f) => { try { return JSON.parse(read(f)); } catch (e) { return { id: f, _bad: `形の誤り：JSON でない（${e.message}）` }; } }));
 let bad = 0, dropsChanged = false;
+const foldedIn = new Set(bundles.flatMap((b) => (Array.isArray(b.folded) ? b.folded : [])));
+const touched = new Map(); // 書き直す正本：url → 元の文字列（字下げと末尾の改行を保つ）
+let ledgerChanged = false;
 const logDrop = (b, out) => {
   if (check || drops.bundles.some((x) => x.id === out.id)) return;
   const { _bad, ...raw } = b;
@@ -39,26 +44,27 @@ const logDrop = (b, out) => {
 for (const b of bundles) {
   const err = b._bad || checkBundle(b);
   const out = { id: b.id ?? null, result: "failed", applied: 0, noop: 0, dropped: [], error: err };
-  if (!err && ledger.ids.includes(b.id)) Object.assign(out, { result: "noop", error: null });
+  if (!err && (ledger.ids.includes(b.id) || foldedIn.has(b.id))) Object.assign(out, { result: "noop", error: null });
   else if (!err && bundleError(b)) out.error = bundleError(b);
   else if (!err) {
     const url = new URL(b.file, root);
     if (!fs.existsSync(url)) out.error = `正本が無い：${b.file}`;
     else {
-      const text = read(url), cur = docs.get(b.file) ?? JSON.parse(text), r = applyOps(cur, b.ops);
+      if (!docs.has(b.file)) { const text = read(url); docs.set(b.file, JSON.parse(text)); touched.set(b.file, { url, text, changed: false }); }
+      // 写しにその場で当てる（failed は 1 つも当てていないので、写しは変わらない）
+      const r = applyOps(docs.get(b.file), b.ops, { inplace: true });
       Object.assign(out, { result: outcome(r), applied: r.applied, noop: r.noop, dropped: r.dropped, error: r.errors.length ? r.errors.join("。") : null });
-      if (out.result !== "failed") {
-        docs.set(b.file, r.doc);
-        if (!check) {
-          if (r.applied) fs.writeFileSync(url, JSON.stringify(r.doc, null, indentOf(text)) + (text.endsWith("\n") ? "\n" : ""));
-          ledger.ids.push(b.id);
-          fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 1) + "\n");
-        }
+      if (out.result !== "failed" && !check) {
+        if (r.applied) touched.get(b.file).changed = true;
+        ledger.ids.push(b.id, ...(Array.isArray(b.folded) ? b.folded.filter((id) => !ledger.ids.includes(id)) : []));
+        ledgerChanged = true;
       }
     }
   }
   if (out.result === "failed" || out.result === "partial") { bad++; logDrop(b, out); }
   console.log(JSON.stringify(out));
 }
+if (!check) for (const [f, t] of touched) if (t.changed) fs.writeFileSync(t.url, JSON.stringify(docs.get(f), null, indentOf(t.text)) + (t.text.endsWith("\n") ? "\n" : ""));
+if (ledgerChanged) fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 1) + "\n");
 if (dropsChanged) fs.writeFileSync(DROPS, JSON.stringify(drops, null, 1) + "\n");
 process.exit(bad ? 1 : 0);

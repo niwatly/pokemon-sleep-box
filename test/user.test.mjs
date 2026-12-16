@@ -272,3 +272,27 @@ test("guard：個体が 5 体以上かつ 2 割以上減ったら止める", () 
   const o = run(r, up.bare, "guard");
   assert.equal(o.ok, false); assert.equal(o.prev, 20); assert.equal(o.now, 15);
 });
+
+test("setup（--repo なし）：お試しモード。user/ を雛形から作り、repository は空のまま、.gitignore は変えない。後から --repo で自分専用モードへ移せ、戻せない", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  const o = run(r, up.bare, "setup");
+  assert.equal(o.ok, true); assert.equal(o.trial, true); assert.equal(o.made_user, true);
+  assert.ok(readFileSync(join(r, ".gitignore"), "utf8").includes("user/"));
+  assert.equal(JSON.parse(readFileSync(join(r, "user/owner.json"), "utf8")).repository, "");
+  const m = run(r, up.bare, "setup", "--repo", "alice/box");
+  assert.equal(m.made_user, false); assert.equal(m.repository, "alice/box");
+  assert.equal(run(r, up.bare, "setup").code, 1, "自分専用モードからお試しには戻さない");
+});
+
+test("state：個体の数と指紋を出し、--expect と合わなければ止める。キーの順は見ない", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup");
+  put(r, "user/my-pokemon.json", { schema_version: 3, pokemon: [{ id: "a", level: 3 }] });
+  const s = run(r, up.bare, "state");
+  assert.equal(s.count, 1); assert.match(s.hash, /^sha256:[0-9a-f]{64}$/);
+  put(r, "user/my-pokemon.json", { pokemon: [{ level: 3, id: "a" }], schema_version: 3 });
+  assert.equal(run(r, up.bare, "state", "--expect", s.hash).match, true);
+  put(r, "user/my-pokemon.json", { schema_version: 3, pokemon: [{ id: "a", level: 4 }] });
+  const bad = run(r, up.bare, "state", "--expect", s.hash);
+  assert.equal(bad.code, 1); assert.equal(bad.ok, false);
+});

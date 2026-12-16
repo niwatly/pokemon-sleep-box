@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { applyOps, overlay, checkBundle, queue, pending, newId, outcome, bundleError, bundleRetry, queued } from "../src/lib/writeback.js";
+import { applyOps, overlay, checkBundle, queue, pending, newId, outcome, bundleError, bundleRetry, queued, fold, order } from "../src/lib/writeback.js";
 
 const base = () => ({ items: [{ id: "p1", name: "あか", level: 10, subskills: [{ name: "A" }] }, { id: "p2", name: "あお", level: 20 }] });
 
@@ -310,4 +310,95 @@ test("queue：途中で失敗したら書いた分け目を消し、押し直し
   // 取り消しの前に、束がまだ DB にあるかを見る
   assert.equal(await queued(db, "BASE-01"), true); assert.equal(await queued(db, "BASE"), false);
   assert.equal(await queued({ collection: () => ({ doc: () => ({ get: async () => { throw new Error("x"); } }) }) }, "a"), null);
+});
+
+// 架空の 300 体と、たまった束 m 件（お試しモードでは、リポジトリに移すまで束が DB に残る）
+const many = (n = 300, m = 3000) => {
+  const doc = { pokemon: Array.from({ length: n }, (_, i) => ({ id: `p${i}`, nickname: `n${i}`, level: 10, subskills: [{ name: "A", level: 10 }], memo: "x".repeat(400) })) };
+  const lv = new Map(), gone = new Set(), bundles = [];
+  for (let k = 0; k < m; k++) {
+    const t = new Date(Date.UTC(2026, 9, 1) + k * 60000).toISOString(), id = `b${String(k).padStart(5, "0")}`;
+    if (k % 50 === 7) { bundles.push({ id, created_at: t, file: "user/my-pokemon.json", ops: [{ op: "add", at: ["pokemon"], value: { id: `q${k}`, nickname: `新${k}`, level: 1 } }], error: null }); continue; }
+    if (k % 97 === 3 && !gone.has(`p${k % n}`)) { gone.add(`p${k % n}`); bundles.push({ id, created_at: t, file: "user/my-pokemon.json", ops: [{ op: "remove", at: ["pokemon", { id: `p${k % n}` }], from: {} }], error: null }); continue; }
+    let j = (k * 7) % n;
+    while (gone.has(`p${j}`)) j = (j + 1) % n;
+    const p = `p${j}`, from = lv.get(p) ?? 10;
+    lv.set(p, from + 1);
+    bundles.push({ id, created_at: t, file: "user/my-pokemon.json", ops: [{ op: "set", at: ["pokemon", { id: p }, "level"], from, to: from + 1 }], error: null });
+  }
+  return { doc, bundles };
+};
+
+test("overlay は束が 3,000 件たまっても速く、渡した正本を書き換えない。束を 1 つずつ当てた結果と同じになる", () => {
+  const { doc, bundles } = many();
+  const before = JSON.stringify(doc), t0 = performance.now();
+  const r = overlay({ "user/my-pokemon.json": doc }, bundles);
+  const ms = performance.now() - t0;
+  assert.ok(ms < 500, `重ねるのに ${Math.round(ms)}ms かかった`);
+  assert.equal(JSON.stringify(doc), before, "渡した正本は変えない");
+  let seq = doc;
+  for (const b of order(bundles)) seq = applyOps(seq, b.ops).doc;
+  assert.deepEqual(r.data["user/my-pokemon.json"], seq);
+  assert.equal(r.failed.length, 0);
+});
+
+test("pending：DB が全部を読めなかった答え（fromCache）は、欠けた束で描かないよう投げる", async () => {
+  const db = (fromCache) => ({ collection: () => ({ get: async () => ({ metadata: { fromCache }, docs: [{ data: () => ({ id: "a" }) }] }) }) });
+  assert.equal((await pending(db(false))).length, 1);
+  await assert.rejects(pending(db(true)));
+});
+
+test("fold：古い束を順を変えずに詰め直し、重ねた結果は同じ。新しい束、誤りの束は残す。256KiB を超えない。消し切れなかった元の束は重ねない", () => {
+  const { doc, bundles } = many(300, 3000);
+  const cut = bundles[2500].created_at;
+  bundles.push({ id: "bad", created_at: bundles[10].created_at, file: "user/my-pokemon.json", ops: [{ op: "set", at: ["pokemon", { id: "p1" }, "memo"], from: "x", to: "y" }], error: "形の誤り：試し" });
+  const { folds, gone } = fold(bundles, cut);
+  assert.ok(folds.length > 0 && folds.length < 50, `畳んだ束 ${folds.length}`);
+  for (const f of folds) assert.ok(new TextEncoder().encode(JSON.stringify(f)).length <= 256 * 1024 - 4096);
+  assert.equal(gone.length, 2500, "誤りの束と、cutoff より後の束は残す");
+  assert.ok(!gone.includes("bad") && !gone.includes(bundles[2500].id));
+  const left = bundles.filter((b) => !gone.includes(b.id));
+  const want = overlay({ "user/my-pokemon.json": doc }, bundles).data["user/my-pokemon.json"];
+  assert.deepEqual(overlay({ "user/my-pokemon.json": doc }, [...folds, ...left]).data["user/my-pokemon.json"], want);
+  // 畳んだ束を書いた後、元の束を消す前に止まった：元の束が残っていても 2 回は重ねず、失敗も出ない
+  const both = overlay({ "user/my-pokemon.json": doc }, [...folds, ...bundles]);
+  assert.deepEqual(both.data["user/my-pokemon.json"], want);
+  assert.equal(both.failed.length, 1, "誤りの束だけ");
+  // 畳んだ束をもう一度畳んでも同じ
+  const again = fold([...folds, ...left], new Date(Date.UTC(2030, 0, 1)).toISOString());
+  const left2 = [...folds, ...left].filter((b) => !again.gone.includes(b.id));
+  assert.deepEqual(overlay({ "user/my-pokemon.json": doc }, [...again.folds, ...left2]).data["user/my-pokemon.json"], want);
+  assert.deepEqual(fold(bundles.slice(0, 1), cut).folds, [], "1 つでは畳まない");
+  // 残す束（一括登録）の前後は 1 つに詰めない：前の束が後ろへ回ると、同じ個体の値の順が入れ替わる
+  const d = { pokemon: [{ id: "a", level: 1 }] }, at = (m) => new Date(Date.UTC(2026, 9, 1, 0, m)).toISOString();
+  const seq = [
+    { id: "x1", created_at: at(1), file: "user/my-pokemon.json", ops: [{ op: "set", at: ["pokemon", { id: "a" }, "level"], from: 1, to: 2 }], error: null },
+    { id: "x2", created_at: at(2), file: "user/my-pokemon.json", ops: [{ op: "set", at: ["pokemon", { id: "a" }, "level"], from: 2, to: 3 }], error: null },
+    { id: "k", created_at: at(3), file: "user/my-pokemon.json", kind: "bulk", ops: [{ op: "set", at: ["pokemon", { id: "a" }, "level"], from: 3, to: 9 }], error: null },
+    { id: "x3", created_at: at(4), file: "user/my-pokemon.json", ops: [{ op: "set", at: ["pokemon", { id: "a" }, "level"], from: 9, to: 10 }], error: null },
+    { id: "x4", created_at: at(5), file: "user/my-pokemon.json", ops: [{ op: "set", at: ["pokemon", { id: "a" }, "level"], from: 10, to: 11 }], error: null },
+  ];
+  const fk = fold(seq, at(9), { keep: (b) => b.kind === "bulk" });
+  assert.deepEqual(fk.folds.map((f) => f.folded), [["x1", "x2"], ["x3", "x4"]]);
+  const r2 = overlay({ "user/my-pokemon.json": d }, [...fk.folds, ...seq.filter((b) => !fk.gone.includes(b.id))]);
+  assert.equal(r2.data["user/my-pokemon.json"].pokemon[0].level, 11); assert.equal(r2.failed.length, 0);
+});
+
+test("apply-changes.mjs：畳んだ束を当てると元の束の id も控えに入り、残っていた元の束は当てない", () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wb-"));
+  const repo = path.join(tmp, "repo");
+  fs.mkdirSync(path.join(repo, "user"), { recursive: true }); fs.mkdirSync(path.join(repo, "scripts")); fs.mkdirSync(path.join(repo, "src/lib"), { recursive: true });
+  fs.copyFileSync(new URL("../scripts/apply-changes.mjs", import.meta.url), path.join(repo, "scripts/apply-changes.mjs"));
+  fs.copyFileSync(new URL("../src/lib/writeback.js", import.meta.url), path.join(repo, "src/lib/writeback.js"));
+  fs.writeFileSync(path.join(repo, "package.json"), '{"type":"module"}');
+  const { doc, bundles } = many(30, 200);
+  fs.writeFileSync(path.join(repo, "user/my-pokemon.json"), JSON.stringify(doc, null, 1) + "\n");
+  const { folds, gone } = fold(bundles, bundles[150].created_at);
+  const files = [...folds, ...bundles].map((b) => { const f = path.join(tmp, `${b.id}.json`); fs.writeFileSync(f, JSON.stringify(b)); return f; });
+  const out = execFileSync("node", ["scripts/apply-changes.mjs", ...files], { cwd: repo, encoding: "utf8" }).trim().split("\n").map((l) => JSON.parse(l));
+  assert.ok(out.every((l) => l.result !== "failed" && l.result !== "partial"));
+  const want = overlay({ "user/my-pokemon.json": doc }, bundles).data["user/my-pokemon.json"];
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(repo, "user/my-pokemon.json"), "utf8")), want);
+  const ids = JSON.parse(fs.readFileSync(path.join(repo, "user/applied-changes.json"), "utf8")).ids;
+  for (const id of gone) assert.ok(ids.includes(id));
 });

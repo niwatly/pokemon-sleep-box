@@ -35,3 +35,8 @@
 /* ライセンス（作業の画面。46-license.js）：面の中の文は余白を持たず、面の隙間で離す */
 .lic .panel p { margin: 0; font-size: var(--text-m); }
 .lic .panel p.muted { font-size: var(--text-s); }
+/* お試しモードの印（帯の歯車の左。src/box/app/70-actions.js）：押す所は 44px、見た目は tag。作業の画面を開いている間は歯車と一緒に隠す */
+.topbar .trialb { flex: none; display: grid; place-items: center; min-width: var(--touch); height: var(--touch); padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius-part); }
+.topbar .trialb[hidden] { display: none; }
+.topbar .trialb:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
+html[data-work] .topbar .trialb { visibility: hidden; }

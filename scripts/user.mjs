@@ -2,6 +2,7 @@
 // 手順書は docs/user-runbook.md。user/ の外は、upstream の版の中身に、利用者が頼んだ自分好みの直しだけを足した形に保つ。
 //
 //   node scripts/user.mjs setup --repo <owner>/<name>   user/ を雛形から作り（あれば残す）、.gitignore から user/ を外す。続けて build する
+//   node scripts/user.mjs setup                          お試しモード（自分のリポジトリなし）：user/ を雛形から作り、repository は空のまま build する（user/ は git に入れない）
 //   node scripts/user.mjs set-url <app> <Artifact の URL>  初回の公開で返った URL を user/owner.json に書く
 //   node scripts/user.mjs set-chat <会話の URL>          「チャットで相談」が開く相談の会話（プロジェクトのチャットかクラウドのセッション）の URL を user/owner.json に書く
 //   node scripts/user.mjs task-prompt                    毎日のバックアップの予定のタスクに渡す指示の文を出す
@@ -10,6 +11,8 @@
 //   node scripts/user.mjs custom-commit <件名> [--drop <ファイル> ...]  自分好みの直しを build と決まりで確かめて commit する
 //   node scripts/user.mjs restore [<日付>]               その日（YYYY-MM-DD。省くと前の commit）までの最後のバックアップの user/ に戻して commit する
 //   node scripts/user.mjs guard                          毎日のバックアップの確かめ：個体の数が前の commit から大きく減っていたら止める
+//   node scripts/user.mjs state [--expect <sha256:…>]   user/my-pokemon.json の個体の数と指紋（calc/js/box.js の stateSum）を出す。--expect と合わなければ止める
+//                                                       （ボックスが DB の meta/state に書いた指紋と比べ、合うときだけ束を消す。手順書の「自分専用モードへ移す」とバックアップ）
 //   node scripts/user.mjs status                         今の版、URL、最後のバックアップ、自分好みに直したファイルを出す
 //
 // 結果は最後の行に 1 行の JSON で出す（{ ok, ... }）。止めるときは終了コード 1 と、日本語の理由。
@@ -102,9 +105,16 @@ const opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : un
 
 if (cmd === "setup") {
   const repo = opt("--repo");
-  if (!repo || !/^[\w.-]+\/[\w.-]+$/.test(repo)) fail("使い方：node scripts/user.mjs setup --repo <owner>/<name>");
+  if (repo !== undefined && !/^[\w.-]+\/[\w.-]+$/.test(repo)) fail("使い方：node scripts/user.mjs setup [--repo <owner>/<name>]");
   const made = !existsSync(at(USER));
   if (made) cpSync(at("user.example"), at(USER), { recursive: true });
+  if (!repo) {
+    // お試しモード：控えは雛形のまま。手持ちはボックスの DB の束にだけたまる（自分専用モードへ移すときに、バックアップを 1 回通して user/ に入れる）
+    const owner = readJson(`${USER}/owner.json`);
+    if (owner.repository) fail(`user/owner.json はもう自分専用モード（${owner.repository}）です。お試しモードには戻しません`);
+    if (!args.includes("--no-build")) npm("run", "build");
+    done({ made_user: made, trial: true, repository: "", publish: "node scripts/publish-files.mjs box の出力で、新しい Artifact として公開する（url は空）。お試しモードでは URL を残す所が無いので、公開した後にボックスの DB の meta/owner に書く（手順書）" });
+  }
   const owner = readJson(`${USER}/owner.json`);
   owner.repository = repo;
   owner.task_mark = `[書き戻し ${repo}]`;
@@ -261,6 +271,13 @@ if (cmd === "guard") {
   done({ prev, now });
 }
 
+if (cmd === "state") {
+  const { stateSum } = await import("../calc/js/box.js");
+  const s = await stateSum(readJson(`${USER}/my-pokemon.json`)), want = opt("--expect");
+  if (want && want !== s.hash) fail(`手持ちの指紋がボックスと合いません（ボックス ${want}、user/ ${s.hash}、${s.count} 体）。束は消さずに止めてください`, { ...s, expect: want });
+  done({ ...s, ...(want ? { match: true } : {}) });
+}
+
 if (cmd === "status") {
   const owner = existsSync(at(`${USER}/owner.json`)) ? readJson(`${USER}/owner.json`) : null;
   let last = null;
@@ -268,4 +285,4 @@ if (cmd === "status") {
   done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)), custom: customFiles(baseRev()) });
 }
 
-fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|update|custom-commit|restore|guard|status>（頭の注釈を読む）");
+fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|update|custom-commit|restore|guard|state|status>（頭の注釈を読む）");

@@ -21,6 +21,9 @@
 // ブラウザのメニューと文字の選択を止める（テンプレートの src/lib/app-surface.js と src/ds.css。決まりは design-system.md の「ブラウザのメニューと文字の選択」）
 import { appRoot } from "./lib/app-surface.js"; // 重なる面は document.body でなく根に足す（design-system.md の「外枠と送れる箱」）
 const $ = (id) => document.getElementById(id);
+// お試しモード：持ち主の設定（owner.json）の repository が空。手持ちはボックスの DB の束にだけあり、控え（data/my-pokemon.json）は空の雛形。
+//  DB を読めないときに控えのまま描かない（70-actions.js の start）、帯にお試しの印、バックアップの面は自分専用モードへの案内（45-backup.js）
+const TRIAL = !"__OWNER_REPOSITORY__";
 const setState = (s) => { document.documentElement.dataset.state = s; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const panes = $("panes"), listPane = $("list-pane");

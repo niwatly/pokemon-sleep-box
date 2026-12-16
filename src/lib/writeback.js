@@ -67,8 +67,9 @@ function applyOne(doc, o) {
 // 束の ops を doc に当てる。当てられない op は落として残りを当て、落とした op を dropped に { i（束の中の番号）, op, error } で返す（正本に当てるのもページで重ねるのも同じ）。
 // strict: true は、1 つでも落ちれば何も変えない（前の形。束の全部か無しかを見たいとき用）。
 // 戻り値 { doc, applied, noop, errors, dropped }（doc は新しい写し。元は変えない。errors は dropped の理由の文だけを並べたもの）
-export function applyOps(doc, ops, { strict = false } = {}) {
-  const out = structuredClone(doc);
+// inplace: true は doc を写さずにその場で書き換える（overlay が束ごとに個体の JSON 全体を写すと、300 体で束 3,000 件に 8 秒かかった。strict とは一緒に使わない）
+export function applyOps(doc, ops, { strict = false, inplace = false } = {}) {
+  const out = inplace && !strict ? doc : structuredClone(doc);
   const r = { doc: out, applied: 0, noop: 0, errors: [], dropped: [] };
   for (const [i, o] of (ops || []).entries()) {
     const res = applyOne(out, o);
@@ -106,15 +107,19 @@ export const order = (bundles) => [...bundles].sort((x, y) => String(x.created_a
 //  retry の束（確かめか push で止まった）は、ほかの束と同じく重ねる（次の朝に当て直すので、反映待ち）。
 // 戻り値 { data（file → 重ねた JSON）, pending（重ねた束）, failed（error のある束（bundleError）、形の誤りの束、落とした op がある束。どれも error に理由を入れた写し。
 //  落とした op がある束は、残りを重ねたので pending にも入る。failed の写しの dropped に落とした op） }
+//  畳んだ束（fold）は、元の束の id を folded に持つ。元の束が DB に残っていても（畳んだ後に消し切れなかった）重ねない
 export function overlay(files, bundles, applied = []) {
-  const data = { ...files }, pending = [], failed = [], done = new Set(applied);
+  const data = { ...files }, pending = [], failed = [], done = new Set(applied), own = new Set();
+  for (const b of bundles) for (const id of b?.folded || []) done.add(id);
   for (const b of order(bundles)) {
     if (done.has(b.id)) continue;
     const hard = bundleError(b);
     if (hard) { failed.push({ ...b, error: hard }); continue; }
     const bad = checkBundle(b) || (b.file in data ? null : `正本が無い：${b.file}`);
     if (bad) { failed.push({ ...b, error: bad }); continue; }
-    const r = applyOps(data[b.file], b.ops);
+    // 正本の写しはファイルごとに 1 回だけ作り、束はその写しにその場で当てる（渡された files は変えない）
+    if (!own.has(b.file)) { data[b.file] = structuredClone(data[b.file]); own.add(b.file); }
+    const r = applyOps(data[b.file], b.ops, { inplace: true });
     if (r.dropped.length) failed.push({ ...b, error: r.errors.join("。"), dropped: r.dropped });
     if (r.dropped.length === b.ops.length) continue;
     data[b.file] = r.doc;
@@ -171,8 +176,48 @@ export async function queued(db, id) {
   try { return !!(await db.collection(COLLECTION).doc(id).get())?.exists; } catch (e) { return null; }
 }
 
-// ページ：DB の束の一覧
+// ページ：DB の束の一覧。DB が全部を読めなかった（大きすぎる、つながらない）ときの答え（metadata.fromCache）は、欠けているかもしれないので投げる
+//  （欠けた束で描くと、変えたことが消えたように見える）
 export async function pending(db) {
   const snap = await db.collection(COLLECTION).get();
+  if (snap?.metadata?.fromCache) throw new Error("束を全部は読めなかった");
   return snap.docs.map((d) => d.data()).filter(Boolean);
+}
+
+// 束を畳む：古い束を、順を変えずに少ない束へ詰め直す（中身の結果は同じ）。束が増えると DB の 1 回の読み出しが重くなり、上限に当たるおそれがあるため。
+//  畳むのは cutoff（ISO の時刻）より前に作った束で、束は分けずに丸ごと詰め、1 つの束が 256KiB を超えないようにする。
+//  error の束は重ねも当てもしないので、飛ばして詰める（消さずに残す）。retry の束と keep(b) が true の束（一括登録の束を取り消せるように残すなど）は
+//  そのまま残し、前後の束を 1 つに詰めない（順が入れ替わるので）。
+//  畳んだ束は { id: "<最後の元の id>-fNN", created_at: 最後の元の束の時刻, file, ops, folded: [元の id], error: null }。古い順の並び（order）で、元の束のあった所に来る。
+//  戻り値 { folds（新しく書く束）, gone（畳んだ元の束の id。畳んだ束を書き終えてから消す） }。詰めても束が減らなければ何もしない
+export function fold(bundles, cutoff, { file = null, keep = () => false } = {}) {
+  const byFile = new Map();
+  for (const b of order(bundles)) {
+    if (!b || (file && b.file !== file) || !(String(b.created_at) < cutoff)) continue;
+    byFile.set(b.file, [...(byFile.get(b.file) || []), b]);
+  }
+  const folds = [], gone = [];
+  for (const [f, list] of byFile) {
+    const groups = [];
+    let cur = null;
+    const close = () => { if (cur) groups.push(cur); cur = null; };
+    for (const b of list) {
+      if (b.error) continue;
+      if (b.retry || keep(b) || !Array.isArray(b.ops) || !b.ops.length) { close(); continue; }
+      const ids = [...(b.folded || []), b.id];
+      if (cur) {
+        const next = { ops: [...cur.ops, ...b.ops], folded: [...cur.folded, ...ids] };
+        if (bytes({ ...next, file: f, id: `${b.id}-f00`, created_at: b.created_at, error: null }) <= MAX_BYTES - 4096) { cur = { ...next, last: b, n: cur.n + 1 }; continue; }
+        close();
+      }
+      cur = { ops: [...b.ops], folded: ids, last: b, n: 1 };
+    }
+    close();
+    for (const [k, g] of groups.entries()) {
+      if (g.n < 2) continue; // 1 つだけの組は詰めても減らない
+      folds.push({ id: `${g.last.id}-f${String(k + 1).padStart(2, "0")}`, created_at: g.last.created_at, file: f, ops: g.ops, folded: g.folded, error: null });
+      gone.push(...g.folded.filter((id) => list.some((b) => b.id === id)));
+    }
+  }
+  return { folds, gone };
 }
