@@ -1,6 +1,6 @@
 # プラットフォーム対応表
 
-ボックスが動くプラットフォームである Claude の Artifact と Muse のスペースごとに、必要な機能の実現方法を並べる。各行の詳しい仕様は、[プラットフォーム仕様書 Claude 版](platform-claude.md) と [Muse のスペースの約束](muse-space.md) の同じ名前の節にある。
+ボックスが動くプラットフォームである Claude の Artifact と Muse のスペースごとに、必要な機能の実現方法を並べる。各行の詳しい仕様は、[プラットフォーム仕様書 Claude 版](platform-claude.md) と [プラットフォーム仕様書 Muse 版](platform-muse.md) の同じ名前の節にある。
 
 開発者はページのコードをプラットフォームごとに書き分けない。ページはいつも `window.claude.use(name)` だけを呼ぶ。Claude では Artifact が `window.claude` を渡す。Muse では `src/host/muse.js` が同じ形を作ってスペースの公開アクションにつなぐ。**プラットフォームの差**はこの部品の中に閉じる。
 

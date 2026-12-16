@@ -1,6 +1,6 @@
 # プラットフォーム仕様書 Claude 版
 
-ボックスが Claude の Artifact として動くときの仕様を、[プラットフォーム対応表](platform-features.md) の機能の順に定める。Artifact そのものの挙動（誰が開くかでできること、DB、端末ごとの差、公開し直し、履歴）はテンプレートから取り込む [Artifact の挙動の台帳](../.claude/rules/artifact-runtime.md) が正本であり、Muse 版の仕様は [Muse のスペースの約束](muse-space.md) が扱うため、ここではボックスが Artifact をどう使うかだけを扱う。
+ボックスが Claude の Artifact として動くときの仕様を、[プラットフォーム対応表](platform-features.md) の機能の順に定める。Artifact そのものの挙動（誰が開くかでできること、DB、端末ごとの差、公開し直し、履歴）はテンプレートから取り込む [Artifact の挙動の台帳](../.claude/rules/artifact-runtime.md) が正本であり、Muse 版の仕様は [プラットフォーム仕様書 Muse 版](platform-muse.md) が扱うため、ここではボックスが Artifact をどう使うかだけを扱う。
 
 ## データの保存
 

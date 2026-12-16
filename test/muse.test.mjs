@@ -1,6 +1,6 @@
 // Muse 版の束（scripts/build-muse.mjs が作る dist/muse/）を、Muse のフルスタックのスペースに似せた偽の配信で開く。
 //   node --test test/muse.test.mjs
-// 似せる所（docs/muse-space.md の前提）：
+// 似せる所（docs/platform-muse.md の制約）：
 //  - 配信は index.html と box.bundle.js と公開アクション（./actions への POST）だけ。相対パスのファイル（data/、calc/、lib/、img/、uc5/）は 404
 //  - 入口の div[data-generated-space-root] が body にあり、ページはその中に描く
 //  - 束を読み終えた後に window.fetch を入れ替える（入れ替えた fetch は ./actions しか通さない）

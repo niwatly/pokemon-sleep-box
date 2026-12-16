@@ -1,6 +1,6 @@
 // Muse（Meta）のフルスタックのスペースで、ボックスに Claude の Artifact と同じ形の window.claude を渡す部品。
 //  ページは Claude でも Muse でも window.claude.use(name) だけを呼び、基盤の違いはこの部品の中に閉じる。
-//  scripts/build-muse.mjs が、ページの束より前に置く。スペースが持つ公開アクションと DB の約束は docs/muse-space.md
+//  scripts/build-muse.mjs が、ページの束より前に置く。スペースが持つ公開アクションと DB の約束は docs/platform-muse.md
 //
 // 渡すもの：
 //  db：ページの中の表。開くときに db_load で全部の文書を読み込み、書くたびに db_put / db_del でスペースの DB に写す（写せなければ書き込みを失敗にする）
