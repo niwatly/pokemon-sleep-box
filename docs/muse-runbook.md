@@ -28,8 +28,8 @@
 
 | 満たすこと | 確かめ方 | 満たさないとき |
 |---|---|---|
-| 利用者の GitHub のリポジトリ（upstream から作った private のもの）がある | 利用者に名前を聞く | Claude での[始め方](../README.md#始め方)を先に済ませてもらう。個体の正本はそのリポジトリの `user/` にある |
-| GitHub のコネクタで、そのリポジトリを読める | コネクタでリポジトリの `user/owner.json` を読む | 利用者にコネクタを繋ぎ、そのリポジトリを選んでもらう |
+| 利用者の GitHub のリポジトリ（upstream から作った private のもの）がある | 利用者に名前を聞く | upstream の「Use this template」で、private のリポジトリを作ってもらう（[テンプレートから作る画面](https://github.com/new?template_owner=niwatly&template_name=pokemon-sleep-box)）。Claude は要らない。個体の正本はそのリポジトリの `user/` に置く |
+| GitHub のコネクタで、そのリポジトリを読める | コネクタでリポジトリの `VERSION` を読む | 利用者に Muse の設定で GitHub のコネクタを繋いでもらい、そのリポジトリを読めるようにしてもらう |
 | VM で node と npm が動き、github.com から clone できる | `node -v`（24 以上）と `git ls-remote https://github.com/niwatly/pokemon-sleep-box.git` | 止めて利用者に伝える |
 
 手順の中では、次を守る。
@@ -47,7 +47,9 @@
 
 1. 版を決める。コネクタでリポジトリの `VERSION` を読み、`v<VERSION>` にする（スペースのボックスはリポジトリの版で作る）。`npm run build:muse` が無い版では作れないので、その版の `package.json` に `build:muse` があるかを確かめ、無ければ先に[アップデート](#アップデート)の 1〜6 でリポジトリの版を上げる
 2. `git clone --depth 1 --branch <版> https://github.com/niwatly/pokemon-sleep-box.git ~/workspace/box-upstream` を実行する（もうあれば、消さずに[アップデート](#アップデート)へ進む）
-3. GitHub のコネクタで、利用者のリポジトリの `user/` の下のファイルを全部、`~/workspace/<リポジトリの名前>/user/` に写す
+3. 利用者のリポジトリの `user/` を `~/workspace/<リポジトリの名前>/user/` に用意する。コネクタでリポジトリの `user/owner.json` を読めるかで分ける
+   - 読める：GitHub のコネクタで、`user/` の下のファイルを全部写す
+   - 無い（Muse で初めて始める）：`~/workspace/box-upstream/user.example/` を写し、`owner.json` の `repository` に `<owner>/<リポジトリの名前>` を書く。続けて **戻せない**（書いた commit はリポジトリの履歴に残る）GitHub のコネクタの `push_files` で、`user/` の下のファイルを全部、リポジトリの main に 1 つの commit（件名「セットアップ」）で書く。利用者に承認してもらい、断られたら止める
 4. `~/workspace/<リポジトリの名前>/user/` を `~/workspace/box-upstream/user/` に写す
 5. [自分好みの直しを写す](#自分好みの直しを写す)を行い（Claude で直した所があれば、ここで入る）、`~/workspace/box-upstream` で `git checkout -f mine`、`npm ci`、`npm run build:muse` を実行する。`dist/muse/` に `index.html` と `box.bundle.js` ができる
 6. フルスタックのスペースを「ボックス」の名前で作る。サーバーには[公開アクション](muse-space.md#公開アクション)の表のアクションと[DB の置き場](muse-space.md#db-の置き場)を持たせ、クライアントは `dist/muse/` にする。クライアントの入口は、`box.bundle.js` を読む前に、`window.__spaceActions` に SDK の `createActionClient` の呼び出しを置く
