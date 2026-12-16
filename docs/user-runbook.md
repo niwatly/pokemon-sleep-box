@@ -229,7 +229,7 @@
 
 1. Artifact ツールの list_artifacts で、題名が「ボックス」の Artifact を探す（`node scripts/publish-files.mjs box` の出力の `title` と同じ題名）
 2. 見つかった Artifact ごとに、ArtifactData の get で DB の文書 `meta/owner` を読む。`meta/owner` がある Artifact が 1 つだけなら、それを利用者のボックスにする。0 か 2 つ以上なら、利用者にボックスの URL を聞く（ボックスを開いたときのアドレス）。お試しで始めるときに 0 なら、ボックスはまだ無い
-3. `node_modules` が無ければ `npm ci` を実行し、`node scripts/user.mjs setup` を実行する（`user/` を雛形から作り、build する。`user/` は upstream の `.gitignore` が外しているので、commit しない）
+3. upstream の clone に移る。このセッションに無ければ、add_repo で upstream（niwatly/pokemon-sleep-box、`access` は `read`）を足し、返った clone の場所に移る（足せなければ `git clone https://github.com/niwatly/pokemon-sleep-box.git` を実行する）。`node_modules` が無ければ `npm ci` を実行し、`node scripts/user.mjs setup` を実行する（`user/` を雛形から作り、build する。`user/` は upstream の `.gitignore` が外しているので、commit しない）
 4. `node scripts/user.mjs set-url box <2 の URL>` を実行する。`meta/owner` の `chat` があれば `node scripts/user.mjs set-chat <chat>` も実行する。`meta/owner` の `published` があれば、`user/published.json` に `{ "box": <published> }` の形で書く（同じ Artifact を更新するときに、変わったファイルだけを送るため）
 
 ## お試しで始める
@@ -238,7 +238,7 @@
 
 1. [お試しのボックスを見つける](#お試しのボックスを見つける)の 1〜2 で、ボックスがもう無いかを見る。あれば作らずに、利用者に何をしたいかを聞き直す
 2. README の「始め方」の最初の段落（ゲームのデータと絵を自分の Artifact に写すこと、自分の責任で非商用に限ること）と、「お試しモードの間は、ボックスを消すと手持ちも消える。続けて使うなら、あとで自分専用モードにする」を利用者に示す。承知したと言われたら 3 へ、言われなければ止める
-3. `npm ci` を実行し、`node scripts/user.mjs setup` を実行する。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
+3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
 4. [相談の会話を決める](#相談の会話を決める)の 1 で相談の会話を決め、`node scripts/user.mjs set-chat <その URL>` と `npm run build` を実行する
 5. [セットアップ](#セットアップ)の 5〜7 で、新しい Artifact を公開する
 6. `node scripts/user.mjs set-url box <5 で返った URL>` と `node scripts/publish-files.mjs --mark box` を実行し、[相談の会話を決める](#相談の会話を決める)の 5 で見張りを合わせる
