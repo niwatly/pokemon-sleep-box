@@ -339,16 +339,22 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop()
 //  取り消せる操作には「取り消す」を添える（undo）。消えるまでの時間は ms
 let toastT = 0;
 // link：{ href, label } なら、ほかのページ（会話）を開くリンクを添える（デザインシステムの「通知」）
-function toast(text, { undo = null, link = null, ms = undo || link ? 6000 : 2400 } = {}) {
+// copy：文なら「コピー」を添え、押すとその文をクリップボードに写す（基盤のチャットに送る文。askToast）
+function toast(text, { undo = null, link = null, copy = null, ms = copy ? 12000 : undo || link ? 6000 : 2400 } = {}) {
   $("ctoast")?.remove(); clearTimeout(toastT);
   const el = document.createElement("div");
-  el.id = "ctoast"; el.className = undo || link ? "toast ctoast" : "toast"; el.setAttribute("role", "status");
-  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button type="button">取り消す</button>` : link ? `<a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>` : ""}`;
+  el.id = "ctoast"; el.className = undo || link || copy ? "toast ctoast" : "toast"; el.setAttribute("role", "status");
+  el.innerHTML = `<span>${esc(text)}</span>${undo ? `<button type="button">取り消す</button>` : link ? `<a href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)}</a>` : copy ? `<button type="button">コピー</button>` : ""}`;
   if (link) el.querySelector("a").addEventListener("click", () => setTimeout(() => el.remove()));
+  if (copy) el.querySelector("button").addEventListener("click", async () => { let ok = false; try { await navigator.clipboard.writeText(copy); ok = true; } catch { /* 写せない */ } toast(ok ? "コピーしました" : "コピーできませんでした"); });
   if (undo) el.querySelector("button").addEventListener("click", async (e) => { e.currentTarget.disabled = true; try { await undo(); } finally { el.remove(); } });
   appRoot().append(el);
   toastT = setTimeout(() => el.remove(), ms);
 }
+// 基盤のチャットに人が送る文を、通知で頼む。Claude はページから会話へ知らせられるので使わず、
+//  知らせる道の無い基盤（Muse）の窓口が window.claude.hints.ask に文を出したときだけ使う。文は一括更新の基盤の状態（lib/status.js の ask）と同じ形
+const infraWho = () => String(window.claude?.infra || "Claude");
+const askToast = (copy) => toast(`${infraWho()} のチャットに「${copy}」と送ってください`, { copy });
 // toggle chip の ✓ の出入り（デザインシステムの toggle chip：縮んだ所から 160ms で現れ、100ms で消える）。押した後に面ごと描き直す所では、
 //  要素が替わって CSS の transition が出ない。押した chip を描き直した後の DOM から同じ chip を探し
 //  （aria-pressed 以外の属性と文字で見分ける）、オンとオフが替わっていれば ✓ の箱（::after）を同じ長さと曲線で動かす。描き直さない所は transition に任せる

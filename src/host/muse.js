@@ -8,12 +8,26 @@
 //  sample：読み取りの依頼を put_job で置き、チャットの Muse が put_answer で書いた答えを get_answer で拾う。同じ指示と絵には同じ id を付ける
 //  assets：絵を put_frame / get_frame / del_frame で置く。/_blob/<id> の fetch をそこから返す
 //  comments、mcp：無い（画面は「この画面では使えない」の形で出す）
-//  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数、forgetReads：取っておいた読み取りの答えを捨てる関数）
+//  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数、forgetReads：取っておいた読み取りの答えを捨てる関数、
+//   ask：スペースからチャットへ知らせる道が無いので、人がチャットに送る文。consult は相談の写しを読む文、backup はバックアップを頼む文。チャットの側の手順は docs/muse-runbook.md）
 //  infra：基盤の名前（進みの面の「基盤の状態」に出す）
+// 画面の行き来（下の「履歴」）：Muse では履歴を積まない。端末の「戻る」はスペースを閉じ、面の行き来はパンくずと横の払いだけで行う
 // 束の中のファイル（window.__MUSE_FILES__。build が dist/box の JSON、絵、CSS を path → {t: 種類, s: 文字} か {t, d: base64} で入れる）は、相対パスの fetch とリンクに答える。
 //  束に入れたスクリプト（window.__MUSE_SCRIPTS__）は、ページが <script src> を足したときに読み終えたことにする。
 //  ページの束は fetch を window.__boxFetch で呼ぶ（build の define）。スペースは束を読んだ後に window.fetch を入れ替えるので、ここで留める
 (() => {
+  // ── 履歴。Muse のアプリは、中の箱が縦に送るページで履歴が動くたびに、次の縦の 1 本を取りこぼす（2026-12-15 Pixel 8。Muse が素で作る形でも同じ）。
+  //  ページ（面の行き来、作業の画面、重なりを「戻る」で閉じる部品）は Claude と同じに history を呼ぶので、ここで何もしない形に替える。
+  //  history.state はいつも null のまま、popstate も来ないので、ページは「履歴が積めない基盤」として振る舞う（どの呼び出しも積めなければ閉じるだけの作り）。
+  //  失うのは Muse での端末の「戻る」で前の面へ戻ること（スペースが閉じる）。2026-12-15 持ち主が受け入れた
+  for (const k of ["pushState", "replaceState", "go", "back", "forward"]) {
+    try { Object.defineProperty(history, k, { value: () => {}, configurable: true, writable: true }); } catch { /* 替えられなければ今のまま */ }
+  }
+  // ── 引っ張って更新。Muse のアプリは文書の位置が 0 のとき下向きの引きでスペースを読み込み直す（面の途中でも。ページの文書は送らないので位置はいつも 0）。
+  //  アプリは html か body の overscroll-behavior-y が none か contain なら更新に譲らない（APK 20.0.0.12.143 の読み）。html にだけ弱い方（contain）を付ける
+  //  （html と body の両方に none を付けた試しでは縦の送りが全部止まった）
+  try { document.documentElement.style.setProperty("overscroll-behavior-y", "contain"); } catch { /* 無ければ今のまま */ }
+
   const EVENT = "box-infra", WHO = "Muse", ASK = "ボックスの読み取りを読んで";
   const FILES = window.__MUSE_FILES__ || {}, SCRIPTS = new Set(window.__MUSE_SCRIPTS__ || []);
   const of = window.fetch.bind(window);
@@ -188,7 +202,7 @@
   const ns = { user, sample, assets, comments: null, mcp: null };
   window.claude = {
     infra: WHO,
-    hints: { readParallel: 64, jpeg, forgetReads },
+    hints: { readParallel: 64, jpeg, forgetReads, ask: { consult: "ボックスの相談を読んで", backup: "ボックスをバックアップして" } },
     use: async (name) => (name === "db" ? (dbReady ??= openDb().catch((e) => { dbReady = null; throw e; })) : ns[name] ?? null),
   };
 })();

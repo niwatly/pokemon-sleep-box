@@ -32,7 +32,7 @@ test("偽のスペースで開く", async () => {
   const { chromium } = await import("@playwright/test");
   const cloud = "/opt/pw-browsers/chromium";
   const browser = await chromium.launch(existsSync(cloud) ? { executablePath: cloud } : {});
-  const db = {}, frames = {}, calls = [], miss = [];
+  const db = { "backup/last": { at: "2026-12-14T00:03:00Z", applied: 3, dropped: 1 } }, frames = {}, calls = [], miss = [];
   const act = {
     db_load: () => ({ docs: db }),
     db_put: ({ path, data }) => { db[path] = data; return { ok: true }; },
@@ -83,6 +83,7 @@ test("偽のスペースで開く", async () => {
       return { infra: c.infra, par: c.hints.readParallel, jpeg: typeof c.hints.jpeg, comments: await c.use("comments"), back: [...back] };
     });
     assert.deepEqual(w, { infra: "Muse", par: 64, jpeg: "function", comments: null, back: [1, 2, 3] });
+    assert.deepEqual(await p.evaluate(() => window.claude.hints.ask), { consult: "ボックスの相談を読んで", backup: "ボックスをバックアップして" });
     // 束に入れたスクリプトと CSS は、ページが足すと配信へ取りに行かずに読み終える（食材活用、一括更新の engine、mp4box）
     const loaded = await p.evaluate(async () => {
       const got = (el) => new Promise((y, n) => { el.onload = () => y(true); el.onerror = () => n(new Error(el.src || el.href)); });
@@ -97,6 +98,34 @@ test("偽のスペースで開く", async () => {
     assert.ok(calls.includes("db_load"), "開くときに db_load を呼ぶ");
     assert.ok(calls.includes("clear_jobs"), "forgetReads は clear_jobs を呼ぶ");
     assert.equal(await p.evaluate(() => window.__sa), calls.length, "アクションは入口が置いた window.__spaceActions を通る");
+    // Muse では履歴を積まない：面を開いて戻しても履歴の数は変わらず、html にだけ overscroll-behavior-y: contain
+    const hist = await p.evaluate(async () => {
+      const n0 = history.length, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      document.querySelector("#list .tile").click(); await sleep(800);
+      const pane = document.documentElement.dataset.pane;
+      document.querySelector("#crumbs button, #crumbs a")?.click(); await sleep(800);
+      return { pane, grew: history.length - n0, state: history.state, ob: getComputedStyle(document.documentElement).overscrollBehaviorY, body: getComputedStyle(document.body).overscrollBehaviorY };
+    });
+    assert.notEqual(hist.pane, "list", "タイルでおてつだいへ進む");
+    assert.deepEqual({ grew: hist.grew, state: hist.state, ob: hist.ob, body: hist.body }, { grew: 0, state: null, ob: "contain", body: "auto" });
+    // 相談：会話へ知らせる道が無いので、写しを consult/<id> に書き、チャットに送る文を通知で頼む（claude.ai へのリンクにしない）
+    await p.locator("#list .tile").first().click();
+    await p.waitForFunction(() => document.documentElement.dataset.pane !== "list");
+    await p.locator("#gear").click();
+    const item = p.locator("#cmenu [data-act=consult]");
+    assert.equal(await item.evaluate((x) => x.tagName), "BUTTON", "相談の項目はリンクでなくボタン");
+    await item.click();
+    await p.waitForFunction(() => document.querySelector("#ctoast")?.textContent.includes("ボックスの相談を読んで"));
+    assert.match(await p.locator("#ctoast").textContent(), /Muse のチャットに「ボックスの相談を読んで」と送ってください/);
+    const cs = Object.keys(db).filter((k) => k.startsWith("consult/"));
+    assert.equal(cs.length, 1, "相談の写しを 1 つ書く");
+    assert.equal(db[cs[0]].v, 1);
+    // バックアップの面：予定のタスクは無く、チャットに送る文と前回（backup/last）を出す
+    await p.locator("#gear").click();
+    await p.locator("#cmenu [data-act=backup]").click();
+    await p.waitForFunction(() => document.querySelector("#backup #bk-prompt"));
+    const bk = await p.locator("#backup").textContent();
+    assert.ok(bk.includes("ボックスをバックアップして") && bk.includes("当てた 3 件、落とした 1 件") && !bk.includes("Claude Code Remote"), bk);
     assert.deepEqual(miss, [], "相対パスのファイルを配信に取りに行かない");
     assert.deepEqual([...new Set(errors)], [], "コンソールとページのエラー");
   } finally { await browser.close(); }
