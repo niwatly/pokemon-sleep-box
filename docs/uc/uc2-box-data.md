@@ -4,14 +4,14 @@
 
 ## 個体の置き場
 
-最新の個体は、ボックスの Artifact の DB にある。利用者のリポジトリの `user/my-pokemon.json` は、毎日のバックアップが写す控えである。
+最新の個体は、ボックスの DB（Claude では Artifact の DB、Muse ではスペースの DB。[プラットフォーム対応表](../platform-features.md)）にある。利用者のリポジトリの `user/my-pokemon.json` は、バックアップが写す控えである。
 
 表：個体の置き場
 
 | 置き場 | 中身 | 書く人 |
 |---|---|---|
-| `user/my-pokemon.json` | 前回のバックアップまでの個体 | 毎日のバックアップ（[書き戻しの手順書](../writeback-runbook.md)） |
-| Artifact の DB の collection `changes` | 画面で変えた分（反映待ちの束）。バックアップで `user/my-pokemon.json` に当たると、当てた束の id が `user/applied-changes.json` に入る | ボックスの画面 |
+| `user/my-pokemon.json` | 前回のバックアップまでの個体 | バックアップ（Claude は[書き戻しの手順書](../writeback-runbook.md)、Muse は[作業手順書 Muse 版](../muse-runbook.md#バックアップ)） |
+| ボックスの DB の collection `changes` | 画面で変えた分（反映待ちの束）。バックアップで `user/my-pokemon.json` に当たると、当てた束の id が `user/applied-changes.json` に入る | ボックスの画面 |
 | ボックスの画面に見える個体 | `user/my-pokemon.json` に、まだ当てていない束を重ねたもの（`calc/js/box.js` の `overlayDb`） | — |
 
 チャットで計算するときも、同じ重ね方で最新の個体を作る（[索引](README.md)の「チャットで計算するときの個体」）。チャットでは個体を直さず、直したいと言われたら画面で直すよう案内する。
