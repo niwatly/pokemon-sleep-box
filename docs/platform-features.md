@@ -18,6 +18,7 @@
 | 絵の保存 | `assets` | Artifact の assets | スペースの DB の絵の置き場 |
 | チャットへの知らせ | `comments` | Artifact のコメントとして相談の会話に届く | 無い |
 | バックアップ | `mcp`（予定のタスクの確かめ） | 毎朝の予定のタスクが反映待ちの変更を自分のリポジトリに書き戻す | 利用者が頼んだときにチャットの Muse が当てる（書き込みは毎回承認） |
+| お試しモード | なし（build の `owner.json` の `repository` が空） | 帯に「お試し」、バックアップの面に自分専用モードへの案内。DB を読めなければ描かずに止める | Claude 版と同じ（ページのコードは同じ） |
 | 画面の履歴 | `history` | 積み、端末の「戻る」で前の面へ戻る | 積まず、端末の「戻る」でスペースが閉じる |
 | 作り方 | なし | `dist/box/` を Artifact に公開し、`apps.json` の能力を宣言する | `npm run build:muse` の `dist/muse/` をフルスタックのスペースに 1 束で載せる |
 | 確かめ方 | なし | `npm test` と撮影（`npm run shoot`） | `npm test` に入る `test/muse.test.mjs` が、`npm run build:muse` の束を偽のスペースで開いて確かめる。端末での動きは Muse のアプリで開いて確かめる |

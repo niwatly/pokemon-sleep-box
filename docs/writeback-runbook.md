@@ -29,7 +29,7 @@ upstream（niwatly/pokemon-sleep-box）では使わない。個体を前の日�
 | ここが利用者のリポジトリで、`writeback.json` と `user/owner.json` がある | `git remote get-url origin` が niwatly/pokemon-sleep-box を含まず、2 つのファイルが読める | 止めて報告する |
 | 作業ツリーに commit していない変更が無い | `git status --porcelain` の出力が空 | 止めて報告する |
 | main に push できる | `git push --dry-run origin HEAD:main` が断られない | 止めて報告する |
-| ArtifactData の道具（list、write、delete）と Artifact ツール（read、publish_files）を使える | ToolSearch で読み込める | 止めて報告する |
+| ArtifactData の道具（list、get、write、delete）と Artifact ツール（read、publish_files）を使える | ToolSearch で読み込める | 止めて報告する |
 | 依存が入っている | `node_modules` がある | `npm install` を実行する。Playwright のブラウザは入れ直さない |
 
 手順の中では、次を守る。
@@ -85,6 +85,7 @@ DB の束を読み、正本に当てて確かめ、commit して公開し直し�
    - `changed` が `true` のアプリは、出力の `url` の Artifact を read で読んで今の版（version）を得て、それを base_version にして、出力の `file_path` と `files` を publish_files で公開する。`capabilities` と `icon` は渡さない。公開が断られたら、もう一度 read からやり直す。2 度断られたら、報告に書いて手順 8 へ進む（束は消さない）
    - 公開し終えたアプリごとに `node scripts/publish-files.mjs --mark <app>` を実行し、Artifact ツールの unwatch にそのアプリの `url` を渡す（公開した会話は、ボックスの「チャットで相談」の知らせの受け取り手になる。書き戻しの会話が受け取り手に積み上がると、利用者の相談が書き戻しの会話にも届く）。`user/published.json` を commit して、上の push の項と同じに push する
 8. 当て終えた束を、ArtifactData の delete で消す。**戻せない**：消した束は取り戻せない
+   - 消す前に、ArtifactData の get で DB の文書 `meta/state`（ボックスが書いた、重ねた後の手持ちの個体の数と指紋）を読む。あって、その `at` が手順 1 で読んだどの束の `created_at` より後で、手順 6、7 で残す束が 1 つも無ければ、`node scripts/user.mjs state --expect <meta/state の hash>` を実行する。`ok` が `false` なら束を 1 つも消さずに止め、報告に「手持ちの指紋がボックスと合わない」と、出力の `count` と `meta/state` の `count` を書く（当てた変更は commit 済みで、束は次の朝に当て直すと `noop` になる）。`meta/state` が無いか古いときは、比べずに進む
    - 消すのは `applied`、`partial`、`noop`、`failed` の束
    - 消さずに残すのは、手順 6、7 で `retry` を書いて止めた束と、手順 7 で公開しなかったアプリ（`no-img` か公開の失敗）の束（公開していないページは束を重ねて見せ、次の朝に当て直すと `noop` になって、公開できた朝に消える）
    - `partial` と `failed` の束は、消す前に、push 済みの `user/dropped-changes.json` にその id があることを `git show origin/main:user/dropped-changes.json` で確かめる。無ければ消さずに残し、報告に書く
@@ -104,6 +105,7 @@ DB の束を読み、正本に当てて確かめ、commit して公開し直し�
 | 公開が断られた | 公開しなかったアプリ | commit は済み、そのアプリの束は DB に残っている |
 | 絵が無く公開しなかった | build の出力の「絵：」の行 | commit は済み、束は DB に残っている |
 | 束を消さずに残した（`dropped-changes.json` に id が無い） | その束の id | 束は DB に残っている |
+| 手持ちの指紋が合わず、束を消さなかった（手順 8） | 「手持ちの指紋がボックスと合わない」と、2 つの個体の数 | commit と公開は済み、束は DB に残っている |
 
 ## 落とし穴
 
