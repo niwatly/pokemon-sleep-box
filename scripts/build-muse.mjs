@@ -2,7 +2,7 @@
 // スペースはクライアントの JS を 1 束しか受けず、相対パスの fetch と <script src> も届かないので、次の順に 1 つの box.bundle.js へつなぐ：
 //  1. window.__MUSE_FILES__：ページが fetch するファイル（データの JSON、絵、uc5/kit/data.js、uc5/style.css）を持つ表（文字のファイルは文字のまま、ほかは base64）
 //  2. window.__MUSE_SCRIPTS__：ページが <script src> で足すスクリプトの名前（下の 4〜6 を束に入れたので、足さずに読み終えたことにする）
-//  3. src/host/muse.js：Muse 用の window.claude（基盤の違いはここに閉じる。スペースの約束は docs/muse-space.md）
+//  3. src/host/muse.js：Muse 用の window.claude（基盤の違いはここに閉じる。スペースの仕様は docs/platform-muse.md）
 //  4. mp4box（frames.js が jsDelivr から読むものと同じ版。node_modules から）
 //  5. lib/engine.js（一括更新が script で読む）
 //  6. 食材活用のスクリプト（50-uc5.js の UC5FILES の順）
