@@ -95,7 +95,7 @@ const BK_VIEWS = {
   ask: () => `<div class="panel"><div class="state${PENDING.size ? " warn" : " ok"}"><span class="st"><i></i>${PENDING.size ? "まだ保存していない変更があります" : "変えたことはすべて保存しています"}</span><p class="muted">${esc(infraWho())} では毎日の自動のバックアップがありません。ボックスで変えたことをリポジトリに残すには、${esc(infraWho())} のチャットに下の文を送ってください。</p>
   <div class="kv">${bkPend()}<span class="k">前回</span><span class="v">${esc(bkLastAsk())}</span></div>
   <div class="more paste"><pre id="bk-prompt">${esc(bkAsk())}</pre><button type="button" class="btn2" id="bk-copy">文をコピー</button></div></div></div>`,
-  trial: () => `<div class="panel"><div class="state warn"><span class="st"><i></i>お試しモードです</span><p class="muted">手持ちはこのボックスの中にだけあり、バックアップはありません。ボックスを消すと、手持ちも消えます。</p><p class="muted">自分の GitHub のリポジトリを用意して自分専用モードにすると、毎日のバックアップ、前の日に戻すこと、自分好みに直すことができます。移すときは、ボックスの中の手持ちを全部リポジトリに写します。</p>
+  trial: () => `<div class="panel"><div class="state warn"><span class="st"><i></i>お試しモードです</span><p class="muted">手持ちはこのボックスの中にだけあり、バックアップはありません。ボックスを消すと、手持ちも消えます。</p><p class="muted">自分の GitHub のリポジトリを用意して（<a href="https://github.com/new?template_owner=niwatly&amp;template_name=pokemon-sleep-box" target="_blank" rel="noopener">テンプレートから作る画面</a>。必ず private に）自分専用モードにすると、毎日のバックアップ、前の日に戻すこと、自分好みに直すことができます。移すときは、ボックスの中の手持ちを全部リポジトリに写します。</p>
   <div class="kv"><span class="k">ボックスの中だけ</span><span class="v">${data?.db?.pokemon?.length ?? 0} 体</span></div>
   <p class="muted">自分専用モードにするには、${esc(infraWho())} のチャットに下の文を送ってください。</p>
   <div class="more paste"><pre id="bk-prompt">${esc(BK_TRIAL)}</pre><button type="button" class="btn2" id="bk-copy">文をコピー</button></div></div></div>`,
