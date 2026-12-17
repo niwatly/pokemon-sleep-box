@@ -192,8 +192,10 @@ export async function pending(db) {
 //  戻り値 { folds（新しく書く束）, gone（畳んだ元の束の id。畳んだ束を書き終えてから消す） }。詰めても束が減らなければ何もしない
 export function fold(bundles, cutoff, { file = null, keep = () => false } = {}) {
   const byFile = new Map();
+  // 前に畳んだ束に入っている元の束（消し残し）は、畳んだ束がもう中身を持っているので、もう一度畳まない（畳むと同じ変更が 2 回入る）
+  const inFold = new Set(bundles.flatMap((b) => b?.folded || []));
   for (const b of order(bundles)) {
-    if (!b || (file && b.file !== file) || !(String(b.created_at) < cutoff)) continue;
+    if (!b || inFold.has(b.id) || (file && b.file !== file) || !(String(b.created_at) < cutoff)) continue;
     byFile.set(b.file, [...(byFile.get(b.file) || []), b]);
   }
   const folds = [], gone = [];
@@ -216,7 +218,7 @@ export function fold(bundles, cutoff, { file = null, keep = () => false } = {}) 
     for (const [k, g] of groups.entries()) {
       if (g.n < 2) continue; // 1 つだけの組は詰めても減らない
       folds.push({ id: `${g.last.id}-f${String(k + 1).padStart(2, "0")}`, created_at: g.last.created_at, file: f, ops: g.ops, folded: g.folded, error: null });
-      gone.push(...g.folded.filter((id) => list.some((b) => b.id === id)));
+      gone.push(...g.folded.filter((id) => bundles.some((b) => b?.id === id)));
     }
   }
   return { folds, gone };

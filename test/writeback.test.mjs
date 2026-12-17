@@ -368,6 +368,15 @@ test("fold：古い束を順を変えずに詰め直し、重ねた結果は同�
   const again = fold([...folds, ...left], new Date(Date.UTC(2030, 0, 1)).toISOString());
   const left2 = [...folds, ...left].filter((b) => !again.gone.includes(b.id));
   assert.deepEqual(overlay({ "user/my-pokemon.json": doc }, [...again.folds, ...left2]).data["user/my-pokemon.json"], want);
+  // 元の束を消し切れずに開き直した：消し残しをもう一度畳まず（畳むと同じ変更が 2 つの束に入る）、消すだけにする
+  const rest = bundles.filter((b) => gone.includes(b.id)).slice(300);
+  const re = fold([...folds, ...rest, ...left], new Date(Date.UTC(2030, 0, 1)).toISOString());
+  const nops = (xs) => xs.reduce((n, b) => n + (b.error ? 0 : b.ops.length), 0);
+  assert.equal(nops(re.folds), nops([...folds, ...left].filter((b) => re.gone.includes(b.id))), "消し残しの変更を畳んだ束に 2 回入れない");
+  const left3 = [...folds, ...rest, ...left].filter((b) => !re.gone.includes(b.id));
+  const r3 = overlay({ "user/my-pokemon.json": doc }, [...re.folds, ...left3]);
+  assert.deepEqual(r3.data["user/my-pokemon.json"], want);
+  assert.equal(r3.failed.length, 1, "誤りの束だけ");
   assert.deepEqual(fold(bundles.slice(0, 1), cut).folds, [], "1 つでは畳まない");
   // 残す束（一括登録）の前後は 1 つに詰めない：前の束が後ろへ回ると、同じ個体の値の順が入れ替わる
   const d = { pokemon: [{ id: "a", level: 1 }] }, at = (m) => new Date(Date.UTC(2026, 9, 1, 0, m)).toISOString();
