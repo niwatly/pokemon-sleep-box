@@ -6,7 +6,7 @@
 //   node scripts/user.mjs set-url <app> <Artifact の URL>  初回の公開で返った URL を user/owner.json に書く
 //   node scripts/user.mjs set-chat <会話の URL>          「チャットで相談」が開く相談の会話（プロジェクトのチャットかクラウドのセッション）の URL を user/owner.json に書く
 //   node scripts/user.mjs task-prompt                    毎日のバックアップの予定のタスクに渡す指示の文を出す
-//   node scripts/user.mjs latest                         upstream の一番新しい版（tag）と今の版を出す。user/owner.json の channel が "test" なら PATCH の版（試す版）も、無いか "release" なら PATCH が 0 の版（出した版）だけ
+//   node scripts/user.mjs latest                         upstream の一番新しい版（tag）と今の版を出す。user/owner.json の channel が "test" なら PATCH の版（試す版）も、無いか "release" なら PATCH が 0 の版（出した版）だけ。template が true なら、まだ 1 度もアップデートしていない（テンプレートで写した main のまま）
 //   node scripts/user.mjs update <版>                    upstream の tag（v1.2.3。v は省ける）で user/ 以外を置き換えて commit し、自分好みの直しを当て直す
 //   node scripts/user.mjs custom-commit <件名> [--drop <ファイル> ...]  自分好みの直しを build と決まりで確かめて commit する
 //   node scripts/user.mjs restore [<日付>]               その日（YYYY-MM-DD。省くと前の commit）までの最後のバックアップの user/ に戻して commit する
@@ -168,7 +168,10 @@ if (cmd === "latest") {
   const tags = upstreamTags().filter((t) => ch === "test" || released(t));
   if (!tags.length) fail(`upstream（${UPSTREAM_REPO}）に版がありません`);
   const cur = version() ? `v${version()}` : null;
-  done({ latest: tags[0], current: cur, newer: !cur || newerThan(tags[0], cur) > 0, channel: ch, tags: tags.slice(0, 5) });
+  // template：まだ 1 度もアップデートしていない（テンプレートで写した upstream の main のまま。試す版や、まだ出していない直しが入っていることがある）。
+  //  そのときは、今の版より小さくても latest へそろえる（docs/user-runbook.md のセットアップとアップデート）
+  const template = !git("log", "--format=%s").split("\n").some((l) => l.startsWith(UPDATE_SUBJECT));
+  done({ latest: tags[0], current: cur, newer: !cur || newerThan(tags[0], cur) > 0, template, channel: ch, tags: tags.slice(0, 5) });
 }
 
 if (cmd === "update") {

@@ -101,6 +101,7 @@
 9. `node scripts/publish-files.mjs --mark box` を実行する
 10. `git add user .gitignore` を実行し、件名を「セットアップ」にして commit する
 11. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する。予定のタスクは main を clone して動くので、12 より前に push しておく
+    - 続けて、リポジトリが[版の決まり](tasks.md#版の決まり)の 4 に当たる（`node scripts/user.mjs latest` の `template` が `true`）なら、[アップデート](#アップデート)を版を指定せずに行い、取る版にそろえる
 12. プロジェクトの中なら、毎日のバックアップの予定のタスクを作る。プロジェクトの外なら、この手順は飛ばす
     - 2 のリポジトリがプロジェクトのリポジトリの一覧に無ければ、add_repo で `save_to_project` を `true` にして足す（利用者に確認が出る）
     - `node scripts/user.mjs task-prompt` の出力（1 行目が `[書き戻し <owner>/<name>]`）を指示の文にする。list_triggers に同じ 1 行目の予定のタスクがもうあれば、作らずに次へ進む
@@ -118,15 +119,12 @@
 
 指定の版の upstream を取り込み、同じ Artifact に公開し直す。前の版に戻すときも、この節で前の版を指定する。
 
-1. 版を決める
-   - 利用者が版を指定していれば、それを版にして 4 へ
-   - 「前の版に戻して」なら、`node scripts/user.mjs status` の `version` より前で一番新しい出した版（PATCH が 0）を `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から選び、それを版にして 4 へ。どの版か利用者に確かめてから進む
-   - それ以外：2 へ
+1. [版の決まり](tasks.md#版の決まり)で版を決める。利用者が名指ししたか、「前の版に戻して」なら（決まりの 2）、その版にして 4 へ。それ以外は 2 へ
 2. `node scripts/user.mjs latest` を実行する
 3. 2 の出力で分ける
    - `reason` が `no-access`：add_repo で、このセッションに upstream（niwatly/pokemon-sleep-box、`access` は `read`）を足し、2 からやり直す。足せなければ（list_repos に upstream が無い、または add_repo が断る）、利用者に [Claude を GitHub に接続](https://claude.ai/connect-github)したかを確かめてもらって止める
-   - `newer` が `false`：今が一番新しい版だと伝えて終える
-   - それ以外：出力の `latest` を版にする
+   - `newer` と `template` がどちらも `false`：今が一番新しい版だと伝えて終える（決まりの 3）
+   - それ以外：出力の `latest` を版にする（`template` が `true` なら、今の版と同じか古くてもそろえる。決まりの 4）
 4. [書き戻しの手順書](writeback-runbook.md)を 1 回通す（中に戻せない push と束の削除がある。報告は利用者への返事にまとめる）。DB にある反映待ちの変更を、版を置き換える前に `user/` に入れるため。書き戻しが止まったら、アップデートも止めて理由を伝える
 5. `node scripts/user.mjs status` を実行し、出力の `version` を今の版として控える
 6. 5 の版が v0.2.3 以前なら、7 のコマンドの頭に `UPSTREAM=https://github.com/niwatly/pokemon-sleep-box.git` を付ける（v0.2.3 以前の `scripts/user.mjs` は前の名前 niwatly/sleepbox から取ろうとして止まる）
@@ -238,7 +236,7 @@
 
 1. [お試しのボックスを見つける](#お試しのボックスを見つける)の 1〜2 で、ボックスがもう無いかを見る。あれば作らずに、利用者に何をしたいかを聞き直す
 2. README の「始め方」の最初の段落（ゲームのデータと絵を自分の Artifact に写すこと、自分の責任で非商用に限ること）と、「お試しモードの間は、ボックスを消すと手持ちも消える。続けて使うなら、あとで自分専用モードにする」を利用者に示す。承知したと言われたら 3 へ、言われなければ止める
-3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
+3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。clone は upstream の main なので、続けて[版の決まり](tasks.md#版の決まり)で版を決め、`git fetch --depth 1 origin tag <版>`、`git checkout -f <版>`、`npm ci`、`npm run build` を実行する。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
 4. [相談の会話を決める](#相談の会話を決める)の 1 で相談の会話を決め、`node scripts/user.mjs set-chat <その URL>` と `npm run build` を実行する
 5. [セットアップ](#セットアップ)の 5〜7 で、新しい Artifact を公開する
 6. `node scripts/user.mjs set-url box <5 で返った URL>` と `node scripts/publish-files.mjs --mark box` を実行し、[相談の会話を決める](#相談の会話を決める)の 5 で見張りを合わせる
@@ -250,7 +248,7 @@
 お試しのボックスを、upstream の新しい版で作り直して同じ Artifact に公開する。DB の束（手持ち）はそのまま残る。
 
 1. [お試しのボックスを見つける](#お試しのボックスを見つける)を行う
-2. `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から、一番新しい出した版（PATCH が 0）を選ぶ。利用者が版を指定していれば、それにする。`meta/owner` の `version` と同じなら、今が一番新しい版だと伝えて終える
+2. [版の決まり](tasks.md#版の決まり)で版を決める（`git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から選ぶ）。今の版と同じか古ければ、今が一番新しい版だと伝えて終える
 3. `git fetch --depth 1 origin tag <版>` と `git checkout -f <版>` を実行し、`npm ci` と `npm run build` を実行する
 4. [同じ Artifact を更新する](#同じ-artifact-を更新する)の 1〜3 を行う
 5. `node scripts/publish-files.mjs --mark box` を実行し、ArtifactData の write で `meta/owner` の `version` を `<版>` に、`published` を `user/published.json` の `box` に書き直す
@@ -271,7 +269,7 @@
 4. `npm ci` と `node scripts/user.mjs setup --repo <owner>/<name>`（2 のリポジトリ）を実行し、`node scripts/user.mjs set-url box <1 の URL>` を実行する。ボックスの `meta/owner` の `chat` があれば `node scripts/user.mjs set-chat <chat>` も実行する。`git add user .gitignore` を実行し、件名を「自分専用モードにする」にして commit し、**戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
 5. 利用者に、ボックスを一度開いてもらう（ボックスが今の手持ちの指紋を DB の `meta/state` に書く）。開いたと知らせてもらったら 6 へ
 6. [書き戻しの手順書](writeback-runbook.md)を 1 回通す（中に戻せない push と束の削除がある。報告は利用者への返事にまとめる）。束が全部 `user/` に入り、手持ちの指紋が `meta/state` と合ったときだけ束が消える。合わずに止まったら、移行も止めて、止まった理由と、束はボックスに残っていることを伝える
-7. [アップデート](#アップデート)を、版を指定せずに行う（テンプレートは upstream の main を写すので、出した版のうち一番新しいものにそろえる）。新しい版が無くても、[同じ Artifact を更新する](#同じ-artifact-を更新する)を行い、ボックスをリポジトリの `user/` から作り直す
+7. [アップデート](#アップデート)を、版を指定せずに行う（[版の決まり](tasks.md#版の決まり)の 4 で、テンプレートが写した main の中身を取る版にそろえる）。新しい版が無くても、[同じ Artifact を更新する](#同じ-artifact-を更新する)を行い、ボックスをリポジトリの `user/` から作り直す
 8. [セットアップ](#セットアップ)の 12 で、毎日のバックアップの予定のタスクを作る（プロジェクトの外なら、セットアップの 13 と同じにボックスの画面から作ってもらう）
 9. 利用者に、自分専用モードになったこと、移した個体の数（`node scripts/user.mjs state` の `count`）、毎日のバックアップの時刻を伝える。ボックスの帯の「お試し」が消えたことを確かめてもらう
 

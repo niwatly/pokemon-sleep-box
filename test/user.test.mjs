@@ -242,6 +242,15 @@ test("latest：PATCH の版（試す版）は channel が test のボックス�
   assert.equal(b.channel, "test");
 });
 
+test("latest：テンプレートで写したまま（1 度もアップデートしていない）を template で出す。アップデートの後は false", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  assert.equal(run(r, up.bare, "latest").template, true);
+  assert.equal(run(r, up.bare, "update", "v0.2.0").ok, true);
+  assert.equal(run(r, up.bare, "latest").template, false);
+});
+
 test("restore：前のバックアップの個体に戻し、URL は今のまま", () => {
   const up = makeUpstream(), r = makeUser(up);
   run(r, up.bare, "setup", "--repo", "alice/box");

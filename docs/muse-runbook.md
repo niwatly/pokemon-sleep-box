@@ -76,19 +76,17 @@
    - 手持ちの登録と更新は、ボックスの「動画・画像で更新」から行う。読み取りは、チャットで「ボックスの読み取りを読んで」と送ると Muse が答える
    - Muse には毎日の自動のバックアップが無い。ボックスで変えたことをリポジトリに残すには、ときどき「ボックスをバックアップして」と頼む（ボックスのバックアップの面にも、送る文が出る）
    - ボックスの歯車の「チャットで相談」を押してから、チャットで「ボックスの相談を読んで」と送ると、見ていた面について相談できる
+9. リポジトリが[版の決まり](tasks.md#版の決まり)の 4 に当たる（main に件名が「アップデート：」で始まる commit が無い）なら、[アップデート](#アップデート)を版を指定せずに行い、取る版にそろえる
 
 ## アップデート
 
 指定の版の upstream に自分好みの直しを当て直し、リポジトリの版を上げてから、スペース「ボックス」を作り直す。前の版に戻すときも、この節で前の版を指定する。DB（反映待ちの変更、途中から戻す保存）はそのまま残る。
 
-1. 版を決める
-   - 利用者が版を指定していれば、それを版にする
-   - 「前の版に戻して」なら、今の版（リポジトリの `VERSION`）より前で一番新しい出した版（PATCH が 0）を `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から選び、どの版か利用者に確かめてから進む
-   - それ以外は、同じ出力の一番新しい版にする。今の版と同じなら、今が一番新しい版だと伝えて終える
+1. [版の決まり](tasks.md#版の決まり)で版を決める（tag は `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から、`channel` はリポジトリの `user/owner.json` から読む）。コネクタでリポジトリの main の commit を読み、件名が「アップデート：」で始まる commit が無ければ決まりの 4 に当たる。当たらず、取る版が今の版と同じか古ければ、今が一番新しい版だと伝えて終える
 2. [自分好みの直しを写す](#自分好みの直しを写す)を行い、今の版に直しを重ねた commit を `~/workspace/box-upstream` の作業の枝 `mine` に作る
 3. `~/workspace/box-upstream` で `git fetch --depth 1 origin tag <版>` と `git checkout -f -B box <版>` を実行する。2 で直しがあれば、`git cherry-pick mine` を実行する。ぶつかったら[直しを当て直す](#直しを当て直す)を行ってから 4 へ
 4. [セットアップ](#セットアップ)の 3〜4 で `user/` を写し、`npm ci`、`npm run build`、`node scripts/lint-upstream.mjs --user`、`npm run build:muse` を実行する。どれかが止まれば、ここで止めて伝える（リポジトリはまだ変わっていない）
-5. **戻せない**（書いた commit は利用者のリポジトリの履歴に残る） 新しい版の中身を、リポジトリの main に 1 つの commit で書く。件名は「アップデート：v<今の版> → <版>」。書くファイルは、`git diff --name-only v<今の版> <版>` のうち新しい版にある文字のファイルと、2 の直しのファイルの全部で、中身はどれも新しい版のもの（直しを含めない）にする。`test/golden/` の画像は書けないので外す。利用者に承認してもらう。断られたら、ここで止める
+5. **戻せない**（書いた commit は利用者のリポジトリの履歴に残る） 新しい版の中身を、リポジトリの main に 1 つの commit で書く。件名は「アップデート：v<今の版> → <版>」。書くファイルは、`git diff --name-only v<今の版> <版>` のうち新しい版にある文字のファイル（1 で決まりの 4 に当たったときは、新しい版の文字のファイルの全部）と、2 の直しのファイルの全部で、中身はどれも新しい版のもの（直しを含めない）にする。`test/golden/` の画像は書けないので外す。利用者に承認してもらう。断られたら、ここで止める
 6. **戻せない** 2 で直しがあれば、3 で当て直した直しのファイルと `user/custom.md` を、もう 1 つの commit で書く。件名は「自分好みの直しを当て直す：<版>」。利用者に承認してもらう
 7. [同じスペースを更新する](#同じスペースを更新する)を行う
 8. 利用者に、前の版、新しい版、変わったことを伝える。変わったことは GitHub の upstream の Release（`https://api.github.com/repos/niwatly/pokemon-sleep-box/releases/tags/<版>` の `body`）に書いてある。自分好みの直しがあれば、新しい版でも残したことと、残せなかった直し（[直しを当て直す](#直しを当て直す)の 3）を伝える。`git diff --name-status --diff-filter=D v<今の版> <版>` にファイルがあれば、リポジトリに古いファイルが残ったことを伝える（Muse のボックスは upstream から作るので困らない。Claude でも使っているなら、次に Claude でアップデートすると消える）
@@ -205,7 +203,7 @@ Muse には無い。ボックスはチャットへ知らせを送れず、利用
 
 1. スペース「ボックス」がもうあれば、作らずに利用者に何をしたいかを聞き直す（作り直すと手持ちが消える）
 2. [作業手順書 Claude 版の「お試しで始める」](user-runbook.md#お試しで始める)の 2 と同じことを示し、承知をもらう
-3. `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から一番新しい出した版（PATCH が 0）を選び、`git clone --depth 1 --branch <版> https://github.com/niwatly/pokemon-sleep-box.git ~/workspace/box-upstream` を実行する（もうあれば、`git fetch --depth 1 origin tag <版>` と `git checkout -f <版>`）
+3. [版の決まり](tasks.md#版の決まり)で版を決め（`git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から選ぶ）、`git clone --depth 1 --branch <版> https://github.com/niwatly/pokemon-sleep-box.git ~/workspace/box-upstream` を実行する（もうあれば、`git fetch --depth 1 origin tag <版>` と `git checkout -f <版>`）
 4. `~/workspace/box-upstream/user.example/` を `~/workspace/box-upstream/user/` に写し（`owner.json` の `repository` は空のまま）、`npm ci` と `npm run build:muse` を実行する
 5. [セットアップ](#セットアップ)の 6〜7 でスペースを作って確かめる
 6. `db_put` で、`meta/owner` に `{ version: <版> }` を書く
@@ -215,7 +213,7 @@ Muse には無い。ボックスはチャットへ知らせを送れず、利用
 
 お試しのスペースを、upstream の新しい版で作り直す。DB の束（手持ち）はそのまま残る。
 
-1. 版を決める。利用者が指定していなければ、一番新しい出した版にする。`db_load` で読んだ `meta/owner` の `version` と同じなら、今が一番新しい版だと伝えて終える
+1. [版の決まり](tasks.md#版の決まり)で版を決める。今の版（`db_load` で読んだ `meta/owner` の `version`）と同じか古ければ、今が一番新しい版だと伝えて終える
 2. `~/workspace/box-upstream` で `git fetch --depth 1 origin tag <版>` と `git checkout -f <版>` を実行する。`user/` が無ければ、[お試しで始める](#お試しで始める)の 4 と同じに雛形から作る
 3. `npm ci` と `npm run build:muse` を実行し、[同じスペースを更新する](#同じスペースを更新する)の 4〜5 を行う（版は `meta/owner` と見比べる）
 4. `db_put` で `meta/owner` の `version` を `<版>` に書き直し、利用者に前の版と新しい版を伝える
@@ -235,7 +233,7 @@ Muse には無い。ボックスはチャットへ知らせを送れず、利用
 4. [バックアップ](#バックアップ)の 1 と 3 で、DB の束を全部書き出して `user/` に当てる。続けて、`db_load` で読んだ `meta/state` の `hash` を渡して `node scripts/user.mjs state --expect <hash>` を実行する。`meta/state` が無いか、`ok` が `false` なら止め、ボックスを一度開いてから（ボックスが `meta/state` を書き直す）もう一度頼んでもらう。束はまだ消さない
 5. **戻せない**（書いた commit は利用者のリポジトリの履歴に残る） GitHub のコネクタの `push_files` で、`user/` の下のファイルを全部、リポジトリの main に 1 つの commit（件名「自分専用モードにする」）で書く。利用者に承認してもらう。断られたら、ここで止める（DB の束は消さない）
 6. `db_put` で `meta/owner` の `repository` に `<owner>/<リポジトリの名前>` を書く
-7. [アップデート](#アップデート)を、版を指定せずに行う（テンプレートは upstream の main を写すので、出した版のうち一番新しいものにそろえる）。新しい版が無くても、[同じスペースを更新する](#同じスペースを更新する)を行う。束はまだ消さない（作り直したスペースは `user/applied-changes.json` にある束を重ねないので、残っていても 2 回は入らない。先に消すと、作り直すまでのボックスが手本の手持ちだけになる）
+7. [アップデート](#アップデート)を、版を指定せずに行う（[版の決まり](tasks.md#版の決まり)の 4 で、テンプレートが写した main の中身を取る版にそろえる）。新しい版が無くても、[同じスペースを更新する](#同じスペースを更新する)を行う。束はまだ消さない（作り直したスペースは `user/applied-changes.json` にある束を重ねないので、残っていても 2 回は入らない。先に消すと、作り直すまでのボックスが手本の手持ちだけになる）
 8. 利用者に、ボックスを一度開いてもらう。開いたと知らせてもらったら、`db_load` で `meta/state` を読み直し、`count` と `hash` が 4 の出力と同じときだけ、**戻せない**（消した束は取り戻せない） `user/applied-changes.json` にある束の文書を `db_del` で消す。違えば（個体が 0 体になったなど）束を消さずに止め、違った数と、手持ちはボックスに残っていることを伝える
 9. [バックアップ](#バックアップ)の 7 で `backup/last` を書く。利用者に、自分専用モードになったこと、移した個体の数（4 の出力の `count`）を伝え、ボックスの帯の「お試し」が消えたことを確かめてもらう。ボックスで変えたことは、ときどき「ボックスをバックアップして」と頼むとリポジトリに残ることも伝える
 
