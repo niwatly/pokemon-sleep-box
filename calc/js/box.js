@@ -235,6 +235,17 @@ export function overlayDb(wb, json, bundles, applied = []) {
   return { db: r.data[WB_FILE], pending: r.pending, failed: r.failed, changed, removed };
 }
 
+/** 手持ちの指紋：個体の数と、個体の並び（pokemon）をキーの順をそろえた JSON にした sha256（"sha256:<16 進>"）。
+ *  画面は重ねた後の手持ちの指紋を DB の meta/state に書き、バックアップと自分専用モードへの移行は、束を当てた後の user/my-pokemon.json の指紋（scripts/user.mjs state）が
+ *  それと合うときだけ束を消す（写し間違いを、戻せない削除の前に見つける）。キーの順は DB に保存すると入れ替わるので見ない。
+ *  個体の並びの順も見ない（id の順に並べ替えて取る。画面は削除の取り消しで個体を末尾に戻すが、束を当てた正本では元の場所のまま） */
+export async function stateSum(db) {
+  const canon = (v) => (Array.isArray(v) ? v.map(canon) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
+  const list = (Array.isArray(db?.pokemon) ? [...db.pokemon] : []).sort((a, b) => String(a?.id ?? "").localeCompare(String(b?.id ?? "")));
+  const h = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(canon(list)))));
+  return { count: list.length, hash: `sha256:${[...h].map((x) => x.toString(16).padStart(2, "0")).join("")}` };
+}
+
 // ── 系統（図鑑、レギュラー選抜、進化のたどり） ──
 // 系統：evolution.json の family（載っていない種族は種族そのもの）を、姿の系統に分けたもの（lineOf）。進化前は stage 0 の種族
 

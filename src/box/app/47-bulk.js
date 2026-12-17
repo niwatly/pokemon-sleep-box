@@ -938,7 +938,7 @@ const buViewDone = () => {
 };
 const buSavedDialog = () => `<div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="bu-sh"><div><h2 id="bu-sh">更新しました</h2>
     <p>新規 <b>${bu.saved.add}</b> 体と更新 <b>${bu.saved.upd}</b> 体をボックスに反映しました。</p>
-    <p>バックアップに反映されるまでの間は、「反映待ち」の印 <span class="bu-mk" role="img" aria-label="反映待ち">${CLOCK}</span> が付きます。<b>その間は、ボックスの一覧の上から、この一括登録をまとめて取り消せます。</b></p>
+    ${TRIAL ? `<p><b>7 日の間は、ボックスの一覧の上から、この一括登録をまとめて取り消せます。</b></p>` : `<p>バックアップに反映されるまでの間は、「反映待ち」の印 <span class="bu-mk" role="img" aria-label="反映待ち">${CLOCK}</span> が付きます。<b>その間は、ボックスの一覧の上から、この一括登録をまとめて取り消せます。</b></p>`}
     <div class="row"><button type="button" class="btn1" data-bu="tobox">閉じる</button></div></div></div>`;
 function renderBulk() {
   const el = $("bulk");

@@ -70,7 +70,7 @@ function rmDraw() {
   const p = data.db.pokemon.find((x) => x.id === rmAsk.id);
   el.innerHTML = `<div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="rm-h"><div>
     <h2 id="rm-h">「${esc(rmName(p))}」を${esc(rmAsk.words.ask)}</h2>
-    <p>ボックスから消えます。バックアップに反映されるまでは、一覧の後ろに「削除待ち」で残り、取り消せます。</p>
+    <p>ボックスから消えます。${TRIAL ? "7 日の間は" : "バックアップに反映されるまでは"}、一覧の後ろに「削除待ち」で残り、取り消せます。</p>
     ${rmAsk.error ? `<p class="warn">${esc(rmAsk.words.err)}：${esc(rmAsk.error)}</p>` : ""}
     <div class="row"><button type="button" class="btn2" data-rm="no">やめる</button><button type="button" class="btn2 danger" data-rm="yes"${rmAsk.busy ? " disabled" : ""}>${esc(rmAsk.busy ? rmAsk.words.busy : rmAsk.words.yes)}</button></div></div></div>`;
 }
@@ -115,5 +115,5 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && rmAsk &&
 // 詳細の面：削除のボタン（危険のボタン。面の一番下）と、削除待ちの個体の面
 function removedView(p) {
   return `<div class="stack">${detailHead(p, "", " rmv")}
-    <div class="note neutral"><b>削除待ち</b><p>バックアップに反映されると、ボックスから消えます。</p><button type="button" class="btnt" data-act="unremove">削除を取り消す</button></div></div>`;
+    <div class="note neutral"><b>削除待ち</b><p>${TRIAL ? "7 日たつと取り消せなくなります。" : "バックアップに反映されると、ボックスから消えます。"}</p><button type="button" class="btnt" data-act="unremove">削除を取り消す</button></div></div>`;
 }
