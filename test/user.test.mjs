@@ -122,7 +122,7 @@ test("update：自分好みの直しを新しい版に当て直し、次のア�
   // 頼まれて直す：style.css の終わりの行を変え、ファイルを足す。メモは user/custom.md
   put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
   put(r, "mine.js", "足した\n");
-  put(r, "user/custom.md", "- 色を変える\n");
+  put(r, "user/custom.md", "- 色を変える（style.css、mine.js）\n");
   const c = run(r, up.bare, "custom-commit", "自分好みに直す：色を変える");
   assert.equal(c.ok, true, c.error);
   assert.deepEqual(c.custom.sort(), ["mine.js", "style.css"]);
@@ -138,7 +138,7 @@ test("update：自分好みの直しを新しい版に当て直し、次のア�
   assert.equal(read(r, "style.css"), "a2\nb\nc\nd\n自分の色\n", "新しい版の直しと自分の直しの両方が入る");
   assert.equal(read(r, "mine.js"), "足した\n");
   assert.equal(read(r, "app.js"), "v2\n");
-  assert.equal(read(r, "user/custom.md"), "- 色を変える\n");
+  assert.equal(read(r, "user/custom.md"), "- 色を変える（style.css、mine.js）\n");
   assert.equal(sh(r, "status", "--porcelain"), "");
   assert.deepEqual(subjects(r).slice(0, 2), ["自分好みの直しを当て直す：v0.2.0", "アップデート：v0.1.0 → v0.2.0"]);
   assert.equal(sh(r, "show", "HEAD~1:style.css"), "a2\nb\nc\nd\ne", "アップデートの commit は版の中身だけ（次の元になる）");
@@ -279,13 +279,64 @@ test("status：履歴が 1 件（テンプレートで作った直後に直し�
   assert.deepEqual(run(r, up.bare, "status").custom, ["app.js"]);
 });
 
-test("status：VERSION の版の tag が upstream に無いときは、そろえるよう理由をつけて止める", () => {
+test("status：VERSION の版の tag が upstream に無いときは、版は教えて直しは数えず、update はそろえるよう止める", () => {
   const up = makeUpstream(), r = makeUser(up);
   run(r, up.bare, "setup", "--repo", "alice/box");
   put(r, "VERSION", "0.1.5\n");
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
   const o = run(r, up.bare, "status");
-  assert.equal(o.ok, false); assert.equal(o.reason, "no-tag");
+  assert.equal(o.ok, true); assert.equal(o.version, "v0.1.5");
+  assert.equal(o.custom, null); assert.equal(o.custom_reason, "no-tag");
+  const u = run(r, up.bare, "update", "v0.2.0");
+  assert.equal(u.ok, false); assert.equal(u.reason, "no-tag"); assert.match(u.error, /align/);
+});
+
+test("status と custom-commit：upstream を読めなくても止めず、前に取った tag があれば直しを数える", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  const gone = join(tmpdir(), "no-such-upstream-" + process.pid);
+  const s0 = run(r, gone, "status");
+  assert.equal(s0.ok, true); assert.equal(s0.custom, null); assert.equal(s0.custom_reason, "no-access");
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  const c = run(r, gone, "custom-commit", "自分好みに直す：色", "--no-build");
+  assert.equal(c.ok, true, c.error); assert.equal(c.custom, null);
+  assert.deepEqual(run(r, up.bare, "status").custom, ["style.css"]);
+  // 一度取った tag は手元にあるので、読めなくても数えられる
+  assert.deepEqual(run(r, gone, "status").custom, ["style.css"]);
+});
+
+test("直しの数え方：test/golden/ の画像と、custom.md に無い古いファイルは数えず、update で版の中身にする", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  // Muse のアップデートが書けなかった画像と、消せなかった古いファイル
+  put(r, "test/golden/linux/a.png", "古い画像\n");
+  put(r, "leftover.js", "古い版のファイル\n");
+  // 頼まれた直し（足したファイルは custom.md に名前がある）
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  put(r, "mine.js", "足した\n");
+  put(r, "user/custom.md", "- 色を変える（style.css、mine.js）\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "自分好みに直す");
+  assert.deepEqual(run(r, up.bare, "status").custom.sort(), ["mine.js", "style.css"]);
+  const o = run(r, up.bare, "update", "v0.2.0", "--no-build");
+  assert.equal(o.ok, true, o.error);
+  assert.equal(o.custom.committed, true, JSON.stringify(o.custom));
+  assert.ok(!existsSync(join(r, "leftover.js")), "古いファイルは消える");
+  assert.ok(!existsSync(join(r, "test/golden/linux/a.png")), "画像は版の中身になる");
+  assert.ok(existsSync(join(r, "mine.js")));
+  assert.match(read(r, "style.css"), /自分の色/);
+});
+
+test("align：user/custom.md のあるリポジトリは、直しが消えるので --force が無ければそろえない", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  put(r, "user/custom.md", "- 色を変える（style.css）\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "自分好みに直す");
+  const a = run(r, up.bare, "align", "v0.2.0");
+  assert.equal(a.ok, false); assert.equal(a.reason, "has-custom");
+  assert.match(read(r, "style.css"), /自分の色/);
 });
 
 test("restore：履歴の浅い clone でも、先に履歴を全部取って古い日のバックアップに戻す", () => {

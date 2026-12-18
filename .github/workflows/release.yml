@@ -37,4 +37,8 @@ jobs:
         # stable は安定版だけを置く既定のブランチ。Use this template とお試しの clone は、ここの中身から始まる（CONTRIBUTING.md の規則 2）
         run: |
           v="v$(tr -d '[:space:]' < VERSION)"
-          case "$v" in *.0) git push origin "$GITHUB_SHA:refs/heads/stable" ;; *) echo "$v はベータ版なので stable は進めない" ;; esac
+          case "$v" in
+            *.0) git push origin "$GITHUB_SHA:refs/heads/stable" || {
+              echo "::error::stable を $v へ進められなかった。ruleset が workflow の push を通すか、この版で .github/workflows/ が変わっていないか（GITHUB_TOKEN はそれを含む push を断ることがある）を確かめ、通らなければ持ち主が git push origin $GITHUB_SHA:refs/heads/stable で進める"; exit 1; } ;;
+            *) echo "$v はベータ版なので stable は進めない" ;;
+          esac

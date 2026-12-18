@@ -56,12 +56,13 @@ const NO_ACCESS = `upstream（${UPSTREAM_REPO}）を読めませんでした。�
 const lastLine = (e) => String(e.stderr || e.message).trim().split("\n").pop();
 const unreachable = (e) => !/couldn't find remote ref/i.test(String(e.stderr || e.message));
 
-// upstream の tag を取って、その commit の id を返す（取れなければ止める）
-function fetchTag(tag) {
+// upstream の tag を取って、その commit の id を返す（取れなければ止める）。前に取った tag は手元のものを使う（tag は動かない）
+function fetchTag(tag, noTag) {
+  try { return git("rev-parse", "--verify", "-q", `refs/upstream/${tag}^{commit}`); } catch { /* まだ取っていない */ }
   try { git("fetch", "--depth", "1", "--no-tags", UPSTREAM, `refs/tags/${tag}:refs/upstream/${tag}`); }
   catch (e) {
     if (unreachable(e)) fail(`${NO_ACCESS}：${lastLine(e)}`, { reason: "no-access", upstream: UPSTREAM_REPO });
-    fail(`upstream に ${tag} がありません（版の名前を確かめてください）：${lastLine(e)}`, { reason: "no-tag" });
+    fail(noTag || `upstream に ${tag} がありません（版の名前を確かめてください）：${lastLine(e)}`, { reason: "no-tag" });
   }
   return git("rev-parse", `refs/upstream/${tag}^{commit}`);
 }
@@ -83,12 +84,44 @@ const treeFiles = (rev) => git("ls-tree", "-r", "--name-only", rev).split("\n").
 //  直し：元から今の HEAD までの、user/ と .gitignore の外の差分。アップデートは、版の中身だけの commit を作ってから、この差分を 3-way で当て直す
 //  頼んだ内容のメモは user/custom.md にあり（user/ なのでアップデートで変わらない）、ぶつかったときに Claude が意図を読む
 const UPDATE_SUBJECT = "アップデート：";
-const OUTSIDE = [".", `:(exclude)${USER}`, ":(exclude).gitignore"];
+//  test/golden/ の画像は Muse が書けず古いまま残りうるので、直しに数えない（利用者が直す所でもない）
+//  tag に無く今だけにあるファイルは、user/custom.md に名前があるときだけ直しにする。無ければ、Muse のアップデートで消せずに残った古い版のファイルとみなし、次のアップデートで消す
+const OUTSIDE = [".", `:(exclude)${USER}`, ":(exclude).gitignore", ":(exclude)test/golden"];
 function baseRev() {
   if (!version()) fail("VERSION がありません。取り込んだ版が分からないので、直しを数えられません");
-  return fetchTag(tagOf(version()));
+  const tag = tagOf(version());
+  return fetchTag(tag, `VERSION の版 ${tag} の tag が upstream にありません。node scripts/user.mjs align <版> で中身を版の tag にそろえてください`);
 }
-const customFiles = (base, rev = "HEAD") => git("diff", "--name-only", "--no-renames", base, rev, "--", ...OUTSIDE).split("\n").filter(Boolean);
+// 直しを数えられなくても止めない（版を教えるだけなら upstream は要らない）。数えられなければ custom を null にし、理由を添える
+function customSoft() {
+  if (!version()) return { custom: null, custom_reason: "no-version" };
+  const tag = tagOf(version());
+  if (!refExists(`refs/upstream/${tag}`)) {
+    try { git("fetch", "--depth", "1", "--no-tags", UPSTREAM, `refs/tags/${tag}:refs/upstream/${tag}`); }
+    catch (e) { return { custom: null, custom_reason: unreachable(e) ? "no-access" : "no-tag" }; }
+  }
+  return { custom: customFiles(git("rev-parse", `refs/upstream/${tag}^{commit}`)) };
+}
+const refExists = (r) => { try { git("rev-parse", "--verify", "-q", r); return true; } catch { return false; } };
+const customNote = () => (existsSync(at(USER, "custom.md")) ? readFileSync(at(USER, "custom.md"), "utf8") : "");
+function customFiles(base, rev = "HEAD") {
+  const inBase = new Set(treeFiles(base)), note = customNote();
+  return git("diff", "--name-only", "--no-renames", base, rev, "--", ...OUTSIDE).split("\n").filter(Boolean)
+    .filter((f) => inBase.has(f) || note.includes(f));
+}
+// base の木に、files だけを rev の中身にした commit を作る（直しだけを当て直すための「自分の側」）
+function customCommit(base, rev, files) {
+  const idx = join(mkdtempSync(join(tmpdir(), "pokemon-sleep-box-idx-")), "index");
+  const env = { ...process.env, GIT_INDEX_FILE: idx };
+  const g = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8", env }).trim();
+  g("read-tree", base);
+  const have = new Set(treeFiles(rev));
+  for (const f of files) {
+    if (have.has(f)) { const [mode, , sha] = git("ls-tree", rev, "--", f).split(/\s+/); g("update-index", "--add", "--cacheinfo", `${mode},${sha},${f}`); }
+    else g("update-index", "--force-remove", "--", f);
+  }
+  return git("commit-tree", g("write-tree"), "-p", base, "-m", "直し");
+}
 // base から mine までの直しを、ours（新しい版の commit）に当てた木を作る。ぶつかったファイルは衝突の印つきで木に入る
 function mergeCustom(base, ours, mine) {
   let out;
@@ -192,7 +225,9 @@ if (cmd === "latest") {
 //  直しはまだ無い前提なので当て直さない。そろえた後は、直しの元（VERSION の版の tag）と中身が一致する
 if (cmd === "align") {
   const want = args.find((a) => !a.startsWith("--")) || version();
-  if (!want || !/^v?\d+\.\d+\.\d+$/.test(want)) fail("使い方：node scripts/user.mjs align [<版>]（例 v1.5.0。省くと VERSION の版）");
+  if (!want || !/^v?\d+\.\d+\.\d+$/.test(want)) fail("使い方：node scripts/user.mjs align [<版>] [--force]（例 v1.5.0。省くと VERSION の版）");
+  // 自分好みの直しがあるリポジトリでは、そろえると直しが消えるので止める（直しは update で当て直す）
+  if (customNote() && !args.includes("--force")) fail("user/custom.md があり、自分好みの直しが消えるのでそろえません。版を替えるなら update を使ってください", { reason: "has-custom" });
   clean();
   const tag = tagOf(want), head = git("rev-parse", "HEAD");
   writeTag(fetchTag(tag));
@@ -225,7 +260,7 @@ if (cmd === "update") {
   const res = { from: from ? `v${from}` : null, to: tag, commit: updated, custom: { files: custom, conflicts: [], checked: null, committed: false } };
   // 自分好みの直しを当て直す。ぶつからず確かめも通れば commit し、そうでなければ作業ツリーに残して Claude に任せる
   if (custom.length) {
-    const m = mergeCustom(base, "HEAD", head);
+    const m = mergeCustom(base, "HEAD", customCommit(base, head, custom));
     git("read-tree", "-u", "--reset", m.tree);
     res.custom.conflicts = m.conflicts;
     if (!m.conflicts.length) {
@@ -258,7 +293,7 @@ if (cmd === "custom-commit") {
   if (left.length) fail(`衝突の印（<<<<<<< か >>>>>>>）が残っています：${left.join("、")}`, { conflicts: left });
   if (!args.includes("--no-build") && !check()) fail("build か決まりの確かめが通りませんでした。直してからもう一度撃ってください", { files });
   git("commit", "-q", "-m", subject);
-  done({ commit: git("rev-parse", "--short", "HEAD"), files, custom: customFiles(baseRev()) });
+  done({ commit: git("rev-parse", "--short", "HEAD"), files, ...customSoft() });
 }
 
 if (cmd === "restore") {
@@ -309,7 +344,7 @@ if (cmd === "status") {
   const owner = existsSync(at(`${USER}/owner.json`)) ? readJson(`${USER}/owner.json`) : null;
   let last = null;
   try { last = git("log", "-1", "--format=%cI %s", "--", `${USER}/my-pokemon.json`) || null; } catch { last = null; }
-  done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)), custom: customFiles(baseRev()) });
+  done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)), ...customSoft() });
 }
 
 fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|align|update|custom-commit|restore|guard|state|status>（頭の注釈を読む）");
