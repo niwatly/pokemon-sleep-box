@@ -125,10 +125,11 @@
    - `newer` が `false`：今が一番新しい版だと伝えて終える（決まりの 3）
    - それ以外：出力の `latest` を版にする
 4. [書き戻しの手順書](writeback-runbook.md)を 1 回通す（中に戻せない push と束の削除がある。報告は利用者への返事にまとめる）。DB にある反映待ちの変更を、版を置き換える前に `user/` に入れるため。書き戻しが止まったら、アップデートも止めて理由を伝える
-5. `node scripts/user.mjs status` を実行し、出力の `version` を今の版として控える。`custom` にファイルが並ぶのに `user/custom.md` が無ければ、テンプレートで作ったまま版の tag にそろえていないリポジトリなので、先に `node scripts/user.mjs align --force --no-build` を実行して今の版の tag にそろえる（並んだのは利用者の直しでなく、版の間の違い）
+5. `node scripts/user.mjs status` を実行し、出力の `version` を今の版として控える。`custom` にファイルが並ぶのに `user/custom.md` が無ければ、テンプレートで作ったまま版の tag にそろえていないリポジトリの見込みが高い。並んだファイルを利用者に示し、自分で直した所（GitHub の画面で直したなど）が無いかを確かめる。無ければ、先に `node scripts/user.mjs align --force --no-build` を実行して今の版の tag にそろえる（並んだのは版の間の違い）。あれば、その直しを[自分好みに直す](#自分好みに直す)の 5 のとおり `user/custom.md` に書いて commit してから、そろえずに 6 へ進む
 6. 5 の版が v0.2.3 以前なら、7 のコマンドの頭に `UPSTREAM=https://github.com/niwatly/pokemon-sleep-box.git` を付ける（v0.2.3 以前の `scripts/user.mjs` は前の名前 niwatly/sleepbox から取ろうとして止まる）
 7. `node scripts/user.mjs update <版>` を実行する。`ok` が `false` のときは、スクリプトが前の版に戻している。`reason` が `no-access` なら、3 の 1 つ目と同じに upstream を足してから同じ版で 7 をやり直す。それ以外は止める
 8. 7 の出力の `custom`（自分好みの直し）で分ける
+   - どの場合も、`uncounted` にファイルがあれば（版の tag に無く、`user/custom.md` にパスが無いので消したファイル）、`user/custom.md` を読み、利用者が足したファイルに当たるものが無いかを見る。当たれば、そのパスを `user/custom.md` の項目に書き足し、`git show HEAD~1:<ファイル>`（アップデートの前の中身）で戻して `node scripts/user.mjs custom-commit "自分好みの直しを当て直す：<版>"` を実行する
    - `files` が空か、`committed` が `true`：9 へ（直しは新しい版に当たっている）
    - それ以外（`conflicts` にファイルがある、または `checked` が `false`）：[直しを当て直す](#直しを当て直す)を行ってから 9 へ
 9. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
@@ -157,7 +158,7 @@
 
 1. `user/custom.md` を読み、直しごとの意図を知る。前の版での直しの中身は `git diff refs/upstream/<前の版> HEAD~1 -- <ファイル>` で見る（前の版の tag と、アップデートの前のファイルの違い）
 2. アップデートの出力の `conflicts` のファイルには衝突の印（`<<<<<<<`、`=======`、`>>>>>>>`）がある。上が新しい版、下が前の版の直しなので、新しい版の作りに合わせて、直しの意図を保つように書き直し、印を消す。`checked` が `false` なら、`npm run build` と `node scripts/lint-upstream.mjs --user` の出力を見て直す
-3. 新しい版でファイルが無くなった、作りが変わって同じことができない、など当て直せない直しは、`--drop <ファイル>` を付けて新しい版のままにし、`user/custom.md` のその項目に「<新しい版> で当て直せなかった」と書き足す。利用者には、アップデートの 11 で、残せなかった直しと理由、代わりにできること（同じ意図で直し直せるか）を伝える
+3. 新しい版でファイルが無くなった、作りが変わって同じことができない、など当て直せない直しは、`--drop <ファイル>` を付けて新しい版のままにし、`user/custom.md` のその項目からそのパスを消して「<新しい版> で当て直せなかった」と書き足す（パスが残ると、消せずに残ったファイルがいつまでも直しに数えられる）。利用者には、アップデートの 11 で、残せなかった直しと理由、代わりにできること（同じ意図で直し直せるか）を伝える
 4. `node scripts/user.mjs custom-commit "自分好みの直しを当て直す：<新しい版>"`（3 で諦めたファイルがあれば、続けて `--drop <ファイル>` を並べる）を実行する。`ok` が `false` なら、`error` に従って直し、もう一度実行する
 5. 直しきれないときは、`git reset --hard HEAD` で版の中身だけに戻し、`user/custom.md` の当て直せなかった項目に 3 と同じことを書いてから、`node scripts/user.mjs custom-commit "自分好みの直しを当て直せなかった：<新しい版>"` を実行する。利用者には、新しい版になったが直しを残せなかったことと、`user/custom.md` に残したメモから直し直せることを伝える
 

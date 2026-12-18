@@ -328,6 +328,64 @@ test("直しの数え方：test/golden/ の画像と、custom.md に無い古い
   assert.match(read(r, "style.css"), /自分の色/);
 });
 
+test("直しの数え方：custom.md のパスは区切りの前後でだけ照らし、日本語の名前も数え、数えなかったファイルを出す", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  put(r, "src/mine.js", "足した\n");
+  put(r, "mine.js", "古い残り\n");
+  put(r, "ine.js", "古い残り\n");
+  put(r, "src/x/a.js", "書き方の違う足した\n");
+  put(r, "メモ.js", "日本語の名前\n");
+  put(r, "user/custom.md", "- 足す（src/mine.js、`メモ.js`）\n- src/x の a.js\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "自分好みに直す");
+  const o = run(r, up.bare, "status");
+  assert.deepEqual(o.custom.sort(), ["src/mine.js", "メモ.js"].sort());
+  assert.deepEqual(o.uncounted.sort(), ["ine.js", "mine.js", "src/x/a.js"]);
+  const u = run(r, up.bare, "update", "v0.2.0", "--no-build");
+  assert.equal(u.ok, true, u.error);
+  assert.deepEqual(u.custom.uncounted.sort(), ["ine.js", "mine.js", "src/x/a.js"]);
+  assert.ok(existsSync(join(r, "メモ.js"))); assert.ok(existsSync(join(r, "src/mine.js")));
+  assert.ok(!existsSync(join(r, "mine.js")));
+});
+
+test("update：tag にあるファイルを消した直しも、新しい版で消したまま当て直す", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  rmSync(join(r, "app.js"));
+  put(r, "user/custom.md", "- app.js を外す\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "自分好みに直す");
+  assert.deepEqual(run(r, up.bare, "status").custom, ["app.js"]);
+  const u = run(r, up.bare, "update", "v0.2.0", "--no-build");
+  assert.equal(u.ok, true, u.error);
+  // v0.2.0 は app.js を変えているので、消した直しとぶつかる（作業ツリーに残して仕上げを任せる）
+  assert.deepEqual(u.custom.conflicts, ["app.js"]);
+});
+
+test("align --force：直しも消えて版の tag の中身になり、user/ は残る", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  put(r, "user/custom.md", "- 色を変える（style.css）\n");
+  put(r, "user/my-pokemon.json", box(3));
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "自分好みに直す");
+  const a = run(r, up.bare, "align", "--force", "--no-build");
+  assert.equal(a.ok, true, a.error); assert.deepEqual(a.files, ["style.css"]);
+  assert.equal(read(r, "style.css"), "a1\nb\nc\nd\ne\n");
+  assert.ok(existsSync(join(r, "user/custom.md")));
+  assert.equal(JSON.parse(read(r, "user/my-pokemon.json")).pokemon.length, 3);
+  assert.deepEqual(run(r, up.bare, "status").custom, []);
+});
+
+test("status：VERSION が無いときは版も直しも null で、理由を添える", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  rmSync(join(r, "VERSION"));
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "VERSION なし");
+  const o = run(r, up.bare, "status");
+  assert.equal(o.ok, true); assert.equal(o.version, null);
+  assert.equal(o.custom, null); assert.equal(o.custom_reason, "no-version");
+});
+
 test("align：user/custom.md のあるリポジトリは、直しが消えるので --force が無ければそろえない", () => {
   const up = makeUpstream(), r = makeUser(up);
   run(r, up.bare, "setup", "--repo", "alice/box");

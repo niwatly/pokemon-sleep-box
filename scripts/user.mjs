@@ -30,7 +30,8 @@ const ROOT = process.env.USER_ROOT || new URL("../", import.meta.url).pathname;
 const UPSTREAM = process.env.UPSTREAM || "https://github.com/niwatly/pokemon-sleep-box.git";
 const USER = "user";
 const at = (...p) => join(ROOT, ...p);
-const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+// core.quotePath=false：日本語などのファイル名を "\343…" の形にせず、そのまま返す（user/custom.md のパスと照らすため）
+const git = (...a) => execFileSync("git", ["-c", "core.quotePath=false", ...a], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 const readJson = (f) => JSON.parse(readFileSync(at(f), "utf8"));
 const writeJson = (f, v) => writeFileSync(at(f), JSON.stringify(v, null, 1) + "\n");
 const done = (v) => { console.log(JSON.stringify({ ok: true, ...v })); process.exit(0); };
@@ -100,20 +101,26 @@ function customSoft() {
     try { git("fetch", "--depth", "1", "--no-tags", UPSTREAM, `refs/tags/${tag}:refs/upstream/${tag}`); }
     catch (e) { return { custom: null, custom_reason: unreachable(e) ? "no-access" : "no-tag" }; }
   }
-  return { custom: customFiles(git("rev-parse", `refs/upstream/${tag}^{commit}`)) };
+  const c = customSplit(git("rev-parse", `refs/upstream/${tag}^{commit}`));
+  return { custom: c.files, uncounted: c.uncounted };
 }
 const refExists = (r) => { try { git("rev-parse", "--verify", "-q", r); return true; } catch { return false; } };
 const customNote = () => (existsSync(at(USER, "custom.md")) ? readFileSync(at(USER, "custom.md"), "utf8") : "");
-function customFiles(base, rev = "HEAD") {
-  const inBase = new Set(treeFiles(base)), note = customNote();
-  return git("diff", "--name-only", "--no-renames", base, rev, "--", ...OUTSIDE).split("\n").filter(Boolean)
-    .filter((f) => inBase.has(f) || note.includes(f));
+// custom.md にパスが書いてあるか。前後が区切り（行の端、空白、` 、括弧、読点）のときだけ一致とする（src/mine.js が mine.js に当たらない）
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const noted = (f, note) => new RegExp(`(?<=^|[\\s\`、，,（(「『\\[])${esc(f)}(?=$|[\\s\`、，,）)」』\\]。:：])`, "m").test(note);
+// 直し（files）と、tag に無く custom.md にパスが無いので数えなかったファイル（uncounted。update で消える）
+function customSplit(base, rev = "HEAD") {
+  const inBase = new Set(treeFiles(base)), note = customNote(), files = [], uncounted = [];
+  for (const f of git("diff", "--name-only", "--no-renames", base, rev, "--", ...OUTSIDE).split("\n").filter(Boolean)) (inBase.has(f) || noted(f, note) ? files : uncounted).push(f);
+  return { files, uncounted };
 }
+const customFiles = (base, rev = "HEAD") => customSplit(base, rev).files;
 // base の木に、files だけを rev の中身にした commit を作る（直しだけを当て直すための「自分の側」）
 function customCommit(base, rev, files) {
   const idx = join(mkdtempSync(join(tmpdir(), "pokemon-sleep-box-idx-")), "index");
   const env = { ...process.env, GIT_INDEX_FILE: idx };
-  const g = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8", env }).trim();
+  const g = (...a) => execFileSync("git", ["-c", "core.quotePath=false", ...a], { cwd: ROOT, encoding: "utf8", env }).trim();
   g("read-tree", base);
   const have = new Set(treeFiles(rev));
   for (const f of files) {
@@ -246,7 +253,7 @@ if (cmd === "update") {
   const rev = fetchTag(tag);
   // 自分好みの直しを先に控える（元から今までの user/ の外の差分）
   const head = git("rev-parse", "HEAD"), base = baseRev();
-  const custom = customFiles(base);
+  const { files: custom, uncounted } = customSplit(base);
   writeTag(rev);
   // 置き換えの後に upstream の検査（build と、利用者の側の決まり）を通す。通らなければ前の版に戻す
   const build = !args.includes("--no-build");
@@ -257,7 +264,7 @@ if (cmd === "update") {
   // 版の中身だけの commit（次のアップデートの元になる）
   git("commit", "-q", "--allow-empty", "-m", `${UPDATE_SUBJECT}${from ? `v${from} → ` : ""}${tag}`);
   const updated = git("rev-parse", "--short", "HEAD");
-  const res = { from: from ? `v${from}` : null, to: tag, commit: updated, custom: { files: custom, conflicts: [], checked: null, committed: false } };
+  const res = { from: from ? `v${from}` : null, to: tag, commit: updated, custom: { files: custom, uncounted, conflicts: [], checked: null, committed: false } };
   // 自分好みの直しを当て直す。ぶつからず確かめも通れば commit し、そうでなければ作業ツリーに残して Claude に任せる
   if (custom.length) {
     const m = mergeCustom(base, "HEAD", customCommit(base, head, custom));
