@@ -186,7 +186,7 @@ test("update：ぶつかった直しは作業ツリーに残し、custom-commit 
   assert.equal(run(r, up.bare, "custom-commit", "空").ok, false, "変更が無ければ止める");
 });
 
-test("update：版と版の間の main から作ったリポジトリでは、最初の commit からの差分だけを直しとみる", () => {
+test("align：版と版の間の main から作ったリポジトリは、中身を VERSION の版の tag にそろえてから直しを数える", () => {
   const up = makeUpstream();
   // v0.2.0 の後の main（tag の無い commit）からテンプレートで作る
   put(up.w, "app.js", "v2.1\n");
@@ -195,6 +195,14 @@ test("update：版と版の間の main から作ったリポジトリでは、�
   const r = makeUser(up, "refs/heads/main");
   run(r, up.bare, "setup", "--repo", "alice/box");
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  assert.deepEqual(run(r, up.bare, "status").custom, ["app.js"], "そろえる前は、tag に無い main の変更が直しに見える");
+  const a = run(r, up.bare, "align");
+  assert.equal(a.ok, true, a.error);
+  assert.equal(a.version, "v0.2.0"); assert.deepEqual(a.files, ["app.js"]);
+  assert.equal(read(r, "app.js"), "v2\n");
+  assert.equal(subjects(r)[0], "版をそろえる：v0.2.0");
+  assert.deepEqual(run(r, up.bare, "status").custom, []);
+  assert.equal(run(r, up.bare, "align").commit, null, "そろっていれば commit しない");
   put(up.w, "VERSION", "0.3.0\n"); put(up.w, "app.js", "v3\n");
   sh(up.w, "add", "-A"); sh(up.w, "commit", "-q", "-m", "v0.3.0"); sh(up.w, "tag", "v0.3.0");
   sh(up.w, "push", "-q", up.bare, "main", "--tags");
@@ -202,9 +210,77 @@ test("update：版と版の間の main から作ったリポジトリでは、�
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "手で変える");
   const o = run(r, up.bare, "update", "v0.3.0");
   assert.equal(o.ok, true, o.error);
-  assert.deepEqual(o.custom.files, ["new.js"], "app.js は最初の commit のまま（tag の v0.2.0 とは違う）なので数えない");
+  assert.deepEqual(o.custom.files, ["new.js"]);
   assert.equal(read(r, "app.js"), "v3\n");
   assert.equal(read(r, "new.js"), "利用者が変えた\n");
+});
+
+test("align：お試しから移すとき、指定した版（お試しと同じ版）にそろえて VERSION も合わせる", () => {
+  const up = makeUpstream(), r = makeUser(up, "refs/tags/v0.2.0");
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  const a = run(r, up.bare, "align", "v0.1.0");
+  assert.equal(a.ok, true, a.error);
+  assert.equal(read(r, "VERSION"), "0.1.0\n");
+  assert.ok(existsSync(join(r, "old.js")));
+  assert.deepEqual(run(r, up.bare, "status").custom, []);
+  assert.equal(run(r, up.bare, "align", "v9.9.9").reason, "no-tag");
+});
+
+// 利用者のリポジトリを、直し 1 件とバックアップ 60 件の履歴にする（クラウドの clone の深さより長い）
+function longHistory(up) {
+  const r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
+  assert.equal(run(r, up.bare, "custom-commit", "自分好みに直す：色").ok, true);
+  for (let i = 1; i <= 60; i++) {
+    put(r, "user/my-pokemon.json", box(i));
+    const d = `2026-01-${String(1 + Math.floor(i / 3)).padStart(2, "0")}T12:00:00Z`;
+    sh(r, "add", "-A");
+    execFileSync("git", ["commit", "-q", "-m", `書き戻し ${i}`], { cwd: r, env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@example.com", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@example.com", GIT_AUTHOR_DATE: d, GIT_COMMITTER_DATE: d } });
+  }
+  return r;
+}
+const shallow = (r, depth = 1) => { const c = mkdtempSync(join(tmpdir(), "clone-")); sh(c, "clone", "-q", "--depth", String(depth), `file://${r}`, "."); return c; };
+
+test("status：履歴の浅い clone でも、直しを VERSION の版の tag と比べて数える", () => {
+  const up = makeUpstream(), r = longHistory(up);
+  const c = shallow(r, 1);
+  assert.equal(sh(c, "rev-parse", "--is-shallow-repository"), "true");
+  assert.deepEqual(run(c, up.bare, "status").custom, ["style.css"]);
+  // 浅い clone のままアップデートしても直しは残る
+  const o = run(c, up.bare, "update", "v0.2.0");
+  assert.equal(o.ok, true, o.error);
+  assert.deepEqual(o.custom.files, ["style.css"]);
+  assert.equal(read(c, "style.css"), "a2\nb\nc\nd\n自分の色\n");
+});
+
+test("status：履歴が 1 件（テンプレートで作った直後に直しを入れて squash した形）でも直しを数える", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  put(r, "app.js", "自分の v1\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "--amend", "-m", "Initial commit");
+  assert.equal(sh(r, "rev-list", "--count", "HEAD"), "1");
+  assert.deepEqual(run(r, up.bare, "status").custom, ["app.js"]);
+});
+
+test("status：VERSION の版の tag が upstream に無いときは、そろえるよう理由をつけて止める", () => {
+  const up = makeUpstream(), r = makeUser(up);
+  run(r, up.bare, "setup", "--repo", "alice/box");
+  put(r, "VERSION", "0.1.5\n");
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  const o = run(r, up.bare, "status");
+  assert.equal(o.ok, false); assert.equal(o.reason, "no-tag");
+});
+
+test("restore：履歴の浅い clone でも、先に履歴を全部取って古い日のバックアップに戻す", () => {
+  const up = makeUpstream(), r = longHistory(up);
+  const c = shallow(r, 1);
+  const o = run(c, up.bare, "restore", "2026-01-02");
+  assert.equal(o.ok, true, o.error);
+  assert.equal(sh(c, "rev-parse", "--is-shallow-repository"), "false");
+  assert.equal(o.after, 5, "1 月 2 日の最後のバックアップ（5 体）");
 });
 
 test("latest：upstream の一番新しい版を出し、読めない upstream と無い版は理由を分けて止める", () => {
@@ -227,28 +303,21 @@ test("latest：upstream の一番新しい版を出し、読めない upstream �
   assert.equal(run(r, up.bare, "update", "v9.9.9").reason, "no-tag");
 });
 
-test("latest：PATCH の版（試す版）は channel が test のボックスだけが取る", () => {
+test("latest：ベータ版（末尾が 0 以外）は channel が beta のボックスだけが取る。古い値 test と release も読む", () => {
   const up = makeUpstream(), r = makeUser(up);
   sh(up.w, "tag", "v0.2.1"); sh(up.w, "tag", "v0.2.2"); sh(up.w, "push", "-q", up.bare, "--tags");
   const a = run(r, up.bare, "latest");
-  assert.equal(a.latest, "v0.2.0", "user/ が無い（channel が無い）ときは出した版だけ");
-  assert.equal(a.channel, "release");
+  assert.equal(a.latest, "v0.2.0", "user/ が無い（channel が無い）ときは安定版だけ");
+  assert.equal(a.channel, "stable");
   assert.deepEqual(a.tags, ["v0.2.0", "v0.1.0"]);
   run(r, up.bare, "setup", "--repo", "alice/box");
   const owner = JSON.parse(readFileSync(join(r, "user/owner.json"), "utf8"));
-  writeFileSync(join(r, "user/owner.json"), JSON.stringify({ ...owner, channel: "test" }, null, 1) + "\n");
-  const b = run(r, up.bare, "latest");
-  assert.equal(b.latest, "v0.2.2");
-  assert.equal(b.channel, "test");
-});
-
-test("latest：テンプレートで写したまま（1 度もアップデートしていない）を template で出す。アップデートの後は false", () => {
-  const up = makeUpstream(), r = makeUser(up);
-  run(r, up.bare, "setup", "--repo", "alice/box");
-  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
-  assert.equal(run(r, up.bare, "latest").template, true);
-  assert.equal(run(r, up.bare, "update", "v0.2.0").ok, true);
-  assert.equal(run(r, up.bare, "latest").template, false);
+  const setCh = (ch) => writeFileSync(join(r, "user/owner.json"), JSON.stringify({ ...owner, channel: ch }, null, 1) + "\n");
+  for (const [ch, want, latest] of [["beta", "beta", "v0.2.2"], ["test", "beta", "v0.2.2"], ["stable", "stable", "v0.2.0"], ["release", "stable", "v0.2.0"]]) {
+    setCh(ch);
+    const b = run(r, up.bare, "latest");
+    assert.equal(b.latest, latest, ch); assert.equal(b.channel, want, ch);
+  }
 });
 
 test("restore：前のバックアップの個体に戻し、URL は今のまま", () => {

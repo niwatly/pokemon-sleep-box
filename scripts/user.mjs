@@ -6,14 +6,18 @@
 //   node scripts/user.mjs set-url <app> <Artifact の URL>  初回の公開で返った URL を user/owner.json に書く
 //   node scripts/user.mjs set-chat <会話の URL>          「チャットで相談」が開く相談の会話（プロジェクトのチャットかクラウドのセッション）の URL を user/owner.json に書く
 //   node scripts/user.mjs task-prompt                    毎日のバックアップの予定のタスクに渡す指示の文を出す
-//   node scripts/user.mjs latest                         upstream の一番新しい版（tag）と今の版を出す。user/owner.json の channel が "test" なら PATCH の版（試す版）も、無いか "release" なら PATCH が 0 の版（出した版）だけ。template が true なら、まだ 1 度もアップデートしていない（テンプレートで写した main のまま）
-//   node scripts/user.mjs update <版>                    upstream の tag（v1.2.3。v は省ける）で user/ 以外を置き換えて commit し、自分好みの直しを当て直す
+//   node scripts/user.mjs latest                         upstream の一番新しい版（tag）と今の版を出す。user/owner.json の channel が "beta" なら末尾が 0 以外の版（ベータ版）も、無いか "stable" なら末尾が 0 の版（安定版）だけ（古い値の "test" は beta、"release" は stable と読む）
+//   node scripts/user.mjs align [<版>]                   user/ 以外を upstream の tag の中身にそろえて commit する（省くと VERSION の版）。始めたときと、お試しから移すとき（お試しと同じ版）に撃つ
+//   node scripts/user.mjs update <版>                    upstream の tag（v1.2.3。v は省ける）で user/ 以外を置き換えて commit し、自分好みの直しを当て直す。前の版へ戻すときも同じ（どの版でもよい）
 //   node scripts/user.mjs custom-commit <件名> [--drop <ファイル> ...]  自分好みの直しを build と決まりで確かめて commit する
-//   node scripts/user.mjs restore [<日付>]               その日（YYYY-MM-DD。省くと前の commit）までの最後のバックアップの user/ に戻して commit する
+//   node scripts/user.mjs restore [<日付>]               その日（YYYY-MM-DD。省くと前の commit）までの最後のバックアップの user/ に戻して commit する。浅い clone なら先に履歴を全部取る
 //   node scripts/user.mjs guard                          毎日のバックアップの確かめ：個体の数が前の commit から大きく減っていたら止める
 //   node scripts/user.mjs state [--expect <sha256:…>]   user/my-pokemon.json の個体の数と指紋（calc/js/box.js の stateSum）を出す。--expect と合わなければ止める
 //                                                       （ボックスが DB の meta/state に書いた指紋と比べ、合うときだけ束を消す。手順書の「自分専用モードへ移す」とバックアップ）
 //   node scripts/user.mjs status                         今の版、URL、最後のバックアップ、自分好みに直したファイルを出す
+//
+// 取り込んだ版は VERSION が正本。自分好みの直しは、upstream のその版の tag と今のファイルを比べて user/ の外で違うもの（テンプレート更新、Copier 方式）。
+// 利用者のリポジトリの履歴は読まない（テンプレートで作ると履歴は 1 件、クラウドの clone は浅いため）
 //
 // 結果は最後の行に 1 行の JSON で出す（{ ok, ... }）。止めるときは終了コード 1 と、日本語の理由。
 // UPSTREAM（環境変数）：upstream の git の URL（既定 https://github.com/niwatly/pokemon-sleep-box.git。試験は手元の bare リポジトリを渡す）
@@ -74,15 +78,15 @@ function upstreamTags() {
 }
 const treeFiles = (rev) => git("ls-tree", "-r", "--name-only", rev).split("\n").filter(Boolean);
 
-// 自分好みの直し（利用者が Claude に頼んで変えた user/ の外のファイル）を、アップデートで新しい版に当て直す。
-//  元：最後の「アップデート：」の commit（upstream の版の中身だけで、直しを含まない）。一度もアップデートしていなければ最初の commit（テンプレートから作った中身）
+// 自分好みの直し（利用者が AI に頼んで変えた user/ の外のソースコード）を、アップデートで新しい版に当て直す。
+//  元：VERSION の版の upstream の tag（直しを含まない版の中身）。tag は要る 1 つだけ浅く取る
 //  直し：元から今の HEAD までの、user/ と .gitignore の外の差分。アップデートは、版の中身だけの commit を作ってから、この差分を 3-way で当て直す
 //  頼んだ内容のメモは user/custom.md にあり（user/ なのでアップデートで変わらない）、ぶつかったときに Claude が意図を読む
 const UPDATE_SUBJECT = "アップデート：";
 const OUTSIDE = [".", `:(exclude)${USER}`, ":(exclude).gitignore"];
 function baseRev() {
-  const hit = git("log", "--format=%H%x09%s").split("\n").find((l) => l.split("\t")[1]?.startsWith(UPDATE_SUBJECT));
-  return hit ? hit.split("\t")[0] : git("rev-list", "--max-parents=0", "HEAD").split("\n").filter(Boolean).pop();
+  if (!version()) fail("VERSION がありません。取り込んだ版が分からないので、直しを数えられません");
+  return fetchTag(tagOf(version()));
 }
 const customFiles = (base, rev = "HEAD") => git("diff", "--name-only", "--no-renames", base, rev, "--", ...OUTSIDE).split("\n").filter(Boolean);
 // base から mine までの直しを、ours（新しい版の commit）に当てた木を作る。ぶつかったファイルは衝突の印つきで木に入る
@@ -98,6 +102,19 @@ const markers = (files) => files.filter((f) => existsSync(at(f)) && /^(<<<<<<<|>
 function check() {
   try { npm("run", "build"); execFileSync("node", ["scripts/lint-upstream.mjs", "--user"], { cwd: ROOT, stdio: "inherit" }); return true; }
   catch { return false; }
+}
+
+// user/ 以外を tag の中身にする：今の git のファイルを消してから、tag の木を書き出し、user/ を git に入れ直して add する
+function writeTag(rev) {
+  for (const f of git("ls-files").split("\n").filter(Boolean)) if (!f.startsWith(`${USER}/`)) rmSync(at(f), { force: true });
+  const tmp = mkdtempSync(join(tmpdir(), "pokemon-sleep-box-up-"));
+  try {
+    execFileSync("sh", ["-c", `git archive ${rev} | tar -x -C "${tmp}"`], { cwd: ROOT });
+    rmSync(join(tmp, USER), { recursive: true, force: true });
+    cpSync(tmp, ROOT, { recursive: true, verbatimSymlinks: true }); // symlink の先を書き換えない（既定では一時の置き場の絶対のパスになり、消した後に先の無い symlink が残った）
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
+  unignoreUser();
+  git("add", "-A");
 }
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -159,19 +176,31 @@ if (cmd === "task-prompt") {
   process.exit(0);
 }
 
-// 取る版の種類（CONTRIBUTING.md「版の規則」）：PATCH は開発者のボックスで試す版、MINOR 以上（PATCH が 0）はほかの利用者に出した版
-const channel = () => (existsSync(at(USER, "owner.json")) && readJson(`${USER}/owner.json`).channel === "test" ? "test" : "release");
+// 取る版の種類（CONTRIBUTING.md「版の規則」）：末尾が 0 以外はベータ版（channel が beta の利用者だけ）、末尾が 0 は安定版。古い値 test と release も読む
+const channel = () => (existsSync(at(USER, "owner.json")) && ["beta", "test"].includes(readJson(`${USER}/owner.json`).channel) ? "beta" : "stable");
 const released = (t) => t.split(".")[2] === "0";
 
 if (cmd === "latest") {
   const ch = channel();
-  const tags = upstreamTags().filter((t) => ch === "test" || released(t));
+  const tags = upstreamTags().filter((t) => ch === "beta" || released(t));
   if (!tags.length) fail(`upstream（${UPSTREAM_REPO}）に版がありません`);
   const cur = version() ? `v${version()}` : null;
-  // template：まだ 1 度もアップデートしていない（テンプレートで写した upstream の main のまま。試す版や、まだ出していない直しが入っていることがある）。
-  //  そのときは、今の版より小さくても latest へそろえる（docs/user-runbook.md のセットアップとアップデート）
-  const template = !git("log", "--format=%s").split("\n").some((l) => l.startsWith(UPDATE_SUBJECT));
-  done({ latest: tags[0], current: cur, newer: !cur || newerThan(tags[0], cur) > 0, template, channel: ch, tags: tags.slice(0, 5) });
+  done({ latest: tags[0], current: cur, newer: !cur || newerThan(tags[0], cur) > 0, channel: ch, tags: tags.slice(0, 5) });
+}
+
+// 始めたとき（テンプレートが写した中身は版の tag と違うことがある）と、お試しから移すとき（お試しと同じ版にする）に、user/ 以外を tag の中身にそろえる。
+//  直しはまだ無い前提なので当て直さない。そろえた後は、直しの元（VERSION の版の tag）と中身が一致する
+if (cmd === "align") {
+  const want = args.find((a) => !a.startsWith("--")) || version();
+  if (!want || !/^v?\d+\.\d+\.\d+$/.test(want)) fail("使い方：node scripts/user.mjs align [<版>]（例 v1.5.0。省くと VERSION の版）");
+  if (!existsSync(at(USER))) fail("user/ がありません。先に setup を撃ってください");
+  clean();
+  const tag = tagOf(want), head = git("rev-parse", "HEAD");
+  writeTag(fetchTag(tag));
+  if (!args.includes("--no-build") && !check()) { git("reset", "--hard", head); fail(`${tag} の build か決まりの確かめが通らなかったので、元に戻しました`); }
+  const files = git("diff", "--cached", "--name-only").split("\n").filter(Boolean);
+  if (files.length) git("commit", "-q", "-m", `版をそろえる：${tag}`);
+  done({ version: tag, files, commit: files.length ? git("rev-parse", "--short", "HEAD") : null });
 }
 
 if (cmd === "update") {
@@ -184,16 +213,7 @@ if (cmd === "update") {
   // 自分好みの直しを先に控える（元から今までの user/ の外の差分）
   const head = git("rev-parse", "HEAD"), base = baseRev();
   const custom = customFiles(base);
-  // user/ 以外を tag の中身にする：今の git のファイルを消してから、tag の木を書き出す
-  for (const f of git("ls-files").split("\n").filter(Boolean)) if (!f.startsWith(`${USER}/`)) rmSync(at(f), { force: true });
-  const tmp = mkdtempSync(join(tmpdir(), "pokemon-sleep-box-up-"));
-  try {
-    execFileSync("sh", ["-c", `git archive ${rev} | tar -x -C "${tmp}"`], { cwd: ROOT });
-    rmSync(join(tmp, USER), { recursive: true, force: true });
-    cpSync(tmp, ROOT, { recursive: true, verbatimSymlinks: true }); // symlink の先を書き換えない（既定では一時の置き場の絶対のパスになり、消した後に先の無い symlink が残った）
-  } finally { rmSync(tmp, { recursive: true, force: true }); }
-  unignoreUser();
-  git("add", "-A");
+  writeTag(rev);
   // 置き換えの後に upstream の検査（build と、利用者の側の決まり）を通す。通らなければ前の版に戻す
   const build = !args.includes("--no-build");
   if (build) {
@@ -247,6 +267,11 @@ if (cmd === "restore") {
   clean();
   const date = args.find((a) => !a.startsWith("--"));
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) fail("日付は YYYY-MM-DD で書いてください");
+  // 浅い clone（クラウドのセッション）では古い日のバックアップが見えないので、先に履歴を全部取る
+  if (git("rev-parse", "--is-shallow-repository") === "true") {
+    try { git("fetch", "-q", "--unshallow", "origin"); }
+    catch (e) { fail(`リポジトリの履歴を取れなかったので、前の日のバックアップを探せません：${lastLine(e)}`, { reason: "shallow" }); }
+  }
   // 個体のデータが変わった commit（バックアップ）を新しい順に。日付があればその日の終わり（UTC）まで、無ければ今の 1 つ前
   const log = git("log", "--format=%H %cI", ...(date ? [`--before=${date}T23:59:59Z`] : []), "--", `${USER}/my-pokemon.json`).split("\n").filter(Boolean).map((l) => l.split(" "));
   const head = git("rev-parse", "HEAD");
@@ -288,4 +313,4 @@ if (cmd === "status") {
   done({ version: version() ? `v${version()}` : null, repository: owner?.repository ?? null, url: owner?.url ?? null, last_backup: last, user: existsSync(at(USER)), custom: customFiles(baseRev()) });
 }
 
-fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|update|custom-commit|restore|guard|state|status>（頭の注釈を読む）");
+fail("使い方：node scripts/user.mjs <setup|set-url|set-chat|task-prompt|latest|align|update|custom-commit|restore|guard|state|status>（頭の注釈を読む）");
