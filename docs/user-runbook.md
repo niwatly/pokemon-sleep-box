@@ -91,7 +91,7 @@
    - あって、`user/` に commit していない変更がある：前のセットアップが公開の後で止まっている。2 を行ってから、10 から続ける
    - 無い：README の「始め方」の最初の段落（ゲームのデータと絵を自分の Artifact に写すこと、自分の責任で非商用に限ること）を利用者に示す。承知したと言われたら 2 へ、言われなければ止める
 2. `git remote get-url origin` の出力の末尾から `<owner>/<name>` を取る（末尾の `.git` は外す）
-3. `npm ci` を実行する。Playwright のブラウザは入れない（クラウドの環境に備え付けがある）
+3. `user/` が無い（テンプレートで作ったばかりの）ときだけ、`node scripts/user.mjs latest` を実行し、出力の `latest` を版にして `node scripts/user.mjs align <版> --no-build` を実行する（テンプレートが写した中身を、その版の tag にそろえる。[版の決まり](tasks.md#版の決まり)の 5）。`user/` があれば（Muse で始めたリポジトリや、止まったセットアップの続き）そろえない。直しや途中の `user/` が消えるため。`reason` が `no-access` なら、[アップデート](#アップデート)の 3 の 1 つ目と同じに upstream を足してからやり直す。続けて `npm ci` を実行する。Playwright のブラウザは入れない（クラウドの環境に備え付けがある）
 4. `node scripts/user.mjs setup --repo <owner>/<name>` を実行する。`user/` が無ければ雛形から作り、build する。前からある `user/` はそのまま使う
    - build の出力に「絵：…取れなかった」があれば、get_environment と update_environment で、この環境の許可するホストに `sleepbox-img.nwapps.workers.dev` を足す変更を出す（利用者に確認が出る）。承認されたら、30 秒ほど待ってから 4 をもう一度実行する。断られたら、絵なしのまま進む
 5. `node scripts/publish-files.mjs box` を実行する
@@ -118,20 +118,18 @@
 
 指定の版の upstream を取り込み、同じ Artifact に公開し直す。前の版に戻すときも、この節で前の版を指定する。
 
-1. 版を決める
-   - 利用者が版を指定していれば、それを版にして 4 へ
-   - 「前の版に戻して」なら、`node scripts/user.mjs status` の `version` より前で一番新しい出した版（PATCH が 0）を `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から選び、それを版にして 4 へ。どの版か利用者に確かめてから進む
-   - それ以外：2 へ
+1. [版の決まり](tasks.md#版の決まり)で版を決める。利用者が名指ししたか、「前の版に戻して」なら（決まりの 2。どの安定版にも戻せる）、その版にして 4 へ。それ以外は 2 へ
 2. `node scripts/user.mjs latest` を実行する
 3. 2 の出力で分ける
    - `reason` が `no-access`：add_repo で、このセッションに upstream（niwatly/pokemon-sleep-box、`access` は `read`）を足し、2 からやり直す。足せなければ（list_repos に upstream が無い、または add_repo が断る）、利用者に [Claude を GitHub に接続](https://claude.ai/connect-github)したかを確かめてもらって止める
-   - `newer` が `false`：今が一番新しい版だと伝えて終える
+   - `newer` が `false`：今が一番新しい版だと伝えて終える（決まりの 3）
    - それ以外：出力の `latest` を版にする
 4. [書き戻しの手順書](writeback-runbook.md)を 1 回通す（中に戻せない push と束の削除がある。報告は利用者への返事にまとめる）。DB にある反映待ちの変更を、版を置き換える前に `user/` に入れるため。書き戻しが止まったら、アップデートも止めて理由を伝える
-5. `node scripts/user.mjs status` を実行し、出力の `version` を今の版として控える
+5. `node scripts/user.mjs status` を実行し、出力の `version` を今の版として控える。`custom` にファイルが並ぶのに `user/custom.md` が無ければ、テンプレートで作ったまま版の tag にそろえていないリポジトリの見込みが高い。並んだファイルを利用者に示し、自分で直した所（GitHub の画面で直したなど）が無いかを確かめる。無ければ、先に `node scripts/user.mjs align --force --no-build` を実行して今の版の tag にそろえる（並んだのは版の間の違い）。あれば、その直しを[自分好みに直す](#自分好みに直す)の 5 のとおり `user/custom.md` に書いて commit してから、そろえずに 6 へ進む
 6. 5 の版が v0.2.3 以前なら、7 のコマンドの頭に `UPSTREAM=https://github.com/niwatly/pokemon-sleep-box.git` を付ける（v0.2.3 以前の `scripts/user.mjs` は前の名前 niwatly/sleepbox から取ろうとして止まる）
 7. `node scripts/user.mjs update <版>` を実行する。`ok` が `false` のときは、スクリプトが前の版に戻している。`reason` が `no-access` なら、3 の 1 つ目と同じに upstream を足してから同じ版で 7 をやり直す。それ以外は止める
 8. 7 の出力の `custom`（自分好みの直し）で分ける
+   - どの場合も、`uncounted` にファイルがあれば（版の tag に無く、`user/custom.md` にパスが無いので消したファイル）、`user/custom.md` を読み、利用者が足したファイルに当たるものが無いかを見る。当たれば、そのパスを `user/custom.md` の項目に書き足し、`git show HEAD~1:<ファイル>`（アップデートの前の中身）で戻して `node scripts/user.mjs custom-commit "自分好みの直しを当て直す：<版>"` を実行する
    - `files` が空か、`committed` が `true`：9 へ（直しは新しい版に当たっている）
    - それ以外（`conflicts` にファイルがある、または `checked` が `false`）：[直しを当て直す](#直しを当て直す)を行ってから 9 へ
 9. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
@@ -146,7 +144,7 @@
 2. 直す先を決める。どのファイルを直してもよいが、アップデートと毎日のバックアップの仕組み（`scripts/user.mjs`、`scripts/apply-changes.mjs`、`scripts/publish-files.mjs`、`scripts/lint-upstream.mjs`、`writeback.json`、`docs/` の手順書）と `CLAUDE.md` は直さない。壊れると、それを直すアップデートも毎日のバックアップも動かなくなるため。これらを変えないとできない頼みは、直さずに、ほかの所でできる形を提案する
 3. 何をどう変えるかを、利用者の言葉で短く伝える。初めて直すときは、直した所はアップデートしても新しい版に当て直すこと、新しい版で作りが大きく変わると合わせ直すか残せないことがあることも伝える
 4. ファイルを直す
-5. `user/custom.md` に、この直しを 1 項目足す（無ければ見出し「# 自分好みの直し」で作る）。項目には、日付、利用者の頼んだ言葉、直したファイルを書く。アップデートで直しがぶつかったときに、意図を読むためのメモになる
+5. `user/custom.md` に、この直しを 1 項目足す（無ければ見出し「# 自分好みの直し」で作る）。項目には、日付、利用者の頼んだ言葉、直したファイルのパスを書く。アップデートで直しがぶつかったときに、意図を読むためのメモになる。新しく足したファイルは、ここにパスが無いと直しに数えず、次のアップデートで消える
 6. `node scripts/user.mjs custom-commit "自分好みに直す：<直しの要約>"` を実行する。`ok` が `false` なら、`error` に従ってファイルを直し、もう一度実行する。直せなければ、`git reset --hard HEAD` で直す前に戻し、できなかったことと理由を利用者に伝えて止める
 7. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
 8. [同じ Artifact を更新する](#同じ-artifact-を更新する)を行う
@@ -158,9 +156,9 @@
 
 アップデートで、自分好みの直しが新しい版にそのまま当たらなかったときに、Claude が新しい版に合わせて直す。[アップデート](#アップデート)の 8 から行い、終わったら（止めたときも）アップデートの 9 へ戻る。このとき作業ツリーには、新しい版に直しを当てた途中の形がある（HEAD は版の中身だけの commit）。
 
-1. `user/custom.md` を読み、直しごとの意図を知る。前の版での直しの中身は `git log -p HEAD~1 -- <ファイル>` で見る
+1. `user/custom.md` を読み、直しごとの意図を知る。前の版での直しの中身は `git diff refs/upstream/<前の版> HEAD~1 -- <ファイル>` で見る（前の版の tag と、アップデートの前のファイルの違い）
 2. アップデートの出力の `conflicts` のファイルには衝突の印（`<<<<<<<`、`=======`、`>>>>>>>`）がある。上が新しい版、下が前の版の直しなので、新しい版の作りに合わせて、直しの意図を保つように書き直し、印を消す。`checked` が `false` なら、`npm run build` と `node scripts/lint-upstream.mjs --user` の出力を見て直す
-3. 新しい版でファイルが無くなった、作りが変わって同じことができない、など当て直せない直しは、`--drop <ファイル>` を付けて新しい版のままにし、`user/custom.md` のその項目に「<新しい版> で当て直せなかった」と書き足す。利用者には、アップデートの 11 で、残せなかった直しと理由、代わりにできること（同じ意図で直し直せるか）を伝える
+3. 新しい版でファイルが無くなった、作りが変わって同じことができない、など当て直せない直しは、`--drop <ファイル>` を付けて新しい版のままにし、`user/custom.md` のその項目からそのパスを消して「<新しい版> で当て直せなかった」と書き足す（パスが残ると、消せずに残ったファイルがいつまでも直しに数えられる）。利用者には、アップデートの 11 で、残せなかった直しと理由、代わりにできること（同じ意図で直し直せるか）を伝える
 4. `node scripts/user.mjs custom-commit "自分好みの直しを当て直す：<新しい版>"`（3 で諦めたファイルがあれば、続けて `--drop <ファイル>` を並べる）を実行する。`ok` が `false` なら、`error` に従って直し、もう一度実行する
 5. 直しきれないときは、`git reset --hard HEAD` で版の中身だけに戻し、`user/custom.md` の当て直せなかった項目に 3 と同じことを書いてから、`node scripts/user.mjs custom-commit "自分好みの直しを当て直せなかった：<新しい版>"` を実行する。利用者には、新しい版になったが直しを残せなかったことと、`user/custom.md` に残したメモから直し直せることを伝える
 
@@ -192,7 +190,7 @@
 今の版は `user/` の状態から読む。
 
 1. `node scripts/user.mjs status` を実行する
-2. 出力の `version` を利用者に伝える
+2. 出力の `version` を利用者に伝える（`custom` が `null` でも、upstream を読めなかっただけなので版は伝えてよい）
 
 ## 同じ Artifact を更新する
 
@@ -238,7 +236,7 @@
 
 1. [お試しのボックスを見つける](#お試しのボックスを見つける)の 1〜2 で、ボックスがもう無いかを見る。あれば作らずに、利用者に何をしたいかを聞き直す
 2. README の「始め方」の最初の段落（ゲームのデータと絵を自分の Artifact に写すこと、自分の責任で非商用に限ること）と、「お試しモードの間は、ボックスを消すと手持ちも消える。続けて使うなら、あとで自分専用モードにする」を利用者に示す。承知したと言われたら 3 へ、言われなければ止める
-3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
+3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。clone は upstream の既定のブランチなので、続けて[版の決まり](tasks.md#版の決まり)で版を決め、`git fetch --depth 1 origin tag <版>`、`git checkout -f <版>`、`npm ci`、`npm run build` を実行する。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
 4. [相談の会話を決める](#相談の会話を決める)の 1 で相談の会話を決め、`node scripts/user.mjs set-chat <その URL>` と `npm run build` を実行する
 5. [セットアップ](#セットアップ)の 5〜7 で、新しい Artifact を公開する
 6. `node scripts/user.mjs set-url box <5 で返った URL>` と `node scripts/publish-files.mjs --mark box` を実行し、[相談の会話を決める](#相談の会話を決める)の 5 で見張りを合わせる
@@ -250,7 +248,7 @@
 お試しのボックスを、upstream の新しい版で作り直して同じ Artifact に公開する。DB の束（手持ち）はそのまま残る。
 
 1. [お試しのボックスを見つける](#お試しのボックスを見つける)を行う
-2. `git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から、一番新しい出した版（PATCH が 0）を選ぶ。利用者が版を指定していれば、それにする。`meta/owner` の `version` と同じなら、今が一番新しい版だと伝えて終える
+2. [版の決まり](tasks.md#版の決まり)で版を決める（`git ls-remote --tags https://github.com/niwatly/pokemon-sleep-box.git` から選ぶ）。今の版と同じか古ければ、今が一番新しい版だと伝えて終える
 3. `git fetch --depth 1 origin tag <版>` と `git checkout -f <版>` を実行し、`npm ci` と `npm run build` を実行する
 4. [同じ Artifact を更新する](#同じ-artifact-を更新する)の 1〜3 を行う
 5. `node scripts/publish-files.mjs --mark box` を実行し、ArtifactData の write で `meta/owner` の `version` を `<版>` に、`published` を `user/published.json` の `box` に書き直す
@@ -268,10 +266,10 @@
    - 無い：4 へ
    - あって、`user/owner.json` の `url` の `box` が 1 の URL：前に止まった移行の続き。5 へ
    - あって、それ以外（別のボックスから移した手持ちがある）：止める。Claude と Muse の両方をお試しで使っていて、もう一方を移し済みの見込みが高い。2 つを移すと個体が重複するので、どちらの手持ちを残すかを利用者に聞き、この手順書では移さない
-4. `npm ci` と `node scripts/user.mjs setup --repo <owner>/<name>`（2 のリポジトリ）を実行し、`node scripts/user.mjs set-url box <1 の URL>` を実行する。ボックスの `meta/owner` の `chat` があれば `node scripts/user.mjs set-chat <chat>` も実行する。`git add user .gitignore` を実行し、件名を「自分専用モードにする」にして commit し、**戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
+4. ボックスの DB の `meta/owner` の `version`（お試しの版）が v1.5.0 より古ければ、先に[お試しのアップデート](#お試しのアップデート)を行う（古い版の `scripts/user.mjs` は直しを tag と比べないので、そろえた後のアップデートで版の違いが直しに数えられる）。続けてその版で `node scripts/user.mjs align <その版> --no-build` を実行し、中身をお試しと同じ版の tag にそろえる（[版の決まり](tasks.md#版の決まり)の 5）。続けて `npm ci` と `node scripts/user.mjs setup --repo <owner>/<name>`（2 のリポジトリ）を実行し、`node scripts/user.mjs set-url box <1 の URL>` を実行する。ボックスの `meta/owner` の `chat` があれば `node scripts/user.mjs set-chat <chat>` も実行する。`git add user .gitignore` を実行し、件名を「自分専用モードにする」にして commit し、**戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する
 5. 利用者に、ボックスを一度開いてもらう（ボックスが今の手持ちの指紋を DB の `meta/state` に書く）。開いたと知らせてもらったら 6 へ
 6. [書き戻しの手順書](writeback-runbook.md)を 1 回通す（中に戻せない push と束の削除がある。報告は利用者への返事にまとめる）。束が全部 `user/` に入り、手持ちの指紋が `meta/state` と合ったときだけ束が消える。合わずに止まったら、移行も止めて、止まった理由と、束はボックスに残っていることを伝える
-7. [アップデート](#アップデート)を、版を指定せずに行う（テンプレートは upstream の main を写すので、出した版のうち一番新しいものにそろえる）。新しい版が無くても、[同じ Artifact を更新する](#同じ-artifact-を更新する)を行い、ボックスをリポジトリの `user/` から作り直す
+7. [同じ Artifact を更新する](#同じ-artifact-を更新する)を行い、ボックスをリポジトリの `user/` から作り直す（版はお試しと同じまま。新しい版へは、そのあと[アップデート](#アップデート)で上げる）
 8. [セットアップ](#セットアップ)の 12 で、毎日のバックアップの予定のタスクを作る（プロジェクトの外なら、セットアップの 13 と同じにボックスの画面から作ってもらう）
 9. 利用者に、自分専用モードになったこと、移した個体の数（`node scripts/user.mjs state` の `count`）、毎日のバックアップの時刻を伝える。ボックスの帯の「お試し」が消えたことを確かめてもらう
 
@@ -300,5 +298,6 @@
 
 - アップデートの 4 や、個体を前の日に戻すときの 2 を飛ばすと、DB にある反映待ちの変更が `user/` に入らないまま置き換わる。兆候は、利用者が「入れた個体が消えた」と言うこと
 - アップデートの 8 で直しを当て直さずに `git reset --hard HEAD` だけをして先へ進むと、直しが消えたボックスが公開され、次のアップデートからも当たらない。兆候は、利用者が「前に直した所が戻った」と言うこと。直しは履歴と `user/custom.md` に残っているので、[自分好みに直す](#自分好みに直す)で直し直す
+- 自分好みに直すの 5 で、足したファイルのパスを `user/custom.md` に書き忘れると、次のアップデートで消える（版の tag に無いファイルは、`user/custom.md` に名前があるときだけ直しに数える。Muse のアップデートで消せずに残った古いファイルと見分けるため）。兆候は、利用者が「足した所が消えた」と言うこと。履歴に残っているので、パスを書き足して直し直す
 - お試しモードで、ボックスが見つからないからと新しいボックスを作ると、手持ちが空のボックスができ、利用者は手持ちが消えたと思う。兆候は、利用者が「入れた個体が消えた」と言うこと。前のボックスは残っているので、URL を聞いてそちらを使う
 - 個体を前の日に戻す 7 で束を消し忘れると、戻っていないように見える。兆候は、ボックスの個体の数が 4 で伝えた `after` と合わないこと
