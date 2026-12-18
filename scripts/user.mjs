@@ -85,9 +85,10 @@ const treeFiles = (rev) => git("ls-tree", "-r", "--name-only", rev).split("\n").
 //  直し：元から今の HEAD までの、user/ と .gitignore の外の差分。アップデートは、版の中身だけの commit を作ってから、この差分を 3-way で当て直す
 //  頼んだ内容のメモは user/custom.md にあり（user/ なのでアップデートで変わらない）、ぶつかったときに Claude が意図を読む
 const UPDATE_SUBJECT = "アップデート：";
-//  test/golden/ の画像は Muse が書けず古いまま残りうるので、直しに数えない（利用者が直す所でもない）
+//  test/golden/ の画像と .github/workflows/ のワークフローは Muse が書けず古いまま残りうるので、直しに数えない（利用者が直す所でもない。
+//  ワークフローは GitHub App に別の権限が要り、Muse のコネクタの書き込みが 403 で断られる）
 //  tag に無く今だけにあるファイルは、user/custom.md に名前があるときだけ直しにする。無ければ、Muse のアップデートで消せずに残った古い版のファイルとみなし、次のアップデートで消す
-const OUTSIDE = [".", `:(exclude)${USER}`, ":(exclude).gitignore", ":(exclude)test/golden"];
+const OUTSIDE = [".", `:(exclude)${USER}`, ":(exclude).gitignore", ":(exclude)test/golden", ":(exclude).github/workflows"];
 function baseRev() {
   if (!version()) fail("VERSION がありません。取り込んだ版が分からないので、直しを数えられません");
   const tag = tagOf(version());
