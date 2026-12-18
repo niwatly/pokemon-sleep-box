@@ -215,6 +215,20 @@ test("align：版と版の間の main から作ったリポジトリは、中身
   assert.equal(read(r, "new.js"), "利用者が変えた\n");
 });
 
+test("align：テンプレートで作った直後（user/ の無いうち）にそろえてから setup できる", () => {
+  const up = makeUpstream();
+  put(up.w, "app.js", "v2.1\n");
+  sh(up.w, "add", "-A"); sh(up.w, "commit", "-q", "-m", "main だけ");
+  sh(up.w, "push", "-q", up.bare, "main");
+  const r = makeUser(up, "refs/heads/main");
+  const a = run(r, up.bare, "align", "v0.2.0", "--no-build");
+  assert.equal(a.ok, true, a.error);
+  assert.equal(read(r, "app.js"), "v2\n");
+  assert.equal(run(r, up.bare, "setup", "--repo", "alice/box").ok, true);
+  sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
+  assert.deepEqual(run(r, up.bare, "status").custom, []);
+});
+
 test("align：お試しから移すとき、指定した版（お試しと同じ版）にそろえて VERSION も合わせる", () => {
   const up = makeUpstream(), r = makeUser(up, "refs/tags/v0.2.0");
   run(r, up.bare, "setup", "--repo", "alice/box");

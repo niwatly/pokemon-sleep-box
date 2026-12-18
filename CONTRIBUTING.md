@@ -17,7 +17,7 @@ upstream（このリポジトリ、niwatly/pokemon-sleep-box）の main で版�
 | 検査（test、build、撮影の試験の shoot）は Pull Request で回り、変わったファイルに効かない検査はとばして通った扱いにする | `.github/workflows/ci.yml` | 5 |
 | Actions の予算は $0 で、その月の分数を使い切ると検査が回らない | アカウントの Settings の Billing | 5 |
 | `VERSION` を上げた Pull Request が main に入ると、tag `v<版>` と GitHub Release ができる | `.github/workflows/release.yml` | 6〜17 |
-| ボックスは `user/owner.json` の `channel` で取る版を決める。`channel` が無いときと `release` は出した版だけを、`test` は試す版も取る | `scripts/user.mjs` の `latest` | 9〜12 |
+| ボックスは `user/owner.json` の `channel` で取る版を決める。`channel` が無いときと `stable` は安定版だけを、`beta` はベータ版も取る（古い値の `release` は `stable`、`test` は `beta` と読む） | `scripts/user.mjs` の `latest` | 9〜12 |
 
 ## ブランチと Pull Request の規則
 
@@ -38,20 +38,20 @@ main だけを長く持ち、変更はどれも短いブランチから Pull Req
 
 | 版の種類 | 形 | 例 | 届く先 |
 |---|---|---|---|
-| 試す版 | PATCH が 0 でない | v1.0.1 | `channel` が `test` のボックス（開発者のボックス）だけ |
-| 出した版 | PATCH が 0（MINOR か MAJOR を上げた版） | v1.1.0 | すべてのボックス |
+| ベータ版（beta） | PATCH が 0 でない | v1.0.1 | `channel` が `beta` のボックス（開発者のボックス）だけ |
+| 安定版（stable） | PATCH が 0（MINOR か MAJOR を上げた版） | v1.1.0 | すべてのボックス |
 
 7. 版を上げる Pull Request は、開発者に頼まれたときだけ Claude が作る
 8. 版を上げる Pull Request は、`VERSION` だけを変える
 9. 開発者が「試したい」と言ったら PATCH を上げる
 10. 開発者が確かめて「出して」と言ったら MINOR を上げ、PATCH を 0 に戻す。**戻せない**：merge するとすべてのボックスのアップデートの取り先になり、取り下げられない
-11. 出した版でボックスが壊れていたら、その直しは次の MINOR で届ける
-12. 個体のデータの形（`user/` の JSON の項目の増減か意味の変化）が変わる変更は、ほかの利用者には出した版で届ける
+11. 安定版でボックスが壊れていたら、その直しは次の MINOR で届ける
+12. 個体のデータの形（`user/` の JSON の項目の増減か意味の変化）が変わる変更は、ほかの利用者には安定版で届ける
 13. MINOR か MAJOR を上げる Pull Request と、`scripts/fetch-img.mjs` か `public/img/index.json` を変える Pull Request は、merge の前に開発者に配信の側を整えてもらう（[ゲームの絵の配信](#ゲームの絵の配信)）
 
 ## 変更履歴の規則
 
-変更履歴は Release の本文に書き、アップデートのときに Claude が利用者に伝える要点にもなる。main に Pull Request が merge されるたびに、Release Drafter が前の出した版からの「利用者向け」の Pull Request の題を並べて、「次の版」の下書きの Release を作る（`.github/release-drafter.yml`）。
+変更履歴は Release の本文に書き、アップデートのときに Claude が利用者に伝える要点にもなる。main に Pull Request が merge されるたびに、Release Drafter が前の安定版からの「利用者向け」の Pull Request の題を並べて、「次の版」の下書きの Release を作る（`.github/release-drafter.yml`）。
 
 14. Pull Request には、利用者から見て変わるもの（できるようになったこと、直ったこと、見た目）なら「利用者向け」、試験、文書、作り方だけの変更なら「内部」のラベルを 1 つ付ける。個体のデータの形を変えるものには「データの形」も足す。CI の「変更履歴の仕分け」が付け忘れを止める
 15. 「利用者向け」の Pull Request の題は下書きの箇条書きに載るので、利用者の言葉で、何が変わるかを書く
@@ -76,9 +76,9 @@ main だけを長く持ち、変更はどれも短いブランチから Pull Req
 
 ## 境界と例外
 
-試す版と、版を上げる前の main の変更は規則 12 の外にあり、検査が回らない月は規則 5 の外にある。
+ベータ版と、版を上げる前の main の変更は規則 12 の外にあり、検査が回らない月は規則 5 の外にある。
 
-- 試す版では、個体のデータの形が変わってもよい（届くのは開発者のボックスだけ）。そのときも「データの形」のラベルを付ける（次の MINOR の変更履歴の最後の行に出る）
+- ベータ版では、個体のデータの形が変わってもよい（届くのは開発者のボックスだけ）。そのときも「データの形」のラベルを付ける（次の MINOR の変更履歴の最後の行に出る）
 - 版を上げるまで main の変更はどのボックスにも届かないので、届く前の変更は何度入れ直してもよい
 - 検査が回らない月は、job が始まらずに止まり、アカウントの Billing の画面で Actions の分数を使い切っている
 - 検査が回らない月は、開発者が Settings の Rules で main の ruleset から必須の検査（test、build、shoot）を外す。Claude は外さない。外している間は、merge の前に、作った人が手元で `npm test`、`npm run calc && npm run test:calc`、`npm run build`、`node scripts/lint-upstream.mjs --dist` を通す。shoot は手元では基準画像と画素が合わないので、見た目を変える Pull Request は次の月まで待つ。手元で通したコマンドは Pull Request の本文に書く。月が替わったら、開発者が必須の検査を戻す

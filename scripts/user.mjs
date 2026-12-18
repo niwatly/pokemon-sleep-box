@@ -193,7 +193,6 @@ if (cmd === "latest") {
 if (cmd === "align") {
   const want = args.find((a) => !a.startsWith("--")) || version();
   if (!want || !/^v?\d+\.\d+\.\d+$/.test(want)) fail("使い方：node scripts/user.mjs align [<版>]（例 v1.5.0。省くと VERSION の版）");
-  if (!existsSync(at(USER))) fail("user/ がありません。先に setup を撃ってください");
   clean();
   const tag = tagOf(want), head = git("rev-parse", "HEAD");
   writeTag(fetchTag(tag));
