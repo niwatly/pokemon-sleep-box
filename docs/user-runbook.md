@@ -235,7 +235,7 @@
 
 1. [お試しのボックスを見つける](#お試しのボックスを見つける)の 1〜2 で、ボックスがもう無いかを見る。あれば作らずに、利用者に何をしたいかを聞き直す
 2. README の「始め方」の最初の段落（ゲームのデータと絵を自分の Artifact に写すこと、自分の責任で非商用に限ること）と、「お試しモードの間は、ボックスを消すと手持ちも消える。続けて使うなら、あとで自分専用モードにする」を利用者に示す。承知したと言われたら 3 へ、言われなければ止める
-3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。clone は upstream の main なので、続けて[版の決まり](tasks.md#版の決まり)で版を決め、`git fetch --depth 1 origin tag <版>`、`git checkout -f <版>`、`npm ci`、`npm run build` を実行する。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
+3. [お試しのボックスを見つける](#お試しのボックスを見つける)の 3 で、upstream の clone に移って `user/` を作る。clone は upstream の既定のブランチなので、続けて[版の決まり](tasks.md#版の決まり)で版を決め、`git fetch --depth 1 origin tag <版>`、`git checkout -f <版>`、`npm ci`、`npm run build` を実行する。build の出力に「絵：…取れなかった」があれば、[セットアップ](#セットアップ)の 4 の 2 つ目と同じに扱う
 4. [相談の会話を決める](#相談の会話を決める)の 1 で相談の会話を決め、`node scripts/user.mjs set-chat <その URL>` と `npm run build` を実行する
 5. [セットアップ](#セットアップ)の 5〜7 で、新しい Artifact を公開する
 6. `node scripts/user.mjs set-url box <5 で返った URL>` と `node scripts/publish-files.mjs --mark box` を実行し、[相談の会話を決める](#相談の会話を決める)の 5 で見張りを合わせる

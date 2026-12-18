@@ -16,15 +16,15 @@ upstream（このリポジトリ、niwatly/pokemon-sleep-box）の main で版�
 | 取り込みは squash merge だけで、Pull Request の題が main の commit の題になる | リポジトリの Settings の General | 4、5 |
 | 検査（test、build、撮影の試験の shoot）は Pull Request で回り、変わったファイルに効かない検査はとばして通った扱いにする | `.github/workflows/ci.yml` | 5 |
 | Actions の予算は $0 で、その月の分数を使い切ると検査が回らない | アカウントの Settings の Billing | 5 |
-| `VERSION` を上げた Pull Request が main に入ると、tag `v<版>` と GitHub Release ができる | `.github/workflows/release.yml` | 6〜17 |
+| `VERSION` を上げた Pull Request が main に入ると、tag `v<版>` と GitHub Release ができる。安定版なら既定のブランチ stable がその commit へ進む | `.github/workflows/release.yml` | 2、6〜17 |
 | ボックスは `user/owner.json` の `channel` で取る版を決める。`channel` が無いときと `stable` は安定版だけを、`beta` はベータ版も取る（古い値の `release` は `stable`、`test` は `beta` と読む） | `scripts/user.mjs` の `latest` | 9〜12 |
 
 ## ブランチと Pull Request の規則
 
-main だけを長く持ち、変更はどれも短いブランチから Pull Request で入れる。
+開発は main だけを長く持ち、変更はどれも短いブランチから Pull Request で入れる。利用者に届く既定のブランチ stable は、安定版を出したときだけ進む。
 
 1. main に直に push しない
-2. develop や release のブランチを作らない
+2. 開発のブランチは main だけにし、develop や release のブランチを作らない。既定のブランチ stable は安定版だけを置く所で、安定版を出すと release の workflow がその commit へ進める。stable に直に push も Pull Request もしない（利用者が Use this template で作るリポジトリとお試しの clone は stable の中身から始まり、版の tag と中身がそろう）
 3. ブランチの名前は、Claude が `claude/<話題>`、開発者が `<GitHub の名前>/<話題>`（例 `alice/fix-tile`）。話題は英小文字、数字、ハイフンで書く
 4. Pull Request の題は日本語で、利用者か開発者から見て何が変わるかを書く
 5. 検査が通った Pull Request は、作った人が squash merge してよい（Claude が作ったものは Claude が merge してよい）。データの形、規則、手順書を変えるものは、merge の前に開発者にレビューを頼んでよい

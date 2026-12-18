@@ -1,6 +1,6 @@
 # リリース。VERSION を上げた Pull Request が main に入ると、tag v<VERSION> と GitHub Release を作る。
-# PATCH が 0 でない版は持ち主の環境で試す版なので、pre-release の印を付け、記録は自動の一覧にする（利用者のボックスは channel が test のときだけ取る）。
-# PATCH が 0 の版は、Release Drafter の下書きを公開する。
+# PATCH が 0 でない版はベータ版なので、pre-release の印を付け、記録は自動の一覧にする（利用者のボックスは channel が beta のときだけ取る）。
+# PATCH が 0 の版（安定版）は、Release Drafter の下書きを公開し、既定のブランチ stable をその commit へ進める。
 # リポジトリの設定で変えられないリリース（immutable releases）を有効にしておく（出した版の tag は動かせない）。
 name: release
 on:
@@ -33,3 +33,8 @@ jobs:
               echo "下書きの 1 行目がまだ書き直されていない"; exit 1; fi
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$draft" -f tag_name="$v" -f target_commitish="$GITHUB_SHA" -f name="$v" -F draft=false -f make_latest=true
           else gh release create "$v" --target "$GITHUB_SHA" --title "$v" --generate-notes $pre; fi
+      - name: 安定版なら stable を進める
+        # stable は安定版だけを置く既定のブランチ。Use this template とお試しの clone は、ここの中身から始まる（CONTRIBUTING.md の規則 2）
+        run: |
+          v="v$(tr -d '[:space:]' < VERSION)"
+          case "$v" in *.0) git push origin "$GITHUB_SHA:refs/heads/stable" ;; *) echo "$v はベータ版なので stable は進めない" ;; esac
