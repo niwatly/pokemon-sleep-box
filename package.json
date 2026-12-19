@@ -15,6 +15,7 @@
     "shoot": "npm run build:fixed && playwright test --project=shoot",
     "shoot:update": "npm run build:fixed && playwright test --project=shoot --update-snapshots",
     "health": "npm run health:calc && npm run health:view",
+    "walk": "npm run build:fixed && node scripts/walk.mjs",
     "health:view": "npm run build && playwright test --project=health",
     "health:calc": "node scripts/health-calc.mjs",
     "calc": "node scripts/calc-check.mjs",
