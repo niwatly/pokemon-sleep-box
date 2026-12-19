@@ -120,7 +120,7 @@ test("build：ページの JS と CSS のコメントを落とし、ほかは変
     for (const [, css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) assert.ok(!css.includes("/*"), css.slice(css.indexOf("/*"), css.indexOf("/*") + 80));
     assert.ok(!readFileSync(join(t, "dist/box/uc5/style.css"), "utf8").includes("/*"));
     // HTML のコメント（<!-- -->）も無い。<script> の中の "<!--" の文字は数えない
-    const outside = html.split(/<(?:script|style)[^>]*>[\s\S]*?<\/(?:script|style)>/g).join("");
+    const outside = html.split(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)\b[^>]*>/gi).join("");
     assert.ok(!outside.includes("<!--"), outside.slice(outside.indexOf("<!--"), outside.indexOf("<!--") + 80));
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
