@@ -41,7 +41,7 @@ function splitTop(src, i, end) {
 }
 // 名前の定義の式（const|let|var の宣言、または宣言の並びの「, 名前 = 」）。最後に見つかったもの
 function defOf(src, name) {
-  const re = new RegExp(`(?:\\b(?:const|let|var)\\s+|,\\s*)${name.replace(/\$/g, "\\$")}\\s*=(?!=)`, "g");
+  const re = new RegExp(`(?:\\b(?:const|let|var)\\s+|,\\s*)${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*=(?!=)`, "g");
   let m, last = null;
   while ((m = re.exec(src))) last = m.index + m[0].length;
   if (last == null) return null;
