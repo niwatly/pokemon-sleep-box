@@ -24,7 +24,7 @@ upstream（このリポジトリ、niwatly/pokemon-sleep-box）の main で版�
 開発は main だけを長く持ち、変更はどれも短いブランチから Pull Request で入れる。利用者に届く既定のブランチ stable は、安定版を出したときだけ進む。
 
 1. main に直に push しない
-2. 開発のブランチは main だけにし、develop や release のブランチを作らない。既定のブランチ stable は安定版だけを置く所で、安定版を出すと release の workflow がその commit へ進める。stable に直に push も Pull Request もしない（利用者が Use this template で作るリポジトリとお試しの clone は stable の中身から始まり、版の tag と中身がそろう）。既定のブランチを stable に替える前に、main を守る ruleset の対象を「既定のブランチ」から `main` の名指しに替え、stable には release の workflow と開発者だけが push できる ruleset を作る。そうしないと守りが stable に移り、main が守られず、workflow の push が断られる。workflow が stable を進められなかったとき（job が失敗を出す）だけは、開発者がその安定版の tag の commit へ stable を進める
+2. develop や release のブランチは作らず、開発のブランチは main だけとする。安定版だけを置く既定のブランチ stable は、安定版を出すと release の workflow がその commit へ進める。利用者が Use this template で作るリポジトリとお試しの clone は stable の中身から始まるため、版の tag と中身がそろう。開発者も Claude も stable に直に push したり Pull Request を出したりしない。workflow の job が失敗を出して stable を進められなかったときだけ、開発者がその安定版の tag の commit へ stable を進める。ruleset「main」は main を名指しで守り、Pull Request と検査を求め、強制 push と削除を止める。ruleset「stable」は stable の強制 push と削除を止める。
 3. ブランチの名前は、Claude が `claude/<話題>`、開発者が `<GitHub の名前>/<話題>`（例 `alice/fix-tile`）。話題は英小文字、数字、ハイフンで書く
 4. Pull Request の題は日本語で、利用者か開発者から見て何が変わるかを書く
 5. 検査が通った Pull Request は、作った人が squash merge してよい（Claude が作ったものは Claude が merge してよい）。データの形、規則、手順書を変えるものは、merge の前に開発者にレビューを頼んでよい

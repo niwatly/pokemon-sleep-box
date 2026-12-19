@@ -16,7 +16,7 @@ const famOf = {}; for (const [k, v] of Object.entries(EV)) famOf[k] = { fam: v.f
 const nameFam = {}; for (const s of SP) if (famOf[s.name]) nameFam[baseName(s.name_ja)] = famOf[s.name].fam;
 // 姿の系統（line）：同じ系統の中で、進化の行き先（to）が互いにつながらない姿違い（ロコンとアローラのロコンなど）の、元の姿でない方の道に付ける。
 //  一括更新の照合（engine.js の judge）が、姿の系統が違う個体を候補にしないために使う。アメ（candyFam）は fam のまま。
-//  決め方はボックスの 33-fam.js の lineOf と同じ（姿の間でタイプもメインスキルも同じもの（バケッチャの大きさ）は分けない）
+//  決め方はボックスの calc/js/box.js の familyModel と同じ（姿の間でタイプもメインスキルも同じもの（バケッチャの大きさ）は分けない）
 const line = {};
 {
   const byName = Object.fromEntries(SP.map((s) => [s.name, s])), fams = new Map();

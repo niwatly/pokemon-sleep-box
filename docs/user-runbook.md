@@ -129,7 +129,7 @@
 6. 5 の版が v0.2.3 以前なら、7 のコマンドの頭に `UPSTREAM=https://github.com/niwatly/pokemon-sleep-box.git` を付ける（v0.2.3 以前の `scripts/user.mjs` は前の名前 niwatly/sleepbox から取ろうとして止まる）
 7. `node scripts/user.mjs update <版>` を実行する。`ok` が `false` のときは、スクリプトが前の版に戻している。`reason` が `no-access` なら、3 の 1 つ目と同じに upstream を足してから同じ版で 7 をやり直す。それ以外は止める
 8. 7 の出力の `custom`（自分好みの直し）で分ける
-   - どの場合も、`uncounted` にファイルがあれば（版の tag に無く、`user/custom.md` にパスが無いので消したファイル）、`user/custom.md` を読み、利用者が足したファイルに当たるものが無いかを見る。当たれば、そのパスを `user/custom.md` の項目に書き足し、`git show HEAD~1:<ファイル>`（アップデートの前の中身）で戻して `node scripts/user.mjs custom-commit "自分好みの直しを当て直す：<版>"` を実行する
+   - どの場合も、`uncounted` にファイルがあれば（版の tag に無く、`user/custom.md` にパスが無いので消したファイル）、`user/custom.md` を読み、利用者が足したファイルに当たるものが無いかを見る。当たれば、そのパスを `user/custom.md` の項目に書き足し、`git show <7 の出力の commit>~1:<ファイル>`（アップデートの前の中身。7 の出力の `commit` は版の中身だけの commit で、その 1 つ前がアップデートの前。直しを当て直した commit が後に続くことがあるので、`HEAD~1` は使わない）で戻して `node scripts/user.mjs custom-commit "自分好みの直しを当て直す：<版>"` を実行する
    - `files` が空か、`committed` が `true`：9 へ（直しは新しい版に当たっている）
    - それ以外（`conflicts` にファイルがある、または `checked` が `false`）：[直しを当て直す](#直しを当て直す)を行ってから 9 へ
 9. **戻せない**（push した commit は利用者のリポジトリの履歴に残る） `git push origin HEAD:main` を実行する

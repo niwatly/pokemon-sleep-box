@@ -125,7 +125,7 @@ function renderCand(keep = false) { // keep：描き直した後、いま見て�
   const LK = candLens ?? def, LA = AX.find((a) => a.k === LK);
   candLensNow = LK; candDefNow = def;
   // 比較の条件は、おてつだいのシミュレーション（20-detail.js の condView）の部品をそのまま当てはめる。前は pmView（区切りのボタンと switch、畳める card、「?」、注記）。
-  //  受け口は前と同じ data-pm="cand:<鍵>"（25-premise.js の pmEvent）。計算の前提の「?」は置かない（稼働時間は行に出す）
+  //  受け口は前と同じ data-pm="cand:<鍵>"（下の pmEvent）。計算の前提の「?」は置かない（稼働時間は行に出す）
   const pm = candSimView(ev);
   const band0 = `<div class="ybands cbands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-pm="cand:band" data-v="${b}" data-b="${b}" aria-pressed="${candCond.band === b}">${b === "aw" ? SUN : MOON}${l}</button>`).join("")}</div>`;
   const fit = (p) => ev.fits(p, candCond.evo), others = list.filter((p) => !fit(p));
