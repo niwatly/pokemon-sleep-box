@@ -1,0 +1,116 @@
+// 同じ種族の中の順位（上位何 %）を出す計算。JS だけ（calc/py には無い）。
+//
+// 比べる相手（母集団）：開いた個体と、種族、Lv、食材の並び、計算の条件（進化、たね、キャンチケなど）が同じで、
+//  せいかくとサブスキルだけが違う個体の全部。せいかくは 25 通りを等分、サブスキルは開いた枠（SUBSKILL_UNLOCKS のうち Lv 以下）ごとに
+//  等級を 金 14%・青 33%・白 53% で引き（残りの無い等級は外して割り直す）、その等級の中のまだ持っていないものから等分に 1 つ引く。
+//  スキル Lv は、個体のスキルレベルアップの分を引いた Lv に、相手のスキルレベルアップの分を足す（最大で打ち切る。金種ならいつも最大）。
+//
+// 計算を省く前提（順位だけに使う。画面の数は simulate のまま）：
+//  1. 起床中の数に効かないサブスキル（睡眠EXPボーナスなど）とせいかくの違いはまとめ、出る確率を足して 1 回だけ計算する
+//  2. 起床中はおてつだいの度に回収するので所持数は満杯にならない。おてつだいの回数 × 確率の式で出し、天井（不発が続くと必ず発動）は数えない
+//  (2026-12-20 の試しで、simulate との上位 % の差は 0.02 ポイント以内)
+import { SUBSKILL_UNLOCKS, SKILL_LEVEL_SUBS, skillMaxLevel } from "./resolver.js";
+
+// サブスキルと等級（1 金、2 青、3 白）
+export const SUB_TIER = {
+  "きのみの数S": 1, "おてつだいボーナス": 1, "睡眠EXPボーナス": 1, "げんき回復ボーナス": 1, "ゆめのかけらボーナス": 1, "リサーチEXPボーナス": 1, "スキルレベルアップM": 1,
+  "おてつだいスピードM": 2, "食材確率アップM": 2, "スキル確率アップM": 2, "スキルレベルアップS": 2, "最大所持数アップM": 2, "最大所持数アップL": 2,
+  "おてつだいスピードS": 3, "食材確率アップS": 3, "スキル確率アップS": 3, "最大所持数アップS": 3,
+};
+export const TIER_WEIGHT = { 1: 0.14, 2: 0.33, 3: 0.53 };
+const SUBS = Object.keys(SUB_TIER);
+// 起床中の数に効くサブスキル（所持数は起床中に満杯にならないので効かない）
+export const AWAKE_SUBS = ["きのみの数S", "おてつだいボーナス", "スキルレベルアップM", "スキルレベルアップS", "おてつだいスピードM", "おてつだいスピードS",
+  "食材確率アップM", "食材確率アップS", "スキル確率アップM", "スキル確率アップS"];
+
+// k 枠を引いたときの、効くサブスキルの組（名前の配列）と出る確率。引いた組（17 個の bit）ごとの確率を 1 枠ずつ足し進め、最後に効くものだけでまとめる
+const subsMemo = new Map();
+export function subskillGroups(k, relevant = AWAKE_SUBS) {
+  const key = `${k}|${relevant.join(",")}`;
+  if (subsMemo.has(key)) return subsMemo.get(key);
+  let cur = new Map([[0, 1]]);
+  for (let step = 0; step < k; step++) {
+    const nx = new Map();
+    for (const [mask, p] of cur) {
+      const left = { 1: [], 2: [], 3: [] };
+      SUBS.forEach((s, i) => { if (!(mask & (1 << i))) left[SUB_TIER[s]].push(i); });
+      const live = [1, 2, 3].filter((t) => left[t].length), wsum = live.reduce((a, t) => a + TIER_WEIGHT[t], 0);
+      for (const t of live) for (const i of left[t]) {
+        const m2 = mask | (1 << i);
+        nx.set(m2, (nx.get(m2) ?? 0) + p * TIER_WEIGHT[t] / wsum / left[t].length);
+      }
+    }
+    cur = nx;
+  }
+  const rel = new Set(relevant), out = new Map();
+  for (const [mask, p] of cur) {
+    const names = SUBS.filter((s, i) => mask & (1 << i) && rel.has(s));
+    const g = names.join("|");
+    if (!out.has(g)) out.set(g, { names, w: 0 });
+    out.get(g).w += p;
+  }
+  const arr = [...out.values()];
+  subsMemo.set(key, arr);
+  return arr;
+}
+// せいかくを補正の組でまとめる（25 通り。無補正の 5 つは 1 つにまとまる）
+export function natureGroups(U) {
+  const names = Object.keys(U.NATURES).filter((n) => n !== "無補正"), out = new Map();
+  for (const n of names) { const k = U.NATURES[n].join(","); if (!out.has(k)) out.set(k, { nature: n, w: 0 }); out.get(k).w += 1 / names.length; }
+  return [...out.values()];
+}
+
+// 起床中のおてつだい（毎回回収、げんきは常に最大）の、simulate（dist: false）と同じ形の結果を式で出す。天井は数えない
+export function awakeMean(U, ind, durationSec, { sneaky = false } = {}) {
+  const d = ind.derived(), step = d.help_sec * U.ENERGY_MAX_FACTOR;
+  let t = 0, n = 0; // U.helpTimes と同じ足し方で回数を数える（配列は作らない）
+  while (t + step <= durationSec + 1e-6) { t += step; n++; }
+  const vt = U.versatileTarget(ind.main_skill), name = vt ? `オールマイティー（${vt}）` : ind.main_skill.name;
+  const ing = {}; for (const [k] of d.slots) ing[k] = 0;
+  if (sneaky) return { helps: n, berry_from_help: n * d.berry_count, berry_from_skill: 0, ing_from_help: ing, ing_from_skill_total: 0, skill_count: 0, skill_great: null };
+  const [kind, count] = U.skillItems(name, ind.main_skill.level, { pair: !!ind.pair });
+  const pI = d.ing_rate, skill = n * d.skill_rate;
+  for (const [k, c] of d.slots) ing[k] += n * pI / d.slots.length * Math.min(c, d.carry);
+  const g = kind === "berry" ? U.skillGreat(name) : null;
+  return { helps: n, berry_from_help: n * (1 - pI) * d.berry_count, berry_from_skill: kind === "berry" ? skill * count : 0,
+    ing_from_help: ing, ing_from_skill_total: kind === "ing" ? skill * count : 0, skill_count: skill,
+    skill_great: g ? { rate: g.rate, mult: g.mult, extra: (g.mult - 1) * count, p: U.greatProb(skill, g.rate), approx: true } : null };
+}
+
+// 上位 % ＝ 自分より大きい割合 ＋ 同じ値の割合の半分（同じ値は相対 1e-9 で見る）
+export function topPercent(vals, ws, mine) {
+  let above = 0, eq = 0, tot = 0;
+  for (let i = 0; i < vals.length; i++) {
+    tot += ws[i];
+    if (Math.abs(vals[i] - mine) <= 1e-9 * Math.max(1, Math.abs(mine))) eq += ws[i];
+    else if (vals[i] > mine) above += ws[i];
+  }
+  return tot ? 100 * (above + eq / 2) / tot : 50;
+}
+
+const slUp = (names) => names.reduce((a, n) => a + (SKILL_LEVEL_SUBS[n] ?? 0), 0);
+
+/** 起床中の母集団の組（個体を替える中身と重み）。ind は画面の条件で作った個体（loadIndividual の結果）。
+ *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、opts.gold：金種（スキル Lv はいつも最大） */
+export function awakePopulation(U, ind, { hb = 0, gold = false } = {}) {
+  const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
+  const subs = subskillGroups(k), nats = natureGroups(U);
+  const base = ind.main_skill.level - slUp(ind.activeSubskills), max = Math.max(ind.main_skill.level, skillMaxLevel(ind.main_skill.name));
+  const out = [];
+  for (const s of subs) {
+    const skillLv = gold ? ind.main_skill.level : Math.min(base + slUp(s.names), max);
+    const helpBonus = Math.min(U.HELP_BONUS_MAX, Math.max(s.names.includes("おてつだいボーナス") ? 1 : 0, hb ?? 0));
+    for (const n of nats) out.push({ w: s.w * n.w, nature: n.nature, subs: s.names, skillLv, helpBonus });
+  }
+  return out;
+}
+
+/** 母集団の 1 体を ind に当てて fn(ind) を呼び、ind を元に戻す */
+export function withMember(ind, m, fn) {
+  const keep = { nature: ind.nature, subskills: ind.subskills, main_skill: ind.main_skill, help_bonus: ind.help_bonus };
+  ind.nature = m.nature;
+  ind.subskills = m.subs.map((name, i) => ({ unlock_level: SUBSKILL_UNLOCKS[i], name }));
+  ind.main_skill = { ...ind.main_skill, level: m.skillLv };
+  ind.help_bonus = m.helpBonus;
+  try { return fn(ind); } finally { Object.assign(ind, keep); }
+}

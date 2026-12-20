@@ -92,7 +92,7 @@ export async function files({ name, out, dataDir, built }) {
   await mkdir(new URL("data/", out), { recursive: true });
   for (const f of ["my-pokemon.json", "species.json", "evolution.json", "applied-changes.json"]) await cp(inData(f, dataDir), new URL(`data/${f}`, out));
   await mkdir(new URL("calc/", out), { recursive: true });
-  for (const f of ["py.js", "skill-ja.js", "resolver.js", "growth.js", "uc1.js", "uc5data.js", "box.js"]) await cp(at(`calc/js/${f}`), new URL(`calc/${f}`, out));
+  for (const f of ["py.js", "skill-ja.js", "resolver.js", "growth.js", "uc1.js", "uc5data.js", "box.js", "rating.js"]) await cp(at(`calc/js/${f}`), new URL(`calc/${f}`, out));
   await cp(dexOf(dataDir), new URL("calc/uc5-dex.json", out)); // uc5-dex.json：反映待ちがあるときに食材活用の写しを作り直す（70-actions.js の uc5Pending）
   // 一括更新の部品（src/lib/intake。テンプレートの build が写す src/lib/*.js（書き戻しの writeback.js など）の外）。ES module のまま 47-bulk.js が import する
   await mkdir(new URL("lib/", out), { recursive: true });

@@ -6,7 +6,7 @@
 // 帯は、スライダーの時点で 5% 以上ある回数ごとに分け、5% 未満は前後の帯にまとめる（0 回はいつも 1 本）
 const skillMemo = new Map(), distMemo = new Map();
 // 覚えた計算を消す（個体のデータを読み直したとき）
-const clearMemos = () => { simMemo.clear(); bandMemo.clear(); skillMemo.clear(); distMemo.clear(); candMemo.clear(); };
+const clearMemos = () => { simMemo.clear(); bandMemo.clear(); skillMemo.clear(); distMemo.clear(); candMemo.clear(); clearRank(); };
 const AWAKE_MAX = 1080; // 日中のスライダーの上限（分）。グラフの横軸もここまで
 function distAt(id, min) {
   const c = cond(id), key = `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${min}`;
