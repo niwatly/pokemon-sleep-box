@@ -350,10 +350,10 @@ async function start() {
     const pre = pendingRead().catch(() => null); // DB の束は、データと同時に読み始める
     // 計算の部品はまとめて読む。
     //  skill-ja：比較の面の軸の絵（比べる種族のメインスキルの日本語名。35-cand.js の candAxes）。uc5data：食材活用に育成後のエースを渡すときと、育成計画の食材セレクトの候補
-    const [db, species, evolution, img, u, g, py, skj, d5, rz, bx] = await Promise.all([get("data/my-pokemon.json"), get("data/species.json"), get("data/evolution.json"), get("img/index.json").then(async (j) => { bootMark("絵の一覧"); await loadPack(j); bootMark("絵の束"); return j; }),
+    const [db, species, evolution, ings, img, u, g, py, skj, d5, rz, bx] = await Promise.all([get("data/my-pokemon.json"), get("data/species.json"), get("data/evolution.json"), get("data/ingredients.json").catch(() => null), get("img/index.json").then(async (j) => { bootMark("絵の一覧"); await loadPack(j); bootMark("絵の束"); return j; }),
       import("./calc/uc1.js"), import("./calc/growth.js"), import("./calc/py.js"), import("./calc/skill-ja.js").catch(() => null), import("./calc/uc5data.js").catch(() => null), import("./calc/resolver.js"), import("./calc/box.js")]); // box：画面と同じ数を出す計算（チャットも使う）。resolver：進化のたどり方（evoReachKeys。uc1.js が読むものと同じ module）
     bootMark("データと計算");
-    setSKJ(skj?.skillJa ?? null); setUc5({ D5: d5 });
+    setSKJ(skj?.skillJa ?? null); setUc5({ D5: d5 }); setIngE(ings); // ings：食材 1 個のエナジー（産量の枠のエナジー。22-rating.js）
     BASE_DB = structuredClone(db);
     // ラティオスとラティアスを一緒に編成する前提。チームの条件 TEAM_BOX（calc/js/uc1.js）を既定にした関数に差し替える（build とチャットも同じ条件を渡す）
     setBase({ U: { ...u, ...u.withTeam(u.TEAM_BOX), evoReachKeys: rz.evoReachKeys } }); if (D5) setUc5({ D5: { ...D5, ...D5.withTeam(u.TEAM_BOX) } }); setBase({ G: g, P: py, BX: bx }); setBase({ data: { db: await overlayPending(structuredClone(db), pre), species, evolution } }); setBase({ IMG: img }); clearMemos();

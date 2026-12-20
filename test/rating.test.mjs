@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import * as U0 from "../calc/js/uc1.js";
 import * as BX from "../calc/js/box.js";
 import * as RK from "../calc/js/rating.js";
+import * as EN from "../calc/js/energy.js";
 
 const U = { ...U0, ...U0.withTeam(U0.TEAM_BOX) };
 const root = new URL("../", import.meta.url);
@@ -82,4 +83,23 @@ test("上位 % は、上の割合と同じ値の割合の半分の和", () => {
   close(RK.topPercent([1, 2, 3, 4], [1, 1, 1, 1], 3), 37.5);
   close(RK.topPercent([1, 2, 3, 4], [1, 1, 1, 1], 5), 0);
   close(RK.topPercent([1, 2, 3, 4], [1, 1, 1, 1], 0), 100);
+});
+
+test("きのみ 1 個のエナジーは Lv1 でタイプの基準、Lv が上がると増える", () => {
+  assert.equal(EN.berryEnergy("electric", 1), 25);
+  assert.equal(EN.berryEnergy("electric", 70), 137); // max(94, round(1.025^69 × 25))
+  assert.ok(EN.berryEnergy("dragon", 30) > EN.berryEnergy("dragon", 29));
+  assert.equal(EN.berryEnergy("unknown", 10), 0);
+});
+
+test("スキルのエナジーは表の Lv の値で、表を超える Lv は最大で打ち切り、エナジーを出さないスキルは 0", () => {
+  assert.equal(EN.skillEnergy("Charge Strength S", 1), 400);
+  assert.equal(EN.skillEnergy("Charge Strength M", 99), 6858);
+  assert.equal(EN.skillEnergy("Energy for Everyone S", 3), 0);
+});
+
+test("産量のエナジー：きのみの枠はきのみとスキル、食材の枠は食材の個数 × 1 個のエナジー", () => {
+  const e = EN.bandEnergy({ berry: 10, skill: 2, byKind: { leek: 3, honey: 1 } }, { berry: 50, skill: 400 }, { leek: 185, honey: 101 });
+  assert.equal(e.berry, 10 * 50 + 2 * 400);
+  assert.equal(e.ing, 3 * 185 + 101);
 });

@@ -1,9 +1,20 @@
-// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）に、同じ種族の中の順位（ピラミッドと「○匹に 1 匹」）を添える。
-// 起床中、睡眠中、1 日の 3 つの時間帯で出す。値は画面と同じ個数・回数（エナジーに直すのは後で）。
+// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）の値と、同じ種族の中の順位（ピラミッドと「○匹に 1 匹」）。
+// 値は、きのみの枠がきのみとスキルのエナジー、食材の枠が食材のエナジー、スキルの枠が発動回数（calc/js/energy.js）。
+// 順位は起床中、睡眠中、1 日の 3 つの時間帯で出す。
 // 母集団と省いた式は calc/js/rating.js。画面の数は今の計算（simulate）のまま、順位だけを省いた式で出す（自分の値も同じ式で比べる）。
 // 計算は母集団の組（Lv70 で 1 万 4 千通りほど）を回すので、12ms ごとに手を離して画面を止めない。条件を変えたら前の計算を捨てる。
 // 計算の間は html[data-busy]（"rank:<連番>"）を付ける。撮影は印が外れて順位が描けるのを待つ
 import * as RK from "./calc/rating.js";
+import * as EN from "./calc/energy.js";
+
+let ING_E = {}; // 食材の key → 1 個のエナジー（data/ingredients.json。起動で置く）
+function setIngE(j) { ING_E = Object.fromEntries((j?.ingredients ?? []).map((x) => [x.key, x.energy])); }
+// 産量の枠の値（yieldCols と順位が同じものを使う）。h：helpBand の 1 つの時間帯、ind：個体（1 個・1 回のエナジーを決める）
+function yieldVal(h, k, ind) {
+  if (k === "s") return h.skill;
+  const e = EN.bandEnergy(h, EN.unitEnergy(ind), ING_E);
+  return k === "b" ? e.berry : e.ing;
+}
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0;
@@ -15,7 +26,7 @@ const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 function rankVals(ind, awakeMin, sleepMin) {
   const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky: SNEAKY }), z = RK.sleepMean(U, ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky: SNEAKY });
   const H = BX.helpBand(bxCtx(), a, z, drawCandsOf(ind), extraHelpsOf(ind));
-  return ["aw", "sl", "day"].flatMap((b) => RANK_KS.map((k) => BX.bandVal(H[b], k)));
+  return ["aw", "sl", "day"].flatMap((b) => RANK_KS.map((k) => yieldVal(H[b], k, ind)));
 }
 async function rankRun(id) {
   const key = rankKey(id);

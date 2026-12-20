@@ -37,6 +37,7 @@ function skillCtx(id) {
 //  ほかを 2 行目に 2 列で小さく。スキルで持ってくる分は実際のきのみと食材に足し込んである
 //  数の下の名前は付けない。
 //  条件（時間帯、稼働、いいキャンプチケット、銀種ブースト・金種ブースト、眠った時間）はカードの下
+const fmtE = (v) => (v < 0.5 ? "—" : Math.round(v).toLocaleString("ja-JP")); // エナジー（整数）。0 は「—」
 const fmtQ = (v, d = 1) => (v < 0.05 ? "—" : v >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, d)); // 0 は「—」。100 以上は小数を落とす
 const fmtS = (v) => (v < 0.005 ? "—" : v >= 10 ? P.pyFixed(v, 1) : P.pyFixed(v, 2));
 // ゆめのかけらを持ってくるスキルの 1 回の量（表は calc/js/box.js の DS_PER）
@@ -55,12 +56,12 @@ function statsStrip(id) {
 }
 // 産量の値の列：きのみ、食材、スキル、ゆめのかけら（持ってくるスキルだけ）
 function yieldCols(id) {
-  const c = cond(id), H = helpBands(id, c.lv), p = rows.find((r) => r.p.id === id).p, ctx = skillCtx(id), ds = dsPer(ctx);
+  const c = cond(id), H = helpBands(id, c.lv), p = rows.find((r) => r.p.id === id).p, ctx = skillCtx(id), ds = dsPer(ctx), [ind] = loadInd(id);
   const kinds = Object.entries(H.day.byKind).filter(([, v]) => v >= 0.05).sort((x, y) => y[1] - x[1]).map(([k]) => k);
   const ii = (k, px) => `<img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="${px}" height="${px}">`;
   const cols = [
-    { k: "b", label: "きのみ", img: ctx.berryIcon(28), v: (h) => h.berry, f: fmtQ },
-    { k: "i", label: "食材", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 22)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: kinds.length > 1, v: (h) => h.ing, f: fmtQ },
+    { k: "b", label: "きのみのエナジー", img: ctx.berryIcon(28), v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
+    { k: "i", label: "食材のエナジー", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 22)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: kinds.length > 1, v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
     { k: "s", label: "スキル", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS },
     ...(ds == null ? [] : [{ k: "ds", label: "ゆめのかけら", img: `<img src="${imgUrl(`item/shard.webp`)}" alt="" width="28" height="28">`, v: (h) => h.skill * ds, f: (x) => (x < 0.5 ? "—" : Math.round(x).toLocaleString("ja-JP")) }]),
   ];
@@ -241,5 +242,7 @@ function yieldPre(id) {
   // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。文は 見本のコメントの形
   const out = ["スキル天井込で計算", "起床中は常にげんき 81 以上を維持する仮定で計算", "睡眠中はげんき 100 から減る仮定で計算"];
   if (!SNEAKY) out.push("起床中はおてつだいの度に回収する仮定で計算"); // 真っ白ミントは chip（使用済みは押せない chip）に出ているので書かない
+  out.push("きのみと食材はエナジーで表示（スキルのエナジーはきのみに含む。フィールドのボーナスと料理は含めない）"); // 22-rating.js の yieldVal
+  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置（睡眠中は所持数が平均の速さで埋まる仮定で概算）");
   return out;
 }
