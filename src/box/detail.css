@@ -77,7 +77,7 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .slider output { font-size: var(--text-s); color: var(--ink); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
 /* 3 枚目への入口（食材活用、確率分布）を起床中のカードの一番下の 1 行に右寄せで並べる。押せる高さ 44px は保つ */
 .slider output.chg, .slider .pl.chg { color: var(--act); } /* 既定から変えた今の値 */
-/* 枠の同じ種族の中の順位（22-rating.js）：小さいピラミッドと「○匹に 1 匹」を 1 行に。順位が出る前も高さを取り、産量の高さを変えない */
+/* 枠の同じ種族の中の順位（22-rating.js）：小さいピラミッドとパーセンタイルを 1 行に。順位が出る前も高さを取り、産量の高さを変えない */
 .yv .yrk { display: flex; align-items: center; gap: 4px; height: 16px; }
 .yv .yrk .pyr { display: block; } .pyr .pb { fill: var(--line); } .pyr .pm { stroke: var(--act); stroke-width: 2; stroke-linecap: round; } .pyr .pd { fill: var(--act); stroke: var(--surface); stroke-width: 1.5; }
-.yv .yrk .odds { font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 16px; white-space: nowrap; } .yv .yrk .odds.lo { color: var(--ink3); font-weight: var(--weight-medium); } /* 半分より下は薄く */
+.yv .yrk .odds { font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 16px; white-space: nowrap; } .yv .yrk .odds.lo { color: var(--ink3); font-weight: var(--weight-medium); } /* 下から 50% に届かないときは薄く */

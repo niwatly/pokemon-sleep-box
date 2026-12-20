@@ -1,4 +1,4 @@
-// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）の値と、同じ種族の中の順位（ピラミッドと「○匹に 1 匹」）。
+// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）の値と、同じ種族の中の順位（ピラミッドとパーセンタイル）。
 // 値は、きのみの枠がきのみとスキルのエナジー、食材の枠が食材のエナジー、スキルの枠が発動回数（calc/js/energy.js）。
 // 順位は起床中、睡眠中、1 日の 3 つの時間帯で出す。
 // 母集団と省いた式は calc/js/rating.js。画面の数は今の計算（simulate）のまま、順位だけを省いた式で出す（自分の値も同じ式で比べる）。
@@ -60,13 +60,11 @@ async function rankRun(id) {
 }
 
 // 順位の見せ方：ピラミッド（塗りの線の高さ ＝ log10(100 ÷ 上位 %) ÷ 4。50% で下、1% で真ん中、0.01% で頂上）と、
-//  上位 50% までは「○匹に 1 匹」（100 ÷ 上位 % を、10 未満は小数 1 桁、100 未満は整数、千未満は 10 の位、それより上は千の位で丸める）、下は「半分より下」
+//  パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。選抜の並び替えにも同じ値を使える）。
+//  表記は未決（2026-12-20 持ち主「パーセンタイルに」。P99.8、99.8 %ile、数だけなど）なので、rankText だけを替えれば済むようにしておく
 const rankLevel = (top) => Math.max(0.03, Math.min(1, Math.log10(100 / Math.max(top, 0.01)) / 4));
-function rankOdds(top) {
-  const n = 100 / Math.max(top, 0.001);
-  const r = n >= 1000 ? Math.round(n / 1000) * 1000 : n >= 100 ? Math.round(n / 10) * 10 : n >= 10 ? Math.round(n) : +n.toFixed(1);
-  return r.toLocaleString("ja-JP");
-}
+const rankPct = (top) => Math.min(99.9, Math.max(0, 100 - top)); // 下から何 %（100 は出さない）
+const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;
 function rankPyramid(top) { // 小さいピラミッド（16 × 13）。線の高さが順位
   const W = 16, H = 13, y = H - rankLevel(top) * (H - 2), hw = (W / 2) * (y / H);
   return `<svg class="pyr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M${W / 2},0 L${W},${H} L0,${H} Z" class="pb"/>`
@@ -79,8 +77,8 @@ function rankHtml(id, k) {
   if (r.err) return "";
   const top = r.top[BAND]?.[k];
   if (top == null) return "";
-  const txt = top <= 50 ? `<b>${rankOdds(top)}</b> 匹に 1 匹` : "半分より下";
-  return `${rankPyramid(top)}<span class="odds${top <= 50 ? "" : " lo"}" data-ms="${Math.round(r.ms)}">${txt}</span>`;
+  const pct = rankPct(top);
+  return `${rankPyramid(top)}<span class="odds${pct >= 50 ? "" : " lo"}" data-ms="${Math.round(r.ms)}">${rankText(pct)}</span>`;
 }
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
 function rankPatch(id) {
