@@ -1,19 +1,21 @@
-// ボックス 22-rating.js：おてつだいの産量のきのみの枠に、同じ種族の中の順位（ピラミッドと「○匹に 1 匹」）を添える。
-// 今は起床中のきのみの枠だけ（食材、スキル、睡眠中、1 日は同じ形で後から足す）。
+// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）に、同じ種族の中の順位（ピラミッドと「○匹に 1 匹」）を添える。
+// 起床中、睡眠中、1 日の 3 つの時間帯で出す。値は画面と同じ個数・回数（エナジーに直すのは後で）。
 // 母集団と省いた式は calc/js/rating.js。画面の数は今の計算（simulate）のまま、順位だけを省いた式で出す（自分の値も同じ式で比べる）。
-// 計算は母集団の組（5 千〜1 万通り）を回すので、12ms ごとに手を離して画面を止めない。条件を変えたら前の計算を捨てる。
+// 計算は母集団の組（Lv70 で 1 万 4 千通りほど）を回すので、12ms ごとに手を離して画面を止めない。条件を変えたら前の計算を捨てる。
 // 計算の間は html[data-busy]（"rank:<連番>"）を付ける。撮影は印が外れて順位が描けるのを待つ
 import * as RK from "./calc/rating.js";
 
-const rankMemo = new Map(); // 鍵（rankKey）→ { top（上位 %）, ms（かかった時間）, n（組の数）} か { err }
+const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0;
-const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}`; };
+const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}`; };
 const rankLater = () => new Promise((r) => setTimeout(r, 0));
+const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 
-// 起床中のきのみの数（helpSum の berry。画面のきのみの数と同じ足し方）を、省いた式で出す
-function rankBerryAwake(ind, awakeMin) {
-  const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky: SNEAKY });
-  return BX.helpSum({ U }, a, BX.SIM0, null, extraHelpsOf(ind), U.greatBerry(a, BX.SIM0).aw).berry;
+// 時間帯ごとの値（helpBand と同じ足し方）を、省いた式で出す。返り値は [aw の b, i, s, sl の b, i, s, day の b, i, s]
+function rankVals(ind, awakeMin, sleepMin) {
+  const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky: SNEAKY }), z = RK.sleepMean(U, ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky: SNEAKY });
+  const H = BX.helpBand(bxCtx(), a, z, drawCandsOf(ind), extraHelpsOf(ind));
+  return ["aw", "sl", "day"].flatMap((b) => RANK_KS.map((k) => BX.bandVal(H[b], k)));
 }
 async function rankRun(id) {
   const key = rankKey(id);
@@ -21,20 +23,23 @@ async function rankRun(id) {
   const gen = ++rankGen, tag = busyTake("rank");
   try {
     const t0 = performance.now(), c = cond(id), [ind] = loadInd(id);
-    const pop = RK.awakePopulation(U, ind, { hb: c.hb ?? 0, gold: !!c.gold });
-    const mine = rankBerryAwake(ind, c.awake), vals = new Float64Array(pop.length), ws = pop.map((m) => m.w);
+    const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: !!c.gold }), W = 9;
+    const mine = rankVals(ind, c.awake, c.sleep), vals = Array.from({ length: W }, () => new Float64Array(pop.length)), ws = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < pop.length; i++) {
-      vals[i] = RK.withMember(ind, pop[i], (x) => rankBerryAwake(x, c.awake));
+      const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep));
+      for (let j = 0; j < W; j++) vals[j][i] = v[j];
       if (performance.now() - tick > 12) {
         await rankLater();
         if (gen !== rankGen) return; // 後から別の計算が始まった
         tick = performance.now();
       }
     }
+    const top = {};
+    ["aw", "sl", "day"].forEach((b, bi) => { top[b] = {}; RANK_KS.forEach((k, ki) => { top[b][k] = RK.topPercent(vals[bi * 3 + ki], ws, mine[bi * 3 + ki]); }); });
     const ms = performance.now() - t0;
-    rankMemo.set(key, { top: RK.topPercent(vals, ws, mine), ms, n: pop.length });
-    console.log(`[rank] ${id} きのみ 起床中 ${pop.length} 組 ${Math.round(ms)}ms`);
+    rankMemo.set(key, { top, ms, n: pop.length });
+    console.log(`[rank] ${id} ${pop.length} 組 ${Math.round(ms)}ms`);
   } catch (e) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
@@ -56,18 +61,18 @@ function rankPyramid(top) {
   return `<svg class="pyr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M${W / 2},0 L${W},${H} L0,${H} Z" class="pb"/>`
     + `<line x1="${(W / 2 - hw - 3).toFixed(1)}" x2="${(W / 2 + hw + 3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="pm"/><circle cx="${W / 2}" cy="${y.toFixed(1)}" r="3" class="pd"/></svg>`;
 }
-// きのみの枠の順位の所（data-rank）。起床中でなければ、高さだけを取る（時間帯を替えても産量の高さを変えない）
-function rankHtml(id) {
-  if (BAND !== "aw") return "";
+// 枠の順位の所（data-rank="<k>"）。計算が済むまでは高さだけを取る（産量の高さを変えない）
+function rankHtml(id, k) {
   const r = rankMemo.get(rankKey(id));
   if (!r) { queueMicrotask(() => rankRun(id)); return ""; }
   if (r.err) return "";
-  const txt = r.top <= 50 ? `<b>${rankOdds(r.top)}</b> 匹に 1 匹` : "半分より下";
-  return `${rankPyramid(r.top)}<span class="odds" data-ms="${Math.round(r.ms)}">${txt}</span>`;
+  const top = r.top[BAND]?.[k];
+  if (top == null) return "";
+  const txt = top <= 50 ? `<b>${rankOdds(top)}</b> 匹に 1 匹` : "半分より下";
+  return `${rankPyramid(top)}<span class="odds" data-ms="${Math.round(r.ms)}">${txt}</span>`;
 }
-const rankCell = (id) => `<span class="yrk" data-rank aria-label="同じ種族の中の順位">${rankHtml(id)}</span>`;
+const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
 function rankPatch(id) {
-  const el = $("detail")?.querySelector("[data-rank]");
-  if (el) el.innerHTML = rankHtml(id);
+  for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) el.innerHTML = rankHtml(id, el.dataset.rank);
 }
 const clearRank = () => { rankMemo.clear(); rankGen++; };

@@ -74,7 +74,7 @@ function resultCells(id) {
   preQ("detail", [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id)]); // 中身だけ置く。「?」は切り替えの右（resultView）
   const cell = (o) => {
     const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, det = o.k === "i" || o.k === "s" ? o.k : null;
-    const inner = `<span class="yi${o.multi ? " stk" : ""}">${o.img}</span><b data-v="y${o.k}">${o.f(o.v(h))}</b><span class="split" aria-hidden="true"><i style="flex:${r}"></i><i style="flex:${1 - r}"></i></span>${o.k === "b" ? rankCell(id) : ""}`; // きのみの枠だけ、同じ種族の中の順位（22-rating.js）
+    const inner = `<span class="yi${o.multi ? " stk" : ""}">${o.img}</span><b data-v="y${o.k}">${o.f(o.v(h))}</b><span class="split" aria-hidden="true"><i style="flex:${r}"></i><i style="flex:${1 - r}"></i></span>${rankCell(id, o.k)}`; // きのみ、食材、スキルの枠に、同じ種族の中の順位（22-rating.js）
     return det ? `<button type="button" class="yv" data-label="${o.label}" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
       : `<span class="yv" role="group" aria-label="${o.label}" data-label="${o.label}">${inner}<span class="nochev"></span></span>`;
   };
