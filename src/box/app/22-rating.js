@@ -67,10 +67,10 @@ function rankOdds(top) {
   const r = n >= 1000 ? Math.round(n / 1000) * 1000 : n >= 100 ? Math.round(n / 10) * 10 : n >= 10 ? Math.round(n) : +n.toFixed(1);
   return r.toLocaleString("ja-JP");
 }
-function rankPyramid(top) {
-  const W = 50, H = 28, y = H - rankLevel(top) * (H - 3), hw = (W / 2) * (y / H);
+function rankPyramid(top) { // 小さいピラミッド（16 × 13）。線の高さが順位
+  const W = 16, H = 13, y = H - rankLevel(top) * (H - 2), hw = (W / 2) * (y / H);
   return `<svg class="pyr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M${W / 2},0 L${W},${H} L0,${H} Z" class="pb"/>`
-    + `<line x1="${(W / 2 - hw - 3).toFixed(1)}" x2="${(W / 2 + hw + 3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="pm"/><circle cx="${W / 2}" cy="${y.toFixed(1)}" r="3" class="pd"/></svg>`;
+    + `<line x1="${(W / 2 - hw - 1).toFixed(1)}" x2="${(W / 2 + hw + 1).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="pm"/></svg>`;
 }
 // 枠の順位の所（data-rank="<k>"）。計算が済むまでは高さだけを取る（産量の高さを変えない）
 function rankHtml(id, k) {
@@ -80,7 +80,7 @@ function rankHtml(id, k) {
   const top = r.top[BAND]?.[k];
   if (top == null) return "";
   const txt = top <= 50 ? `<b>${rankOdds(top)}</b> 匹に 1 匹` : "半分より下";
-  return `${rankPyramid(top)}<span class="odds" data-ms="${Math.round(r.ms)}">${txt}</span>`;
+  return `${rankPyramid(top)}<span class="odds${top <= 50 ? "" : " lo"}" data-ms="${Math.round(r.ms)}">${txt}</span>`;
 }
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
 function rankPatch(id) {

@@ -61,7 +61,7 @@ function yieldCols(id) {
   const ii = (k, px) => `<img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="${px}" height="${px}">`;
   const cols = [
     { k: "b", label: "きのみのエナジー", img: ctx.berryIcon(28), v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
-    { k: "i", label: "食材のエナジー", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 22)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: kinds.length > 1, v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
+    { k: "i", label: "食材のエナジー", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 16)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: Math.min(kinds.length, 4), v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
     { k: "s", label: "スキル", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS },
     ...(ds == null ? [] : [{ k: "ds", label: "ゆめのかけら", img: `<img src="${imgUrl(`item/shard.webp`)}" alt="" width="28" height="28">`, v: (h) => h.skill * ds, f: (x) => (x < 0.5 ? "—" : Math.round(x).toLocaleString("ja-JP")) }]),
   ];
@@ -69,13 +69,22 @@ function yieldCols(id) {
 }
 // 数の行（稼働のスライダーで差し替える所。data-res）：値。値の下に起床中と睡眠中の割合の 2 色の帯。
 //  詳細のある指標（食材、スキル）は押せるボタンで、数と帯の下に「▾」。押すと値の行の下に詳細が開く。きのみ・ゆめのかけらは今は詳細なし
+// 枠の絵：丸の周りの輪が起床中（太陽の色）と睡眠中（月の色）の割合。今の時間帯でない方は線の色に沈める（.yvals[data-band-on]）。
+//  食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
+const RING_R = 23, RING_C = 2 * Math.PI * RING_R;
+function yRing(img, r, multi = 0) {
+  const a = (RING_C * r).toFixed(1), b = (RING_C * (1 - r)).toFixed(1);
+  return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rb" cx="25" cy="25" r="${RING_R}"/>`
+    + `<circle class="ra" cx="25" cy="25" r="${RING_R}" stroke-dasharray="${a} ${RING_C.toFixed(1)}"/><circle class="rs" cx="25" cy="25" r="${RING_R}" stroke-dasharray="${b} ${RING_C.toFixed(1)}" stroke-dashoffset="-${a}"/></svg>`
+    + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span></span>`;
+}
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 function resultCells(id) {
   const { H, cols } = yieldCols(id), h = H[BAND];
   preQ("detail", [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id)]); // 中身だけ置く。「?」は切り替えの右（resultView）
   const cell = (o) => {
     const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, det = o.k === "i" || o.k === "s" ? o.k : null;
-    const inner = `<span class="yi${o.multi ? " stk" : ""}">${o.img}</span><b data-v="y${o.k}">${o.f(o.v(h))}</b><span class="split" aria-hidden="true"><i style="flex:${r}"></i><i style="flex:${1 - r}"></i></span>${rankCell(id, o.k)}`; // きのみ、食材、スキルの枠に、同じ種族の中の順位（22-rating.js）
+    const inner = `${yRing(o.img, r, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // きのみ、食材、スキルの枠に、同じ種族の中の順位（22-rating.js）
     return det ? `<button type="button" class="yv" data-label="${o.label}" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
       : `<span class="yv" role="group" aria-label="${o.label}" data-label="${o.label}">${inner}<span class="nochev"></span></span>`;
   };
