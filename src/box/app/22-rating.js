@@ -65,7 +65,7 @@ function rankHtml(id) {
   const txt = r.top <= 50 ? `<b>${rankOdds(r.top)}</b> 匹に 1 匹` : "半分より下";
   return `${rankPyramid(r.top)}<span class="odds" data-ms="${Math.round(r.ms)}">${txt}</span>`;
 }
-const rankCell = (id) => `<span class="rk" data-rank aria-label="同じ種族の中の順位">${rankHtml(id)}</span>`;
+const rankCell = (id) => `<span class="yrk" data-rank aria-label="同じ種族の中の順位">${rankHtml(id)}</span>`;
 function rankPatch(id) {
   const el = $("detail")?.querySelector("[data-rank]");
   if (el) el.innerHTML = rankHtml(id);

@@ -51,7 +51,7 @@ test("チャットで相談：開いている個体の面を DB に書き、知�
     assert.ok(sent.anchor, "コメントの位置を付ける");
     // 画面の値は、項目名と値を 1 行にまとめる（innerText のままだと 1 語ずつ割れて読めない）
     assert.match(sent.text, /\nおてつだい時間 \d+分\d+秒\n/);
-    assert.match(sent.text, /\nきのみ [\d.]+\n/);
+    assert.match(sent.text, /\nきのみ [\d.]+（同じ種族の中で (\S+ 匹に 1 匹|半分より下)）\n/); // 起床中のきのみの枠は順位を添える
     assert.match(sent.text, /\n時間帯：起床中（起床中 \d+回、睡眠中 \d+回）\n/);
     assert.match(sent.text, /\n条件：中立(\n|$)/);
     await p.waitForFunction((id) => !!window.__MOCK_DB__()[`consult/${id}`], m[1], { timeout: 5000 });
