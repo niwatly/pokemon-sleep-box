@@ -66,20 +66,22 @@ export function helpSum({ U }, a, z, cands, per, gb = U.greatBerry(a, z).day) {
   //  食材ゲットは、個体の食材の並びにある食材（その時間帯におてつだいで持ってくる食材）にだけ、1 種類あたり 1/食材の種類の数 を足す（drawFor。並びにない食材の分は足さない）
   const pool = (a.ing_from_skill_total ?? 0) + (z.ing_from_skill_total ?? 0), ks = Array.isArray(cands) ? cands : cands?.any ? Object.keys(byKind) : [];
   const each = Array.isArray(cands) ? pool / cands.length : cands?.any ? pool / cands.any : 0, drawn = each * ks.length;
-  if (each > 0) for (const k of ks) byKind[k] = (byKind[k] ?? 0) + each;
+  const skKind = {}; // byKind のうちスキルで得た分（食材ゲット・セレクト、おてつだいサポート・ブーストで自分に当たった分）
+  if (each > 0) for (const k of ks) { byKind[k] = (byKind[k] ?? 0) + each; skKind[k] = (skKind[k] ?? 0) + each; }
   // おてつだいサポートとブーストは、自分に当たる分のおてつだいを足す。1 回あたりは、その日のおてつだいの平均（いつのまに育成で持ってこない回も含めて割る）。足したおてつだいでスキルの抽選はしない（食材活用と同じ）
   // サポートはチームが 5 体いる前提で自分に当たる 1/5、ブーストはチームに同じタイプ 3 体の数
   const xh = per * (a.skill_count + z.skill_count), nh = a.helps + z.helps;
   let xberry = 0;
   if (xh > 0 && nh > 0) {
     xberry = xh * (a.berry_from_help + z.berry_from_help) / nh;
-    for (const o of [a.ing_from_help, z.ing_from_help]) for (const [k, v] of Object.entries(o)) byKind[k] += xh * v / nh;
+    for (const o of [a.ing_from_help, z.ing_from_help]) for (const [k, v] of Object.entries(o)) { byKind[k] += xh * v / nh; skKind[k] = (skKind[k] ?? 0) + xh * v / nh; }
   }
   const xing = xh > 0 && nh > 0 ? xh * (sum(a.ing_from_help) + sum(z.ing_from_help)) / nh : 0;
   // きのみはスキル（きのみバーストなど、自分が得る分）も足す
   // berrySkill：berry のうちスキルで得た分（きのみバーストなどで自分が得る分、大成功の上乗せ、おてつだいサポート・ブーストで自分に当たった分）
+  // skKind：byKind のうちスキルで得た分（種類ごと）
   // other：食材ゲットで並びにない食材の個数（byKind と ing には入れず、エナジーにもしない。スキルの内訳に個数で出す）
-  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind, berrySkill: (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, other: cands?.any ? pool - drawn : 0 };
+  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind, skKind, berrySkill: (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, other: cands?.any ? pool - drawn : 0 };
 }
 
 // 時間帯ごとの足し合わせ：1 日（day）、起床中だけ（aw）、睡眠中だけ（sl）。もう片方の時間帯を空の結果にして helpSum に通す。

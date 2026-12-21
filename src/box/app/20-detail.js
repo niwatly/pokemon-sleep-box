@@ -105,7 +105,7 @@ function resultCells(id) {
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
 // 内訳（data-res2。稼働のスライダーで一緒に差し替える）：1 行目に見出しと「?」と右に入口（または睡眠中のいつのまに育成）、その下に中身。高さは中身で決まる
 //  きのみ：おてつだいのきのみの数、スキルで得たきのみの数、スキルのエナジーの縦並び
-//  食材：種類ごとの数の縦並び。睡眠中はいつのまに育成、起床中は「食材活用 ›」
+//  食材：種類ごとの数の縦並び（おてつだいの分）と、スキルで得た分の 1 行。睡眠中はいつのまに育成、起床中は「食材活用 ›」
 //  スキル：効果ごとの行（名前、補足、量）と、その下に線 1 本を挟んで発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。15% 以上の所の中に回数、下に割合。効果の行より目立たせない）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
@@ -131,7 +131,11 @@ function detailBody(id) {
   if (DET === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind);
     const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
-    const rows = ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), `<span data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</span> 個`, fmtE((h.byKind[k] ?? 0) * ingE(k))));
+    // 行は おてつだいで持ってきた分。スキルで得た分（食材ゲット・セレクト、おてつだいサポート・ブーストの自分の分）は「<スキル>の食材」の 1 行にまとめる（きのみと同じ）
+    const sk = h.skKind ?? {}, own = (k) => (h.byKind[k] ?? 0) - (sk[k] ?? 0);
+    const rows = ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), `<span data-v="dk-${k}">${fmtQ(own(k))}</span> 個`, fmtE(own(k) * ingE(k))));
+    const skN = Object.values(sk).reduce((x, y) => x + y, 0);
+    if (skN >= 0.05) rows.push(dRow(skillImg(ctx.skillName, 24), `${skillLabel(ctx.skillName)}の食材`, `${fmtQ(skN)} 個`, fmtE(Object.entries(sk).reduce((x, [k, v]) => x + v * ingE(k), 0))));
     return `<div class="ydet b-${BAND}">${head(side)}<div class="drows">${rows.join("")}</div></div>`;
   }
   const a = sim(id, c.lv, "awake", c.awake);
