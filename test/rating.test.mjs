@@ -107,8 +107,8 @@ test("産量のエナジー：きのみの枠はきのみとスキル、食材�
 // スキルの効果の振り分け（calc/js/effects.js）
 import * as FX from "../calc/js/effects.js";
 test("きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さない", () => {
-  for (const en of ["Charge Strength S", "Ingredient Magnet S", "Berry Burst", "Berry Zone (Psystrike)"]) assert.equal(FX.skillShown(en, null), false, en);
-  for (const en of ["Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
+  for (const en of ["Charge Strength S", "Ingredient Magnet S", "Berry Burst"]) assert.equal(FX.skillShown(en, null), false, en);
+  for (const en of ["Berry Zone (Psystrike)", "Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
   assert.equal(FX.skillShown("Versatile", "エナジーチャージS"), true); // オールマイティーはアメの行があるのでいつも出す
 });
 test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量", () => {
@@ -116,6 +116,7 @@ test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量",
   assert.equal(FX.teamBerry("Charge Strength S", 6), 0);
   assert.equal(FX.zoneRate("Berry Zone (Psystrike)", 6, 10), 0.1); // 2% × 10 回 ÷ 2
   assert.equal(FX.zoneRate("Berry Zone (Psystrike)", 6, 100), 0.24); // 上限 24%
+  assert.deepEqual(FX.skillRows("Berry Zone (Psystrike)", null, 6).map((r) => [r.unit, r.per, r.max]), [["%", 2, 24]]); // スキルの枠の行も上限 24%
   const v = FX.skillRows("Versatile", "げんきチャージS", 8);
   assert.deepEqual(v.map((r) => r.name), ["自分のげんきを回復", "仲間のアメをゲット"]);
   assert.equal(v[0].per, 43); // げんきチャージの最大 Lv で打ち切る
@@ -141,4 +142,12 @@ test("銀種がオンなら、相手のサブスキルも銀種で上げてか�
   for (const m of pop) for (const n of ["おてつだいスピードS", "スキル確率アップS", "食材確率アップS"]) {
     assert.ok(!(m.subs.includes(n) && !m.subs.includes(n.replace(/S$/, "M"))), `${m.subs} に上げられる ${n} が残る`);
   }
+});
+
+test("食材ゲットで並びにない食材は other に入り、食材のエナジーは平均で数える", () => {
+  const a = { ...BX.SIM0, ing_from_help: { honey: 10 }, ing_from_skill_total: 30, helps: 1 };
+  const h = BX.helpSum({ U }, a, BX.SIM0, { any: 3 }, 0, 0);
+  close(h.byKind.honey, 20); // 10 ＋ 30 ÷ 3
+  close(h.other, 20);
+  close(EN.bandEnergy(h, { berry: 0, skill: 0 }, { honey: 100, a: 10, b: 40 }).ing, 20 * 100 + 20 * 50);
 });

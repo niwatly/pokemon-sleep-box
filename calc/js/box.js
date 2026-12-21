@@ -77,7 +77,8 @@ export function helpSum({ U }, a, z, cands, per, gb = U.greatBerry(a, z).day) {
   }
   const xing = xh > 0 && nh > 0 ? xh * (sum(a.ing_from_help) + sum(z.ing_from_help)) / nh : 0;
   // きのみはスキル（きのみバーストなど、自分が得る分）も足す
-  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind };
+  // other：食材ゲットで並びにない食材の個数（byKind と ing には入れない。エナジーは食材の平均で数える。calc/js/energy.js の bandEnergy）
+  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind, other: cands?.any ? pool - drawn : 0 };
 }
 
 // 時間帯ごとの足し合わせ：1 日（day）、起床中だけ（aw）、睡眠中だけ（sl）。もう片方の時間帯を空の結果にして helpSum に通す。

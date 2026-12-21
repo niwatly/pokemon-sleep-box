@@ -15,9 +15,10 @@ export const VERSATILE_EN = {
 export const effectiveSkill = (en, vt) => (en === "Versatile" && vt && VERSATILE_EN[vt] ? VERSATILE_EN[vt] : en);
 const at = (t, lv) => t[Math.max(1, Math.min(lv ?? 1, t.length)) - 1];
 
-// きのみの枠だけ、食材の枠だけ、または両方にだけ効くスキル（スキルの枠を出さない）
+// きのみの枠だけ、食材の枠だけ、または両方にだけ効くスキル（スキルの枠を出さない）。
+//  きのみゾーンは仲間のエスパータイプのきのみにも効くので、ここに入れずスキルの枠を出す
 const ONLY_TOP = new Set([
-  "Charge Strength S", "Charge Strength S (Random)", "Charge Strength S (Stockpile)", "Charge Strength M", "Berry Zone (Psystrike)",
+  "Charge Strength S", "Charge Strength S (Random)", "Charge Strength S (Stockpile)", "Charge Strength M",
   "Ingredient Magnet S", "Ingredient Magnet S (Plus)", "Ingredient Draw S", "Ingredient Draw S (Hyper Cutter)",
   "Berry Burst", "Berry Burst (Disguise)", "Berry Burst (Draco Meteor)",
 ]);
@@ -44,7 +45,7 @@ export const zoneRate = (en, lv, n) => (ZONE_RATE[en] ? Math.min(ZONE_MAX, at(ZO
 
 // スキルの枠の内訳の行。name はゲームの言い方、reach は右の数の意味を決める補足（"1 匹あたり"、"チーム全体で"、なし）、
 //  unit は単位、sign は "+" か "−"、per はスキル Lv 1 からの 1 回あたりの量（期待値）
-const G = (name, reach, per, unit = "", sign = "+") => ({ name, reach, per, unit, sign });
+const G = (name, reach, per, unit = "", sign = "+", max = Infinity) => ({ name, reach, per, unit, sign, max }); // max：合計の上限
 const HEAL_PULSE_BONUS = [1, 1, 2, 2, 2, 3]; // いやしのはどう：ラティオスと一緒のときに増えるおてつだいの回数
 export const SKILL_ROWS = {
   "Charge Energy S": [G("自分のげんきを回復", "", [12, 16, 21, 27, 34, 43])],
@@ -57,6 +58,7 @@ export const SKILL_ROWS = {
   "Energy for Everyone S (Berry Juice)": [G("げんきを回復", "1 匹あたり", [5, 7, 9, 11, 15, 18]), G("きのみジュースをゲット", "", [0.185, 0.185, 0.185, 0.185, 0.185, 0.185], "個")],
   "Extra Helpful S": [G("おてつだいがすぐに完了", "チーム全体で", [6, 7, 8, 9, 10, 11, 12], "回")],
   "Skillful Help S": [G("おてつだいがすぐに完了", "チーム全体で", [3, 3, 4, 4, 5, 6, 7], "回")],
+  "Berry Zone (Psystrike)": [G("エスパータイプのきのみのエナジーを上げる", "", ZONE_RATE["Berry Zone (Psystrike)"], "%", "+", ZONE_MAX)], // 1 日の発動の合計（重ねて上限 24%）
   "Helper Boost": [G("おてつだいがすぐに完了", "1 匹あたり", [3, 4, 5, 6, 7, 8], "回")], // 同じタイプ 3 体
   "Cooking Power-Up S": [G("なべの容量を増やす", "", [7, 10, 12, 17, 22, 27, 31], "個")],
   "Cooking Power-Up S (Minus)": [G("なべの容量を増やす", "", [5, 7, 9, 12, 16, 20, 24], "個"), G("げんきを回復", "チーム全体で", [8, 10, 13, 17, 23, 30, 35])], // プラスルと一緒の前提
