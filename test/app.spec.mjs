@@ -144,6 +144,7 @@ for (const scene of scenes) {
 //  例外は作業の画面のフェードスルー：入る側の 210ms は、出ていく側の 90ms の後に始める（「210ms ease-out 90ms」の形のときだけ許す）
 //  と、比較の面の視点の表で視点を替えたときの列の幅と棒の 300ms
 //  一括登録の面の CSS（src/box/bulk.css）は見ない（撮り方の説明の、繰り返す指の動きの絵がある。前から外していた）
+//  産量の枠の輪のきらめき（ytw。99 %ile 以上で繰り返す飾りの動きで、操作に応える動きではない）も見ない
 const dir = (d) => readdirSync(fileURLToPath(new URL(d, import.meta.url))).filter((f) => /\.(js|css)$/.test(f)).map((f) => `${d}${f}`);
 //  element.animate は、keyframes を括弧の対応で読み飛ばしてオプションの duration を読む（数、トークン、定数の名前、オプションを入れた名前。test/lib/motion.mjs）。
 //  読めない書き方も失敗にする
@@ -153,7 +154,7 @@ test("動きの長さが --duration 以内", () => {
   const bad = [];
   for (const f of srcFiles()) {
     const src = read(f);
-    for (const m of src.matchAll(/(?:transition|animation)\s*:\s*([^;{}"`]+)/g)) for (const t of m[1].replace(/\b210ms ease-out 90ms\b/g, "").replace(/\b(grid-template-columns|width) 300ms ease-out\b/g, "").matchAll(/(?<![\w-])(\d*\.?\d+)(ms|s)\b/g)) { const ms = +t[1] * (t[2] === "s" ? 1000 : 1); if (ms > 200) bad.push(`${f}: ${m[0].trim()}`); }
+    for (const m of src.matchAll(/(?:transition|animation)\s*:\s*([^;{}"`]+)/g)) for (const t of m[1].replace(/\b210ms ease-out 90ms\b/g, "").replace(/\b(grid-template-columns|width) 300ms ease-out\b/g, "").replace(/\bytw \S+ ease-in-out infinite\b/g, "").matchAll(/(?<![\w-])(\d*\.?\d+)(ms|s)\b/g)) { const ms = +t[1] * (t[2] === "s" ? 1000 : 1); if (ms > 200) bad.push(`${f}: ${m[0].trim()}`); }
     for (const a of animateDurations(src)) if (a.ms == null || a.ms > 200) bad.push(`${f}:${a.at}: animate duration ${a.expr ?? "（書き方を読めない）"}${a.ms == null ? "（読めない）" : ` ${a.ms}ms`}`);
   }
   expect(bad).toEqual([]);
