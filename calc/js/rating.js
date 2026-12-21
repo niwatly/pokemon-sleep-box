@@ -31,9 +31,11 @@ export const AWAKE_SUBS = ["きのみの数S", "おてつだいボーナス", "�
 export const SLEEP_SUBS = [...AWAKE_SUBS, "最大所持数アップS", "最大所持数アップM", "最大所持数アップL"];
 
 // k 枠を引いたときの、効くサブスキルの組（名前の配列）と出る確率。引いた組（17 個の bit）ごとの確率を 1 枠ずつ足し進め、最後に効くものだけでまとめる
+//  gold：早い枠から金が確定する枠の数（フレンドメダルの確定枠。0〜3）。その枠は金の中から 1 つ
+//  色の抽選は枠ごとに 金 14・青 33・白 53%。白が 4 種類とも出た後に白が出たら金になる（5 枠目にだけ起きる）
 const subsMemo = new Map();
-export function subskillGroups(k, relevant = AWAKE_SUBS) {
-  const key = `${k}|${relevant.join(",")}`;
+export function subskillGroups(k, relevant = AWAKE_SUBS, gold = 0) {
+  const key = `${k}|${relevant.join(",")}|${gold}`;
   if (subsMemo.has(key)) return subsMemo.get(key);
   let cur = new Map([[0, 1]]);
   for (let step = 0; step < k; step++) {
@@ -41,10 +43,12 @@ export function subskillGroups(k, relevant = AWAKE_SUBS) {
     for (const [mask, p] of cur) {
       const left = { 1: [], 2: [], 3: [] };
       SUBS.forEach((s, i) => { if (!(mask & (1 << i))) left[SUB_TIER[s]].push(i); });
-      const live = [1, 2, 3].filter((t) => left[t].length), wsum = live.reduce((a, t) => a + TIER_WEIGHT[t], 0);
+      const tw = step < gold ? { 1: 1, 2: 0, 3: 0 } : { ...TIER_WEIGHT };
+      if (!left[3].length) { tw[1] += tw[3]; tw[3] = 0; } // 白が出尽くしたら、白の分は金
+      const live = [1, 2, 3].filter((t) => left[t].length && tw[t] > 0), wsum = live.reduce((a, t) => a + tw[t], 0); // 色が出尽くすのは白だけ（金 7、青 6 は 5 枠で尽きない）。wsum は念のための割り直し
       for (const t of live) for (const i of left[t]) {
         const m2 = mask | (1 << i);
-        nx.set(m2, (nx.get(m2) ?? 0) + p * TIER_WEIGHT[t] / wsum / left[t].length);
+        nx.set(m2, (nx.get(m2) ?? 0) + p * tw[t] / wsum / left[t].length);
       }
     }
     cur = nx;
@@ -139,10 +143,11 @@ export function topPercent(vals, ws, mine) {
 /** 母集団の組（個体を替える中身と重み）。ind は画面の条件で作った個体（loadIndividual の結果）。
  *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、
  *  銀種や真っ白ミントは個体 1 匹に使うものなので、相手には当てない（相手のサブスキルとせいかくは抽選のまま）。
+ *  opts.gold：早い枠から金が確定する枠の数（画面の条件。subskillGroups）、
  *  opts.relevant：組を分けるサブスキル（既定は睡眠中も数える SLEEP_SUBS。起床中だけなら AWAKE_SUBS で組が減る） */
-export function population(U, ind, { hb = 0, relevant = SLEEP_SUBS } = {}) {
+export function population(U, ind, { hb = 0, relevant = SLEEP_SUBS, gold = 0 } = {}) {
   const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
-  const subs = subskillGroups(k, relevant), nats = natureGroups(U);
+  const subs = subskillGroups(k, relevant, Math.min(gold, k)), nats = natureGroups(U);
   // スキル Lv は相手も個体の今の Lv（スキルレベルアップの分を含む画面の Lv）にそろえる。引き算をしないので、最大で打ち切った Lv でもずれない
   const skillLv = ind.main_skill.level;
   const out = [];

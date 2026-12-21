@@ -30,6 +30,24 @@ test("1 枠目の金の確率は 14%、きのみの数S は金 7 つの 1 つ", 
   close(berry.w, 0.14 / 7);
 });
 
+test("金の確定枠：その枠は金の中から 1 つ、重みは足して 1", () => {
+  for (const gold of [1, 2, 3]) close(RK.subskillGroups(5, RK.AWAKE_SUBS, gold).reduce((a, x) => a + x.w, 0), 1);
+  const g = RK.subskillGroups(1, RK.AWAKE_SUBS, 1);
+  close(g.find((x) => x.names.join() === "きのみの数S").w, 1 / 7);
+  close(g.find((x) => x.names.join() === "おてつだいボーナス").w, 1 / 7);
+  assert.equal(g.find((x) => x.names.includes("おてつだいスピードM")), undefined); // 青は出ない
+});
+
+test("白が 4 種類とも出た後の白は金になる（5 枠目）", () => {
+  // 白 4 つとほか 1 つの組で、ほかの 1 つが金の割合。ほかの 1 つが 1〜4 枠目なら金 14・青 33%、5 枠目（白が出尽くした後）なら金 67・青 33%。
+  //  白は毎回 53% なので、金：青 ＝ (4×0.14 + 0.67)：(5×0.33)。前の割り直し（5 枠目の金 0.14÷0.47）なら 0.298
+  const all = RK.subskillGroups(5, Object.keys(RK.SUB_TIER));
+  const whites = Object.keys(RK.SUB_TIER).filter((n) => RK.SUB_TIER[n] === 3), golds = Object.keys(RK.SUB_TIER).filter((n) => RK.SUB_TIER[n] === 1);
+  const w4 = all.filter((x) => whites.every((n) => x.names.includes(n)));
+  const pw4 = w4.reduce((a, x) => a + x.w, 0), pg = w4.filter((x) => x.names.some((n) => golds.includes(n))).reduce((a, x) => a + x.w, 0);
+  close(pg / pw4, (4 * 0.14 + 0.67) / (4 * 0.14 + 0.67 + 5 * 0.33));
+});
+
 test("起床中の式は simulate（dist: false）の数と合う（天井を数えたスキルの回数も）", () => {
   let checked = 0;
   for (const p of data.db.pokemon.slice(0, 20)) {

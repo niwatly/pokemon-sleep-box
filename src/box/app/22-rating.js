@@ -32,7 +32,7 @@ const skillShownOf = (ind) => { const f = fxOf(ind); return FX.skillShown(f.en, 
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0, rankBusyKey = null; // rankBusyKey：いま計算している鍵（同じ鍵で描き直しても、走っている計算を捨てない）
-const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}`; };
+const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}|${c.hb ?? ""}|${GOLDFIX}`; };
 const rankLater = () => new Promise((r) => setTimeout(r, 0));
 const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 
@@ -49,7 +49,7 @@ async function rankRun(id) {
   rankBusyKey = key;
   try {
     const t0 = performance.now(), c = cond(id), [ind] = loadInd(id);
-    const pop = RK.population(U, ind, { hb: c.hb ?? 0 }), W = 9;
+    const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: GOLDFIX }), W = 9;
     const mine = rankVals(ind, c.awake, c.sleep), vals = Array.from({ length: W }, () => new Float64Array(pop.length)), ws = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < pop.length; i++) {

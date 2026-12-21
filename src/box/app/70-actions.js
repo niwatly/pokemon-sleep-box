@@ -113,6 +113,16 @@ $("detail").addEventListener("click", (e) => {
   // 銀種・金種（計算レベルによらず 1 つの値。育成計画の条件と同じ値）
   const sd = e.target.closest("[data-seed]");
   if (sd) { const c = cond(current), k = sd.dataset.seed; c[k] = !c[k]; renderDetail(); renderGrowth(); $("detail").querySelector(`[data-seed="${sd.dataset.seed}"]`)?.focus({ preventScroll: true }); return; }
+  // 順位の金の確定枠（increment chip。アプリ全体で 1 つ）
+  const gfb = e.target.closest("button[data-gfix]");
+  if (gfb) {
+    if (gfb.disabled) return;
+    setGoldFix(GOLDFIX + +gfb.dataset.d);
+    const refocus = document.activeElement === gfb;
+    renderDetail();
+    if (refocus) { const nb = $("detail").querySelector(`button[data-gfix][data-d="${gfb.dataset.d}"]`); if (nb && !nb.disabled) nb.focus({ preventScroll: true }); }
+    return;
+  }
   // おてつだいボーナスの数（increment chip）。自分の開放分と同じ数になったら中立（hb を持たない）に戻す
   const hbb = e.target.closest("button[data-hb]");
   if (hbb) {
