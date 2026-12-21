@@ -25,7 +25,8 @@ const ONLY_TOP = new Set([
 export const skillShown = (en, vt) => en === "Versatile" || !ONLY_TOP.has(effectiveSkill(en, vt));
 
 // きのみバーストなどで仲間 1 匹が得るきのみの数（スキル Lv 1 から）。仲間は 4 匹で、自分と同じ Lv、同じきのみの前提で数える。
-//  りゅうせいぐんはドラゴンタイプ 2 種族（ラティアスと一緒）、みかづきのいのりは同じタイプ 1 種族の数
+//  仲間のきのみはタイプによらずチームの 4 匹すべてに届く（nitoyon の calculateBerryBurstStrength も 4 匹に同じ数を配る）。
+//  表の数は、チームの同じタイプの種族の数で変わるスキルでは、りゅうせいぐんが 2 種族（ラティアスと一緒）、みかづきのいのりが 1 種族のときの値
 export const TEAM_BERRY = {
   "Berry Burst": [1, 2, 2, 3, 4, 5], "Berry Burst (Disguise)": [1, 2, 2, 3, 4, 5],
   "Berry Burst (Draco Meteor)": [1, 1, 2, 2, 3, 4], "Energy for Everyone S (Lunar Blessing)": [1, 1, 1, 1, 1, 1],

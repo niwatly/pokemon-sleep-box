@@ -12,7 +12,7 @@
 //  3. 睡眠中は、1 回あたりの平均の個数で所持数が埋まる前提（ばらつきは無視）。満杯の後はきのみだけを持ち、スキルの抽選は無い。
 //     スキルの発動は、満杯までのおてつだいで当たった回数を待機の上限で打ち切った平均。天井は数えない
 //  (2026-12-20 の試しで、simulate との上位 % の差は起床中 0.02 ポイント以内、睡眠中と 1 日は最大 2.4 ポイント)
-import { SUBSKILL_UNLOCKS, SKILL_LEVEL_SUBS, skillMaxLevel } from "./resolver.js";
+import { SUBSKILL_UNLOCKS, SKILL_LEVEL_SUBS, skillMaxLevel, silverSeedsFull } from "./resolver.js";
 
 // サブスキルと等級（1 金、2 青、3 白）
 export const SUB_TIER = {
@@ -136,16 +136,22 @@ export function topPercent(vals, ws, mine) {
 }
 
 const slUp = (names) => names.reduce((a, n) => a + (SKILL_LEVEL_SUBS[n] ?? 0), 0);
+// 銀種をフルに使った後のサブスキル（画面の条件で銀種がオンのとき、相手にも当てる。自分は loadIndividual が当てている）。
+//  組の中は開いた枠のサブスキルだけなので、どれも上げられる。上がり方が 1 通りに決まらなければそのまま
+function silverNames(names) {
+  try { return silverSeedsFull(names.map((name) => ({ name, unlock_level: 0 })), 1).map((x) => x.name ?? x); } catch { return names; }
+}
 
 /** 母集団の組（個体を替える中身と重み）。ind は画面の条件で作った個体（loadIndividual の結果）。
- *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、opts.gold：金種（スキル Lv はいつも最大）、
+ *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、opts.gold：金種（スキル Lv はいつも最大）、opts.silver：銀種（相手のサブスキルも上げる）、
  *  opts.relevant：組を分けるサブスキル（既定は睡眠中も数える SLEEP_SUBS。起床中だけなら AWAKE_SUBS で組が減る） */
-export function population(U, ind, { hb = 0, gold = false, relevant = SLEEP_SUBS } = {}) {
+export function population(U, ind, { hb = 0, gold = false, silver = false, relevant = SLEEP_SUBS } = {}) {
   const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
   const subs = subskillGroups(k, relevant), nats = natureGroups(U);
   const base = ind.main_skill.level - slUp(ind.activeSubskills), max = Math.max(ind.main_skill.level, skillMaxLevel(ind.main_skill.name));
   const out = [];
-  for (const s of subs) {
+  for (const s0 of subs) {
+    const s = silver ? { ...s0, names: silverNames(s0.names) } : s0;
     const skillLv = gold ? ind.main_skill.level : Math.min(base + slUp(s.names), max);
     const helpBonus = Math.min(U.HELP_BONUS_MAX, Math.max(s.names.includes("おてつだいボーナス") ? 1 : 0, hb ?? 0));
     for (const n of nats) out.push({ w: s.w * n.w, nature: n.nature, subs: s.names, skillLv, helpBonus });

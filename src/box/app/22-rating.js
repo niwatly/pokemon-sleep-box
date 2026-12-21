@@ -27,7 +27,7 @@ function yieldVal(h, k, ind) {
 const skillShownOf = (ind) => { const f = fxOf(ind); return FX.skillShown(f.en, f.vt); };
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
-let rankGen = 0;
+let rankGen = 0, rankBusyKey = null; // rankBusyKey：いま計算している鍵（同じ鍵で描き直しても、走っている計算を捨てない）
 const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}`; };
 const rankLater = () => new Promise((r) => setTimeout(r, 0));
 const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
@@ -40,11 +40,12 @@ function rankVals(ind, awakeMin, sleepMin) {
 }
 async function rankRun(id) {
   const key = rankKey(id);
-  if (rankMemo.has(key)) return;
+  if (rankMemo.has(key) || rankBusyKey === key) return;
   const gen = ++rankGen, tag = busyTake("rank");
+  rankBusyKey = key;
   try {
     const t0 = performance.now(), c = cond(id), [ind] = loadInd(id);
-    const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: !!c.gold }), W = 9;
+    const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: !!c.gold, silver: !!c.silver }), W = 9;
     const mine = rankVals(ind, c.awake, c.sleep), vals = Array.from({ length: W }, () => new Float64Array(pop.length)), ws = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < pop.length; i++) {
@@ -64,6 +65,7 @@ async function rankRun(id) {
   } catch (e) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
+    if (gen === rankGen) rankBusyKey = null;
     if (gen === rankGen && current === id) rankPatch(id);
     busyOff(tag);
   }
@@ -94,4 +96,4 @@ const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank=
 function rankPatch(id) {
   for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) el.innerHTML = rankHtml(id, el.dataset.rank);
 }
-const clearRank = () => { rankMemo.clear(); rankGen++; };
+const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; };

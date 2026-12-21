@@ -123,3 +123,13 @@ test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量",
   assert.deepEqual(FX.skillRows("Metronome", null, 3), []);
   assert.equal(FX.isCopySkill("Skill Copy (Transform)", null), true);
 });
+
+test("銀種がオンなら、相手のサブスキルも銀種で上げてから比べる", () => {
+  const p = data.db.pokemon.find((x) => x.nature && x.level >= 25);
+  const [ind] = BX.detailIndividual({ U, data }, p, 70, { ...BX.DETAIL_NEUTRAL, silver: true }, {});
+  const pop = RK.population(U, ind, { silver: true });
+  assert.ok(pop.length > 0);
+  for (const m of pop) for (const n of ["おてつだいスピードS", "スキル確率アップS", "食材確率アップS", "スキルレベルアップS"]) {
+    assert.ok(!(m.subs.includes(n) && !m.subs.includes(n.replace(/S$/, "M"))), `${m.subs} に上げられる ${n} が残る`);
+  }
+});
