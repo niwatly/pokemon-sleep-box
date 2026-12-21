@@ -106,7 +106,7 @@ const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)
 //  食材：種類ごとの数の縦並び。睡眠中はいつのまに育成、起床中は「食材活用 ›」
 //  スキル：発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。10% 以上の所の中に回数、下に割合）と、効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
-const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span>`; };
+const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
 // 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
 const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span class="dic">${img}</span>` : ""}<span class="dnm">${name}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b><span class="dun">${unit}</span></div>`;
 // 分布の棒で回数と割合の文字を出す区切りの下限。375px の幅で 10% の区切りは文字が隣と詰まるので 15% から
