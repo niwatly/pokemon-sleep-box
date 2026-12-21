@@ -86,7 +86,7 @@ function bandSplit(o, H) {
   return `<span class="dband" aria-label="起床中 ${pa}%、睡眠中 ${100 - pa}%"><span class="dba">${SUN}${pa}%</span><span class="dbs">${MOON}${100 - pa}%</span></span>`;
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
-const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" };
+const DET_NAME = { b: "きのみエナジーの内訳", i: "食材エナジーの内訳", s: "スキルの内訳" };
 function resultCells(id) {
   const { H, cols } = yieldCols(id), h = H[BAND];
   if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
