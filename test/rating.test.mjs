@@ -103,3 +103,23 @@ test("産量のエナジー：きのみの枠はきのみとスキル、食材�
   assert.equal(e.berry, 10 * 50 + 2 * 400);
   assert.equal(e.ing, 3 * 185 + 101);
 });
+
+// スキルの効果の振り分け（calc/js/effects.js）
+import * as FX from "../calc/js/effects.js";
+test("きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さない", () => {
+  for (const en of ["Charge Strength S", "Ingredient Magnet S", "Berry Burst", "Berry Zone (Psystrike)"]) assert.equal(FX.skillShown(en, null), false, en);
+  for (const en of ["Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
+  assert.equal(FX.skillShown("Versatile", "エナジーチャージS"), true); // オールマイティーはアメの行があるのでいつも出す
+});
+test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量", () => {
+  assert.equal(FX.teamBerry("Berry Burst", 6), 20); // 仲間 4 匹 × 5 個
+  assert.equal(FX.teamBerry("Charge Strength S", 6), 0);
+  assert.equal(FX.zoneRate("Berry Zone (Psystrike)", 6, 10), 0.1); // 2% × 10 回 ÷ 2
+  assert.equal(FX.zoneRate("Berry Zone (Psystrike)", 6, 100), 0.24); // 上限 24%
+  const v = FX.skillRows("Versatile", "げんきチャージS", 8);
+  assert.deepEqual(v.map((r) => r.name), ["自分のげんきを回復", "仲間のアメをゲット"]);
+  assert.equal(v[0].per, 43); // げんきチャージの最大 Lv で打ち切る
+  assert.ok(Math.abs(v[1].per - 1.9) < 1e-9); // 1 + 3 × 30%
+  assert.deepEqual(FX.skillRows("Metronome", null, 3), []);
+  assert.equal(FX.isCopySkill("Skill Copy (Transform)", null), true);
+});

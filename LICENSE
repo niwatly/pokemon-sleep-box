@@ -27,10 +27,11 @@ SOFTWARE.
 - ゲームのデータとゲームの絵。権利は株式会社ポケモンなどの権利者にあり、このリポジトリはそれを許諾できる立場にない。非商用の利用に限る。
   当たるのは次のファイル：data/game/、public/img/、src/lib/intake/dex.json、src/lib/intake/shiny-pal.json、calc/js/uc5-dex.json、
   test/calc/fixture/species.json、test/calc/fixture/meals-legacy.js、test/fixtures/db/species.json、
-  calc/js/energy.js のきのみとスキルのエナジーの表
+  calc/js/energy.js のきのみとスキルのエナジーの表、calc/js/effects.js のスキルの効果の量の表
 - ゲームのデータの数値は次から取った。
-  - 種族と進化（species.json、evolution.json）と、きのみとスキルのエナジー（calc/js/energy.js）：nitoyon「Calc Tools for Pokémon Sleep」（https://github.com/nitoyon/pokesleep-tool）。
+  - 種族と進化（species.json、evolution.json）と、きのみとスキルのエナジー（calc/js/energy.js）とスキルの効果の量（calc/js/effects.js）：nitoyon「Calc Tools for Pokémon Sleep」（https://github.com/nitoyon/pokesleep-tool）。
     MIT の条件に従い、著作権の表示と許諾の全文を下に置く
+  - スキルの効果の量のうち、ナイトメアでげんきが下がる量とつきのひかりが仲間に届く確率（calc/js/effects.js）：ポケモンスリープ攻略・検証 Wiki（https://wikiwiki.jp/poke_sleep/）
   - 料理と食材（meals.json、ingredients.json）とメインスキルの確率：RaenonX「ポケスリ攻略ツール」（https://pks.raenonx.cc/）
 
 ---

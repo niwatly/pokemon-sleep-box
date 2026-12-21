@@ -33,8 +33,8 @@ export function skillEnergy(en, level) {
   return t[Math.min(level, t.length) - 1];
 }
 
-/** 個体の 1 個・1 回あたりのエナジー（ind は loadIndividual の結果） */
-export const unitEnergy = (ind) => ({ berry: berryEnergy(ind.base.type, ind.level), skill: skillEnergy(ind.base.skill, ind.main_skill?.level) });
+/** 個体の 1 個・1 回あたりのエナジー（ind は loadIndividual の結果。en はスキルの英名で、オールマイティーはセットしたスキル。calc/js/effects.js の effectiveSkill） */
+export const unitEnergy = (ind, en = ind.base.skill) => ({ berry: berryEnergy(ind.base.type, ind.level), skill: skillEnergy(en, ind.main_skill?.level) });
 
 /** 産量（calc/js/box.js の helpSum の結果）をエナジーにする。u：unitEnergy、ingE：食材の key → 1 個のエナジー。
  *  きのみの枠はきのみ（スキルで得た分を含む）とスキルのエナジー、食材の枠は食材（スキルで得た分を含む）のエナジー */

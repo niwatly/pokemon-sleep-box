@@ -54,21 +54,20 @@ function statsStrip(id) {
     ["食材確率", pct(d.ing_rate), n && d.ing_rate > n.ing_rate + 1e-9], ["スキル確率", pct(d.skill_rate), n && d.skill_rate > n.skill_rate + 1e-9]];
   return `<div class="slim vals" role="group" aria-label="ステータス">${it.map(([k, v, b], i) => `<span class="val"><small>${k}</small><b data-v="st${i}">${v}${up(b)}</b></span>`).join("")}</div>`; // 値の並び（参考の値。src/ds.css の .vals）
 }
-// 産量の値の列：きのみ、食材、スキル、ゆめのかけら（持ってくるスキルだけ）
+// 産量の値の列：きのみ、食材、スキル（3 枠。きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さずに 2 枠。22-rating.js の skillShownOf）。
+//  ゆめのかけらは、スキルの枠の内訳の行に入る
 function yieldCols(id) {
-  const c = cond(id), H = helpBands(id, c.lv), p = rows.find((r) => r.p.id === id).p, ctx = skillCtx(id), ds = dsPer(ctx), [ind] = loadInd(id);
+  const c = cond(id), H = helpBands(id, c.lv), ctx = skillCtx(id), [ind] = loadInd(id);
   const kinds = Object.entries(H.day.byKind).filter(([, v]) => v >= 0.05).sort((x, y) => y[1] - x[1]).map(([k]) => k);
   const ii = (k, px) => `<img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="${px}" height="${px}">`;
   const cols = [
     { k: "b", label: "きのみのエナジー", img: ctx.berryIcon(28), v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
     { k: "i", label: "食材のエナジー", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 16)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: Math.min(kinds.length, 4), v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
-    { k: "s", label: "スキル", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS },
-    ...(ds == null ? [] : [{ k: "ds", label: "ゆめのかけら", img: `<img src="${imgUrl(`item/shard.webp`)}" alt="" width="28" height="28">`, v: (h) => h.skill * ds, f: (x) => (x < 0.5 ? "—" : Math.round(x).toLocaleString("ja-JP")) }]),
+    ...(skillShownOf(ind) ? [{ k: "s", label: "スキルの発動回数", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS }] : []),
   ];
-  return { H, cols, kinds };
+  return { H, cols, kinds, ind, ctx };
 }
-// 数の行（稼働のスライダーで差し替える所。data-res）：値。値の下に起床中と睡眠中の割合の 2 色の帯。
-//  詳細のある指標（食材、スキル）は押せるボタンで、数と帯の下に「▾」。押すと値の行の下に詳細が開く。きのみ・ゆめのかけらは今は詳細なし
+// 数の行（稼働のスライダーで差し替える所。data-res）：絵、値、順位。どの枠も押せるボタンで、押すと値の行の下に内訳が開く
 // 枠の絵：丸の周りの輪が起床中（太陽の色）と睡眠中（月の色）の割合。今の時間帯でない方は線の色に沈める（.yvals[data-band-on]）。
 //  食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
 const RING_R = 23, RING_C = 2 * Math.PI * RING_R;
@@ -79,40 +78,78 @@ function yRing(img, r, multi = 0) {
     + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span></span>`;
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
+const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" };
 function resultCells(id) {
   const { H, cols } = yieldCols(id), h = H[BAND];
+  if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
   preQ("detail", [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id)]); // 中身だけ置く。「?」は切り替えの右（resultView）
   const cell = (o) => {
-    const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, det = o.k === "i" || o.k === "s" ? o.k : null;
-    const inner = `${yRing(o.img, r, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // きのみ、食材、スキルの枠に、同じ種族の中の順位（22-rating.js）
-    return det ? `<button type="button" class="yv" data-label="${o.label}" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
-      : `<span class="yv" role="group" aria-label="${o.label}" data-label="${o.label}">${inner}<span class="nochev"></span></span>`;
+    const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5;
+    const inner = `${yRing(o.img, r, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // 同じ種族の中の順位（22-rating.js）
+    return `<button type="button" class="yv" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
-// 詳細（data-res2。稼働のスライダーで一緒に差し替える）：
-//  高さは中身によらず同じ：1 行目に見出しと右に入口（または睡眠中のいつのまに育成）、2 行目に中身
-//  食材：種類ごとの数。睡眠中はいつのまに育成、起床中は「食材活用 ›」。食材が 1 種類の個体も押せる（食材活用の入口がここだけなので）
-//  スキル：発動回数の分布を、回数の少ない方から積み上げた帯（回数が多いほど濃い。10% 以上の所に「N回 xx%」）。起床中は「確率分布 ›」
+// 内訳（data-res2。稼働のスライダーで一緒に差し替える）：1 行目に見出しと「?」と右に入口（または睡眠中のいつのまに育成）、その下に中身。高さは中身で決まる
+//  きのみ：自分のきのみの数、きのみゾーンの上乗せ、スキルのエナジー、仲間のきのみの数の縦並び
+//  食材：種類ごとの数の縦並び。睡眠中はいつのまに育成、起床中は「食材活用 ›」
+//  スキル：発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。10% 以上の所の中に回数、下に割合）と、効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span>`; };
+// 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
+const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span class="dic">${img}</span>` : ""}<span class="dnm">${name}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b><span class="dun">${unit}</span></div>`;
+const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
-  const c = cond(id), { H, kinds } = yieldCols(id), h = H[BAND], aw = BAND === "aw";
-  if (DET === "i") {
-    const z = sim(id, c.lv, "sleep", c.sleep), sat = sneakyAt(z), ks = kinds.length ? kinds : Object.keys(h.byKind);
-    const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
-    return `<div class="ydet b-${BAND}"><div class="gh">食材の内訳${side}</div><div class="dings">${ks.map((k) => `<span><img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="24" height="24"><b data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</b></span>`).join("")}</div></div>`;
+  const c = cond(id), { H, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
+  const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${right}</div>`;
+  if (DET === "b") {
+    const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
+    const rows = [dRow(bi, "きのみ", "", fmtQ(h.berry), "個")];
+    if (p.zone >= 0.5) rows.push(dRow(bi, "きのみゾーンで上がるエナジー", "", fmtE(p.zone)));
+    if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のエナジー`, "", fmtE(p.skill)));
+    if (p.teamN >= 0.05) rows.push(dRow(bi, "仲間のきのみ", "仲間 4 匹で", fmtQ(p.teamN), "個"));
+    return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
   }
-  const a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);
+  if (DET === "i") {
+    const ks = kinds.length ? kinds : Object.keys(h.byKind);
+    const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
+    return `<div class="ydet b-${BAND}">${head(side)}<div class="drows">${ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), "", `<span data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</span>`, "個")).join("")}</div></div>`;
+  }
+  const a = sim(id, c.lv, "awake", c.awake);
   const d = BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
   const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((s2, k) => s2 + d[k], 0) || 1, n = ks.length;
   let acc = 0; const labs = [];
-  const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= 0.1) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%"><b>${k}回</b>${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};opacity:${(0.3 + 0.7 * (n > 1 ? i / (n - 1) : 1)).toFixed(2)}"></i>`; });
-  return `<div class="ydet b-${BAND}"><div class="gh">スキルの発動回数${aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : ""}</div><div class="dsk"><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= 0.1).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div></div>`;
+  const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= 0.1) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%">${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};--o:${Math.round(25 + 75 * (n > 1 ? i / (n - 1) : 1))}%">${p >= 0.1 ? `${k}回` : ""}</i>`; });
+  const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
+  const rows = FX.isCopySkill(f.en, f.vt) ? [`<p class="dnone">出るスキルで効果が変わるので、効果の量は出さない</p>`]
+    : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(r.per * h.skill)}`, r.unit));
+  const side = aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : "";
+  return `<div class="ydet b-${BAND}">${head(side)}<div class="dsk"><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= 0.1).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div>${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}</div>`;
+}
+// 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
+function detPre(id, k, h, ind, ctx) {
+  const out = [], f = fxOf(ind), u = EN.unitEnergy(ind, f.eff), lb = skillLabel(ctx.skillName);
+  if (k === "b") {
+    out.push(`きのみ 1 個は ${P.pyG(u.berry)} エナジー（Lv${ind.level}。フィールドのボーナスと好きなきのみの倍率は含めない）`);
+    if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（スキル Lv${f.lv}）`);
+    if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは、仲間 4 匹が自分と同じ Lv・同じきのみの仮定で、1 回に 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個`);
+    if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push(`きのみゾーンは 1 回に ${P.pyG(FX.zoneRate(f.eff, f.lv, 2) * 100)}% 上がり（上限 ${FX.ZONE_MAX}%）、その日の発動の分だけを、1 日に均等に発動する仮定で数える`);
+  } else if (k === "i") {
+    out.push("食材 1 個のエナジーは食材ごとの基本の値（料理は含めない）");
+    out.push(...skillPre(id).filter((x) => x.startsWith("食材") || x.includes("すべての食材")));
+  } else {
+    const fx = FX.skillRows(f.en, f.vt, f.lv);
+    for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（スキル Lv${f.lv}${r.reach ? `、${r.reach}` : ""}）`);
+    if (FX.isCopySkill(f.en, f.vt)) out.push("ゆびをふるとスキルコピーは、どのスキルがどの割合で出るかを確かめていないので、効果の量を出さない");
+    out.push("量はスキル Lv ごとの表から出した期待値。確率で起きる効果は確率を掛けた値");
+    out.push("チーム全体では、効果が仲間に分かれて届く量の合計。仲間は自分を含めて 5 匹の仮定");
+  }
+  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置");
+  return out;
 }
 // 計算の前提のうち、スキルに効く行：
 //  1 行目は「<きのみ・食材・ゆめのかけら>は<スキル>の獲得分（…）を含む」、2 行目は「<スキル>は…で計算」。おてつだいの回数を増やすスキルは「きのみと食材は<スキル>によるおてつだい回数の増加分を含む」

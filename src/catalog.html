@@ -454,6 +454,16 @@ html.shoot .cat-pane { overflow: visible; }
         </div></div>
       </div>
     </article>
+    <article class="cat-item" data-ds="産量の枠">
+      <h3>産量の枠 <small>おてつだいのきのみ、食材、スキル（このアプリだけ）</small></h3>
+      <p class="cat-when">丸の絵と周りの輪（起床中と睡眠中の割合）、値、順位の 1 行（小さいピラミッドと「99.8 %ile」）の 3 段。枠を押すと下に内訳が開く。スキルの効果がきのみか食材の枠に入るだけの個体は 2 枠。実物はおてつだいの画面にある。</p>
+      <p class="cat-impl"><code>.yvals</code> <code>button.yv</code> <code>.yring</code> <code>.yi</code> <code>.yrk</code> <code>.pyr</code> <code>.odds</code> — src/box/detail.css（中身は src/box/app/20-detail.js と src/box/app/22-rating.js）</p>
+    </article>
+    <article class="cat-item" data-ds="内訳の行">
+      <h3>内訳の行 <small>産量の枠を押して開く内訳の中（このアプリだけ）</small></h3>
+      <p class="cat-when">きのみと食材は、絵、名前、値、単位の縦並び。スキルは発動回数の分布の棒と、線 1 本の下に効果ごとの行（補足は「1 匹あたり」「チーム全体で」だけ）。単位の列は固定幅。高さは行の数で変わる。実物はおてつだいの画面にある。</p>
+      <p class="cat-impl"><code>.ydet</code> <code>.drows</code> <code>.drow</code> <code>.dfx</code> <code>.dsk</code> <code>.dbar</code> <code>.dlab</code> — src/box/detail.css（中身は src/box/app/20-detail.js の detailBody）</p>
+    </article>
   </section>
 
   <section class="cat-group" id="g-list">
