@@ -30,7 +30,6 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
    押せる指標（食材、スキル）は数と帯の下に藍の「▾」。開くと上向きに回る。押せない指標は同じ高さを空ける */
 button.yv .chev { width: 16px; height: 16px; fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: -3px 0 -1px; /* 14px から 16px にした分（2px）を上下の余白で吸い、行の高さを変えない*/ transition: transform var(--duration) ease-out; }
 button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
-.nochev { display: block; height: 12px; }
 .ydetw { min-width: 0; min-height: 0; overflow: clip; } .ydetw:empty { display: none; }
 .ydet { display: grid; grid-template-rows: 28px auto; gap: var(--space-1); box-sizing: border-box; margin-top: var(--space-1); padding: var(--space-1) var(--space-3) var(--space-2); background: var(--surface); border-radius: var(--radius-surface); } /* 高さは中身で決まる（内訳の行の数で変わる） */
 .ydet > .gh { gap: 4px; } .ydet > .gh > .qb { margin-left: 0; } .ydet > .gh > :is(.drill, .dnote) { margin-left: auto; } /* 頭は組の見出しと「?」。右の「確率分布 ›」は奥へ進む印の小さい形 .drill.sm */

@@ -57,7 +57,7 @@ const csConditions = () => {
 //  innerText のままだと項目名と値が 1 行ずつに割れて読めない（2026-12-10 iPhone で送った知らせ）ので、
 //  3 語までの要素と、中の要素がどれも 1 語までの要素（値の並びの 1 つ、chip、名前の行）を 1 行にまとめ、「おてつだい時間 32分45秒」の形にする。
 //  条件の組（.cgrid）は、中立と違う条件（仮定の印 .chg）だけを「条件：」の 1 行にする。絵は alt を語にする
-const CS_SKIP = "select, option, .yrk, .qb, .creset, .lvtg, .chev, .nochev, [aria-hidden='true']";
+const CS_SKIP = "select, option, .yrk, .qb, .creset, .lvtg, .chev, [aria-hidden='true']";
 const csVis = (el) => { const s = getComputedStyle(el); return s.display !== "none" && s.visibility !== "hidden" && !el.closest("[inert]"); };
 const csKids = (el) => [...el.children].filter((c) => !c.matches(CS_SKIP) && csVis(c));
 function csTok(el, out = []) {
