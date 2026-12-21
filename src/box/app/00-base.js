@@ -194,9 +194,11 @@ function loadInd(id, lv = cond(id).lv) {
 // 個体を読む。前提の Lv を選んでいれば、解決層の仮定で作る。
 // 育成の条件の進化（evo：進化先の種族。今の種族なら進化させない）と眠った時間も当てる。たねは Lv も進化も変えないとき（Lv70 の個体など）も当てる（seeds.always）。
 // 進化先を選んでいない（既定）で 1 つに決まらない系統（イーブイなど）は進化させない
+// 個体の行（DB の 1 体）
+const rowP = (id) => rows.find((r) => r.p.id === id)?.p ?? data.db.pokemon.find((x) => x.id === id) ?? { id };
 function loadIndBase(id, lv = cond(id).lv) {
   // 中身は calc/js/box.js の detailIndividualBase（チャットの uc1 のコマンドも同じものを使う）
-  const p = rows.find((r) => r.p.id === id)?.p ?? data.db.pokemon.find((x) => x.id === id) ?? { id };
+  const p = rowP(id);
   return BX.detailIndividualBase({ U, data }, p, lv, cond(id), { camp: CAMP, spd: SPD });
 }
 

@@ -38,6 +38,14 @@ test("金の確定枠：その枠は金の中から 1 つ、重みは足して 1
   assert.equal(g.find((x) => x.names.includes("おてつだいスピードM")), undefined); // 青は出ない
 });
 
+test("早い枠から続く金の数", () => {
+  const sub = (n, l) => ({ name: n, unlock_level: l });
+  assert.equal(RK.leadingGold([sub("おてつだいスピードS", 25), sub("きのみの数S", 10)]), 1);
+  assert.equal(RK.leadingGold([sub("きのみの数S", 10), sub("おてつだいボーナス", 25), sub("スキル確率アップM", 50)]), 2);
+  assert.equal(RK.leadingGold([sub("おてつだいスピードM", 10), sub("きのみの数S", 25)]), 0);
+  assert.equal(RK.leadingGold([]), 0);
+});
+
 test("白が 4 種類とも出た後の白は金になる（5 枠目）", () => {
   // 白 4 つとほか 1 つの組で、ほかの 1 つが金の割合。ほかの 1 つが 1〜4 枠目なら金 14・青 33%、5 枠目（白が出尽くした後）なら金 67・青 33%。
   //  白は毎回 53% なので、金：青 ＝ (4×0.14 + 0.67)：(5×0.33)。前の割り直し（5 枠目の金 0.14÷0.47）なら 0.298

@@ -22,6 +22,14 @@ export const SUB_TIER = {
 };
 export const TIER_WEIGHT = { 1: 0.14, 2: 0.33, 3: 0.53 };
 const SUBS = Object.keys(SUB_TIER);
+// 個体の早い枠から続く金の数（捕まえたときのサブスキル。unlock_level の順）。金の確定枠はこの数までしか当てない：
+//  早い枠が金でない子は、確定枠なしで捕まえた子なので、その子と比べる相手にも確定枠を当てない
+export function leadingGold(subskills) {
+  const s = (Array.isArray(subskills) ? subskills : []).filter((x) => x?.name).slice().sort((a, b) => (a.unlock_level ?? 0) - (b.unlock_level ?? 0));
+  let n = 0;
+  while (n < s.length && SUB_TIER[s[n].name] === 1) n++;
+  return n;
+}
 // 起床中の数に効くサブスキル（所持数は起床中に満杯にならないので効かない）
 //  スキルレベルアップは数えない（相手のスキル Lv は個体の今の Lv にそろえる。population の注釈）
 export const AWAKE_SUBS = ["きのみの数S", "おてつだいボーナス", "おてつだいスピードM", "おてつだいスピードS",
