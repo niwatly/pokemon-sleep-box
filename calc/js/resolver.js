@@ -106,7 +106,7 @@ export function _species(sp, key) {
   return hits[0];
 }
 
-/** 銀種をフルに使った最終形（silver_seeds_full。spec/growth-items.md）。
+/** 銀種をフルに使った最終形（silver_seeds_full）。
  *  - 対象は開放済み（level以上で開放）の枠だけ
  *  - 上がる先を、開放済みかどうかを問わずどこかの枠で持っていれば、その枠は上がらない
  *  上がる順番をすべて試し、最終形が1通りでなければ止める */
@@ -282,7 +282,7 @@ function _applyAssumptions(r, p, sp, evo, assumedLevel, evolveTo, name, { silver
   const beforeSubs = rec.subskills.map((s) => s.name);
   const subs = silver ? silverSeedsFull(rec.subskills, lv) : rec.subskills.map((s) => ({ ...s }));
 
-  // メインスキルLv（spec/growth-items.md）: 進化1回で+1。メインスキルのたねは使わない。
+  // メインスキルLv: 進化1回で+1。メインスキルのたねは使わない。
   // スキルレベルアップの分はゲーム画面のLvに含まれる扱いなので、
   // 想定Lvで有効になる分（開放・銀種での強化）と、今有効な分の差を足す
   const sk = rec.main_skill;
