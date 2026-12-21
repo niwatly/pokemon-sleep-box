@@ -80,11 +80,10 @@ function yRing(img, multi = 0) {
   return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rk" cx="25" cy="25" r="${RING_R}"/></svg>`
     + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span></span>`;
 }
-// 内訳の頭の、起床中と睡眠中の割合の帯。今の時間帯でない方は線の色に沈める（.ydet.b-aw、.ydet.b-sl）
+// 内訳の見出しの右の、起床中と睡眠中の割合（太陽と月と %）。今の時間帯でない方は薄く（.ydet.b-aw、.ydet.b-sl）
 function bandSplit(o, H) {
-  const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, pa = Math.round(r * 100);
-  return `<div class="dband" role="img" aria-label="起床中 ${pa}%、睡眠中 ${100 - pa}%"><span class="dba">${SUN}<b>${pa}%</b></span>`
-    + `<span class="dbbar"><i class="ra" style="flex:${r.toFixed(3)}"></i><i class="rs" style="flex:${(1 - r).toFixed(3)}"></i></span><span class="dbs"><b>${100 - pa}%</b>${MOON}</span></div>`;
+  const aw = o.v(H.aw), sl = o.v(H.sl), pa = Math.round((aw + sl > 0 ? aw / (aw + sl) : 0.5) * 100);
+  return `<span class="dband" aria-label="起床中 ${pa}%、睡眠中 ${100 - pa}%"><span class="dba">${SUN}${pa}%</span><span class="dbs">${MOON}${100 - pa}%</span></span>`;
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" };
@@ -117,18 +116,19 @@ function detailBody(id) {
   if (!DET) return "";
   const c = cond(id), { H, cols, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
   const col = cols.find((o) => o.k === DET);
-  const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${right}</div>${col ? bandSplit(col, H) : ""}`;
+  const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${col ? bandSplit(col, H) : ""}${right}</div>`;
+  // きのみと食材の行の値はエナジーで、足すと枠の値になる。名前の下に個数（1 個のエナジーは「?」）
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
-    const bs = h.berrySkill ?? 0, rows = [dRow(bi, "きのみ", "", fmtQ(h.berry - bs), "個")];
-    if (bs >= 0.05) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のきのみ`, "", fmtQ(bs), "個"));
-    if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), lb, "", fmtE(p.skill)));
+    const bs = h.berrySkill ?? 0, rows = [dRow(bi, "きのみ", `${fmtQ(h.berry - bs)} 個`, fmtE((h.berry - bs) * p.per))];
+    if (bs >= 0.05) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のきのみ`, `${fmtQ(bs)} 個`, fmtE(bs * p.per)));
+    if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), lb, `${fmtS(h.skill)} 回`, fmtE(p.skill)));
     return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
   }
   if (DET === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind);
     const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
-    const rows = ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), "", `<span data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</span>`, "個"));
+    const rows = ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), `<span data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</span> 個`, fmtE((h.byKind[k] ?? 0) * ingE(k))));
     return `<div class="ydet b-${BAND}">${head(side)}<div class="drows">${rows.join("")}</div></div>`;
   }
   const a = sim(id, c.lv, "awake", c.awake);
@@ -151,7 +151,8 @@ function detPre(id, k, h, ind, ctx) {
     if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（スキル Lv${f.lv}）`);
     if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push("きのみゾーンで上がるエナジーは数えない（スキルの内訳に割合で出す）");
   } else if (k === "i") {
-    out.push("食材 1 個のエナジーは食材ごとの基本の値（料理は含めない）");
+    const ks = Object.keys(h.byKind).filter((x) => ingE(x) > 0);
+    out.push(`食材 1 個のエナジーは食材ごとの基本の値（${ks.map((x) => `${U.INGREDIENT_JA[x] || x} ${ingE(x)}`).join("、")}。料理は含めない）`);
     out.push(...skillPre(id).filter((x) => x.startsWith("食材") || x.includes("すべての食材")));
     if ((h.other ?? 0) > 0) out.push("食材ゲットで出る、食材の並びにない食材は数えない（スキルの内訳に個数で出す）");
   } else {

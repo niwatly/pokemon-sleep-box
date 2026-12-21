@@ -9,6 +9,7 @@ import * as EN from "./calc/energy.js";
 import * as FX from "./calc/effects.js";
 
 let ING_E = {}; // 食材の key → 1 個のエナジー（data/ingredients.json。起動で置く）
+const ingE = (k) => ING_E[k] ?? 0; // 食材 1 個のエナジー（内訳の行と「?」）
 function setIngE(j) { ING_E = Object.fromEntries((j?.ingredients ?? []).map((x) => [x.key, x.energy])); }
 // 個体のスキル（英名。オールマイティーはセットしたスキルも）と Lv
 const fxOf = (ind) => { const vt = U.versatileTarget(ind.main_skill); return { en: ind.base.skill, vt, eff: FX.effectiveSkill(ind.base.skill, vt), lv: ind.main_skill?.level }; };
