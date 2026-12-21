@@ -99,7 +99,7 @@ function resultCells(id) {
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
 // 内訳（data-res2。稼働のスライダーで一緒に差し替える）：1 行目に見出しと「?」と右に入口（または睡眠中のいつのまに育成）、その下に中身。高さは中身で決まる
-//  きのみ：自分のきのみの数、きのみゾーンの上乗せ、スキルのエナジーの縦並び
+//  きのみ：おてつだいのきのみの数、スキルで得たきのみの数、スキルのエナジーの縦並び
 //  食材：種類ごとの数の縦並び。睡眠中はいつのまに育成、起床中は「食材活用 ›」
 //  スキル：発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。10% 以上の所の中に回数、下に割合）と、効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
@@ -115,9 +115,9 @@ function detailBody(id) {
   const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${right}</div>`;
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
-    const rows = [dRow(bi, "きのみ", "", fmtQ(h.berry), "個")];
-    if (p.zone >= 0.5) rows.push(dRow(bi, "きのみゾーンで上がるエナジー", "", fmtE(p.zone)));
-    if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のエナジー`, "", fmtE(p.skill)));
+    const bs = h.berrySkill ?? 0, rows = [dRow(bi, "きのみ", "", fmtQ(h.berry - bs), "個")];
+    if (bs >= 0.05) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のきのみ`, "", fmtQ(bs), "個"));
+    if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), lb, "", fmtE(p.skill)));
     return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
   }
   if (DET === "i") {
@@ -144,7 +144,7 @@ function detPre(id, k, h, ind, ctx) {
   if (k === "b") {
     out.push(`きのみ 1 個は ${P.pyG(u.berry)} エナジー（Lv${ind.level}。フィールドのボーナスと好きなきのみの倍率は含めない）`);
     if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（スキル Lv${f.lv}）`);
-    if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push(`きのみゾーンは 1 回に ${P.pyG(FX.zoneRate(f.eff, f.lv, 2) * 100)}% 上がり（上限 ${FX.ZONE_MAX}%）、その日の発動の分だけを、1 日に均等に発動する仮定で数える`);
+    if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push("きのみゾーンで上がるエナジーは数えない（スキルの内訳に割合で出す）");
   } else if (k === "i") {
     out.push("食材 1 個のエナジーは食材ごとの基本の値（料理は含めない）");
     out.push(...skillPre(id).filter((x) => x.startsWith("食材") || x.includes("すべての食材")));

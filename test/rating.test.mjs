@@ -145,6 +145,13 @@ test("銀種は自分だけに当て、相手のサブスキルは抽選のま�
   assert.ok(pop.some((m) => m.subs.includes("おてつだいスピードS") && !m.subs.includes("おてつだいスピードM")), "相手に上げる前の S が残る");
 });
 
+test("きのみのうちスキルで得た分（berrySkill）は、スキルのきのみと自分に当たったおてつだいの分", () => {
+  const a = { ...BX.SIM0, berry_from_help: 40, berry_from_skill: 30, helps: 20, skill_count: 2 };
+  const h = BX.helpSum({ U }, a, BX.SIM0, null, 1, 0);
+  close(h.berry, 40 + 30 + 2 * 40 / 20);
+  close(h.berrySkill, 30 + 2 * 40 / 20);
+});
+
 test("食材ゲットで並びにない食材は other に入り、食材のエナジーには入れない", () => {
   const a = { ...BX.SIM0, ing_from_help: { honey: 10 }, ing_from_skill_total: 30, helps: 1 };
   const h = BX.helpSum({ U }, a, BX.SIM0, { any: 3 }, 0, 0);

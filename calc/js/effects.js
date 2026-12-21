@@ -1,7 +1,7 @@
 // メインスキルの効果の振り分け（おてつだいの産量の 3 枠：きのみ、食材、スキル）と、スキルの枠の内訳の行。JS だけ。calc/py には無い。
 //  きのみか食材の枠に入る効果だけを持つスキル（エナジーチャージ、食材セレクト）は、スキルの枠を出さない（skillShown）。
-//  きのみの枠には、きのみゾーンで自分のきのみが増える分（zoneRate）も入る。きのみバーストで仲間が得るきのみ（teamBerry）は、
-//  仲間のきのみの種類と Lv が決まらないのでエナジーにせず、スキルの枠に個数で出す。
+//  きのみゾーンで上がるエナジー（zoneRate）と、きのみバーストで仲間が得るきのみ（teamBerry）は、前提を増やさないようエナジーにせず、
+//  スキルの枠に割合と個数で出す。
 //  スキルの枠の内訳は、上の 2 枠に入らない効果を 1 回あたりの量で持つ（skillRows）。量はスキル Lv ごとの表（期待値）。
 //  表は種族のスキルの英名（ind.base.skill）で引く。オールマイティーはセットしたスキルの英名に替えて引き（effectiveSkill）、アメの行を足す
 
@@ -44,7 +44,7 @@ export const ZONE_MAX = 24;
 /** 1 日の平均で、自分のきのみのエナジーが上がる割合（0〜0.24）。n：その時間帯の発動回数 */
 export const zoneRate = (en, lv, n) => (ZONE_RATE[en] ? Math.min(ZONE_MAX, at(ZONE_RATE[en], lv) * n / 2) / 100 : 0);
 
-// スキルの枠の内訳の行。name はゲームの言い方、reach は右の数の意味を決める補足（"1 匹あたり"、"チーム全体で"、なし）、
+// スキルの枠の内訳の行。name はゲームの言い方、reach は右の数の意味を決める補足（"1 匹あたり"、"チーム全体で"、"ランダムな 1 匹に"、なし）、
 //  unit は単位、sign は "+" か "−"、per はスキル Lv 1 からの 1 回あたりの量（期待値）
 const G = (name, reach, per, unit = "", sign = "+", max = Infinity) => ({ name, reach, per, unit, sign, max }); // max：合計の上限
 const TEAM_BERRY_ROW = (en) => G("仲間のきのみをゲット", "チーム全体で", TEAM_BERRY[en].map((x) => x * TEAM_MATES), "個");
@@ -61,7 +61,7 @@ export const SKILL_ROWS = {
   "Berry Burst (Disguise)": [TEAM_BERRY_ROW("Berry Burst (Disguise)")],
   "Berry Burst (Draco Meteor)": [TEAM_BERRY_ROW("Berry Burst (Draco Meteor)")],
   "Energy for Everyone S (Berry Juice)": [G("げんきを回復", "1 匹あたり", [5, 7, 9, 11, 15, 18]), G("きのみジュースをゲット", "", [0.185, 0.185, 0.185, 0.185, 0.185, 0.185], "個")],
-  "Extra Helpful S": [G("おてつだいがすぐに完了", "チーム全体で", [6, 7, 8, 9, 10, 11, 12], "回")],
+  "Extra Helpful S": [G("おてつだいがすぐに完了", "ランダムな 1 匹に", [6, 7, 8, 9, 10, 11, 12], "回")],
   "Skillful Help S": [G("おてつだいがすぐに完了", "チーム全体で", [3, 3, 4, 4, 5, 6, 7], "回")],
   "Berry Zone (Psystrike)": [G("エスパータイプのきのみのエナジーを上げる", "", ZONE_RATE["Berry Zone (Psystrike)"], "%", "+", ZONE_MAX)], // 1 日の発動の合計（重ねて上限 24%）
   "Helper Boost": [G("おてつだいがすぐに完了", "1 匹あたり", [3, 4, 5, 6, 7, 8], "回")], // 同じタイプ 3 体
