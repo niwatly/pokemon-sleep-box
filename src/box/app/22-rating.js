@@ -1,4 +1,4 @@
-// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）の値と、同じ種族の中の順位（ピラミッドとパーセンタイル）。
+// ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）の値と、同じ種族の中の順位（枠の輪の色の濃さとパーセンタイル）。
 // 値は、きのみの枠がきのみとスキルのエナジー、食材の枠が食材のエナジー、スキルの枠が発動回数（calc/js/energy.js）。
 // 順位は起床中、睡眠中、1 日の 3 つの時間帯で出す。
 // 母集団と省いた式は calc/js/rating.js。画面の数は今の計算（simulate）のまま、順位だけを省いた式で出す（自分の値も同じ式で比べる）。
@@ -74,17 +74,12 @@ async function rankRun(id) {
   }
 }
 
-// 順位の見せ方：ピラミッド（塗りの線の高さ ＝ log10(100 ÷ 上位 %) ÷ 4。50% で下、1% で真ん中、0.01% で頂上）と、
-//  パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。選抜の並び替えにも同じ値を使える）。
+// 順位の見せ方：枠の丸の周りの輪の色（良いほど「良い」の色に濃い。濃さ ＝ log10(100 ÷ 上位 %) ÷ 4。50% で薄く、1% で半分、0.01% で一番濃い）と、
+//  パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。選抜の並び替えにも同じ値を使える）。文字も輪と同じ濃さにする。
 //  表記は「99.8 %ile」。替えるときは rankText だけを直す
 const rankLevel = (top) => Math.max(0.03, Math.min(1, Math.log10(100 / Math.max(top, 0.01)) / 4));
 const rankPct = (top) => Math.min(99.9, Math.max(0, 100 - top)); // 下から何 %（100 は出さない）
 const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;
-function rankPyramid(top) { // 小さいピラミッド（16 × 13）。線の高さが順位
-  const W = 16, H = 13, y = H - rankLevel(top) * (H - 2), hw = (W / 2) * (y / H);
-  return `<svg class="pyr" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="M${W / 2},0 L${W},${H} L0,${H} Z" class="pb"/>`
-    + `<line x1="${(W / 2 - hw - 1).toFixed(1)}" x2="${(W / 2 + hw + 1).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="pm"/></svg>`;
-}
 // 枠の順位の所（data-rank="<k>"）。計算が済むまでは高さだけを取る（産量の高さを変えない）
 function rankHtml(id, k) {
   const r = rankMemo.get(rankKey(id));
@@ -93,10 +88,19 @@ function rankHtml(id, k) {
   const top = r.top[BAND]?.[k];
   if (top == null) return "";
   const pct = rankPct(top);
-  return `${rankPyramid(top)}<span class="odds${pct >= 50 ? "" : " lo"}" data-ms="${Math.round(r.ms)}">${rankText(pct)}</span>`;
+  return `<span class="odds" data-ms="${Math.round(r.ms)}">${rankText(pct)}</span>`;
 }
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
+// 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）
+function rankLv(id, k) {
+  const r = rankMemo.get(rankKey(id)), top = r && !r.err ? r.top[BAND]?.[k] : null;
+  return RANK_KS.includes(k) && top != null ? `${Math.round(rankLevel(top) * 100)}%` : "";
+}
 function rankPatch(id) {
-  for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) el.innerHTML = rankHtml(id, el.dataset.rank);
+  for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) {
+    el.innerHTML = rankHtml(id, el.dataset.rank);
+    const yv = el.closest(".yv"), lv = rankLv(id, el.dataset.rank);
+    if (yv) lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
+  }
 }
 const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; };

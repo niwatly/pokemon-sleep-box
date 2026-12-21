@@ -14,11 +14,10 @@
 .yv { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 button.yv { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-part); }
 button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
-/* 枠の絵（20-detail.js の yRing）：丸の周りの輪で起床中と睡眠中の割合を見せる。今の時間帯でない方は線の色。1 日はどちらも色 */
+/* 枠の絵（20-detail.js の yRing）：丸の周りの一周の輪。同じ種族の中の順位が良いほど「良い」の色に濃い（枠の --lv。22-rating.js）。順位が無い間は線の色 */
 .yring { position: relative; display: grid; place-items: center; width: 50px; height: 50px; }
-.yring svg { position: absolute; inset: 0; transform: rotate(-90deg); } .yring circle { fill: none; stroke-width: 4; transition: stroke var(--duration); }
-.yring .rb { stroke: var(--line); } .yring .ra { stroke: var(--cat3); } .yring .rs { stroke: var(--cat4); }
-.yvals[data-band-on="aw"] .yring .rs, .yvals[data-band-on="sl"] .yring .ra { stroke: var(--line); }
+.yring svg { position: absolute; inset: 0; } .yring circle { fill: none; stroke-width: 5; transition: stroke var(--duration); }
+.yring .rk { stroke: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); }
 .yi { position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); }
 .yi img, .yi .nimg { width: 28px; height: 28px; display: block; }
 /* 食材が 2〜4 種類：絵を 16px にして丸の中に寄せる（2 は斜め、3 は三角、4 は田の字） */
@@ -76,6 +75,12 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .cgrid > .ywork { grid-template-columns: minmax(0, 1fr); } .cgrid > .ywork.slider { grid-template-columns: minmax(0, 1fr) auto; } /* 条件の組の稼働時間の行：名前は左の列（.cl.row）にあるので、行は slider と値だけ */
 .grow { display: flex; justify-content: flex-end; margin-top: calc(-1 * var(--space-2)); } /* 計算レベルの道のすぐ下の右に「育成計画 ›」 */
 @media (prefers-reduced-motion: reduce) { .yring circle { transition: none; } }
+/* 内訳の頭の、起床中と睡眠中の割合の帯（20-detail.js の bandSplit）。今の時間帯でない方は線の色。1 日はどちらも色 */
+.ydet .dband { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.ydet .dband > span:not(.dbbar) { display: inline-flex; align-items: center; gap: 2px; } .ydet .dband svg { width: 12px; height: 12px; }
+.ydet .dbbar { flex: 1; display: flex; gap: 2px; height: 6px; } .ydet .dbbar i { border-radius: 3px; min-width: 2px; }
+.ydet .dbbar .ra { background: var(--cat3); } .ydet .dbbar .rs { background: var(--cat4); }
+.ydet.b-aw .dbbar .rs, .ydet.b-sl .dbbar .ra { background: var(--line); } .ydet.b-aw .dbs, .ydet.b-sl .dba { color: var(--ink3); }
 .dfoot { align-items: center; min-height: var(--touch); } /* 累積といいキャンプチケットの toggle chip。スライダーのすぐ下に左寄せ */
 /* 稼働のスライダーは区切りの見出しの行の中（「起床中 ━━●━ 15.5h 68回」）。押せる高さは --touch のまま、見出しの行が 44px になる */
 /* 稼働のスライダーは、それで変わる産量の下（カードの値の下の 1 行）に置く。上に置くと、動かす指で値が隠れる（
@@ -85,7 +90,6 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .slider output { font-size: var(--text-s); color: var(--ink); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; min-width: 40px; text-align: right; }
 /* 3 枚目への入口（食材活用、確率分布）を起床中のカードの一番下の 1 行に右寄せで並べる。押せる高さ 44px は保つ */
 .slider output.chg, .slider .pl.chg { color: var(--act); } /* 既定から変えた今の値 */
-/* 枠の同じ種族の中の順位（22-rating.js）：小さいピラミッドとパーセンタイルを 1 行に。順位が出る前も高さを取り、産量の高さを変えない */
-.yv .yrk { display: flex; align-items: center; gap: 4px; height: 16px; }
-.yv .yrk .pyr { display: block; } .pyr .pb { fill: var(--line); } .pyr .pm { stroke: var(--act); stroke-width: 2; stroke-linecap: round; } .pyr .pd { fill: var(--act); stroke: var(--surface); stroke-width: 1.5; }
-.yv .yrk .odds { font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 16px; white-space: nowrap; } .yv .yrk .odds.lo { color: var(--ink3); font-weight: var(--weight-medium); } /* 下から 50% に届かないときは薄く */
+/* 枠の同じ種族の中の順位（22-rating.js）：パーセンタイルを 1 行に。文字も輪と同じ濃さ（良いほど「良い」の色、悪いほど薄い灰）。順位が出る前も高さを取り、産量の高さを変えない */
+.yv .yrk { display: flex; align-items: center; height: 16px; }
+.yv .yrk .odds { font-size: var(--text-xs); font-weight: var(--weight-bold); line-height: 16px; white-space: nowrap; color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); }

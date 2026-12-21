@@ -73,14 +73,18 @@ function yieldCols(id) {
   return { H, cols, kinds, ind, ctx };
 }
 // 数の行（稼働のスライダーで差し替える所。data-res）：絵、値、順位。どの枠も押せるボタンで、押すと値の行の下に内訳が開く
-// 枠の絵：丸の周りの輪が起床中（太陽の色）と睡眠中（月の色）の割合。今の時間帯でない方は線の色に沈める（.yvals[data-band-on]）。
-//  食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
-const RING_R = 23, RING_C = 2 * Math.PI * RING_R;
-function yRing(img, r, multi = 0) {
-  const a = (RING_C * r).toFixed(1), b = (RING_C * (1 - r)).toFixed(1);
-  return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rb" cx="25" cy="25" r="${RING_R}"/>`
-    + `<circle class="ra" cx="25" cy="25" r="${RING_R}" stroke-dasharray="${a} ${RING_C.toFixed(1)}"/><circle class="rs" cx="25" cy="25" r="${RING_R}" stroke-dasharray="${b} ${RING_C.toFixed(1)}" stroke-dashoffset="-${a}"/></svg>`
+// 枠の絵：丸の周りの輪は一周閉じ、同じ種族の中の順位が良いほど「良い」の色に濃くする（色は 22-rating.js が枠の --lv に書く。計算が済むまでは線の色）。
+//  起床中と睡眠中の割合は内訳の頭の帯（bandSplit）に出す。食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
+const RING_R = 22.5;
+function yRing(img, multi = 0) {
+  return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rk" cx="25" cy="25" r="${RING_R}"/></svg>`
     + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span></span>`;
+}
+// 内訳の頭の、起床中と睡眠中の割合の帯。今の時間帯でない方は線の色に沈める（.ydet.b-aw、.ydet.b-sl）
+function bandSplit(o, H) {
+  const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, pa = Math.round(r * 100);
+  return `<div class="dband" role="img" aria-label="起床中 ${pa}%、睡眠中 ${100 - pa}%"><span class="dba">${SUN}<b>${pa}%</b></span>`
+    + `<span class="dbbar"><i class="ra" style="flex:${r.toFixed(3)}"></i><i class="rs" style="flex:${(1 - r).toFixed(3)}"></i></span><span class="dbs"><b>${100 - pa}%</b>${MOON}</span></div>`;
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" };
@@ -89,9 +93,9 @@ function resultCells(id) {
   if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
   preQ("detail", [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id)]); // 中身だけ置く。「?」は切り替えの右（resultView）
   const cell = (o) => {
-    const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5;
-    const inner = `${yRing(o.img, r, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // 同じ種族の中の順位（22-rating.js）
-    return `<button type="button" class="yv" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
+    const inner = `${yRing(o.img, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // 同じ種族の中の順位（22-rating.js）
+    const lv = rankLv(id, o.k); // 順位の濃さ（22-rating.js）
+    return `<button type="button" class="yv"${lv ? ` style="--lv:${lv}"` : ""} data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;
@@ -111,8 +115,9 @@ const DLAB_MIN = 0.15;
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
-  const c = cond(id), { H, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
-  const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${right}</div>`;
+  const c = cond(id), { H, cols, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
+  const col = cols.find((o) => o.k === DET);
+  const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${right}</div>${col ? bandSplit(col, H) : ""}`;
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
     const bs = h.berrySkill ?? 0, rows = [dRow(bi, "きのみ", "", fmtQ(h.berry - bs), "個")];
