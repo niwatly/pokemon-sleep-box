@@ -1,6 +1,6 @@
 {
- "bundle": "img-1739c2b1.tar.gz",
- "bundle_sha256": "1739c2b1638ff7b00cc5c48d6e011de16b7cb060eb311eb70f1bbc236b253dbf",
+ "bundle": "img-86d3b83f.tar.gz",
+ "bundle_sha256": "86d3b83fc128bf9a1ee9ba813c10c7f2edde0e16ee3fbd8f34048cb9ca38c45d",
  "files": [
   {
    "path": "berry/bug.webp",
@@ -1379,6 +1379,14 @@
    "sha256": "1cd2e38cc602a71fc066015a4730f7f284c409ba0c3fb75c2e4c7df9a008821b"
   },
   {
+   "path": "pk-shiny/0872.webp",
+   "sha256": "1a818845d7f70f075c582eda5bd1072cf146d0cdefd8e467f2d82fb96217a0f0"
+  },
+  {
+   "path": "pk-shiny/0873.webp",
+   "sha256": "8547c23af865e47a5130e6d24d187f67dff9cc804098cbbefbafdbf7ed10aeb0"
+  },
+  {
    "path": "pk-shiny/0906.webp",
    "sha256": "cf621d88712843e0fd5c7cdd7e53bd1fd3fe0a1667095905120a93ad8e380da4"
   },
@@ -1493,6 +1501,10 @@
   {
    "path": "pk-shiny/9006_SphealHoliday.webp",
    "sha256": "ebdc14e4166d8a0bb82880a44a0277088f6d374d05e2306ce031740d17118c53"
+  },
+  {
+   "path": "pk-shiny/9009_RioluHoliday.webp",
+   "sha256": "4d670ce12195274e76aba84b2a01c6fdf416613112cdad6a38fc888b91c2274d"
   },
   {
    "path": "pk/0001.webp",
@@ -2371,6 +2383,14 @@
    "sha256": "99606b7a3fbbff238dbd822fde1aae5ce35343b1cecac3135ebfa4e72f66730a"
   },
   {
+   "path": "pk/0872.webp",
+   "sha256": "c4e0f7e473f6a5b7b20746ccc4a595f973f683f9f11c2a5502945042a7918e31"
+  },
+  {
+   "path": "pk/0873.webp",
+   "sha256": "096087490a59e6a1ed71cf5aae449145d5b877d6cd65338ca2abce9748361c10"
+  },
+  {
    "path": "pk/0906.webp",
    "sha256": "7277880a64ab4c2b53424261757a80f4c82b0afe334dec9ed8ba92b1f6a8905a"
   },
@@ -2489,6 +2509,10 @@
   {
    "path": "pk/9007_PikachuCaptain.webp",
    "sha256": "ac92f6d9a51010b4502416b4ba248a6d8fb24e190e912766a793f7ffb8c9563d"
+  },
+  {
+   "path": "pk/9009_RioluHoliday.webp",
+   "sha256": "0e20f73989bcbcc0ea4a63ad863b7906d0811b16accc88b0a1c336eb25068712"
   },
   {
    "path": "skill/berry-burst.webp",
@@ -2950,6 +2974,7 @@
   "メリープ": "pk/0179.webp",
   "モウカザル": "pk/0391.webp",
   "モココ": "pk/0180.webp",
+  "モスノウ": "pk/0873.webp",
   "モロバレル": "pk/0591.webp",
   "モンメン": "pk/0546.webp",
   "ヤドキング": "pk/0199.webp",
@@ -2960,6 +2985,7 @@
   "ヤルキモノ": "pk/0288.webp",
   "ユキカブリ": "pk/0459.webp",
   "ユキノオー": "pk/0460.webp",
+  "ユキハミ": "pk/0872.webp",
   "ヨーギラス": "pk/0246.webp",
   "ライコウ": "pk/0243.webp",
   "ライチュウ": "pk/0026.webp",
@@ -2971,6 +2997,7 @@
   "ラティオス": "pk/0381.webp",
   "ラルトス": "pk/0280.webp",
   "リオル": "pk/0447.webp",
+  "リオル (ホリデー)": "pk/9009_RioluHoliday.webp",
   "リザード": "pk/0005.webp",
   "リザードン": "pk/0006.webp",
   "リーフィア": "pk/0470.webp",
@@ -3205,6 +3232,7 @@
   "メリープ": "pk-shiny/0179.webp",
   "モウカザル": "pk-shiny/0391.webp",
   "モココ": "pk-shiny/0180.webp",
+  "モスノウ": "pk-shiny/0873.webp",
   "モロバレル": "pk-shiny/0591.webp",
   "モンメン": "pk-shiny/0546.webp",
   "ヤドキング": "pk-shiny/0199.webp",
@@ -3215,6 +3243,7 @@
   "ヤルキモノ": "pk-shiny/0288.webp",
   "ユキカブリ": "pk-shiny/0459.webp",
   "ユキノオー": "pk-shiny/0460.webp",
+  "ユキハミ": "pk-shiny/0872.webp",
   "ヨーギラス": "pk-shiny/0246.webp",
   "ライコウ": "pk-shiny/0243.webp",
   "ライチュウ": "pk-shiny/0026.webp",
@@ -3226,6 +3255,7 @@
   "ラティオス": "pk-shiny/0381.webp",
   "ラルトス": "pk-shiny/0280.webp",
   "リオル": "pk-shiny/0447.webp",
+  "リオル (ホリデー)": "pk-shiny/9009_RioluHoliday.webp",
   "リザード": "pk-shiny/0005.webp",
   "リザードン": "pk-shiny/0006.webp",
   "リーフィア": "pk-shiny/0470.webp",

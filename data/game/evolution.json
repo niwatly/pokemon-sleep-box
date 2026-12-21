@@ -910,6 +910,14 @@
   "Whimsicott": {
    "family": 546,
    "stage": 1
+  },
+  "Snom": {
+   "family": 872,
+   "stage": 0
+  },
+  "Frosmoth": {
+   "family": 872,
+   "stage": 1
   }
  }
 }

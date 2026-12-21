@@ -1,5 +1,5 @@
 {
-"count": 255,
+"count": 258,
 "species": [
 {
 "id": 1,
@@ -5484,6 +5484,36 @@
 "name_ja": "リオル"
 },
 {
+"id": 447,
+"name": "Riolu (Holiday)",
+"type": "fighting",
+"specialty": "Skills",
+"skill": "Skillful Help S",
+"frequency": 2900,
+"ingRate": 25.8,
+"skillRate": 4.5,
+"carryLimit": 18,
+"evolutionCount": -1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "nuts",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "potato",
+"c2": 2,
+"c3": 3
+},
+"ing3": {
+"name": "egg",
+"c3": 4
+},
+"name_ja": "リオル (ホリデー)"
+},
+{
 "id": 448,
 "name": "Lucario",
 "type": "fighting",
@@ -7715,6 +7745,66 @@
 "c3": 7
 },
 "name_ja": "エルフーン"
+},
+{
+"id": 872,
+"name": "Snom",
+"type": "ice",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 5800,
+"ingRate": 15.4,
+"skillRate": 4.6,
+"carryLimit": 8,
+"evolutionCount": 0,
+"evolutionLeft": 1,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "nuts",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "honey",
+"c3": 5
+},
+"name_ja": "ユキハミ"
+},
+{
+"id": 873,
+"name": "Frosmoth",
+"type": "ice",
+"specialty": "Skills",
+"skill": "Energy for Everyone S",
+"frequency": 3100,
+"ingRate": 17.6,
+"skillRate": 5.1,
+"carryLimit": 16,
+"evolutionCount": 1,
+"evolutionLeft": 0,
+"exp": 600,
+"ing1": {
+"name": "coffee",
+"c1": 1,
+"c2": 2,
+"c3": 4
+},
+"ing2": {
+"name": "nuts",
+"c2": 3,
+"c3": 5
+},
+"ing3": {
+"name": "honey",
+"c3": 5
+},
+"name_ja": "モスノウ"
 }
 ]
 }
