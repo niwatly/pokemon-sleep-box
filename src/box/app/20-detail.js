@@ -123,20 +123,24 @@ function detailBody(id) {
   // きのみと食材の行の値はエナジーで、足すと枠の値になる。名前の下に個数（1 個のエナジーは「?」）
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
-    const bs = h.berrySkill ?? 0, rows = [dRow(bi, "きのみ", `${fmtQ(h.berry - bs)} 個`, fmtE((h.berry - bs) * p.per))];
-    if (bs >= 0.05) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のきのみ`, `${fmtQ(bs)} 個`, fmtE(bs * p.per)));
+    // スキルで得たきのみがあれば、出どころを名前の括弧に書き分ける（食材の列の「おてつだい」「スキル」と同じ言葉）
+    const bs = h.berrySkill ?? 0, two = bs >= 0.05, rows = [dRow(bi, two ? "きのみ（おてつだい）" : "きのみ", `${fmtQ(h.berry - bs)} 個`, fmtE((h.berry - bs) * p.per))];
+    if (two) rows.push(dRow(bi, "きのみ（スキル）", `${fmtQ(bs)} 個`, fmtE(bs * p.per)));
     if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), lb, `${fmtS(h.skill)} 回`, fmtE(p.skill)));
     return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
   }
   if (DET === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind);
     const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
-    // 行は おてつだいで持ってきた分。スキルで得た分（食材ゲット・セレクト、おてつだいサポート・ブーストの自分の分）は「<スキル>の食材」の 1 行にまとめる（きのみと同じ）
+    // 食材ごとの列を横に並べる（列は上から絵、エナジー、個数）。スキルで得た分（食材ゲット・セレクト、おてつだいサポート・ブーストの自分の分）があれば、
+    // 行を「おてつだい」と「スキル」の 2 段に分ける（無い食材の升目は —）
     const sk = h.skKind ?? {}, own = (k) => (h.byKind[k] ?? 0) - (sk[k] ?? 0);
-    const rows = ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), `<span data-v="dk-${k}">${fmtQ(own(k))}</span> 個`, fmtE(own(k) * ingE(k))));
-    const skN = Object.values(sk).reduce((x, y) => x + y, 0);
-    if (skN >= 0.05) rows.push(dRow(skillImg(ctx.skillName, 24), `${skillLabel(ctx.skillName)}の食材`, `${fmtQ(skN)} 個`, fmtE(Object.entries(sk).reduce((x, [k, v]) => x + v * ingE(k), 0))));
-    return `<div class="ydet b-${BAND}">${head(side)}<div class="drows">${rows.join("")}</div></div>`;
+    const two = Object.values(sk).reduce((x, y) => x + y, 0) >= 0.05;
+    const cell = (q, k, tag = "") => q >= 0.05 ? `<span class="dmc"><b>${fmtE(q * ingE(k))}</b><small>${tag}${fmtQ(q)}${tag ? "</span>" : ""} 個</small></span>` : `<span class="dmc"><b class="dmz">—</b></span>`;
+    const heads = ks.map((k) => `<span class="dmh"><img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="24" height="24"></span>`);
+    const line = (lab, f) => (two ? `<span class="dml">${lab}</span>` : "") + ks.map(f).join("");
+    const mx = `<div class="dmx${two ? " two" : ""}" style="--n:${ks.length}">${two ? "<span></span>" : ""}${heads.join("")}${line("おてつだい", (k) => cell(own(k), k, `<span data-v="dk-${k}">`))}${two ? line("スキル", (k) => cell(sk[k] ?? 0, k)) : ""}</div>`;
+    return `<div class="ydet b-${BAND}">${head(side)}${mx}</div>`;
   }
   const a = sim(id, c.lv, "awake", c.awake);
   const d = BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
