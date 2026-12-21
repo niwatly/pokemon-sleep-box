@@ -75,16 +75,24 @@ function yieldCols(id) {
 }
 // 数の行（稼働のスライダーで差し替える所。data-res）：絵、値、順位。どの枠も押せるボタンで、押すと値の行の下に内訳が開く
 // 枠の絵：丸の周りの輪は一周閉じ、同じ種族の中の順位が良いほど「良い」の色に濃くする（色は 22-rating.js が枠の --lv に書く。計算が済むまでは線の色）。
-//  起床中と睡眠中の割合は内訳の頭の帯（bandSplit）に出す。食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
+//  起床中と睡眠中の割合は、内訳を開いているとき時間帯の切り替えのボタンの中（bandEm）に出す。食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
 const RING_R = 22.5;
 function yRing(img, multi = 0) {
   return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rk" cx="25" cy="25" r="${RING_R}"/></svg>`
     + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span></span>`;
 }
-// 内訳の見出しの右の、起床中と睡眠中の割合（太陽と月と %）。今の時間帯でない方は薄く（.ydet.b-aw、.ydet.b-sl）
-function bandSplit(o, H) {
-  const aw = o.v(H.aw), sl = o.v(H.sl), pa = Math.round((aw + sl > 0 ? aw / (aw + sl) : 0.5) * 100);
-  return `<span class="dband" aria-label="起床中 ${pa}%、睡眠中 ${100 - pa}%"><span class="dba">${SUN}${pa}%</span><span class="dbs">${MOON}${100 - pa}%</span></span>`;
+// 開いている枠の、起床中と睡眠中の割合（%。起床中の分）。時間帯の切り替えのボタンの中に出す（detBandPct）
+function bandPct(o, H) {
+  const aw = o.v(H.aw), sl = o.v(H.sl);
+  return Math.round((aw + sl > 0 ? aw / (aw + sl) : 0.5) * 100);
+}
+// 内訳を開いていれば、その枠の割合（{ aw, sl }。%）。閉じていれば null
+function detBandPct(id) {
+  if (!DET) return null;
+  const { H, cols } = yieldCols(id), col = cols.find((o) => o.k === DET);
+  if (!col) return null;
+  const pa = bandPct(col, H);
+  return { aw: pa, sl: 100 - pa };
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
@@ -117,11 +125,10 @@ const DLAB_MIN = 0.15;
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
-  const c = cond(id), { H, cols, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
-  const col = cols.find((o) => o.k === DET);
+  const c = cond(id), { H, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
   PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
-  // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。頭の行は起床中と睡眠中の割合と、右に入口
-  const head = (right) => `<div class="gh">${col ? bandSplit(col, H) : ""}${right}</div>`;
+  // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。頭の行は右の入口だけ（起床中と睡眠中の割合は、時間帯の切り替えのボタンの中。resultView）
+  const head = (right) => (right ? `<div class="gh">${right}</div>` : "");
   // きのみと食材の行の値はエナジーで、足すと枠の値になる。名前の下に個数（1 個のエナジーは「?」）
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
@@ -210,7 +217,8 @@ function patchResult(id) {
   const v = $("detail").querySelector("[data-res]"); if (v) v.innerHTML = resultCells(id);
   const s = $("detail").querySelector("[data-res2]"); if (s) s.innerHTML = detailBody(id);
   const c = cond(id), hc = { aw: sim(id, c.lv, "awake", c.awake).helps, sl: sim(id, c.lv, "sleep", c.sleep).helps }; // 切り替えのボタンの中のおてつだいの回数
-  for (const b of ["aw", "sl"]) { const e = $("detail").querySelector(`[data-v="hp${b}"]`); if (e) e.textContent = `${hc[b]}回`; }
+  const sp = detBandPct(id); // 開いている枠の割合
+  for (const b of ["aw", "sl"]) { const e = $("detail").querySelector(`[data-v="hp${b}"]`); if (e) e.textContent = `${hc[b]}回`; const m = $("detail").querySelector(`[data-v="hs${b}"]`); if (m && sp) m.textContent = `${sp[b]}%`; }
 }
 const sech = (t, right = "") => `<div class="sh sech"><h3>${t}</h3>${right ? `<span class="end">${right}</span>` : ""}</div>`; // section の見出し（src/ds.css の .sh）
 function resultView(p) {
@@ -220,8 +228,10 @@ function resultView(p) {
   const q = `<button class="qb" type="button" data-pre="detail" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button>`; // 中身は resultCells が PRE.detail に置く
   return `<section class="yld" aria-label="産量"><div data-res>${resultCells(id)}</div>
     <div class="ydetw" id="ydet" data-h="ydet" data-res2>${detailBody(id)}</div>
-    <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small></button>`).join("")}</div>${q}</div></section>`;
+    <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small>${bandEm(id, b)}</button>`).join("")}</div>${q}</div></section>`;
 }
+// 時間帯の切り替えのボタンの中の、開いている枠の割合（内訳を閉じていれば出さない）
+const bandEm = (id, b) => { const s = detBandPct(id); return s ? `<em class="bpc" data-v="hs${b}">${s[b]}%</em>` : ""; };
 // 計算レベルの選び方：育成計画の道（長さはアメの数、塗りは手持ちのアメ、点の下にそこまでのアメの数）の点を押す
 //  //  せいかくが未登録などで道が組めない個体だけ、区切りのボタン
 function lvPick(p, lvs, ok) {
