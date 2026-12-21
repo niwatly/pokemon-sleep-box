@@ -35,7 +35,7 @@ function navSnap() {
   const scroll = {};
   for (const el of panes.children) if (el.id && el.scrollTop) scroll[el.id] = Math.round(el.scrollTop);
   return { v: NAV_V, at: new Date().toISOString(), flow: h.flow || "ind", pane: h.pane || "list", ind: current, cond: current != null && st[current] ? { ...st[current] } : null,
-    third, tickets, napCandy, cumul, camp: CAMP, sneaky: SNEAKY, spd: SPD, gfix: GOLDFIX, scroll, fam: candFam, fto: candTo, cc: { ...candCond }, ck: candLens, cls: Math.round($("cand").querySelector(".clst")?.scrollTop ?? 0) };
+    third, tickets, napCandy, cumul, camp: CAMP, sneaky: SNEAKY, spd: SPD, scroll, fam: candFam, fto: candTo, cc: { ...candCond }, ck: candLens, cls: Math.round($("cand").querySelector(".clst")?.scrollTop ?? 0) };
 }
 // すぐ書く（隠れるとき、閉じるとき）。戻し終えるまでは書かない（読み込んだ直後の一覧で、保存してあったものを上書きしないように）
 function navSaveNow() {
@@ -77,7 +77,6 @@ function navApply(s) {
   // いいキャンプチケット。前の版の保存は、開いていた個体の条件（s.cond.camp）に持っていた
   if (typeof s.sneaky === "boolean") setSneaky(s.sneaky);
   if (typeof s.spd === "number") setSpd(s.spd);
-  if (Number.isInteger(s.gfix)) setGoldFix(s.gfix);
   if (typeof s.camp === "boolean") setCampAll(s.camp, { uc5: false }); else if (typeof s.cond?.camp === "boolean") setCampAll(s.cond.camp, { uc5: false }); // 開く前なので食材活用には渡さない
   if (s.cond) delete s.cond.camp;
   if (typeof s.napCandy === "boolean") setNapCandy(s.napCandy);

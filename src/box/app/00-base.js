@@ -12,7 +12,6 @@
 //  CAMP（00）：setCampAll（食材活用にも渡す。05 の復元は uc5: false）。05、35 の candEvent、50 の campChanged、70 の data-act（camp、sim-reset、camp3）
 //  SNEAKY（00）：setSneaky。05、35 の candEvent、70 の data-act（sneaky、sim-reset）
 //  SPD（00）：setSpd。05、35 の candEvent、70 の data-act（sim-reset）と change（data-spd）。3 つを一度に外すのは envReset（00。35 の openCand と戻す、70 の一覧から個体を開くときと戻す）
-//  GOLDFIX（00）：setGoldFix。05 の復元、70 の data-gfix
 //  BAND LVSEC DET（00）：setBand（35 の openDetailFromCand、70 の data-band）、setLvsec・setDet（70）
 //  tickets napCandy cumul（00）：setTickets・setNapCandy（05、30 の growthSet）、setCumul（05、70 の data-act="cumul"）
 //  slide（00）：slideTo、stopSlide（05 の navApply が滑りを止める）
@@ -106,11 +105,6 @@ let CAMP = false;
 // いいキャンプチケット（アプリ全体で 1 つ）を変えるのはこれだけ。隠している食材活用にも渡す（uc5: false は食材活用から来た知らせ）
 const setCampAll = (v, { uc5 = true } = {}) => { CAMP = v; if (uc5) uc5Api()?.setCamp(v); };
 let SNEAKY = false; // 常時いつのまに育成
-// 順位の母集団で、早い枠から金のサブスキルが確定する枠の数（フレンドメダルの確定枠。0〜3）。持ち主の遊び方で決まる値なので、アプリ全体で 1 つ。
-//  仮定ではないので、戻すアイコンでは戻さず、仮定の印も付けない。初めは 1
-let GOLDFIX = 1;
-const GOLDFIX_MAX = 3;
-function setGoldFix(v) { GOLDFIX = Math.max(0, Math.min(GOLDFIX_MAX, v)); }
 const cond = (id) => (st[id] ??= { awake: U.DEFAULTS.awake_min, sleep: U.DEFAULTS.sleep_min, lv: null, ...GROW_DEF });
 // 育成の条件の既定：たねも進化ブーストもなし、進化は既定（evo: null。最終進化が 1 つならそれ、複数なら進化させない）、眠った時間は今の値。
 //  一覧から個体を開き直すと既定に戻す（70-actions.js）

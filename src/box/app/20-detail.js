@@ -272,11 +272,10 @@ const simWork = (band, aw, sl, key) => {
 //   work は稼働時間の行、reset は戻すアイコンの受け口、def は開いたときのままか（戻すアイコンを押せない形に）
 // 戻すアイコン（仮定をすべて外す）。おてつだいは section の見出しの右端、選抜は環境の行の右端
 const resetBtn = (attr, def) => `<button type="button" class="creset" ${attr} aria-label="仮定をすべて外す"${def ? " disabled" : ""}></button>`;
-//   rank は「順位」の行（おてつだいの金の確定枠。選抜には無い）
-const simCond = ({ grow, camp, sneaky, spd, hb = "", rank = "", work, reset, def }) => `<div class="cgrid">
+const simCond = ({ grow, camp, sneaky, spd, hb = "", work, reset, def }) => `<div class="cgrid">
     <span class="cl">育成<br>ﾌﾞｰｽﾄ</span><div class="tchips" role="group" aria-label="育成ブースト">${grow}</div>
     <span class="cl">環境</span><div class="tchips" role="group" aria-label="環境"><button type="button" class="tchip${CAMP ? " chg" : ""}" ${camp} aria-pressed="${CAMP}">いいキャンプチケット</button><button type="button" class="tchip${SNEAKY ? " chg" : ""}" ${sneaky} aria-pressed="${SNEAKY}">常時いつのまに育成</button>${simSpd(spd)}${hb}${reset ? resetBtn(reset, def) : ""}</div>
-    ${rank}${work}</div>`;
+    ${work}</div>`;
 //  simHelpBonus：おてつだいボーナスの数の increment chip（個体を読めなければ出さない）
 const simHelpBonus = (id) => {
   let ind; try { [ind] = loadInd(id); } catch (e) { return ""; }
@@ -307,9 +306,7 @@ function condView(p) {
   const evo = ge.opts ? simEvo("data-gevo", ge.opts, evNow, evNow === p.species_ja ? "なし" : evNow, evNow !== p.species_ja) : simEvoNone("この先の進化が無く、進化を戻す計算はしない"); // 押せない形で薄く
   // おてつだいボーナス：チームの数の increment chip。中立（初めの値）は個体自身の開放分で、それより減らせない
   const hb = simHelpBonus(id);
-  // 順位：比べる相手のサブスキルで、早い枠から金が確定する枠の数（アプリ全体で 1 つ。仮定の印は付けない）
-  const rank = `<span class="cl">順位</span><div class="tchips" role="group" aria-label="順位">${counterChip("data-gfix", "金の確定枠", GOLDFIX, { min: 0, max: GOLDFIX_MAX, unit: "枠" })}</div>`;
-  const simBody = simCond({ rank, grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", hb, work });
+  const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", hb, work });
   const pane = (k, html) => `<div class="lvp" data-lvp="${k}"${(k === "lv") === lv ? "" : " inert"}>${html}</div>`;
   return `<section class="cnd" aria-label="${lv ? "レベリング" : "シミュレーション"}">${sech(`<span class="lvt"><span${lv ? ' aria-hidden="true"' : ""}>シミュレーション</span><span${lv ? "" : ' aria-hidden="true"'}>レベリング</span></span>${tg}${lv ? preQ("growth", PRE.growth || []) : ""}`, resetBtn('data-act="sim-reset"', detIsDef(id)))}<div class="ccard">${lvPick(p, lvs, ok)}<div class="lvsw">${pane("sim", simBody)}${pane("lv", lvBody)}</div></div></section>`;
 }
@@ -319,6 +316,6 @@ function yieldPre(id) {
   const out = ["スキル天井込で計算", "起床中は常にげんき 81 以上を維持する仮定で計算", "睡眠中はげんき 100 から減る仮定で計算"];
   if (!SNEAKY) out.push("起床中はおてつだいの度に回収する仮定で計算"); // 真っ白ミントは chip（使用済みは押せない chip）に出ているので書かない
   out.push("きのみと食材はエナジーで表示（スキルのエナジーはきのみに含む。フィールドのボーナスと料理は含めない）"); // 22-rating.js の yieldVal
-  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置（サブスキルの色は 1 枠ごとに金 14・青 33・白 53%。「金の確定枠」の数だけ、早い枠から金にする。ただしこの子の早い枠が金でなければ、そこから先は確定枠を当てない）。スキル Lv は相手も同じとし、スキルレベルアップは数えない（睡眠中は所持数が平均の速さで埋まる仮定で概算）");
+  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置（サブスキルの色は 1 枠ごとに金 14・青 33・白 53%。フレンドメダルの金の確定枠は、きのみの順位で 1 枠、食材とスキルの順位で 0 枠とし、きのみでは相手の 1 枠目を金にする。ただしこの子の 1 枠目が金でなければ当てない）。スキル Lv は相手も同じとし、スキルレベルアップは数えない（睡眠中は所持数が平均の速さで埋まる仮定で概算）");
   return out;
 }
