@@ -60,9 +60,14 @@ function yieldCols(id) {
   const c = cond(id), H = helpBands(id, c.lv), ctx = skillCtx(id), [ind] = loadInd(id);
   const kinds = Object.entries(H.day.byKind).filter(([, v]) => v >= 0.05).sort((x, y) => y[1] - x[1]).map(([k]) => k);
   const ii = (k, px) => `<img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="${px}" height="${px}">`;
+  // スキルの分が入る枠は、丸の中にスキルの絵も寄せる（食材が 2 種類以上のときと同じ置き方。きのみ＋スキル、食材＋スキル）
+  const feed = skillFeeds(ind), sk16 = skillImg(ctx.skillName, 16);
+  const bImg = feed.b && sk16 ? ctx.berryIcon(16) + sk16 : ctx.berryIcon(28);
+  const iKs = kinds.slice(0, feed.i && sk16 ? 3 : 4), iN = iKs.length + (feed.i && sk16 ? 1 : 0);
+  const iImg = iN > 1 ? iKs.map((k) => ii(k, 16)).join("") + (feed.i && sk16 ? sk16 : "") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`;
   const cols = [
-    { k: "b", label: "きのみのエナジー", img: ctx.berryIcon(28), v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
-    { k: "i", label: "食材のエナジー", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 16)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: Math.min(kinds.length, 4), v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
+    { k: "b", label: "きのみのエナジー", img: bImg, multi: feed.b && sk16 ? 2 : 0, v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
+    { k: "i", label: "食材のエナジー", img: iImg, multi: iN, v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
     ...(skillShownOf(ind) ? [{ k: "s", label: "スキルの発動回数", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS }] : []),
   ];
   return { H, cols, kinds, ind, ctx };

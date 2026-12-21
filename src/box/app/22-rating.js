@@ -24,6 +24,8 @@ function yieldVal(h, k, ind) {
   return EN.bandEnergy(h, EN.unitEnergy(ind), ING_E).ing;
 }
 // スキルの枠を出すか（きのみか食材の枠に入る効果だけのスキルは出さない。calc/js/effects.js）
+// スキルの分がきのみの枠（スキルのエナジー、仲間のきのみ、きのみゾーン）や食材の枠（食材ゲット、食材セレクト）に入るか
+const skillFeeds = (ind) => { const f = fxOf(ind); return { b: EN.skillEnergy(f.eff, f.lv ?? 1) > 0 || FX.teamBerry(f.eff, f.lv ?? 1) > 0 || FX.zoneRate(f.eff, f.lv ?? 1, 1) > 0, i: /^Ingredient (Magnet|Draw) S|^Cooking Assist S \(Bulk Up\)/.test(f.eff) }; };
 const skillShownOf = (ind) => { const f = fxOf(ind); return FX.skillShown(f.en, f.vt); };
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
