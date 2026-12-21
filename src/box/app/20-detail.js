@@ -29,7 +29,8 @@ function skillCtx(id) {
   const skillName = vt ? `オールマイティー（${vt}）` : ms.name;
   const [kind, per] = U.skillItems(skillName, ms.level);
   const ingKeys = [...new Set(ind.ingredients.filter((g) => g.key && ind.level >= g.slot_level).map((g) => g.key))];
-  return { ind, kind, per, skillName, lv: ms.level, ingKeys, berryIcon: (px) => berryImg({ species_ja: ind.base?.name_ja ?? rows.find((r) => r.p.id === id).p.species_ja }, px) }; // 進化でタイプが変われば、進化後のきのみ
+  const spJa = ind.base?.name_ja ?? rows.find((r) => r.p.id === id).p.species_ja;
+  return { ind, kind, per, skillName, lv: ms.level, ingKeys, berryIcon: (px) => berryImg({ species_ja: spJa }, px), berryName: EN.BERRY_JA[SP_BY[spJa]?.type] ?? "きのみ" }; // 進化でタイプが変われば、進化後のきのみ
 }
 
 // ── おてつだい結果──
@@ -86,7 +87,7 @@ function bandSplit(o, H) {
   return `<span class="dband" aria-label="起床中 ${pa}%、睡眠中 ${100 - pa}%"><span class="dba">${SUN}${pa}%</span><span class="dbs">${MOON}${100 - pa}%</span></span>`;
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
-const DET_NAME = { b: "きのみエナジーの内訳", i: "食材エナジーの内訳", s: "スキルの内訳" };
+const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
 function resultCells(id) {
   const { H, cols } = yieldCols(id), h = H[BAND];
   if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
@@ -119,13 +120,14 @@ function detailBody(id) {
   const c = cond(id), { H, cols, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
   const col = cols.find((o) => o.k === DET);
   PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
-  const head = (right) => `<div class="gh">${DET_NAME[DET]}${col ? bandSplit(col, H) : ""}${right}</div>`;
+  // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。頭の行は起床中と睡眠中の割合と、右に入口
+  const head = (right) => `<div class="gh">${col ? bandSplit(col, H) : ""}${right}</div>`;
   // きのみと食材の行の値はエナジーで、足すと枠の値になる。名前の下に個数（1 個のエナジーは「?」）
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
-    // スキルで得たきのみがあれば、出どころを名前の括弧に書き分ける（食材の列の「おてつだい」「スキル」と同じ言葉）
-    const bs = h.berrySkill ?? 0, two = bs >= 0.05, rows = [dRow(bi, two ? "きのみ（おてつだい）" : "きのみ", `${fmtQ(h.berry - bs)} 個`, fmtE((h.berry - bs) * p.per))];
-    if (two) rows.push(dRow(bi, "きのみ（スキル）", `${fmtQ(bs)} 個`, fmtE(bs * p.per)));
+    // 名前はきのみの名前。スキルで得たきのみがあれば、出どころを名前の括弧に書き分ける（食材の列の「おてつだい」「スキル」と同じ言葉）
+    const bn = ctx.berryName, bs = h.berrySkill ?? 0, two = bs >= 0.05, rows = [dRow(bi, two ? `${bn}（おてつだい）` : bn, `${fmtQ(h.berry - bs)} 個`, fmtE((h.berry - bs) * p.per))];
+    if (two) rows.push(dRow(bi, `${bn}（スキル）`, `${fmtQ(bs)} 個`, fmtE(bs * p.per)));
     if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), lb, `${fmtS(h.skill)} 回`, fmtE(p.skill)));
     return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
   }

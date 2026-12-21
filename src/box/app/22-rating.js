@@ -37,7 +37,7 @@ const rankLater = () => new Promise((r) => setTimeout(r, 0));
 const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 // 比べる相手のサブスキルで、早い枠から金が確定する枠の数（フレンドメダルの金の確定枠）。枠ごとに決めて固定する：
 //  きのみは 1 枠（きのみの数S など、早い枠の金で差がつく）、食材とスキルは 0 枠。ただしこの子の早い枠から続く金の数より多くは当てない
-//  （calc/js/rating.js の population の gold と leadingGold。確定枠の計算は 0〜3 を受けられるまま残す）
+//  （calc/js/rating.js の reweight と leadingGold。確定枠の計算は 0〜3 を受けられるまま残す）
 const RANK_GOLD = { b: 1, i: 0, s: 0 };
 
 // 時間帯ごとの値（helpBand と同じ足し方）を、省いた式で出す。返り値は [aw の b, i, s, sl の b, i, s, day の b, i, s]
@@ -53,26 +53,23 @@ async function rankRun(id) {
   rankBusyKey = key;
   try {
     const t0 = performance.now(), c = cond(id), [ind] = loadInd(id);
-    // 確定枠の数が同じ枠をまとめ、その数ごとに母集団を作って回す（多くて 2 つ）
-    const lead = RK.leadingGold(rowP(id).subskills), groups = new Map();
-    RANK_KS.forEach((k, ki) => { const g = Math.min(RANK_GOLD[k], lead); groups.set(g, [...(groups.get(g) ?? []), ki]); });
-    const mine = rankVals(ind, c.awake, c.sleep), top = { aw: {}, sl: {}, day: {} };
-    let n = 0, tick = performance.now();
-    for (const [gold, kis] of groups) {
-      const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold }), W = 9;
-      const vals = Array.from({ length: W }, () => new Float64Array(pop.length)), ws = pop.map((m) => m.w);
-      n += pop.length;
-      for (let i = 0; i < pop.length; i++) {
-        const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep));
-        for (let j = 0; j < W; j++) vals[j][i] = v[j];
-        if (performance.now() - tick > 12) {
-          await rankLater();
-          if (gen !== rankGen) return; // 後から別の計算が始まった
-          tick = performance.now();
-        }
+    // 母集団は確定枠なし（0 枠）で作り、値は 1 回だけ出す。確定枠を当てる枠（きのみ）は、同じ相手の重みだけを付け直す（RK.reweight）
+    const lead = RK.leadingGold(rowP(id).subskills);
+    const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: 0 }), W = 9, n = pop.length;
+    const mine = rankVals(ind, c.awake, c.sleep), vals = Array.from({ length: W }, () => new Float64Array(n)), ws0 = pop.map((m) => m.w);
+    let tick = performance.now();
+    for (let i = 0; i < n; i++) {
+      const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep));
+      for (let j = 0; j < W; j++) vals[j][i] = v[j];
+      if (performance.now() - tick > 12) {
+        await rankLater();
+        if (gen !== rankGen) return; // 後から別の計算が始まった
+        tick = performance.now();
       }
-      ["aw", "sl", "day"].forEach((b, bi) => { kis.forEach((ki) => { top[b][RANK_KS[ki]] = RK.topPercent(vals[bi * 3 + ki], ws, mine[bi * 3 + ki]); }); });
     }
+    const wsOf = RANK_KS.map((k) => { const g = Math.min(RANK_GOLD[k], lead); return g ? RK.reweight(U, ind, pop, { gold: g }) : ws0; });
+    const top = {};
+    ["aw", "sl", "day"].forEach((b, bi) => { top[b] = {}; RANK_KS.forEach((k, ki) => { top[b][k] = RK.topPercent(vals[bi * 3 + ki], wsOf[ki], mine[bi * 3 + ki]); }); });
     const ms = performance.now() - t0;
     rankMemo.set(key, { top, ms, n });
     console.log(`[rank] ${id} ${n} 組 ${Math.round(ms)}ms`);

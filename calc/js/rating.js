@@ -4,7 +4,7 @@
 //  せいかくとサブスキルだけが違う個体の全部。せいかくは 25 通りを等分、サブスキルは開いた枠（SUBSKILL_UNLOCKS のうち Lv 以下）ごとに
 //  等級を 金 14%・青 33%・白 53% で引き（残りの無い等級は外して割り直す）、その等級の中のまだ持っていないものから等分に 1 つ引く。
 //  スキル Lv は相手も個体の今の Lv にそろえ、スキルレベルアップのサブスキルは順位に数えない（金種を節約するためのもので、個体の強さとは見ない）。
-//  フレンドメダルの金の確定枠（早い枠から金が確定する枠の数）は population の gold で受ける。画面は枠ごとに固定し、
+//  フレンドメダルの金の確定枠（早い枠から金が確定する枠の数）は population の gold か reweight で受ける。画面は枠ごとに固定し、
 //  きのみの順位は 1 枠、食材とスキルの順位は 0 枠で母集団を作る（src/box/app/22-rating.js の RANK_GOLD）。個体の早い枠から続く金の数より多くは当てない
 //
 // 計算を省く前提（順位だけに使う。画面の数は simulate のまま）：
@@ -166,6 +166,15 @@ export function population(U, ind, { hb = 0, relevant = SLEEP_SUBS, gold = 0 } =
     for (const n of nats) out.push({ w: s.w * n.w, nature: n.nature, subs: s.names, skillLv, helpBonus });
   }
   return out;
+}
+
+/** 同じ母集団の相手に、別の確定枠の数（gold）での重みを付け直す（population の w と同じ並び）。
+ *  確定枠が多い母集団の組は、少ない母集団の組の一部なので、値は 1 回だけ計算して重みだけを替えれば足りる（無い組の重みは 0） */
+export function reweight(U, ind, pop, { relevant = SLEEP_SUBS, gold = 0 } = {}) {
+  const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
+  const sw = new Map(subskillGroups(k, relevant, Math.min(gold, k)).map((s) => [s.names.join("|"), s.w]));
+  const nw = new Map(natureGroups(U).map((n) => [n.nature, n.w]));
+  return pop.map((m) => (sw.get(m.subs.join("|")) ?? 0) * nw.get(m.nature));
 }
 
 /** 起床中だけの母集団（population の relevant を AWAKE_SUBS にしたもの） */

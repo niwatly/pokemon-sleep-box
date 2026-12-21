@@ -185,3 +185,14 @@ test("食材ゲットで並びにない食材は other に入り、食材のエ�
   close(h.other, 20);
   close(EN.bandEnergy(h, { berry: 0, skill: 0 }, { honey: 100, a: 10, b: 40 }).ing, 20 * 100);
 });
+
+test("確定枠の重みの付け直し（reweight）は、確定枠つきの母集団の重みと同じ", () => {
+  const p = data.db.pokemon.find((x) => { try { return U.loadIndividual(data, x.id)[0].level >= 25; } catch (e) { return false; } });
+  const [ind] = U.loadIndividual(data, p.id), pop0 = RK.population(U, ind, { gold: 0 });
+  for (const gold of [1, 2]) {
+    const w = RK.reweight(U, ind, pop0, { gold }), pop = RK.population(U, ind, { gold });
+    const byKey = new Map(pop.map((m) => [`${m.subs.join("|")}/${m.nature}`, m.w]));
+    pop0.forEach((m, i) => close(w[i], byKey.get(`${m.subs.join("|")}/${m.nature}`) ?? 0));
+    close(w.reduce((a, x) => a + x, 0), 1);
+  }
+});

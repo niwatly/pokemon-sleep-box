@@ -10,6 +10,12 @@ export const BERRY_BASE = {
   normal: 28, fire: 27, water: 31, electric: 25, grass: 30, ice: 32, fighting: 27, poison: 32, ground: 29,
   flying: 24, psychic: 26, bug: 24, rock: 30, ghost: 26, dragon: 35, dark: 31, steel: 33, fairy: 26,
 };
+// タイプごとのきのみの名前（内訳の行に出す）
+export const BERRY_JA = {
+  normal: "キーのみ", fire: "ヒメリのみ", water: "オレンのみ", electric: "ウブのみ", grass: "ドリのみ", ice: "チーゴのみ",
+  fighting: "クラボのみ", poison: "カゴのみ", ground: "フィラのみ", flying: "シーヤのみ", psychic: "マゴのみ", bug: "ラムのみ",
+  rock: "オボンのみ", ghost: "ブリーのみ", dragon: "ヤチェのみ", dark: "ウイのみ", steel: "ベリブのみ", fairy: "モモンのみ",
+};
 export function berryEnergy(type, level) {
   const b0 = BERRY_BASE[type];
   if (b0 == null || !(level > 0)) return 0;
