@@ -1,5 +1,5 @@
 // メインスキルの効果の振り分け（おてつだいの産量の 3 枠：きのみ、食材、スキル）と、スキルの枠の内訳の行。JS だけ。calc/py には無い。
-//  きのみか食材の枠に入る効果だけを持つスキル（エナジーチャージ、食材ゲットなど）は、スキルの枠を出さない（skillShown）。
+//  きのみか食材の枠に入る効果だけを持つスキル（エナジーチャージ、食材セレクト）は、スキルの枠を出さない（skillShown）。
 //  きのみの枠には、きのみゾーンで自分のきのみが増える分（zoneRate）も入る。きのみバーストで仲間が得るきのみ（teamBerry）は、
 //  仲間のきのみの種類と Lv が決まらないのでエナジーにせず、スキルの枠に個数で出す。
 //  スキルの枠の内訳は、上の 2 枠に入らない効果を 1 回あたりの量で持つ（skillRows）。量はスキル Lv ごとの表（期待値）。
@@ -17,10 +17,11 @@ export const effectiveSkill = (en, vt) => (en === "Versatile" && vt && VERSATILE
 const at = (t, lv) => t[Math.max(1, Math.min(lv ?? 1, t.length)) - 1];
 
 // きのみの枠だけ、食材の枠だけ、または両方にだけ効くスキル（スキルの枠を出さない）。
-//  きのみゾーンは仲間のエスパータイプのきのみにも、きのみバーストは仲間のきのみにも効くので、ここに入れずスキルの枠を出す
+//  きのみゾーンは仲間のエスパータイプのきのみにも、きのみバーストは仲間のきのみにも効き、食材ゲットは並びにない食材も出すので、
+//  ここに入れずスキルの枠を出す（並びにない食材はエナジーにせず、スキルの内訳に個数で出す）
 const ONLY_TOP = new Set([
   "Charge Strength S", "Charge Strength S (Random)", "Charge Strength S (Stockpile)", "Charge Strength M",
-  "Ingredient Magnet S", "Ingredient Magnet S (Plus)", "Ingredient Draw S", "Ingredient Draw S (Hyper Cutter)",
+  "Ingredient Draw S", "Ingredient Draw S (Hyper Cutter)",
 ]);
 /** スキルの枠を出すか。en は種族のスキル（オールマイティーはアメの行があるのでいつも出す） */
 export const skillShown = (en, vt) => en === "Versatile" || !ONLY_TOP.has(effectiveSkill(en, vt));

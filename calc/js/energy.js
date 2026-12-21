@@ -38,11 +38,9 @@ export const unitEnergy = (ind, en = ind.base.skill) => ({ berry: berryEnergy(in
 
 /** 産量（calc/js/box.js の helpSum の結果）をエナジーにする。u：unitEnergy、ingE：食材の key → 1 個のエナジー（すべての食材）。
  *  きのみの枠はきのみ（スキルで得た分を含む）とスキルのエナジー、食材の枠は食材（スキルで得た分を含む）のエナジー。
- *  食材ゲットで並びにない食材（h.other）は、すべての食材から均等に出るので、食材の平均のエナジーで数える */
+ *  食材ゲットで並びにない食材（h.other）は、どの食材が出るかが決まらないのでエナジーにしない（スキルの内訳に個数で出す） */
 export function bandEnergy(h, u, ingE) {
   let ing = 0;
   for (const [k, v] of Object.entries(h.byKind)) ing += v * (ingE[k] ?? 0);
-  const es = Object.values(ingE);
-  if (h.other > 0 && es.length) ing += h.other * es.reduce((a, b) => a + b, 0) / es.length;
   return { berry: h.berry * u.berry + h.skill * u.skill, ing };
 }

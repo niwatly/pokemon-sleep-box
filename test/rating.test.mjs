@@ -107,8 +107,8 @@ test("産量のエナジー：きのみの枠はきのみとスキル、食材�
 // スキルの効果の振り分け（calc/js/effects.js）
 import * as FX from "../calc/js/effects.js";
 test("きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さない", () => {
-  for (const en of ["Charge Strength S", "Ingredient Magnet S", "Ingredient Draw S"]) assert.equal(FX.skillShown(en, null), false, en);
-  for (const en of ["Berry Burst", "Berry Burst (Draco Meteor)", "Berry Zone (Psystrike)", "Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
+  for (const en of ["Charge Strength S", "Ingredient Draw S"]) assert.equal(FX.skillShown(en, null), false, en);
+  for (const en of ["Ingredient Magnet S", "Ingredient Magnet S (Plus)", "Berry Burst", "Berry Burst (Draco Meteor)", "Berry Zone (Psystrike)", "Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
   assert.equal(FX.skillShown("Versatile", "エナジーチャージS"), true); // オールマイティーはアメの行があるのでいつも出す
 });
 test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量", () => {
@@ -138,20 +138,17 @@ test("相手のスキル Lv は個体の今の Lv にそろえ、スキルレベ
   }
 });
 
-test("銀種がオンなら、相手のサブスキルも銀種で上げてから比べる", () => {
+test("銀種は自分だけに当て、相手のサブスキルは抽選のまま比べる", () => {
   const p = data.db.pokemon.find((x) => x.nature && x.level >= 25);
   const [ind] = BX.detailIndividual({ U, data }, p, 70, { ...BX.DETAIL_NEUTRAL, silver: true }, {});
-  const pop = RK.population(U, ind, { silver: true });
-  assert.ok(pop.length > 0);
-  for (const m of pop) for (const n of ["おてつだいスピードS", "スキル確率アップS", "食材確率アップS"]) {
-    assert.ok(!(m.subs.includes(n) && !m.subs.includes(n.replace(/S$/, "M"))), `${m.subs} に上げられる ${n} が残る`);
-  }
+  const pop = RK.population(U, ind);
+  assert.ok(pop.some((m) => m.subs.includes("おてつだいスピードS") && !m.subs.includes("おてつだいスピードM")), "相手に上げる前の S が残る");
 });
 
-test("食材ゲットで並びにない食材は other に入り、食材のエナジーは平均で数える", () => {
+test("食材ゲットで並びにない食材は other に入り、食材のエナジーには入れない", () => {
   const a = { ...BX.SIM0, ing_from_help: { honey: 10 }, ing_from_skill_total: 30, helps: 1 };
   const h = BX.helpSum({ U }, a, BX.SIM0, { any: 3 }, 0, 0);
   close(h.byKind.honey, 20); // 10 ＋ 30 ÷ 3
   close(h.other, 20);
-  close(EN.bandEnergy(h, { berry: 0, skill: 0 }, { honey: 100, a: 10, b: 40 }).ing, 20 * 100 + 20 * 50);
+  close(EN.bandEnergy(h, { berry: 0, skill: 0 }, { honey: 100, a: 10, b: 40 }).ing, 20 * 100);
 });

@@ -106,10 +106,8 @@ const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span>`; };
 // 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
 const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span class="dic">${img}</span>` : ""}<span class="dnm">${name}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b><span class="dun">${unit}</span></div>`;
-// 決まった食材を指さない行の絵（食材ゲットで並びにない食材）。ゲームの絵を使わない
 // 分布の棒で回数と割合の文字を出す区切りの下限。375px の幅で 10% の区切りは文字が隣と詰まるので 15% から
 const DLAB_MIN = 0.15;
-const OTHER_IC = `<span class="dother" aria-hidden="true">…</span>`;
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
@@ -126,7 +124,6 @@ function detailBody(id) {
     const ks = kinds.length ? kinds : Object.keys(h.byKind);
     const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
     const rows = ks.map((k) => dRow(`<img src="${imgUrl(`ing/${k}.webp`)}" alt="" width="24" height="24">`, esc(U.INGREDIENT_JA[k] || k), "", `<span data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</span>`, "個"));
-    if ((h.other ?? 0) >= 0.05) rows.push(dRow(OTHER_IC, "その他の食材", "", fmtQ(h.other), "個")); // 食材ゲットで並びにない食材
     return `<div class="ydet b-${BAND}">${head(side)}<div class="drows">${rows.join("")}</div></div>`;
   }
   const a = sim(id, c.lv, "awake", c.awake);
@@ -137,6 +134,7 @@ function detailBody(id) {
   const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
   const rows = FX.isCopySkill(f.en, f.vt) ? [`<p class="dnone">出るスキルで効果が変わるので、効果の量は出さない</p>`]
     : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(Math.min(r.max ?? Infinity, r.per * h.skill))}`, r.unit));
+  if ((h.other ?? 0) >= 0.05) rows.push(dRow("", "その他の食材をゲット", "", `+${fmtFx(h.other)}`, "個")); // 食材ゲットで並びにない食材
   const side = aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : "";
   return `<div class="ydet b-${BAND}">${head(side)}<div class="dsk"><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= DLAB_MIN).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div>${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}</div>`;
 }
@@ -150,16 +148,17 @@ function detPre(id, k, h, ind, ctx) {
   } else if (k === "i") {
     out.push("食材 1 個のエナジーは食材ごとの基本の値（料理は含めない）");
     out.push(...skillPre(id).filter((x) => x.startsWith("食材") || x.includes("すべての食材")));
-    if ((h.other ?? 0) > 0) out.push("その他の食材は、食材ゲットで出る食材の並びにない食材。エナジーはすべての食材の平均で数える");
+    if ((h.other ?? 0) > 0) out.push("食材ゲットで出る、食材の並びにない食材は数えない（スキルの内訳に個数で出す）");
   } else {
     const fx = FX.skillRows(f.en, f.vt, f.lv);
     for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（スキル Lv${f.lv}${r.reach ? `、${r.reach}` : ""}）`);
     if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは 1 回に仲間 4 匹へ 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個。きのみの種類と Lv は仲間ごとに違うので、エナジーにせず個数で出し、きのみの枠の値と順位には入れない`);
+    if ((h.other ?? 0) > 0) out.push("その他の食材は、食材ゲットで出る食材の並びにない食材。どの食材が出るかが決まらないので、エナジーにせず個数で出し、食材の枠の値と順位には入れない");
     if (FX.isCopySkill(f.en, f.vt)) out.push("ゆびをふるとスキルコピーは、どのスキルがどの割合で出るかを確かめていないので、効果の量を出さない");
     out.push("量はスキル Lv ごとの表から出した期待値。確率で起きる効果は確率を掛けた値");
     out.push("チーム全体では、効果が仲間に分かれて届く量の合計。仲間は自分を含めて 5 匹の仮定");
   }
-  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置。スキル Lv は相手も同じとし、スキルレベルアップは数えない");
+  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置。スキル Lv は相手も同じとし、スキルレベルアップは数えない。銀種と真っ白ミントは自分だけに当て、相手には当てない");
   return out;
 }
 // 計算の前提のうち、スキルに効く行：

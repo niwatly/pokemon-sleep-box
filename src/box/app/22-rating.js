@@ -47,7 +47,7 @@ async function rankRun(id) {
   rankBusyKey = key;
   try {
     const t0 = performance.now(), c = cond(id), [ind] = loadInd(id);
-    const pop = RK.population(U, ind, { hb: c.hb ?? 0, silver: !!c.silver }), W = 9;
+    const pop = RK.population(U, ind, { hb: c.hb ?? 0 }), W = 9;
     const mine = rankVals(ind, c.awake, c.sleep), vals = Array.from({ length: W }, () => new Float64Array(pop.length)), ws = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < pop.length; i++) {

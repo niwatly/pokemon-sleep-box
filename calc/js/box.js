@@ -77,7 +77,7 @@ export function helpSum({ U }, a, z, cands, per, gb = U.greatBerry(a, z).day) {
   }
   const xing = xh > 0 && nh > 0 ? xh * (sum(a.ing_from_help) + sum(z.ing_from_help)) / nh : 0;
   // きのみはスキル（きのみバーストなど、自分が得る分）も足す
-  // other：食材ゲットで並びにない食材の個数（byKind と ing には入れない。エナジーは食材の平均で数える。calc/js/energy.js の bandEnergy）
+  // other：食材ゲットで並びにない食材の個数（byKind と ing には入れず、エナジーにもしない。スキルの内訳に個数で出す）
   return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind, other: cands?.any ? pool - drawn : 0 };
 }
 
