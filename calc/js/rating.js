@@ -3,7 +3,7 @@
 // 比べる相手（母集団）：開いた個体と、種族、Lv、食材の並び、計算の条件（進化、たね、キャンチケなど）が同じで、
 //  せいかくとサブスキルだけが違う個体の全部。せいかくは 25 通りを等分、サブスキルは開いた枠（SUBSKILL_UNLOCKS のうち Lv 以下）ごとに
 //  等級を 金 14%・青 33%・白 53% で引き（残りの無い等級は外して割り直す）、その等級の中のまだ持っていないものから等分に 1 つ引く。
-//  スキル Lv は、個体のスキルレベルアップの分を引いた Lv に、相手のスキルレベルアップの分を足す（最大で打ち切る。金種ならいつも最大）。
+//  スキル Lv は相手も個体の今の Lv にそろえ、スキルレベルアップのサブスキルは順位に数えない（金種を節約するためのもので、個体の強さとは見ない）。
 //
 // 計算を省く前提（順位だけに使う。画面の数は simulate のまま）：
 //  1. 起床中の数に効かないサブスキル（睡眠EXPボーナスなど）とせいかくの違いはまとめ、出る確率を足して 1 回だけ計算する
@@ -12,7 +12,7 @@
 //  3. 睡眠中は、1 回あたりの平均の個数で所持数が埋まる前提（ばらつきは無視）。満杯の後はきのみだけを持ち、スキルの抽選は無い。
 //     スキルの発動は、満杯までのおてつだいで当たった回数を待機の上限で打ち切った平均。天井は数えない
 //  (2026-12-20 の試しで、simulate との上位 % の差は起床中 0.02 ポイント以内、睡眠中と 1 日は最大 2.4 ポイント)
-import { SUBSKILL_UNLOCKS, SKILL_LEVEL_SUBS, skillMaxLevel, silverSeedsFull } from "./resolver.js";
+import { SUBSKILL_UNLOCKS, silverSeedsFull } from "./resolver.js";
 
 // サブスキルと等級（1 金、2 青、3 白）
 export const SUB_TIER = {
@@ -23,7 +23,8 @@ export const SUB_TIER = {
 export const TIER_WEIGHT = { 1: 0.14, 2: 0.33, 3: 0.53 };
 const SUBS = Object.keys(SUB_TIER);
 // 起床中の数に効くサブスキル（所持数は起床中に満杯にならないので効かない）
-export const AWAKE_SUBS = ["きのみの数S", "おてつだいボーナス", "スキルレベルアップM", "スキルレベルアップS", "おてつだいスピードM", "おてつだいスピードS",
+//  スキルレベルアップは数えない（相手のスキル Lv は個体の今の Lv にそろえる。population の注釈）
+export const AWAKE_SUBS = ["きのみの数S", "おてつだいボーナス", "おてつだいスピードM", "おてつだいスピードS",
   "食材確率アップM", "食材確率アップS", "スキル確率アップM", "スキル確率アップS"];
 
 // 睡眠中の数にも効くサブスキル（所持数の上限）。母集団はこれで組を分け、起床中も同じ組で数える
@@ -135,7 +136,6 @@ export function topPercent(vals, ws, mine) {
   return tot ? 100 * (above + eq / 2) / tot : 50;
 }
 
-const slUp = (names) => names.reduce((a, n) => a + (SKILL_LEVEL_SUBS[n] ?? 0), 0);
 // 銀種をフルに使った後のサブスキル（画面の条件で銀種がオンのとき、相手にも当てる。自分は loadIndividual が当てている）。
 //  組の中は開いた枠のサブスキルだけなので、どれも上げられる。上がり方が 1 通りに決まらなければそのまま
 function silverNames(names) {
@@ -143,16 +143,16 @@ function silverNames(names) {
 }
 
 /** 母集団の組（個体を替える中身と重み）。ind は画面の条件で作った個体（loadIndividual の結果）。
- *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、opts.gold：金種（スキル Lv はいつも最大）、opts.silver：銀種（相手のサブスキルも上げる）、
+ *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、opts.silver：銀種（相手のサブスキルも上げる）、
  *  opts.relevant：組を分けるサブスキル（既定は睡眠中も数える SLEEP_SUBS。起床中だけなら AWAKE_SUBS で組が減る） */
-export function population(U, ind, { hb = 0, gold = false, silver = false, relevant = SLEEP_SUBS } = {}) {
+export function population(U, ind, { hb = 0, silver = false, relevant = SLEEP_SUBS } = {}) {
   const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
   const subs = subskillGroups(k, relevant), nats = natureGroups(U);
-  const base = ind.main_skill.level - slUp(ind.activeSubskills), max = Math.max(ind.main_skill.level, skillMaxLevel(ind.main_skill.name));
+  // スキル Lv は相手も個体の今の Lv（スキルレベルアップの分を含む画面の Lv）にそろえる。引き算をしないので、最大で打ち切った Lv でもずれない
+  const skillLv = ind.main_skill.level;
   const out = [];
   for (const s0 of subs) {
     const s = silver ? { ...s0, names: silverNames(s0.names) } : s0;
-    const skillLv = gold ? ind.main_skill.level : Math.min(base + slUp(s.names), max);
     const helpBonus = Math.min(U.HELP_BONUS_MAX, Math.max(s.names.includes("おてつだいボーナス") ? 1 : 0, hb ?? 0));
     for (const n of nats) out.push({ w: s.w * n.w, nature: n.nature, subs: s.names, skillLv, helpBonus });
   }

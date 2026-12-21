@@ -22,7 +22,7 @@ test("サブスキルの組の重みは足して 1 になり、効かないも�
     for (const x of g) assert.ok(x.names.every((n) => RK.AWAKE_SUBS.includes(n)));
   }
   assert.equal(RK.subskillGroups(0).length, 1);
-  assert.equal(RK.subskillGroups(4).length * RK.natureGroups(U).length, 5018); // 2026-12-20 の試しの数
+  assert.equal(RK.subskillGroups(4).length * RK.natureGroups(U).length, 2119); // スキルレベルアップを数えないので 2026-12-20 の試しの 5,018 より少ない
 });
 
 test("1 枠目の金の確率は 14%、きのみの数S は金 7 つの 1 つ", () => {
@@ -64,7 +64,7 @@ test("睡眠中の式は、満杯にならない個体で simulate のおてつ�
 });
 
 test("睡眠中も数える母集団は、所持数のサブスキルの分だけ組が増える", () => {
-  assert.equal(RK.subskillGroups(4, RK.SLEEP_SUBS).length * RK.natureGroups(U).length, 14209); // 2026-12-20 の試しの数
+  assert.equal(RK.subskillGroups(4, RK.SLEEP_SUBS).length * RK.natureGroups(U).length, 7306); // スキルレベルアップを数えないので 2026-12-20 の試しの 14,209 より少ない
 });
 
 test("母集団に当てた個体は元に戻り、自分と同じ組なら同じ値", () => {
@@ -124,12 +124,21 @@ test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量",
   assert.equal(FX.isCopySkill("Skill Copy (Transform)", null), true);
 });
 
+test("相手のスキル Lv は個体の今の Lv にそろえ、スキルレベルアップは組に入らない", () => {
+  const p = data.db.pokemon.find((x) => x.nature && x.level >= 25);
+  const [ind] = U.loadIndividual(data, p.id), pop = RK.population(U, ind);
+  for (const m of pop) {
+    assert.equal(m.skillLv, ind.main_skill.level);
+    assert.ok(!m.subs.some((n) => n.startsWith("スキルレベルアップ")), `${m.subs}`);
+  }
+});
+
 test("銀種がオンなら、相手のサブスキルも銀種で上げてから比べる", () => {
   const p = data.db.pokemon.find((x) => x.nature && x.level >= 25);
   const [ind] = BX.detailIndividual({ U, data }, p, 70, { ...BX.DETAIL_NEUTRAL, silver: true }, {});
   const pop = RK.population(U, ind, { silver: true });
   assert.ok(pop.length > 0);
-  for (const m of pop) for (const n of ["おてつだいスピードS", "スキル確率アップS", "食材確率アップS", "スキルレベルアップS"]) {
+  for (const m of pop) for (const n of ["おてつだいスピードS", "スキル確率アップS", "食材確率アップS"]) {
     assert.ok(!(m.subs.includes(n) && !m.subs.includes(n.replace(/S$/, "M"))), `${m.subs} に上げられる ${n} が残る`);
   }
 });
