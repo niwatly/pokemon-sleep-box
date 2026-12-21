@@ -150,7 +150,7 @@ function detailBody(id) {
   let acc = 0; const labs = [];
   const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= DLAB_MIN) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%">${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};--o:${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%">${p >= DLAB_MIN ? `${k}回` : ""}</i>`; });
   const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
-  const rows = FX.isCopySkill(f.en, f.vt) ? [`<p class="dnone">出るスキルで効果が変わるので、効果の量は出さない</p>`]
+  const rows = FX.isCopySkill(f.en, f.vt) ? [] // ゆびをふる・スキルコピーは出るスキルで効果が変わるので、効果の行を置かない（分布だけ）
     : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(Math.min(r.max ?? Infinity, r.per * h.skill))}`, r.unit));
   if ((h.other ?? 0) >= 0.05) rows.push(dRow("", "その他の食材をゲット", "", `+${fmtFx(h.other)}`, "個")); // 食材ゲットで並びにない食材
   const side = aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : "";

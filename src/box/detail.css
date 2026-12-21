@@ -52,7 +52,6 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .ydet .drow > b { font-size: var(--text-m); font-weight: var(--weight-bold); text-align: right; white-space: nowrap; }
 .ydet .dun { font-size: var(--text-s); color: var(--ink2); white-space: nowrap; } /* 単位の列は固定幅（単位の有無で数の右端をずらさない） */
 .ydet .dfx + .dsk { border-top: 1px solid var(--line); padding-top: var(--space-2); } /* 効果と分布の間の 1 本だけ */
-.ydet .dnone { margin: 0; font-size: var(--text-s); color: var(--ink2); }
 .ydet .dings { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--space-5); font-variant-numeric: tabular-nums; } .ydet .dings > span { display: inline-flex; align-items: center; gap: 4px; } .ydet .dings b { font-weight: var(--weight-bold); }
 .ydet > .gh { white-space: nowrap; min-width: 0; } /* 見出しは折らない。右の文が長いときは右の文を省く */
 .ydet .dnote { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; min-height: 0; overflow: clip; text-overflow: ellipsis; } .ydet .dnote b { color: var(--ink); font-weight: var(--weight-medium); } .ydet .dnote .dnt { min-width: 0; overflow: clip; text-overflow: ellipsis; }
