@@ -92,16 +92,25 @@ function rankHtml(id, k) {
   return `<span class="odds" data-ms="${Math.round(r.ms)}">${rankText(pct)}</span>`;
 }
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
-// 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）
-function rankLv(id, k) {
-  const r = rankMemo.get(rankKey(id)), top = r && !r.err ? r.top[BAND]?.[k] : null;
-  return RANK_KS.includes(k) && top != null ? `${Math.round(rankLevel(top) * 100)}%` : "";
-}
+// 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）。99 %ile 以上は輪を控えめにきらめかせる（.yv.hi）
+const RANK_HI = 99;
+function rankTop(id, k) { const r = rankMemo.get(rankKey(id)); return RANK_KS.includes(k) && r && !r.err ? r.top[BAND]?.[k] ?? null : null; }
+const rankLv = (id, k) => { const t = rankTop(id, k); return t != null ? `${Math.round(rankLevel(t) * 100)}%` : ""; };
+const rankHi = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_HI; };
 function rankPatch(id) {
   for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) {
     el.innerHTML = rankHtml(id, el.dataset.rank);
-    const yv = el.closest(".yv"), lv = rankLv(id, el.dataset.rank);
-    if (yv) lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
+    const yv = el.closest(".yv"), k = el.dataset.rank, lv = rankLv(id, k);
+    if (!yv) continue;
+    lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
+    yv.classList.toggle("hi", rankHi(id, k));
   }
+}
+// 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（色は連続で変わるので、範囲の両端の色を帯で見せる）
+const RANK_BANDS = [[0, 50, "500 匹"], [50, 90, "400 匹"], [90, 99, "90 匹"], [99, 99.9, "9 匹"], [99.9, 100, "1 匹"]];
+function rankLegend() {
+  const col = (pct) => `color-mix(in srgb, var(--ok) ${Math.round(rankLevel(Math.max(100 - pct, 0.01)) * 100)}%, var(--line))`;
+  const rows = RANK_BANDS.map(([a, b, n]) => `<tr><td>${a === 0 ? "50 未満" : b === 100 ? `${a} 以上` : `${a}〜${b}`}</td><td><i style="background:linear-gradient(90deg, ${col(a)}, ${col(Math.min(b, 99.99))})"></i></td><td>${n}</td></tr>`).join("");
+  return `輪の色と順位（%ile）の対応。99 以上は輪がきらめく<table class="rkl"><tr><th>%ile</th><th>輪の色</th><th>1,000 匹のうち</th></tr>${rows}</table>`;
 }
 const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; };

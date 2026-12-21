@@ -90,11 +90,13 @@ const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキル�
 function resultCells(id) {
   const { H, cols } = yieldCols(id), h = H[BAND];
   if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
-  preQ("detail", [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id)]); // 中身だけ置く。「?」は切り替えの右（resultView）
+  // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている内訳の前提（detailBody が PRE.ydet に置く）も後ろに足す
+  const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()];
+  preQ("detail", () => [...base, ...(DET && PRE.ydet?.length ? [`<b>${DET_NAME[DET]}</b>`, ...PRE.ydet] : [])]);
   const cell = (o) => {
     const inner = `${yRing(o.img, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // 同じ種族の中の順位（22-rating.js）
-    const lv = rankLv(id, o.k); // 順位の濃さ（22-rating.js）
-    return `<button type="button" class="yv"${lv ? ` style="--lv:${lv}"` : ""} data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
+    const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
+    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}"${lv ? ` style="--lv:${lv}"` : ""} data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;
@@ -104,7 +106,7 @@ const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)
 // 内訳（data-res2。稼働のスライダーで一緒に差し替える）：1 行目に見出しと「?」と右に入口（または睡眠中のいつのまに育成）、その下に中身。高さは中身で決まる
 //  きのみ：おてつだいのきのみの数、スキルで得たきのみの数、スキルのエナジーの縦並び
 //  食材：種類ごとの数の縦並び。睡眠中はいつのまに育成、起床中は「食材活用 ›」
-//  スキル：発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。10% 以上の所の中に回数、下に割合）と、効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
+//  スキル：効果ごとの行（名前、補足、量）と、その下に線 1 本を挟んで発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。15% 以上の所の中に回数、下に割合。効果の行より目立たせない）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
 // 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
@@ -116,7 +118,8 @@ function detailBody(id) {
   if (!DET) return "";
   const c = cond(id), { H, cols, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
   const col = cols.find((o) => o.k === DET);
-  const head = (right) => `<div class="gh">${DET_NAME[DET]}${preQ("ydet", detPre(id, DET, h, ind, ctx))}${col ? bandSplit(col, H) : ""}${right}</div>`;
+  PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
+  const head = (right) => `<div class="gh">${DET_NAME[DET]}${col ? bandSplit(col, H) : ""}${right}</div>`;
   // きのみと食材の行の値はエナジーで、足すと枠の値になる。名前の下に個数（1 個のエナジーは「?」）
   if (DET === "b") {
     const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
@@ -135,13 +138,13 @@ function detailBody(id) {
   const d = BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
   const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((s2, k) => s2 + d[k], 0) || 1, n = ks.length;
   let acc = 0; const labs = [];
-  const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= DLAB_MIN) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%">${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};--o:${Math.round(25 + 75 * (n > 1 ? i / (n - 1) : 1))}%">${p >= DLAB_MIN ? `${k}回` : ""}</i>`; });
+  const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= DLAB_MIN) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%">${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};--o:${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%">${p >= DLAB_MIN ? `${k}回` : ""}</i>`; });
   const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
   const rows = FX.isCopySkill(f.en, f.vt) ? [`<p class="dnone">出るスキルで効果が変わるので、効果の量は出さない</p>`]
     : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(Math.min(r.max ?? Infinity, r.per * h.skill))}`, r.unit));
   if ((h.other ?? 0) >= 0.05) rows.push(dRow("", "その他の食材をゲット", "", `+${fmtFx(h.other)}`, "個")); // 食材ゲットで並びにない食材
   const side = aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : "";
-  return `<div class="ydet b-${BAND}">${head(side)}<div class="dsk"><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= DLAB_MIN).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div>${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}</div>`;
+  return `<div class="ydet b-${BAND}">${head(side)}${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}<div class="dsk"><span class="dskc">発動回数の分布</span><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= DLAB_MIN).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div></div>`;
 }
 // 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
 function detPre(id, k, h, ind, ctx) {
@@ -207,7 +210,7 @@ function resultView(p) {
   const q = `<button class="qb" type="button" data-pre="detail" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button>`; // 中身は resultCells が PRE.detail に置く
   return `<section class="yld" aria-label="産量"><div data-res>${resultCells(id)}</div>
     <div class="ydetw" id="ydet" data-h="ydet" data-res2>${detailBody(id)}</div>
-    <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small></button>`).join("")}</div>${PRE.detail?.length ? q : ""}</div></section>`;
+    <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small></button>`).join("")}</div>${q}</div></section>`;
 }
 // 計算レベルの選び方：育成計画の道（長さはアメの数、塗りは手持ちのアメ、点の下にそこまでのアメの数）の点を押す
 //  //  せいかくが未登録などで道が組めない個体だけ、区切りのボタン
