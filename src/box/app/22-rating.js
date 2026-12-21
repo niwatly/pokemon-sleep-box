@@ -73,7 +73,7 @@ async function rankRun(id) {
 
 // 順位の見せ方：ピラミッド（塗りの線の高さ ＝ log10(100 ÷ 上位 %) ÷ 4。50% で下、1% で真ん中、0.01% で頂上）と、
 //  パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。選抜の並び替えにも同じ値を使える）。
-//  表記は「99.8 %ile」（2026-12-21 持ち主が選んだ。P99.8、パーセンタイル、数だけと比べて）。替えるときは rankText だけを直す
+//  表記は「99.8 %ile」。替えるときは rankText だけを直す
 const rankLevel = (top) => Math.max(0.03, Math.min(1, Math.log10(100 / Math.max(top, 0.01)) / 4));
 const rankPct = (top) => Math.min(99.9, Math.max(0, 100 - top)); // 下から何 %（100 は出さない）
 const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;

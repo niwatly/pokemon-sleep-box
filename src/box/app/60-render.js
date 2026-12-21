@@ -40,7 +40,7 @@ function detailHead(p, pre = "", cls = "") {
   return `${identHead(calcP(p), { L: cond(p.id).lv ?? p.level, side: pre, cls, go: cls ? "" : "info" })}
     ${p.verified ? "" : `<p class="small">未確認の個体（RaenonX の登録値で、古い可能性がある）</p>`}`;
 }
-let DETAIL_PRE = []; // おてつだいの面の計算の前提（計算レベルの仮定）。20-detail.js の uc1View が「?」にまとめる
+let DETAIL_PRE = []; // おてつだいの面の計算の前提（計算レベルの仮定）。20-detail.js の resultCells が preQ で「?」に置く
 function renderDetail() {
   const row = rows.find((r) => r.p.id === current);
   if (!row) { $("detail").innerHTML = REMOVED.has(current) ? removedView(REMOVED.get(current).p) : ""; return; }

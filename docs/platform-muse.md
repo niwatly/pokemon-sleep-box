@@ -14,7 +14,7 @@
 
 | 置き場 | 中身 | 書く人 |
 |---|---|---|
-| 文書 | ボックスの DB の文書（反映待ちの変更、途中から戻す保存、相談、記録）。パスはボックスの DB と同じ | ページ。前回のバックアップの結果 `backup/last` だけはチャットの Muse |
+| 文書 | ボックスの DB の文書（反映待ちの変更、途中から戻す保存、相談、記録）。パスはボックスの DB と同じ | ページ。前回のバックアップの結果 `backup/last` と、お試しモードの `meta/owner` はチャットの Muse |
 | 絵 | 途中から戻す保存が指す絵（id と MIME と中身）。開くときの読み込みが重くならないよう、文書とは分ける | ページ |
 | 読み取りの依頼と答え | 依頼の id、指示の文、絵、答えの文 | 依頼はページ、答えはチャットの Muse（[画像の読み取り](#画像の読み取り)） |
 
@@ -29,6 +29,10 @@
 | `get_frame` | ページ | `{id}` | `{mime, b64}`、無ければ null | 絵を読む |
 | `del_frame` | ページ | `{id}` | なし | 絵を消す |
 | `list_frames`、`clear_frames` | チャットの Muse | なし | 絵の id の一覧、なし | 調べるときと片付けるときだけ |
+
+## 持ち主の判定
+
+ページは `window.claude.use("user")` で閲覧者を得る。`src/host/muse.js` がこの形を作り、その `user` はいつも持ち主を返す。スペースは公開リンクを持たず、開く人はいつも持ち主だからである。
 
 ## 画像の読み取り
 
@@ -45,6 +49,10 @@
 | `get_job` | チャットの Muse | `{id}` | `{text, images}` | 依頼を読む |
 | `put_answer` | チャットの Muse | `{id, text}` | なし | 答えを書く。読めない組は読めなかったと書き、推測で埋めない |
 
+## 絵の保存
+
+ページは `window.claude.use("assets")` で絵を扱う。`src/host/muse.js` の `assets` は、絵をスペースの絵の置き場に `put_frame`、`get_frame`、`del_frame` で置き、`/_blob/<id>` の fetch にそこから答える。開くときの `db_load` を重くしないため、`assets` は絵を DB の文書と分ける。
+
 ## チャットへの知らせ
 
 スペースからはチャットへ知らせる道が無いので、ページが人の手を要るときは、`src/host/muse.js` が `window.claude.hints.ask` に置いた文を「Muse のチャットにこう送ってください」と出す。チャットの Muse は [作業手順書 Muse 版](muse-runbook.md) で、その文に合う節を行う。
@@ -60,6 +68,10 @@
 ## バックアップ
 
 毎朝の自動のバックアップは無く、利用者がチャットで「ボックスをバックアップして」と頼んだときだけ、チャットの Muse が DB の反映待ちの束を利用者のリポジトリの `user/` に当て、結果を `backup/last` に書く（手順は [作業手順書 Muse 版](muse-runbook.md#バックアップ)）。ページはバックアップの面に、反映待ちの数、`backup/last` の前回の結果、チャットに送る文を出す。GitHub のコネクタの書き込みは毎回の承認が要り、無人では終わらない。Muse の定期タスクが承認待ちで止まり、後から承認できるかは確かめていない。
+
+## お試しモード
+
+ページのコードと振る舞いは Claude 版と同じである（[Claude 版の「お試しモード」](platform-claude.md#お試しモード) を参照）。バックアップの面も同じに、チャットに送る文「自分専用モードにして」とコピーのボタンを出す。スペースの DB の文書はページが書くが（前回のバックアップの結果 `backup/last` を除く）、お試しモードの `meta/owner` はチャットの Muse が `db_put` で書く。チャットの Muse は始めたときに `{ version }` を書き、自分専用モードへ移すと `repository` を足す（手順は [作業手順書 Muse 版](muse-runbook.md#お試しで始める)）。
 
 ## 画面の履歴
 
@@ -81,6 +93,10 @@ Muse のアプリは、中の箱が縦に送るページで履歴が動くたび
 - 中身は、入口が置く `div[data-generated-space-root]` を根にして描く（`src/lib/app-surface.js`）
 
 スペースの入口は、`box.bundle.js` を読む前に `window.__spaceActions` に SDK の `createActionClient` の呼び出しを置く（iPhone の Muse アプリはページを独自の scheme で開くので、ページは `window.__spaceActions` があればそちらを使う）。`box.bundle.js` は JS の部品として import せず（中の部品の `require` を解決できず止まる）、文字のまま classic script として読み込む。
+
+## 確かめ方
+
+`npm test` に入る `test/muse.test.mjs` が、`npm run build:muse` の束を偽のスペースで開いて確かめる。開発者は端末での動き（Android と iPhone の Muse アプリ）を、アプリで開いて確かめる。
 
 ## 制約
 

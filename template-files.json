@@ -1,5 +1,5 @@
 {
- "notes": "テンプレートが正本の、どのアプリでも同じファイル。アプリは scripts/template-sync.mjs でこの一覧のファイルを取り込み直す（書き換えない。アプリだけの追記は app の欄の別ファイルに置く）。files でも、アプリの中身が前に取り込んだ版（template.json の commit）のものと違えば上書きせず、--write は止まる（--force で置き換える）。manual は、アプリが中身を足しているので上書きせず、違いだけを出すファイル。アプリだけの差し込み（app）：design-system-app.md（部品の表の「実装」の上書きとアプリだけの部品）、build-app.mjs（build の処理）、lint-names-app.mjs（名前の解析の先）、tokens-app.css（アプリだけのトークン）、ds-app.css（アプリだけの部品の CSS。src/ds.css の後に入る）、mock-claude-app.js（偽の window.claude の足し。裏の計算を待たせる window.__busy も）、routes.json（ページが CDN から読むスクリプトを手元の同じ版で返す対応）、zones.json（区画の決まり）",
+ "notes": "テンプレートが正本の、どのアプリでも同じファイル。アプリは scripts/template-sync.mjs でこの一覧のファイルを取り込み直す（書き換えない。アプリだけの追記は app の欄の別ファイルに置く）。files でも、アプリの中身が前に取り込んだ版（template.json の commit）のものと違えば上書きせず、--write は止まる（--force で置き換える）。manual は、アプリが中身を足しているので上書きせず、違いだけを出すファイル。アプリだけの差し込み（app）：design-system-app.md（部品の表の「実装」の上書きとアプリだけの部品）、build-app.mjs（build の処理）、lint-names-app.mjs（名前の解析の先）、tokens-app.css（アプリだけのトークン）、ds-app.css（アプリだけの部品の CSS。src/ds.css の後に入る）、mock-claude-app.js（偽の window.claude の足し。裏の計算を待たせる window.__busy も）、routes.json（ページが CDN から読むスクリプトを手元の同じ版で返す対応）、zones.json（区画の決まり）、feel-known.json（体感の決まりのうち今は合っていない違反）、journeys.json（通しの導線）",
  "files": [
   ".claude/rules/artifact-runtime.md",
   ".claude/rules/design-system.md",
@@ -20,6 +20,7 @@
   ".claude/rules/design-system/steps.md",
   ".claude/rules/design-system/sticky-action-bar.md",
   ".claude/rules/design-system/tag.md",
+  ".claude/rules/design-system/text-field.md",
   ".claude/rules/design-system/values.md",
   ".claude/rules/design-template.md",
   ".claude/skills/claude-app/SKILL.md",
@@ -30,6 +31,8 @@
   "docs/research/2026-12-02-back-gesture.md",
   "docs/research/2026-12-09-chat-handoff.md",
   "docs/research/2026-12-10-chat-handoff-phone.md",
+  "docs/research/2026-12-10-consult-real-app.md",
+  "docs/research/2026-12-10-ui-review.md",
   "docs/template-sync-runbook.md",
   "docs/writeback-design.md",
   "docs/writeback-runbook.md",
@@ -44,6 +47,8 @@
   "scripts/publish-files.mjs",
   "scripts/state-owners.mjs",
   "scripts/template-sync.mjs",
+  "scripts/walk.mjs",
+  "scripts/writeback-assets.mjs",
   "src/ds.css",
   "src/lib/app-surface.js",
   "src/lib/busy.js",
@@ -61,6 +66,7 @@
   "test/collapse.test.mjs",
   "test/consult.test.mjs",
   "test/dropdown.test.mjs",
+  "test/lib/feel.mjs",
   "test/lib/motion.mjs",
   "test/lib/page.mjs",
   "test/mock-claude.js",
@@ -75,6 +81,7 @@
   ".gitignore",
   "CLAUDE.md",
   "apps.json",
+  "docs/feel-ledger.md",
   "package.json",
   "playwright.config.mjs",
   "src/catalog.html",
@@ -91,6 +98,8 @@
   "src/tokens-app.css",
   "test/mock-claude-app.js",
   "test/routes.json",
-  "test/zones.json"
+  "test/zones.json",
+  "test/feel-known.json",
+  "test/journeys.json"
  ]
 }

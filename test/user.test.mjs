@@ -28,6 +28,7 @@ function makeUpstream() {
   put(w, "app.js", "v1\n");
   put(w, "style.css", "a1\nb\nc\nd\ne\n");
   put(w, "old.js", "消える\n");
+  put(w, ".github/workflows/ci.yml", "ci1\n");
   symlinkSync("app.js", join(w, "link.js")); // 相対の symlink（test/fixtures/db-empty の形）
   put(w, "user.example/owner.json", { repository: "", task_mark: "", url: {} });
   put(w, "user.example/my-pokemon.json", box(0));
@@ -37,6 +38,7 @@ function makeUpstream() {
   put(w, "style.css", "a2\nb\nc\nd\ne\n");
   rmSync(join(w, "old.js"));
   put(w, "new.js", "増える\n");
+  put(w, ".github/workflows/ci.yml", "ci2\n");
   sh(w, "add", "-A"); sh(w, "commit", "-q", "-m", "v0.2.0"); sh(w, "tag", "v0.2.0");
   sh(bare, "init", "-q", "--bare");
   sh(w, "push", "-q", bare, "main", "--tags");
@@ -306,12 +308,13 @@ test("status と custom-commit：upstream を読めなくても止めず、前�
   assert.deepEqual(run(r, gone, "status").custom, ["style.css"]);
 });
 
-test("直しの数え方：test/golden/ の画像と、custom.md に無い古いファイルは数えず、update で版の中身にする", () => {
+test("直しの数え方：test/golden/ の画像、.github/workflows/ のワークフロー、custom.md に無い古いファイルは数えず、update で版の中身にする", () => {
   const up = makeUpstream(), r = makeUser(up);
   run(r, up.bare, "setup", "--repo", "alice/box");
   sh(r, "add", "-A"); sh(r, "commit", "-q", "-m", "セットアップ");
   // Muse のアップデートが書けなかった画像と、消せなかった古いファイル
   put(r, "test/golden/linux/a.png", "古い画像\n");
+  put(r, ".github/workflows/ci.yml", "ci0（Muse が書けず残った古い版）\n");
   put(r, "leftover.js", "古い版のファイル\n");
   // 頼まれた直し（足したファイルは custom.md に名前がある）
   put(r, "style.css", "a1\nb\nc\nd\n自分の色\n");
@@ -324,6 +327,7 @@ test("直しの数え方：test/golden/ の画像と、custom.md に無い古い
   assert.equal(o.custom.committed, true, JSON.stringify(o.custom));
   assert.ok(!existsSync(join(r, "leftover.js")), "古いファイルは消える");
   assert.ok(!existsSync(join(r, "test/golden/linux/a.png")), "画像は版の中身になる");
+  assert.equal(read(r, ".github/workflows/ci.yml"), "ci2\n", "ワークフローは版の中身になる");
   assert.ok(existsSync(join(r, "mine.js")));
   assert.match(read(r, "style.css"), /自分の色/);
 });

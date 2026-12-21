@@ -7,7 +7,7 @@
 //  初めて送るときは許可の確認が出るので、その端末で 1 度送れるまでは送るだけのボタンにし、送れたら通知のリンクで会話を開く
 //  （同じ押す動作で会話を開くと、確認がボックスの画面の裏に隠れたまま会話へ移る。2026-12-10 iPhone のホームのアプリ）。
 //  ページから会話へ知らせる道の無い基盤（Muse）では、窓口が window.claude.hints.ask.consult に「チャットに送る文」を出す。
-//   そのときは文書を書いたうえで、通知でその文を送るよう頼む（askToast、00-base.js）。チャットの側は docs/muse-runbook.md の「相談を読む」。
+//   そのときは文書を書いたうえで、通知でその文を送るよう頼む（askToast、00-base.js）。チャットの側は docs/muse-runbook.md の「相談に答える」。
 //  受け取る側の手順は docs/consult-runbook.md。文書の形（v）を変えたら、手順書も一緒に直す。
 import { consultId, consultHead, consultText, fallbackUrl, canConsult, consultPrep, consultSend } from "./lib/consult.js";
 const CS_CHAT = "__OWNER_CHAT__";

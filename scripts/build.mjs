@@ -120,11 +120,16 @@ function stripCss(css) {
   }
   return dropRanges(css, rs, (s, e) => (/\s/.test(css[s - 1] ?? " ") || /\s/.test(css[e] ?? " ") ? "" : css.slice(s, e)));
 }
+// HTML のコメントを、消した後に新しく「<!--」ができなくなるまで落とす
+function dropComments(s) {
+  for (let prev; prev !== s; ) { prev = s; s = s.replace(/<!--[\s\S]*?-->/g, ""); }
+  return s;
+}
 // ページの <script>（src のものは除く）と <style> の中身のコメントと、その外の HTML のコメントを落とす。label は構文の確かめの名前
 function stripPage(html, label) {
   let n = 0;
-  const parts = html.split(/(<(?:script|style)[^>]*>[\s\S]*?<\/(?:script|style)>)/g); // 奇数番目が <script>／<style> の塊。その外だけ HTML のコメントを落とす
-  html = parts.map((x, i) => (i % 2 ? x : x.replace(/<!--[\s\S]*?-->/g, ""))).join("");
+  const parts = html.split(/(<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)\b[^>]*>)/gi); // 奇数番目が <script>／<style> の塊。その外だけ HTML のコメントを落とす
+  html = parts.map((x, i) => (i % 2 ? x : dropComments(x))).join("");
   return html.replace(/<(script|style)([^>]*)>([\s\S]*?)<\/\1>/g, (all, tag, attrs, body) => {
     if (tag === "style") return `<${tag}${attrs}>${stripCss(body)}</${tag}>`;
     n++;
@@ -176,7 +181,7 @@ for (const name of Object.keys(apps)) {
   html = html.replace(marker, () => `<style>\n${tokens}${tokensApp}</style>`)
     .replace(/__APP_URL_(\w+)__/g, (_, k) => apps[k]?.url ?? "#")
     .replaceAll("__ASSET_V__", assetVersion).replaceAll("__BUILD__", built);
-  [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].forEach(([, attrs, code], i) => {
+  [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)].forEach(([, attrs, code], i) => {
     if (/\bsrc=/.test(attrs) || !code.trim()) return;
     checkSyntax(code, { module: /type=["']?module/.test(attrs), label: `src/${name}.html の <script> ${i + 1} 個目`, dirLabel: joined ? `src/${name}/app/` : null });
   });

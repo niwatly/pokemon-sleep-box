@@ -37,7 +37,7 @@ test("build：作り終えると dist と build.json があり、一時のディ
     assert.ok(existsSync(join(t, "dist/box/uc5/app.js")));
     const stamp = JSON.parse(readFileSync(join(t, "dist/build.json"), "utf8"));
     assert.deepEqual(stamp.apps, ["box", "catalog"]);
-    assert.ok(existsSync(join(t, "dist/catalog/index.html")), "部品のカタログ（2026-11-29 backlog 33 の段 5b）");
+    assert.ok(existsSync(join(t, "dist/catalog/index.html")), "部品のカタログ");
     assert.ok(readFileSync(join(t, "dist/box/index.html"), "utf8").includes(`版 v${readFileSync(join(REPO, "VERSION"), "utf8").trim()}`), "一覧の下の版は VERSION（2026-12-07）");
     assert.ok(!existsSync(join(t, "dist.tmp")) && !existsSync(join(t, "dist.old")));
   } finally { rmSync(t, { recursive: true, force: true }); }
@@ -120,7 +120,7 @@ test("build：ページの JS と CSS のコメントを落とし、ほかは変
     for (const [, css] of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) assert.ok(!css.includes("/*"), css.slice(css.indexOf("/*"), css.indexOf("/*") + 80));
     assert.ok(!readFileSync(join(t, "dist/box/uc5/style.css"), "utf8").includes("/*"));
     // HTML のコメント（<!-- -->）も無い。<script> の中の "<!--" の文字は数えない
-    const outside = html.split(/<(?:script|style)[^>]*>[\s\S]*?<\/(?:script|style)>/g).join("");
+    const outside = html.split(/<(?:script|style)\b[^>]*>[\s\S]*?<\/(?:script|style)\b[^>]*>/gi).join("");
     assert.ok(!outside.includes("<!--"), outside.slice(outside.indexOf("<!--"), outside.indexOf("<!--") + 80));
   } finally { rmSync(t, { recursive: true, force: true }); }
 });
