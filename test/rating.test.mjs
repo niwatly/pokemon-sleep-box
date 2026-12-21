@@ -107,13 +107,17 @@ test("産量のエナジー：きのみの枠はきのみとスキル、食材�
 // スキルの効果の振り分け（calc/js/effects.js）
 import * as FX from "../calc/js/effects.js";
 test("きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さない", () => {
-  for (const en of ["Charge Strength S", "Ingredient Magnet S", "Berry Burst"]) assert.equal(FX.skillShown(en, null), false, en);
-  for (const en of ["Berry Zone (Psystrike)", "Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
+  for (const en of ["Charge Strength S", "Ingredient Magnet S", "Ingredient Draw S"]) assert.equal(FX.skillShown(en, null), false, en);
+  for (const en of ["Berry Burst", "Berry Burst (Draco Meteor)", "Berry Zone (Psystrike)", "Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
   assert.equal(FX.skillShown("Versatile", "エナジーチャージS"), true); // オールマイティーはアメの行があるのでいつも出す
 });
 test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量", () => {
   assert.equal(FX.teamBerry("Berry Burst", 6), 20); // 仲間 4 匹 × 5 個
   assert.equal(FX.teamBerry("Charge Strength S", 6), 0);
+  // 仲間のきのみはきのみの枠に入れず、スキルの枠に個数で出す
+  assert.deepEqual(FX.skillRows("Berry Burst", null, 6).map((r) => [r.name, r.reach, r.unit, r.per]), [["仲間のきのみをゲット", "チーム全体で", "個", 20]]);
+  assert.deepEqual(FX.skillRows("Energy for Everyone S (Lunar Blessing)", null, 1).map((r) => r.name), ["げんきを回復", "仲間のきのみをゲット"]);
+  assert.equal(FX.skillRows("Versatile", "きのみバースト", 3)[0].per, 8); // オールマイティーがセットしたきのみバースト（2 個 × 4 匹）
   assert.equal(FX.zoneRate("Berry Zone (Psystrike)", 6, 10), 0.1); // 2% × 10 回 ÷ 2
   assert.equal(FX.zoneRate("Berry Zone (Psystrike)", 6, 100), 0.24); // 上限 24%
   assert.deepEqual(FX.skillRows("Berry Zone (Psystrike)", null, 6).map((r) => [r.unit, r.per, r.max]), [["%", 2, 24]]); // スキルの枠の行も上限 24%

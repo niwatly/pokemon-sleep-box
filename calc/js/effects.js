@@ -1,6 +1,7 @@
 // メインスキルの効果の振り分け（おてつだいの産量の 3 枠：きのみ、食材、スキル）と、スキルの枠の内訳の行。JS だけ。calc/py には無い。
-//  きのみか食材の枠に入る効果だけを持つスキル（エナジーチャージ、食材ゲット、きのみバーストなど）は、スキルの枠を出さない（skillShown）。
-//  きのみの枠には、きのみバーストで仲間が得るきのみ（teamBerry）と、きのみゾーンで自分のきのみが増える分（zoneRate）も入る。
+//  きのみか食材の枠に入る効果だけを持つスキル（エナジーチャージ、食材ゲットなど）は、スキルの枠を出さない（skillShown）。
+//  きのみの枠には、きのみゾーンで自分のきのみが増える分（zoneRate）も入る。きのみバーストで仲間が得るきのみ（teamBerry）は、
+//  仲間のきのみの種類と Lv が決まらないのでエナジーにせず、スキルの枠に個数で出す。
 //  スキルの枠の内訳は、上の 2 枠に入らない効果を 1 回あたりの量で持つ（skillRows）。量はスキル Lv ごとの表（期待値）。
 //  表は種族のスキルの英名（ind.base.skill）で引く。オールマイティーはセットしたスキルの英名に替えて引き（effectiveSkill）、アメの行を足す
 
@@ -16,16 +17,15 @@ export const effectiveSkill = (en, vt) => (en === "Versatile" && vt && VERSATILE
 const at = (t, lv) => t[Math.max(1, Math.min(lv ?? 1, t.length)) - 1];
 
 // きのみの枠だけ、食材の枠だけ、または両方にだけ効くスキル（スキルの枠を出さない）。
-//  きのみゾーンは仲間のエスパータイプのきのみにも効くので、ここに入れずスキルの枠を出す
+//  きのみゾーンは仲間のエスパータイプのきのみにも、きのみバーストは仲間のきのみにも効くので、ここに入れずスキルの枠を出す
 const ONLY_TOP = new Set([
   "Charge Strength S", "Charge Strength S (Random)", "Charge Strength S (Stockpile)", "Charge Strength M",
   "Ingredient Magnet S", "Ingredient Magnet S (Plus)", "Ingredient Draw S", "Ingredient Draw S (Hyper Cutter)",
-  "Berry Burst", "Berry Burst (Disguise)", "Berry Burst (Draco Meteor)",
 ]);
 /** スキルの枠を出すか。en は種族のスキル（オールマイティーはアメの行があるのでいつも出す） */
 export const skillShown = (en, vt) => en === "Versatile" || !ONLY_TOP.has(effectiveSkill(en, vt));
 
-// きのみバーストなどで仲間 1 匹が得るきのみの数（スキル Lv 1 から）。仲間は 4 匹で、自分と同じ Lv、同じきのみの前提で数える。
+// きのみバーストなどで仲間 1 匹が得るきのみの数（スキル Lv 1 から）。仲間は 4 匹として数える。
 //  仲間のきのみはタイプによらずチームの 4 匹すべてに届く（nitoyon の calculateBerryBurstStrength も 4 匹に同じ数を配る）。
 //  表の数は、チームの同じタイプの種族の数で変わるスキルでは、りゅうせいぐんが 2 種族（ラティアスと一緒）、みかづきのいのりが 1 種族のときの値
 export const TEAM_BERRY = {
@@ -46,6 +46,7 @@ export const zoneRate = (en, lv, n) => (ZONE_RATE[en] ? Math.min(ZONE_MAX, at(ZO
 // スキルの枠の内訳の行。name はゲームの言い方、reach は右の数の意味を決める補足（"1 匹あたり"、"チーム全体で"、なし）、
 //  unit は単位、sign は "+" か "−"、per はスキル Lv 1 からの 1 回あたりの量（期待値）
 const G = (name, reach, per, unit = "", sign = "+", max = Infinity) => ({ name, reach, per, unit, sign, max }); // max：合計の上限
+const TEAM_BERRY_ROW = (en) => G("仲間のきのみをゲット", "チーム全体で", TEAM_BERRY[en].map((x) => x * TEAM_MATES), "個");
 const HEAL_PULSE_BONUS = [1, 1, 2, 2, 2, 3]; // いやしのはどう：ラティオスと一緒のときに増えるおてつだいの回数
 export const SKILL_ROWS = {
   "Charge Energy S": [G("自分のげんきを回復", "", [12, 16, 21, 27, 34, 43])],
@@ -54,7 +55,10 @@ export const SKILL_ROWS = {
   "Energizing Cheer S (Nuzzle)": [G("げんきを回復", "チーム全体で", [9, 12, 16, 20, 27, 35])],
   "Energizing Cheer S (Heal Pulse)": [G("げんきを回復", "チーム全体で", [6, 8, 10, 13, 17, 22].map((x) => x * 2)), G("おてつだいがすぐに完了", "チーム全体で", [1, 2, 2, 3, 4, 4].map((x, i) => (x + HEAL_PULSE_BONUS[i]) * 2), "回")],
   "Energy for Everyone S": [G("げんきを回復", "1 匹あたり", [5, 7, 9, 11, 15, 18])],
-  "Energy for Everyone S (Lunar Blessing)": [G("げんきを回復", "1 匹あたり", [3, 4, 5, 7, 9, 11])],
+  "Energy for Everyone S (Lunar Blessing)": [G("げんきを回復", "1 匹あたり", [3, 4, 5, 7, 9, 11]), TEAM_BERRY_ROW("Energy for Everyone S (Lunar Blessing)")],
+  "Berry Burst": [TEAM_BERRY_ROW("Berry Burst")],
+  "Berry Burst (Disguise)": [TEAM_BERRY_ROW("Berry Burst (Disguise)")],
+  "Berry Burst (Draco Meteor)": [TEAM_BERRY_ROW("Berry Burst (Draco Meteor)")],
   "Energy for Everyone S (Berry Juice)": [G("げんきを回復", "1 匹あたり", [5, 7, 9, 11, 15, 18]), G("きのみジュースをゲット", "", [0.185, 0.185, 0.185, 0.185, 0.185, 0.185], "個")],
   "Extra Helpful S": [G("おてつだいがすぐに完了", "チーム全体で", [6, 7, 8, 9, 10, 11, 12], "回")],
   "Skillful Help S": [G("おてつだいがすぐに完了", "チーム全体で", [3, 3, 4, 4, 5, 6, 7], "回")],

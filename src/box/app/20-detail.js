@@ -99,14 +99,14 @@ function resultCells(id) {
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
 // 内訳（data-res2。稼働のスライダーで一緒に差し替える）：1 行目に見出しと「?」と右に入口（または睡眠中のいつのまに育成）、その下に中身。高さは中身で決まる
-//  きのみ：自分のきのみの数、きのみゾーンの上乗せ、スキルのエナジー、仲間のきのみの数の縦並び
+//  きのみ：自分のきのみの数、きのみゾーンの上乗せ、スキルのエナジーの縦並び
 //  食材：種類ごとの数の縦並び。睡眠中はいつのまに育成、起床中は「食材活用 ›」
 //  スキル：発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。10% 以上の所の中に回数、下に割合）と、効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span>`; };
 // 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
 const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span class="dic">${img}</span>` : ""}<span class="dnm">${name}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b><span class="dun">${unit}</span></div>`;
-// 決まったきのみや食材を指さない行の絵（仲間のきのみ、食材ゲットで並びにない食材）。ゲームの絵を使わない
+// 決まった食材を指さない行の絵（食材ゲットで並びにない食材）。ゲームの絵を使わない
 // 分布の棒で回数と割合の文字を出す区切りの下限。375px の幅で 10% の区切りは文字が隣と詰まるので 15% から
 const DLAB_MIN = 0.15;
 const OTHER_IC = `<span class="dother" aria-hidden="true">…</span>`;
@@ -120,7 +120,6 @@ function detailBody(id) {
     const rows = [dRow(bi, "きのみ", "", fmtQ(h.berry), "個")];
     if (p.zone >= 0.5) rows.push(dRow(bi, "きのみゾーンで上がるエナジー", "", fmtE(p.zone)));
     if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), `${lb}のエナジー`, "", fmtE(p.skill)));
-    if (p.teamN >= 0.05) rows.push(dRow(OTHER_IC, "仲間のきのみ", "仲間 4 匹で", fmtQ(p.teamN), "個"));
     return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
   }
   if (DET === "i") {
@@ -147,7 +146,6 @@ function detPre(id, k, h, ind, ctx) {
   if (k === "b") {
     out.push(`きのみ 1 個は ${P.pyG(u.berry)} エナジー（Lv${ind.level}。フィールドのボーナスと好きなきのみの倍率は含めない）`);
     if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（スキル Lv${f.lv}）`);
-    if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは仲間ごとのきのみ。エナジーは仲間 4 匹が自分と同じ Lv・同じきのみの仮定で数え、1 回に 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個`);
     if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push(`きのみゾーンは 1 回に ${P.pyG(FX.zoneRate(f.eff, f.lv, 2) * 100)}% 上がり（上限 ${FX.ZONE_MAX}%）、その日の発動の分だけを、1 日に均等に発動する仮定で数える`);
   } else if (k === "i") {
     out.push("食材 1 個のエナジーは食材ごとの基本の値（料理は含めない）");
@@ -156,6 +154,7 @@ function detPre(id, k, h, ind, ctx) {
   } else {
     const fx = FX.skillRows(f.en, f.vt, f.lv);
     for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（スキル Lv${f.lv}${r.reach ? `、${r.reach}` : ""}）`);
+    if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは 1 回に仲間 4 匹へ 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個。きのみの種類と Lv は仲間ごとに違うので、エナジーにせず個数で出し、きのみの枠の値と順位には入れない`);
     if (FX.isCopySkill(f.en, f.vt)) out.push("ゆびをふるとスキルコピーは、どのスキルがどの割合で出るかを確かめていないので、効果の量を出さない");
     out.push("量はスキル Lv ごとの表から出した期待値。確率で起きる効果は確率を掛けた値");
     out.push("チーム全体では、効果が仲間に分かれて届く量の合計。仲間は自分を含めて 5 匹の仮定");

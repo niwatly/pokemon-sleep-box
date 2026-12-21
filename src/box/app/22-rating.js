@@ -12,20 +12,20 @@ let ING_E = {}; // 食材の key → 1 個のエナジー（data/ingredients.jso
 function setIngE(j) { ING_E = Object.fromEntries((j?.ingredients ?? []).map((x) => [x.key, x.energy])); }
 // 個体のスキル（英名。オールマイティーはセットしたスキルも）と Lv
 const fxOf = (ind) => { const vt = U.versatileTarget(ind.main_skill); return { en: ind.base.skill, vt, eff: FX.effectiveSkill(ind.base.skill, vt), lv: ind.main_skill?.level }; };
-// きのみの枠の内訳（エナジー）：自分のきのみ（きのみゾーンで上がる分を除く）、きのみゾーンの上乗せ、スキルのエナジー、仲間のきのみ
+// きのみの枠の内訳（エナジー）：自分のきのみ（きのみゾーンで上がる分を除く）、きのみゾーンの上乗せ、スキルのエナジー
 function berryParts(h, ind) {
   const f = fxOf(ind), u = EN.unitEnergy(ind, f.eff), own = h.berry * u.berry;
-  return { own, zone: own * FX.zoneRate(f.eff, f.lv, h.skill), skill: h.skill * u.skill, team: h.skill * FX.teamBerry(f.eff, f.lv) * u.berry, teamN: h.skill * FX.teamBerry(f.eff, f.lv), per: u.berry };
+  return { own, zone: own * FX.zoneRate(f.eff, f.lv, h.skill), skill: h.skill * u.skill, per: u.berry };
 }
 // 産量の枠の値（yieldCols と順位が同じものを使う）。h：helpBand の 1 つの時間帯、ind：個体（1 個・1 回のエナジーを決める）
 function yieldVal(h, k, ind) {
   if (k === "s") return h.skill;
-  if (k === "b") { const p = berryParts(h, ind); return p.own + p.zone + p.skill + p.team; }
+  if (k === "b") { const p = berryParts(h, ind); return p.own + p.zone + p.skill; }
   return EN.bandEnergy(h, EN.unitEnergy(ind), ING_E).ing;
 }
 // スキルの枠を出すか（きのみか食材の枠に入る効果だけのスキルは出さない。calc/js/effects.js）
-// スキルの分がきのみの枠（スキルのエナジー、仲間のきのみ、きのみゾーン）や食材の枠（食材ゲット、食材セレクト）に入るか
-const skillFeeds = (ind) => { const f = fxOf(ind); return { b: EN.skillEnergy(f.eff, f.lv ?? 1) > 0 || FX.teamBerry(f.eff, f.lv ?? 1) > 0 || FX.zoneRate(f.eff, f.lv ?? 1, 1) > 0, i: /^Ingredient (Magnet|Draw) S|^Cooking Assist S \(Bulk Up\)/.test(f.eff) }; };
+// スキルの分がきのみの枠（スキルのエナジー、きのみバーストで自分が得るきのみ、きのみゾーン）や食材の枠（食材ゲット、食材セレクト）に入るか
+const skillFeeds = (ind) => { const f = fxOf(ind); return { b: EN.skillEnergy(f.eff, f.lv ?? 1) > 0 || /^Berry Burst/.test(f.eff) || FX.zoneRate(f.eff, f.lv ?? 1, 1) > 0, i: /^Ingredient (Magnet|Draw) S|^Cooking Assist S \(Bulk Up\)/.test(f.eff) }; };
 const skillShownOf = (ind) => { const f = fxOf(ind); return FX.skillShown(f.en, f.vt); };
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
