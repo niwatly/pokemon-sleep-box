@@ -43,12 +43,12 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
   .yv.top .yrk .odds, .yv.top .yrate .yrp { text-shadow: 0 0 8px color-mix(in srgb, var(--rk) calc(70% * var(--gl)), transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .yv.top .ypie .pring, .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp { animation: none; } }
-/* おてつだいの「?」の中：見出しの行（内訳の名前）は点を付けない。輪の色と %ile の対応の表 */
-.pop li:has(> b:only-child) { list-style: none; margin: 4px 0 0 -18px; }
-.pop .rkl { width: 100%; margin-top: 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.pop .rkl th { font-weight: var(--weight-medium); color: var(--ink2); text-align: left; padding: 2px 4px 2px 0; }
-.pop .rkl td { padding: 2px 4px 2px 0; } .pop .rkl td:last-child, .pop .rkl th:last-child { text-align: right; padding-right: 0; }
-.pop .rkl i { display: block; width: 48px; height: 8px; border-radius: 4px; }
+/* 「順位について」の中：輪の色と %ile の対応の帯（▼ は今の枠の %ile が入る区間）と、比べる相手の見出し */
+.pop p { margin: var(--space-1) 0 var(--space-2); } .pop p b { color: var(--ink); } .pop > .rkb + b { margin-top: var(--space-3); }
+.rkb { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding-top: 10px; font-variant-numeric: tabular-nums; }
+.rkb span { position: relative; display: grid; gap: 3px; } .rkb i { height: 10px; } .rkb span:first-child i { border-radius: 5px 0 0 5px; } .rkb span:last-child i { border-radius: 0 5px 5px 0; }
+.rkb small { font-size: 10px; white-space: nowrap; color: var(--ink3); } .rkb .on small { color: var(--ink); font-weight: var(--weight-bold); }
+.rkb .on::before { content: ""; position: absolute; top: -9px; left: 50%; translate: -50% 0; border: 5px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; }
 .yi { position: relative; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); }
 .yi img, .yi .nimg { width: 28px; height: 28px; display: block; }
 /* 食材が 2〜4 種類：絵を 16px にして丸の中に寄せる（2 は斜め、3 は三角、4 は田の字） */
@@ -115,6 +115,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv[aria-expanded="true"] .ypw { opacity: 1; visibility: visible; }
 .yv .yrt { display: none; }
 .yv[aria-expanded="true"] .yrt { display: flex; align-items: center; justify-content: center; height: 24px; margin-bottom: -18px; position: relative; z-index: 1; } /* 評価の 1 行は円グラフの上 */
+.yrq { position: absolute; top: var(--space-2); left: calc(50% + 92px); z-index: 4; } /* 「順位について」の「?」。評価の 1 行の右端（文字の長さで動かさない） */
 .yside { position: absolute; right: var(--space-2); bottom: 0; z-index: 4; } /* 開いた枠の右の入口（「食材活用 ›」など）は図の右下 */
 .yside.ymid { right: auto; bottom: auto; left: 50%; top: calc(var(--space-1) + 10px + 100px + 14px); translate: -50% 0; } /* 食材の枠の「食材活用 ›」とスキルの枠の「確率分布 ›」は円の真ん中の値の下 */
 .ypie image { transform-box: fill-box; transform-origin: center; } .ypie .pbg { opacity: .12; } /* スキルの分布の真ん中に薄く敷くスキルの絵 */

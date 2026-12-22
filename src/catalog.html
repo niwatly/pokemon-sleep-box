@@ -586,12 +586,12 @@ html.shoot .cat-pane { overflow: visible; }
       <p class="cat-when">「?」を押すとそばに出る説明。後ろを黒の 50% で暗くし、どこを押しても閉じる。中は見出しと箇条。操作は置かない。</p>
       <p class="cat-impl"><code>.pop</code> <code>.popbg</code> — src/box/detail.css、src/ds.css、src/box/growth.css（開く処理は src/box/app/00-base.js の openPop）。「?」は <code>.qb</code>（src/ds.css）</p>
       <div class="cat-demo">
-        <div data-scroller class="cat-stage tall"><div class="cat-under"><div class="sh"><h3>おてつだい<button class="qb" type="button" aria-haspopup="dialog" aria-expanded="true" aria-label="計算の前提"></button></h3></div></div><div class="popbg"></div><div class="pop" role="dialog" aria-label="計算の前提" style="top: 56px; left: 16px"><b>計算の前提</b><ul><li>スキル天井込で計算</li><li>起床中はおてつだいの度に回収する仮定で計算</li></ul></div></div>
+        <div data-scroller class="cat-stage tall"><div class="cat-under"><div class="sh"><h3>おてつだい<button class="qb" type="button" aria-haspopup="dialog" aria-expanded="true" aria-label="計算の前提"></button></h3></div></div><div class="popbg"></div><div class="pop" role="dialog" aria-label="計算の前提" style="top: 56px; left: 16px"><b>計算の前提</b><ul><li>起床中：げんき 81 以上を維持、おてつだいごとに回収</li><li>スキル天井を考慮</li></ul></div></div>
       </div>
     </article>
     <article class="cat-item" data-ds="計算の前提">
       <h3>計算の前提</h3>
-      <p class="cat-when">計算を見せる面の上の方の「?」から、説明の吹き出しで出す。見出しは「計算の前提」、中はその画面に固有の条件の箇条。実物は上の「popover」。</p>
+      <p class="cat-when">計算を見せる面の上の方の「?」から、説明の吹き出しで出す。見出しは「計算の前提」、中はその画面に固有の条件の箇条。おてつだいの順位の「?」だけは見出しが「順位について」で、輪の色の帯が付く。実物は上の「popover」。</p>
       <p class="cat-impl">「?」は <code>.qb[data-pre]</code> — src/ds.css。吹き出しは <code>.pop</code>（src/box/detail.css、src/ds.css、src/box/growth.css）</p>
     </article>
     <article class="cat-item" data-ds="確かめのダイアログ">

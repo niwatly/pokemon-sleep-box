@@ -40,17 +40,12 @@ function detailHead(p, pre = "", cls = "") {
   return `${identHead(calcP(p), { L: cond(p.id).lv ?? p.level, side: pre, cls, go: cls ? "" : "info" })}
     ${p.verified ? "" : `<p class="small">未確認の個体（RaenonX の登録値で、古い可能性がある）</p>`}`;
 }
-let DETAIL_PRE = []; // おてつだいの面の計算の前提（計算レベルの仮定）。20-detail.js の resultCells が preQ で「?」に置く
 function renderDetail() {
   const row = rows.find((r) => r.p.id === current);
   if (!row) { $("detail").innerHTML = REMOVED.has(current) ? removedView(REMOVED.get(current).p) : ""; return; }
   const { p, block } = row;
   if (cond(p.id).lv != null) { try { loadInd(p.id); } catch (e) { cond(p.id).lv = null; } }
-  // おてつだいの面の計算の前提：計算レベルを選んだときの育成後の仮定（この面に固有。銀種・金種は育成計画の toggle chip）。「?」は面の一番上の見出し（名前）の行の右端
-  const c0 = cond(p.id), ev0 = c0.lv == null ? null : growthEvo(p), evTo = !c0.fevo ? p.species_ja : (c0.evo ?? ev0?.def); // 進化ブーストをオフにすると進化させない
-  // 計算の前提（「?」）の中身は、UI に出ない前提だけを書き、数を固定しているものはその値も書く
-  DETAIL_PRE = []; // 計算レベル・進化・銀種・金種・眠った時間はシミュレーション設定に出ている。Lv80 の仮定は道に「仮定」とあるので書かない
-  const head = detailHead(p); // 計算の前提の「?」は、産量の見出しへ（20-detail.js の resultCells）
+  const head = detailHead(p); // 「?」は産量の中（20-detail.js の resultCells と resultView）
   // ステータスの帯、産量、条件、育成計画の入口
   let body;
   try { body = block ? `<p class="note">計算できません：${esc(block.message)}</p>` : `${statsStrip(p.id)}${resultView(p)}${condView(p)}`; }

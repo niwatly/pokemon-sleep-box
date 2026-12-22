@@ -297,8 +297,8 @@ function closePop(byBack = false) {
 function openPop(btn) {
   closePop();
   const pre = PRE[btn.dataset.pre], v = (typeof pre === "function" ? pre() : pre) || [];
-  // 中身は計算の前提の箇条
-  const title = "計算の前提", inner = `<ul>${v.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  // 中身は計算の前提の箇条。見出しを替える「?」は { title, html } で渡す
+  const title = v.title ?? "計算の前提", inner = v.html ?? `<ul>${v.map((t) => `<li>${t}</li>`).join("")}</ul>`;
   const d = document.createElement("div");
   d.id = "pop"; d.className = "pop"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", title); d.tabIndex = -1;
   d.innerHTML = `<b>${title}</b>${inner}`;
