@@ -173,25 +173,41 @@ function pieSvg(items, center, label, skimg) {
   }
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${cut}${t}<text class="pc1" x="0" y="-11">${center[0]}</text><text class="pc2" x="0" y="8">${center[1]}</text></g>${im}</svg>`;
 }
-// スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
-//  真ん中に閉じた形の丸の中のスキルの絵を薄く大きく敷く（開け閉めで消さずに動かす）
-const DIST_R = 58, DIST_W = 36, DIST_FIT = 42;
-function pieDist(d, mean, img) {
-  const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((t, k) => t + d[k], 0) || 1, n = ks.length;
-  let a = 0, g = "", t = "";
-  ks.forEach((k, i) => {
-    const p = d[k] / tot, da = p * 360;
-    g += pieArc(DIST_R, DIST_W, a + (n > 1 ? 1 : 0), a + da - (n > 1 ? 1 : 0), `color-mix(in srgb, var(--hue) ${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%, var(--surface))`);
-    if (p >= 0.08) {
-      // 環の中に回数と割合。扇が狭ければ環の外
-      const inn = da >= DIST_FIT, [lx, ly] = pieXY(inn ? DIST_R : DIST_R + DIST_W / 2 + 20, a + da / 2);
-      t += inn ? `<text class="pq" x="${lx}" y="${ly - 5}">${k}回</text><text class="ps" x="${lx}" y="${ly + 8}">${Math.round(p * 100)}%</text>` : `<text class="pq" x="${lx}" y="${ly}">${k}回<tspan class="pu"> ${Math.round(p * 100)}%</tspan></text>`;
+// スキルの枠：グラフにせず、環の下の縁に得るものの札を留める（1 重の環は閉じた形の輪と同じ色）
+//  真ん中は閉じた形の丸の中のスキルの絵を薄く大きく敷き、その上に平均の発動回数。回数の分布は「確率分布 ›」の先
+//  札は「短い言葉 ＋ 数 ＋ 届く相手」。塗りの札はこの枠で得るもの、輪郭だけの札はほかの枠（きのみ・食材）に入る分。札は 2 枚まで
+const TAG_H = 20, TAG_GAP = 6, TAG_ROW = 230; // 札を横に並べる幅の上限（右下の「確率分布 ›」に掛からない幅）
+const FX_SHORT = { "自分のげんきを回復": "げんき", "仲間のげんきを回復": "仲間のげんき", "げんきを回復": "げんき", "げんきが下がる": "げんき", "仲間のきのみをゲット": "仲間のきのみ", "きのみジュースをゲット": "きのみジュース", "おてつだいがすぐに完了": "おてつだい完了", "エスパータイプのきのみのエナジーを上げる": "エスパーのきのみ", "なべの容量を増やす": "なべ", "料理の大成功の確率を上げる": "大成功", "ゆめのかけらをゲット": "ゆめのかけら", "仲間のアメをゲット": "仲間のアメ", "その他の食材をゲット": "その他の食材" };
+const tagW = (t) => [...t].reduce((w, c) => w + (c.charCodeAt(0) > 0xff ? 12 : 7), 0) + 14; // 札の幅の見積もり（--text-xs の全角 12px、半角 7px と左右の内側）
+function skillTags(id, h, ind) {
+  const f = fxOf(ind), out = [];
+  if (!FX.isCopySkill(f.en, f.vt)) {
+    for (const r of FX.skillRows(f.en, f.vt, f.lv)) {
+      const v = Math.min(r.max ?? Infinity, r.per * h.skill);
+      if (Math.abs(v) >= 0.05) out.push({ w: FX_SHORT[r.name] ?? r.name, v: `${r.sign}${fmtFx(v)}${r.unit === "回" || r.unit === "%" ? r.unit : ""}`, r: r.reach, on: true });
     }
-    a += da;
+    if ((h.other ?? 0) >= 0.05) out.push({ w: "その他の食材", v: `+${fmtFx(h.other)}`, r: "", on: true });
+  }
+  // ほかの枠に入る分（エナジー）：きのみの枠はスキルのエナジーとスキルで得たきのみ、食材の枠はスキルで得た食材
+  const feed = skillFeeds(ind), p = berryParts(h, ind), be = p.skill + (h.berrySkill ?? 0) * p.per;
+  const ie = Object.entries(h.skKind ?? {}).reduce((t, [k, q]) => t + q * ingE(k), 0);
+  if (feed.b && be >= 0.5) out.push({ w: "きのみの枠へ", v: `+${fmtE(be)}`, r: "", on: false });
+  if (feed.i && ie >= 0.5) out.push({ w: "食材の枠へ", v: `+${fmtE(ie)}`, r: "", on: false });
+  return out.slice(0, 2);
+}
+function pieSkill(id, h, ind, img) {
+  const tags = skillTags(id, h, ind), ws = tags.map((t) => tagW(`${t.w} ${t.v}${t.r ? ` ${t.r}` : ""}`));
+  // 2 枚が横に収まらなければ縦に 2 段（下の段が図の下の端に収まるよう、上の段を上げる）
+  const row = ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1) <= TAG_ROW, y0 = PIE_R - 4 - (row ? 0 : TAG_H + 4);
+  let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = "";
+  tags.forEach((t, i) => {
+    const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + 4);
+    tg += `<g class="stag${t.on ? "" : " off"}"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_H / 2 + 1}">${esc(t.w)} <tspan class="sv">${t.v}</tspan>${t.r ? `<tspan class="sr"> ${esc(t.r)}</tspan>` : ""}</text></g>`;
+    x += w + TAG_GAP;
   });
-  const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;
+  const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${t.w} ${t.v}${t.r ? `（${t.r}）` : ""}`).join("");
   const bg = img ? `<image class="pim pbg" href="${img}" x="-30" y="-30" width="60" height="60"/>` : "";
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb">${g}${t}<text class="pc1" x="0" y="-11">${fmtS(mean)}</text><text class="pc2" x="0" y="8">回（平均）</text></g></svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/><text class="pc1" x="0" y="-11">${fmtS(h.skill)}</text><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>`;
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
 function framePie(id, k, h, ind, ctx, kinds) {
@@ -210,7 +226,7 @@ function framePie(id, k, h, ind, ctx, kinds) {
     const E = it.reduce((t, x) => t + x.e + x.se, 0);
     return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、"), src(skillImg(ctx.skillName, 16))), ""];
   }
-  return [pieDist(skillDistOf(id), h.skill, src(skillImg(ctx.skillName, 28))), ""];
+  return [pieSkill(id, h, ind, src(skillImg(ctx.skillName, 28))), ""];
 }
 // 枠を開け閉めする動き（回転木馬）：枠は上から見下ろした輪の上に等間隔に並び、開いた枠が手前に回ってきて大きくなる。
 //  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中（2 枠は 2 つの間）を手前に向けた輪とみる。
@@ -314,11 +330,6 @@ function yvalsAnim(s) {
   const side = g.querySelector(".yside");
   if (side && !s.open) side.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], ySpinOpt);
 }
-// スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
-function skillDistOf(id) {
-  const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);
-  return BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
-}
 // 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
   const t = rankTop(id, k);
@@ -348,15 +359,11 @@ function resultCells(id) {
   const side = open >= 0 ? detSide(id) : "";
   return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${BAND === "aw" && DET === "i" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
-// 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
-const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
-// 内訳（data-res2。稼働のスライダーで一緒に差し替える）：開いた枠の円グラフ（framePie）の下に置く、右の入口（または睡眠中のいつのまに育成）と、スキルの効果の行。高さは中身で決まる
+// 内訳（data-res2。稼働のスライダーで一緒に差し替える）：開いた枠の円グラフ（framePie）の下に置く、右の入口（または睡眠中のいつのまに育成）と。高さは中身で決まる
 //  きのみ：睡眠中のいつのまに育成だけ。食材：起床中は「食材活用 ›」、睡眠中はいつのまに育成
-//  スキル：効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
+//  スキル：起床中は「確率分布 ›」（得るものは開いた枠の札）
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
-// 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
-const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span class="dic">${img}</span>` : ""}<span class="dnm">${name}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b><span class="dun">${unit}</span></div>`;
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
@@ -364,13 +371,7 @@ function detailBody(id) {
   PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
   // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。起床中と睡眠中の割合は、時間帯の切り替えのボタンの中（resultView）
   // きのみと食材の個数とエナジーは、開いた枠の円グラフ（framePie）に出し、右の入口は図の右下（detSide）。ここに置くものは無い
-  if (DET !== "s") return "";
-  // スキル：効果ごとの行。発動回数の分布は開いた枠の円グラフ
-  const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
-  const rows = FX.isCopySkill(f.en, f.vt) ? [] // ゆびをふる・スキルコピーは出るスキルで効果が変わるので、効果の行を置かない（分布だけ）
-    : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(Math.min(r.max ?? Infinity, r.per * h.skill))}`, r.unit));
-  if ((h.other ?? 0) >= 0.05) rows.push(dRow("", "その他の食材をゲット", "", `+${fmtFx(h.other)}`, "個")); // 食材ゲットで並びにない食材
-  return rows.length ? `<div class="ydet b-${BAND}"><div class="drows dfx">${rows.join("")}</div></div>` : "";
+  return ""; // スキルの得るものは、開いた枠の環の下の縁の札（pieSkill）
 }
 // 開いた枠の右の入口：起床中は食材が「食材活用 ›」、スキルが「確率分布 ›」。睡眠中はいつのまに育成（スキルの枠は除く）
 function detSide(id) {
