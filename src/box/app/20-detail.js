@@ -366,8 +366,9 @@ function yvalsAnim(s) {
       for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk)")) fadeTo(el, 0.5);
     }
   }
+  // 開いた枠の入口（「食材活用 ›」「確率分布 ›」）は、円グラフが手前に回りきってから薄く現す（開くときも、開いた枠を替えるときも）
   const side = g.querySelector(".yside");
-  if (side && !s.open) fadeTo(side, 0.6);
+  if (side) side.animate([{ opacity: 0 }, { opacity: +getComputedStyle(side).opacity }], { duration: 200, delay: YSPIN_MS, easing: "ease-out", fill: "backwards" });
 }
 // 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
