@@ -34,9 +34,14 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv.top .yst i:nth-child(1) { width: 11px; height: 11px; top: 2px; left: -7px; animation-delay: .5s; } .yv.top .yst i:nth-child(2) { width: 12px; height: 12px; bottom: -6px; right: 2px; animation-delay: .9s; }
 .yv.top .yst i:nth-child(3) { width: 9px; height: 9px; top: -8px; left: 18px; animation-delay: .3s; } .yv.top .yst i:nth-child(4) { width: 8px; height: 8px; bottom: 6px; right: -9px; animation-delay: 1s; }
 .yv.top .yrk .odds, .yv.top .yrate .yrp { animation: ytxt 1.6s ease-in-out infinite; }
-@keyframes yglow { 0%, 100% { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--rk) 30%, transparent)); } 50% { filter: drop-shadow(0 0 4px var(--rk)) drop-shadow(0 0 10px color-mix(in srgb, var(--rk) 85%, transparent)); } }
-@keyframes yglow2 { 0%, 100% { box-shadow: inset 0 0 0 3px var(--rk), 0 0 1px 0 color-mix(in srgb, var(--rk) 30%, transparent); } 50% { box-shadow: inset 0 0 0 3px var(--rk), 0 0 8px 3px color-mix(in srgb, var(--rk) 85%, transparent); } }
-@keyframes ytxt { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 8px color-mix(in srgb, var(--rk) 70%, transparent); } }
+/* 光の強さだけを --gl（0〜1）で動かし、色はそのつど --rk から取る。色を keyframes に書くと、時間帯を切り替えても前の色の光が残る端末がある */
+@property --gl { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes yglow { 0%, 100% { --gl: 0; } 50% { --gl: 1; } }
+@keyframes ytxt { 0%, 100% { --gl: 0; } 50% { --gl: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .yv.top .yring > svg, .yv.top .ypie .pring { filter: drop-shadow(0 0 calc(1px + 3px * var(--gl)) color-mix(in srgb, var(--rk) calc(30% + 70% * var(--gl)), transparent)) drop-shadow(0 0 calc(10px * var(--gl)) color-mix(in srgb, var(--rk) calc(85% * var(--gl)), transparent)); }
+  .yv.top .yrk .odds, .yv.top .yrate .yrp { text-shadow: 0 0 8px color-mix(in srgb, var(--rk) calc(70% * var(--gl)), transparent); }
+}
 @media (prefers-reduced-motion: reduce) { .yv.top .ypie .pring, .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp { animation: none; } }
 /* おてつだいの「?」の中：見出しの行（内訳の名前）は点を付けない。輪の色と %ile の対応の表 */
 .pop li:has(> b:only-child) { list-style: none; margin: 4px 0 0 -18px; }
