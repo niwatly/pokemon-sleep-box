@@ -114,9 +114,9 @@ const PIE_ON = "var(--pc)", PIE_SK = "var(--skill)";
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
 //  下線の上に絵とおてつだいの量、下にスキルの絵とスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（左がおてつだい、右がスキル）にする。
 //  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
-const PIE_R = 70, PIE_W = 9;
+const PIE_R = 62, PIE_W = 9;
 const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
-const PIE_LX0 = 80, PIE_LX1 = 164, PIE_BH = 5; // 下線の横の範囲（環の側の端、外の端）
+const PIE_LX0 = 72, PIE_LX1 = 168, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
 // 鍵線の扇の側の端：扇の真ん中から始め、まっすぐ結ぶと環を横切るときは扇の中で下線に近い方へずらす
 function pieLead(a0, a1, bx, by) {
@@ -145,14 +145,20 @@ function pieSvg(items, center, label, skimg) {
       const [ex, ey] = pieLead(a0, a1, xi, y + PIE_BH / 2);
       t += `<line x1="${ex}" y1="${ey}" x2="${xi}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       if (split) {
-        // 下線：量の棒（左右の列とも、左がおてつだい、右がスキル）
-        const wh = +(w * fh).toFixed(2);
-        t += `<rect x="${xl}" y="${y}" width="${wh}" height="${PIE_BH}" style="fill:${PIE_ON}"/><rect x="${+(xl + wh).toFixed(2)}" y="${y}" width="${+(w - wh).toFixed(2)}" height="${PIE_BH}" style="fill:${PIE_SK}"/>`;
+        // 下線：量の棒（左右の列とも、左がおてつだい、右がスキル）。両端は丸く、色の境は斜めに切る
+        const h = PIE_BH, r = h / 2, sl = 2, xr = xl + w, xb = Math.min(xr - r - sl, Math.max(xl + r + sl, xl + w * fh));
+        t += `<path d="M${xl + r} ${y}H${+(xb + sl - 0.6).toFixed(2)}L${+(xb - sl - 0.6).toFixed(2)} ${y + h}H${xl + r}A${r} ${r} 0 0 1 ${xl + r} ${y}Z" style="fill:${PIE_ON}"/>`
+          + `<path d="M${+(xb + sl + 0.6).toFixed(2)} ${y}H${xr - r}A${r} ${r} 0 0 1 ${xr - r} ${y + h}H${+(xb - sl + 0.6).toFixed(2)}Z" style="fill:${PIE_SK}"/>`;
       } else t += `<line x1="${xl}" y1="${y + PIE_BH / 2}" x2="${xl + w}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       const up = x.u ? `${fmtS(x.sq)}<tspan class="pu">${x.u}</tspan>` : `${x.q >= 0.05 ? fmtQ(x.q) : 0}<tspan class="pu">個</tspan>`;
       if (x.img) im += pim(x.img, xl + 10, y - 12);
       t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 24 : 2)}" y="${y - 11}">${up}</text>`;
-      if (!x.u && x.sq >= 0.05) { if (skimg) im += pim(skimg, xl + 10, y + 17); t += `<text class="pq pl" x="${xl + 24}" y="${y + 17}">${fmtQ(x.sq)}<tspan class="pu">個</tspan></text>`; }
+      if (!x.u && x.sq >= 0.05) {
+        // 線の下のスキルの量は右寄せ。絵は量の文字の左（文字の幅は数字 8.3px、単位 10px で見積もる）
+        const sq = fmtQ(x.sq), tw = sq.length * 8.3 + 10;
+        if (skimg) im += pim(skimg, xl + w - tw - 14, y + 18);
+        t += `<text class="pq pl pr" x="${xl + w}" y="${y + 18}">${sq}<tspan class="pu">個</tspan></text>`;
+      }
     });
   }
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${cut}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
