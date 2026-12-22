@@ -112,6 +112,13 @@ function rankPatch(id) {
     lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
     yv.classList.toggle("hi", rankHi(id, k));
   }
+  // 開いた枠の評価（20-detail.js の yRate）も、順位が出たら書き直す
+  for (const el of $("detail")?.querySelectorAll("[data-rate]") ?? []) {
+    const k = el.dataset.rate, lv = rankLv(id, k);
+    el.innerHTML = yRate(id, k);
+    lv ? el.style.setProperty("--lv", lv) : el.style.removeProperty("--lv");
+    el.classList.toggle("hi", rankHi(id, k));
+  }
 }
 // 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（色は連続で変わるので、範囲の両端の色を帯で見せる）
 const RANK_BANDS = [[0, 50, "500 匹"], [50, 90, "400 匹"], [90, 99, "90 匹"], [99, 99.9, "9 匹"], [99.9, 100, "1 匹"]];

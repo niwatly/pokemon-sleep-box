@@ -77,9 +77,9 @@ function yieldCols(id) {
 // 枠の絵：丸の周りの輪は一周閉じ、同じ種族の中の順位が良いほど「良い」の色に濃くする（色は 22-rating.js が枠の --lv に書く。計算が済むまでは線の色）。
 //  起床中と睡眠中の割合は、内訳を開いているとき時間帯の切り替えのボタンの中（bandEm）に出す。食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
 const RING_R = 22.5;
-function yRing(img, multi = 0) {
+function yRing(img, multi = 0, pie = "") {
   return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rk" cx="25" cy="25" r="${RING_R}"/></svg>`
-    + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span></span>`;
+    + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span>${pie}</span>`;
 }
 // 開いている枠の、起床中と睡眠中の割合（%。起床中の分）。時間帯の切り替えのボタンの中に出す（detBandPct）
 function bandPct(o, H) {
@@ -94,34 +94,116 @@ function detBandPct(id) {
   const pa = bandPct(col, H);
   return { aw: pa, sl: 100 - pa };
 }
+// ── 開いた枠の円グラフ ──
+//  枠を押すと、その枠がその場で大きくなり、丸と輪が円グラフに替わる（並びは変えない）。ほかの枠は小さくなり、空いた所に評価（yRate）を置く。
+//  色は時間帯の色（--hue）1 色の濃淡：濃いのがおてつだい、薄いのがスキルで得た分。食材が 2 種類以上なら、内側の環がエナジー、外側の環が個数（食材ごとに隙間で分け、絵を外に置く）。
+//  対象が 1 つ（きのみ、食材 1 種類）なら個数の環だけ。スキルの枠は発動回数の分布（回数が多いほど濃い）。真ん中は合計（きのみはきのみのエナジーだけ）
+const PIE_VB = "-122 -100 244 200";
+const pieXY = (r, a) => [+(r * Math.cos((a - 90) * Math.PI / 180)).toFixed(2), +(r * Math.sin((a - 90) * Math.PI / 180)).toFixed(2)];
+function pieArc(r, w, a0, a1, fill) {
+  if (a1 - a0 <= 0.05) return "";
+  if (a1 - a0 >= 359.9) return `<circle r="${r}" fill="none" stroke-width="${w}" style="stroke:${fill}"/>`;
+  const ro = r + w / 2, ri = r - w / 2, big = a1 - a0 > 180 ? 1 : 0;
+  const [x0, y0] = pieXY(ro, a0), [x1, y1] = pieXY(ro, a1), [x2, y2] = pieXY(ri, a1), [x3, y3] = pieXY(ri, a0);
+  return `<path d="M${x0} ${y0}A${ro} ${ro} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${big} 0 ${x3} ${y3}Z" style="fill:${fill}"/>`;
+}
+const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--surface))";
+// items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）}]。center：[大きい文字, 小さい文字]
+function pieSvg(items, center, label) {
+  const one = items.length === 1, GAP = one ? 0 : 2.5;
+  const E = items.reduce((t, x) => t + x.e + x.se, 0) || 1, Q = items.reduce((t, x) => t + x.q + x.sq, 0) || 1;
+  const [R, W] = one ? [52, 22] : [62, 12];
+  let ae = 0, aq = 0, g = "", t = "";
+  for (const x of items) {
+    const de = (x.e + x.se) / E * 360, dq = (x.q + x.sq) / Q * 360, dh = (x.q + x.sq) > 0 ? x.q / (x.q + x.sq) * dq : dq;
+    if (!one) {
+      g += pieArc(40, 22, ae + GAP / 2, ae + de - GAP / 2, PIE_ON);
+      if (de > 36) { const [lx, ly] = pieXY(40, ae + de / 2); t += `<text class="pe" x="${lx}" y="${ly}">${fmtE(x.e + x.se)}</text>`; }
+    }
+    g += pieArc(R, W, aq + GAP / 2, aq + Math.max(dh, GAP / 2), PIE_ON) + pieArc(R, W, aq + dh, aq + dq - GAP / 2, PIE_SK);
+    // 環の外に、絵（あれば）と個数とスキルの分を縦に積む。積んだ塊の真ん中を環から離した所に置く
+    const [lx, ly0] = pieXY(R + W / 2 + 22, aq + dq / 2), sub = x.sq >= 0.05, hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
+    if (x.img) t += `<image href="${x.img}" x="${lx - 8}" y="${top}" width="16" height="16"/>`;
+    const ly = top + (x.img ? 18 : 0) + 6;
+    t += `<text class="pq" x="${lx}" y="${ly}">${fmtQ(x.q + x.sq)}<tspan class="pu">個</tspan></text>`;
+    if (sub) t += `<text class="ps" x="${lx}" y="${ly + 12}">うちスキル ${fmtQ(x.sq)}</text>`;
+    ae += de; aq += dq;
+  }
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></svg>`;
+}
+// スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
+function pieDist(d, mean) {
+  const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((t, k) => t + d[k], 0) || 1, n = ks.length;
+  let a = 0, g = "", t = "";
+  ks.forEach((k, i) => {
+    const p = d[k] / tot, da = p * 360;
+    g += pieArc(52, 26, a + (n > 1 ? 1 : 0), a + da - (n > 1 ? 1 : 0), `color-mix(in srgb, var(--hue) ${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%, var(--surface))`);
+    if (p >= 0.08) { const [lx, ly] = pieXY(86, a + da / 2); t += `<text class="pq" x="${lx}" y="${ly}">${k}回<tspan class="pu"> ${Math.round(p * 100)}%</tspan></text>`; }
+    a += da;
+  });
+  const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></svg>`;
+}
+// 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
+function framePie(id, k, h, ind, ctx, kinds) {
+  const leg = (on) => (on ? `<span class="ylg"><i></i>おてつだい<i class="l"></i>スキル</span>` : "");
+  if (k === "b") {
+    const p = berryParts(h, ind), bs = h.berrySkill ?? 0, bq = h.berry - bs;
+    const it = [{ name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
+    const extra = p.skill >= 0.5 ? `<span class="yex">${skillImg(ctx.skillName, 16)}${skillLabel(ctx.skillName)} <b>+${fmtE(p.skill)}</b></span>` : "";
+    return [pieSvg(it, [fmtE(h.berry * p.per), "エナジー"], `${ctx.berryName} ${fmtQ(h.berry)} 個`), leg(bs >= 0.05) + extra];
+  }
+  if (k === "i") {
+    const ks = kinds.length ? kinds : Object.keys(h.byKind), sk = h.skKind ?? {};
+    const it = ks.map((x) => { const sq = sk[x] ?? 0, q = (h.byKind[x] ?? 0) - sq; return { img: imgUrl(`ing/${x}.webp`), name: U.INGREDIENT_JA[x] || x, e: q * ingE(x), q, se: sq * ingE(x), sq }; });
+    const E = it.reduce((t, x) => t + x.e + x.se, 0);
+    return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、")), leg(it.some((x) => x.sq >= 0.05))];
+  }
+  return [pieDist(skillDistOf(id), h.skill), ""];
+}
+// スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
+function skillDistOf(id) {
+  const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);
+  return BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
+}
+// 開いた枠の評価（ほかの枠の下の空いた所）：小さな順位の輪、%ile、「○匹に 1 匹」。並びは変えず、左を開けば右の 2 枠の下、右を開けば左の 2 枠の下、
+//  真ん中を開けば右の枠の下（円の右）。枠が 2 つなら、もう 1 つの枠の下
+const RATE_COL = { 3: ["2 / 4", "3", "1 / 3"], 2: ["2", "1"] };
+function yRate(id, k) {
+  const t = rankTop(id, k);
+  if (t == null) return "";
+  const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
+  return `<span class="yrr" aria-hidden="true"></span><span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span><span class="yrs">同じ種族・条件の中</span>`;
+}
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
 function resultCells(id) {
-  const { H, cols } = yieldCols(id), h = H[BAND];
+  const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
   if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
   // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている内訳の前提（detailBody が PRE.ydet に置く）も後ろに足す
   const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()];
   preQ("detail", () => [...base, ...(DET && PRE.ydet?.length ? [`<b>${DET_NAME[DET]}</b>`, ...PRE.ydet] : [])]);
-  const cell = (o) => {
-    const inner = `${yRing(o.img, o.multi)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`; // 同じ種族の中の順位（22-rating.js）
+  const n = cols.length;
+  const cell = (o, i) => {
+    // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（CSS の transition。keepMotion が前の状態から動かす）
+    const [pie, foot] = framePie(id, o.k, h, ind, ctx, kinds);
+    const inner = `${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}${foot ? `<span class="yft">${foot}</span>` : ""}`; // 同じ種族の中の順位（22-rating.js）
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
-    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}"${lv ? ` style="--lv:${lv}"` : ""} data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
+    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}" style="grid-column:${i + 1};${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
   };
+  const rate = (o, i) => { const lv = rankLv(id, o.k); return `<div class="yrate${rankHi(id, o.k) ? " hi" : ""}" data-for="${o.k}" data-rate="${o.k}" style="grid-column:${RATE_COL[n]?.[i] ?? "1 / -1"};${lv ? `--lv:${lv}` : ""}">${yRate(id, o.k)}</div>`; };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
-  return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;
+  return `<div class="yvals" data-band-on="${BAND}" data-n="${n}" style="--n:${n}">${cols.map(cell).join("")}${cols.map(rate).join("")}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
-// 内訳（data-res2。稼働のスライダーで一緒に差し替える）：1 行目に見出しと「?」と右に入口（または睡眠中のいつのまに育成）、その下に中身。高さは中身で決まる
-//  きのみ：おてつだいのきのみの数、スキルで得たきのみの数、スキルのエナジーの縦並び
-//  食材：種類ごとの数の縦並び（おてつだいの分）と、スキルで得た分の 1 行。睡眠中はいつのまに育成、起床中は「食材活用 ›」
-//  スキル：効果ごとの行（名前、補足、量）と、その下に線 1 本を挟んで発動回数の分布（回数の少ない方から積み上げた帯。回数が多いほど濃い。15% 以上の所の中に回数、下に割合。効果の行より目立たせない）。起床中は「確率分布 ›」
+// 内訳（data-res2。稼働のスライダーで一緒に差し替える）：開いた枠の円グラフ（framePie）の下に置く、右の入口（または睡眠中のいつのまに育成）と、スキルの効果の行。高さは中身で決まる
+//  きのみ：睡眠中のいつのまに育成だけ。食材：起床中は「食材活用 ›」、睡眠中はいつのまに育成
+//  スキル：効果ごとの行（名前、補足、量）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
 // 内訳の行：絵（無くてよい）、名前、補足（無くてよい）、値、単位（固定幅の列）
 const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span class="dic">${img}</span>` : ""}<span class="dnm">${name}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b><span class="dun">${unit}</span></div>`;
-// 分布の棒で回数と割合の文字を出す区切りの下限。375px の幅で 10% の区切りは文字が隣と詰まるので 15% から
-const DLAB_MIN = 0.15;
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
@@ -129,39 +211,17 @@ function detailBody(id) {
   PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
   // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。頭の行は右の入口だけ（起床中と睡眠中の割合は、時間帯の切り替えのボタンの中。resultView）
   const head = (right) => (right ? `<div class="gh">${right}</div>` : "");
-  // きのみと食材の行の値はエナジーで、足すと枠の値になる。名前の下に個数（1 個のエナジーは「?」）
-  if (DET === "b") {
-    const p = berryParts(h, ind), bi = ctx.berryIcon(24), lb = skillLabel(ctx.skillName);
-    // 名前はきのみの名前。スキルで得たきのみがあれば、出どころを名前の括弧に書き分ける（食材の列の「おてつだい」「スキル」と同じ言葉）
-    const bn = ctx.berryName, bs = h.berrySkill ?? 0, two = bs >= 0.05, rows = [dRow(bi, two ? `${bn}（おてつだい）` : bn, `${fmtQ(h.berry - bs)} 個`, fmtE((h.berry - bs) * p.per))];
-    if (two) rows.push(dRow(bi, `${bn}（スキル）`, `${fmtQ(bs)} 個`, fmtE(bs * p.per)));
-    if (p.skill >= 0.5) rows.push(dRow(skillImg(ctx.skillName, 24), lb, `${fmtS(h.skill)} 回`, fmtE(p.skill)));
-    return `<div class="ydet b-${BAND}">${head(BAND === "sl" ? sneakyNote(z) : "")}<div class="drows">${rows.join("")}</div></div>`;
-  }
-  if (DET === "i") {
-    const ks = kinds.length ? kinds : Object.keys(h.byKind);
-    const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
-    // 食材ごとの列を横に並べる（列は上から絵、エナジー、個数）。スキルで得た分（食材ゲット・セレクト、おてつだいサポート・ブーストの自分の分）があれば、
-    // 行を「おてつだい」と「スキル」の 2 段に分ける（無い食材の升目は —）
-    const sk = h.skKind ?? {}, own = (k) => (h.byKind[k] ?? 0) - (sk[k] ?? 0);
-    const two = Object.values(sk).reduce((x, y) => x + y, 0) >= 0.05;
-    const cell = (q, k, tag = "") => q >= 0.05 ? `<span class="dmc"><b>${fmtE(q * ingE(k))}</b><small>${tag}${fmtQ(q)}${tag ? "</span>" : ""} 個</small></span>` : `<span class="dmc"><b class="dmz">—</b></span>`;
-    const heads = ks.map((k) => `<span class="dmh"><img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="24" height="24"></span>`);
-    const line = (lab, f) => (two ? `<span class="dml">${lab}</span>` : "") + ks.map(f).join("");
-    const mx = `<div class="dmx${two ? " two" : ""}" style="--n:${ks.length}">${two ? "<span></span>" : ""}${heads.join("")}${line("おてつだい", (k) => cell(own(k), k, `<span data-v="dk-${k}">`))}${two ? line("スキル", (k) => cell(sk[k] ?? 0, k)) : ""}</div>`;
-    return `<div class="ydet b-${BAND}">${head(side)}${mx}</div>`;
-  }
-  const a = sim(id, c.lv, "awake", c.awake);
-  const d = BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
-  const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((s2, k) => s2 + d[k], 0) || 1, n = ks.length;
-  let acc = 0; const labs = [];
-  const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= DLAB_MIN) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%">${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};--o:${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%">${p >= DLAB_MIN ? `${k}回` : ""}</i>`; });
+  // きのみと食材の個数とエナジーは、開いた枠の円グラフ（framePie）に出す。ここは右の入口（睡眠中はいつのまに育成）だけ
+  //  入口だけのときは面に載せず、右寄せの 1 行（.ydet.only）
+  if (DET === "b") return BAND === "sl" ? `<div class="ydet only b-${BAND}">${head(sneakyNote(z))}</div>` : "";
+  if (DET === "i") { const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : ""; return side ? `<div class="ydet only b-${BAND}">${head(side)}</div>` : ""; }
+  // スキル：効果ごとの行。発動回数の分布は開いた枠の円グラフ
   const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
   const rows = FX.isCopySkill(f.en, f.vt) ? [] // ゆびをふる・スキルコピーは出るスキルで効果が変わるので、効果の行を置かない（分布だけ）
     : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(Math.min(r.max ?? Infinity, r.per * h.skill))}`, r.unit));
   if ((h.other ?? 0) >= 0.05) rows.push(dRow("", "その他の食材をゲット", "", `+${fmtFx(h.other)}`, "個")); // 食材ゲットで並びにない食材
   const side = aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : "";
-  return `<div class="ydet b-${BAND}">${head(side)}${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}<div class="dsk"><span class="dskc">発動回数の分布</span><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= DLAB_MIN).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div></div>`;
+  return side || rows.length ? `<div class="ydet${rows.length ? "" : " only"} b-${BAND}">${head(side)}${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}</div>` : "";
 }
 // 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
 function detPre(id, k, h, ind, ctx) {

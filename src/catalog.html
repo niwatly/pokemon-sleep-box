@@ -456,13 +456,13 @@ html.shoot .cat-pane { overflow: visible; }
     </article>
     <article class="cat-item" data-ds="産量の枠">
       <h3>産量の枠 <small>おてつだいのきのみ、食材、スキル（このアプリだけ）</small></h3>
-      <p class="cat-when">丸の絵と周りの一周の輪（同じ種族の中の順位が良いほど「良い」の色に濃い）、値、順位の 1 行（「99.8 %ile」。文字も輪と同じ濃さ）の 3 段。99 %ile 以上は輪の周りが控えめにきらめく。枠を押すと下に内訳が開く。スキルの効果がきのみか食材の枠に入るだけの個体は 2 枠。実物はおてつだいの画面にある。</p>
-      <p class="cat-impl"><code>.yvals</code> <code>button.yv</code> <code>.yring</code> <code>.yi</code> <code>.yrk</code> <code>.odds</code> — src/box/detail.css（中身は src/box/app/20-detail.js と src/box/app/22-rating.js）</p>
+      <p class="cat-when">丸の絵と周りの一周の輪（同じ種族の中の順位が良いほど「良い」の色に濃い）、値、順位の 1 行（「99.8 %ile」。文字も輪と同じ濃さ）の 3 段。99 %ile 以上は輪の周りが控えめにきらめく。枠を押すと、その枠がその場で大きくなって円グラフに替わり（並びは変えない）、ほかの枠は小さくなる。空いた所に評価（小さな輪、%ile、○匹に 1 匹）を置く。スキルの効果がきのみか食材の枠に入るだけの個体は 2 枠。実物はおてつだいの画面にある。</p>
+      <p class="cat-impl"><code>.yvals</code> <code>button.yv</code> <code>.yring</code> <code>.yi</code> <code>.yrk</code> <code>.odds</code> <code>.ypw</code> <code>.ypie</code> <code>.yrate</code> — src/box/detail.css（中身は src/box/app/20-detail.js と src/box/app/22-rating.js）</p>
     </article>
     <article class="cat-item" data-ds="内訳の行">
       <h3>内訳の行 <small>産量の枠を押して開く内訳の中（このアプリだけ）</small></h3>
-      <p class="cat-when">見出しの文字は持たない（起床中と睡眠中の割合は時間帯の切り替えのボタンの中）。きのみは、絵、名前と個数、エナジーの値の縦並び（足すと枠の値）。食材は、食材ごとの列（絵、エナジー、個数）の横並びで、スキルで得た分は「おてつだい」「スキル」の 2 段。スキルは効果ごとの行（補足は「1 匹あたり」「チーム全体で」「ランダムな 1 匹に」だけ）と、線 1 本の下に「発動回数の分布」の棒。単位の列は固定幅。高さは行の数で変わる。実物はおてつだいの画面にある。</p>
-      <p class="cat-impl"><code>.ydet</code> <code>.drows</code> <code>.drow</code> <code>.dmx</code> <code>.dfx</code> <code>.dsk</code> <code>.dbar</code> <code>.dlab</code> — src/box/detail.css（中身は src/box/app/20-detail.js の detailBody）</p>
+      <p class="cat-when">開いた枠の円グラフの下に置く。見出しの文字は持たない。きのみと食材の個数とエナジーは円グラフに出すので、ここは右の入口（「食材活用 ›」「確率分布 ›」、睡眠中はいつのまに育成）だけで、面に載せない。スキルは効果ごとの行（補足は「1 匹あたり」「チーム全体で」「ランダムな 1 匹に」だけ）を面に載せる。単位の列は固定幅。高さは行の数で変わる。実物はおてつだいの画面にある。</p>
+      <p class="cat-impl"><code>.ydet</code> <code>.drows</code> <code>.drow</code> <code>.dfx</code> — src/box/detail.css（中身は src/box/app/20-detail.js の detailBody）</p>
     </article>
   </section>
 
