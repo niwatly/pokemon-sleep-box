@@ -95,7 +95,12 @@ function keepMotion(root, id, draw) {
     flip.push([el, c1, p1, x1]);
   }
   if (flip.length) { void root.offsetWidth; for (const [el, c1, p1, x1] of flip) { if (c1 != null) el.setAttribute("aria-checked", c1); if (p1 != null) el.setAttribute("aria-pressed", p1); if (x1 != null) el.setAttribute("aria-expanded", x1); } }
-  for (const el of root.querySelectorAll("[data-v]")) if (vs.has(el.dataset.v) && vs.get(el.dataset.v) !== el.textContent) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+  //  薄く現すのは今の濃さまで。CSS で隠している値（開いた枠の奥の枠の値）を 1 まで動かすと、一瞬見えてちらつく
+  for (const el of root.querySelectorAll("[data-v]")) {
+    if (!vs.has(el.dataset.v) || vs.get(el.dataset.v) === el.textContent) continue;
+    const to = +getComputedStyle(el).opacity; if (!to) continue;
+    el.animate([{ opacity: 0 }, { opacity: to }], { duration: 200, easing: "ease-out" });
+  }
 }
 // 描き直した絵（同じ src の img と SVG の image）は、前の要素を差し戻して使う。新しい要素は絵を読み直す間の 1 コマが空になり、
 //  開いた枠で時間帯を切り替えたときに絵がちらつく（属性は新しい要素のものに替える）
