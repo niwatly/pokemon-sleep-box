@@ -81,8 +81,8 @@ $("list").addEventListener("click", (e) => {
   document.documentElement.dataset.flow = "ind";
   // 一覧は描き直さず、選択の印だけを付け替える
   for (const el of $("list").querySelectorAll(".tile")) el.setAttribute("aria-current", String(el.dataset.id === current));
-  // 同じ個体を押し直したときは、開いている食材活用のページを残す。ほかの個体なら 3 枚目を空にし、取ってある食材活用は隠す
-  if (!(third === "uc5" && uc5Frame())) { setGrowth(""); uc5Show(false); } setCrumb();
+  // 同じ個体を押し直したときは、開いている食材活用のページを残す。ほかの個体なら 3 枚目を個体情報に戻して空にし、取ってある食材活用は隠す
+  if (!(third === "uc5" && uc5Frame())) { setThird("info"); setGrowth(""); uc5Show(false); } setCrumb();
   afterSlide(showPane("detail"), () => { renderDetail(); renderGrowth(); }, ["detail"]);
 });
 $("detail").addEventListener("click", (e) => {

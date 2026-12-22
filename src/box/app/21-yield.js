@@ -204,7 +204,9 @@ function yvalsAnim(s) {
   const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.33, 1, .68, 1)" }; // 面の高さは ease(u) と同じ曲線
   const ease = (u) => 1 - (1 - u) ** 3, N = 16, step = 360 / n, gr = g.getBoundingClientRect();
   const h = g.offsetHeight;
-  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], overflow: ["clip", "clip"] }, yHeightOpt); // 中身が一瞬はみ出しても下の部品に重ねない
+  // 中身が一瞬はみ出しても下の部品に重ねない。切るのは下の端だけ（上と左右は、輪の奥を通る枠がはみ出してよい）
+  const yClip = "inset(-100vh -100vw 0 -100vw)";
+  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], clipPath: [yClip, yClip] }, yHeightOpt);
   const now = [...g.querySelectorAll(".yv")].map((b, i) => {
     const r = b.querySelector(".yring"), ring = yRingOf(b), sc = r.getBoundingClientRect().width / (r.offsetWidth || 1);
     return { b, i, x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, sc, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), was: s.nodes[b.dataset.det] };
@@ -267,7 +269,8 @@ function yvalsAnim(s) {
       o.b.querySelector(".ypie .pb")?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], ySpinOpt);
       for (const el of o.b.querySelectorAll(".ypie .pim")) hide(el);
       rsvg?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
-      yi?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], ySpinOpt); // 丸の白い地は小さくなってから出す
+      // 丸の白い地は小さくなってから出す。中の絵は上で動かすので、丸ごとは薄くしない
+      if (yi) { const bg = getComputedStyle(yi).backgroundColor; yi.animate([{ backgroundColor: "transparent" }, { backgroundColor: "transparent", offset: 0.6 }, { backgroundColor: bg }], ySpinOpt); }
       for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk)")) fadeTo(el, 0.5);
     }
   }
