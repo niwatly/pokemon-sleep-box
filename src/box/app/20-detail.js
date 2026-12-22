@@ -200,8 +200,8 @@ function skillSends(h, ind) {
 }
 const SEND_X = 168, SEND_Y = -50; // 奥の枠（開いた枠の輪の真ん中から (±160, -80)、YSPIN）の真下に札の端をそろえる
 function sendTag(side, e) {
-  const t = `エナジー +${fmtE(e)}`, w = tagW(t), x = side > 0 ? SEND_X - w : -SEND_X, tip = side > 0 ? SEND_X - 12 : -SEND_X + 12;
-  return `<g class="stag off"><path d="M${tip - 5} ${SEND_Y} L${tip} ${SEND_Y - 6} L${tip + 5} ${SEND_Y}"/><rect x="${x}" y="${SEND_Y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${x + w / 2}" y="${SEND_Y + TAG_H / 2 + 1}">エナジー <tspan class="sv">+${fmtE(e)}</tspan></text></g>`;
+  const t = `エナジー +${fmtE(e)}`, w = tagW(t), x = side > 0 ? SEND_X - w : -SEND_X;
+  return `<g class="stag off"><rect x="${x}" y="${SEND_Y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${x + w / 2}" y="${SEND_Y + TAG_H / 2 + 1}">エナジー <tspan class="sv">+${fmtE(e)}</tspan></text></g>`;
 }
 function pieSkill(id, h, ind, img) {
   const tags = skillTags(id, h, ind), snd = skillSends(h, ind), txt = (t) => `${t.r ? `${t.r} ` : ""}${t.w} ${t.v}`, ws = tags.map((t) => tagW(txt(t)));
