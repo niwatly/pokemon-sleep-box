@@ -144,7 +144,11 @@ function pieSvg(items, center, label, skimg) {
       const split = !x.u && x.q >= 0.05 && x.sq >= 0.05, fh = split ? x.q / (x.q + x.sq) : 1;
       const [ex, ey] = pieLead(a0, a1, xi, y + PIE_BH / 2);
       t += `<line x1="${ex}" y1="${ey}" x2="${xi}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
-      if (split) {
+      const hq = !x.u && x.q >= 0.05, hs = !!x.u || x.sq >= 0.05;
+      if (!split && (hq || hs)) {
+        // 下線：量の棒。おてつだいだけなら全部おてつだいの色、スキルだけなら全部スキルの色
+        t += `<rect x="${xl}" y="${y}" width="${w}" height="${PIE_BH}" rx="${PIE_BH / 2}" style="fill:${hq ? PIE_ON : PIE_SK}"/>`;
+      } else if (split) {
         // 下線：量の棒（左右の列とも、左がおてつだい、右がスキル）。両端は丸く、色の境は斜めに切る
         const h = PIE_BH, r = h / 2, sl = 2, xr = xl + w, xb = Math.min(xr - r - sl, Math.max(xl + r + sl, xl + w * fh));
         t += `<path d="M${xl + r} ${y}H${+(xb + sl - 0.6).toFixed(2)}L${+(xb - sl - 0.6).toFixed(2)} ${y + h}H${xl + r}A${r} ${r} 0 0 1 ${xl + r} ${y}Z" style="fill:${PIE_ON}"/>`
