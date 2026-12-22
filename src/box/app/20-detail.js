@@ -192,12 +192,15 @@ function yvalsAnim(s) {
   const yAnimOpt = { duration: durationMs(), easing: "ease-out" };
   const cols = getComputedStyle(g).gridTemplateColumns, h = g.offsetHeight;
   if (cols !== s.cols) g.animate({ gridTemplateColumns: [s.cols, cols] }, yAnimOpt);
-  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`] }, yAnimOpt);
+  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], overflow: ["clip", "clip"] }, yAnimOpt); // 中身が一瞬はみ出しても下の部品に重ねない
   for (const b of g.querySelectorAll(".yv")) {
     const r = b.querySelector(".yring"), w0 = s.rings[b.dataset.det], w1 = r?.offsetWidth;
     if (r && w0 && w0 !== w1) r.animate({ width: [`${w0}px`, `${w1}px`] }, yAnimOpt);
   }
-  for (const el of g.querySelectorAll('.yv[aria-expanded="true"] .ypw, .yv[aria-expanded="true"] .yft')) el.animate({ opacity: [0, 1] }, yAnimOpt);
+  // 円グラフは薄く出し、下の行（評価と凡例）は高さ 0 から伸ばす（いきなり出ると、その分だけ中身が面の高さを越えてがたつく）
+  g.querySelector('.yv[aria-expanded="true"] .ypw')?.animate({ opacity: [0, 1] }, yAnimOpt);
+  const ft = g.querySelector('.yv[aria-expanded="true"] .yft');
+  if (ft) ft.animate({ height: ["0px", `${ft.offsetHeight}px`], opacity: [0, 1], overflow: ["hidden", "hidden"] }, yAnimOpt);
 }
 // スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
 function skillDistOf(id) {
