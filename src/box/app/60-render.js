@@ -67,14 +67,16 @@ let motionId = null;
 const MOTION_KEYS = ["data-det", "data-band", "data-seed", "data-mint", "data-act", "data-gs", "data-lv", "data-clv"];
 const motionKey = (el) => MOTION_KEYS.map((k) => el.hasAttribute(k) ? `${k}=${el.getAttribute(k)}` : "").join("|");
 function keepMotion(root, id, draw) {
-  const same = motionId === id && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const same = motionId === id && !matchMedia("(prefers-reduced-motion: reduce)").matches, ims = motionId === id ? imagesOf(root) : null;
   motionId = id;
-  if (!same) { draw(); return; }
+  if (!same) { draw(); if (ims) keepImages(root, ims); syncLoops(root); return; }
   const st = new Map(), vs = new Map();
   for (const el of root.querySelectorAll("[aria-checked], [aria-pressed], [aria-expanded]")) st.set(motionKey(el), [el.getAttribute("aria-checked"), el.getAttribute("aria-pressed"), el.getAttribute("aria-expanded")]);
   for (const el of root.querySelectorAll("[data-v]")) vs.set(el.dataset.v, el.textContent);
   const hs = new Map(); for (const el of root.querySelectorAll("[data-h]")) hs.set(el.dataset.h, [el.offsetHeight, el.innerHTML]);
   draw();
+  keepImages(root, ims);
+  syncLoops(root);
   // 畳む・開く所（data-h）は、前の高さから今の高さへ動かす
   //  閉じて中身が空になるときは、前の中身を残したまま 0 まで畳み、畳み終えてから消す
   for (const el of root.querySelectorAll("[data-h]")) {
@@ -94,4 +96,25 @@ function keepMotion(root, id, draw) {
   }
   if (flip.length) { void root.offsetWidth; for (const [el, c1, p1, x1] of flip) { if (c1 != null) el.setAttribute("aria-checked", c1); if (p1 != null) el.setAttribute("aria-pressed", p1); if (x1 != null) el.setAttribute("aria-expanded", x1); } }
   for (const el of root.querySelectorAll("[data-v]")) if (vs.has(el.dataset.v) && vs.get(el.dataset.v) !== el.textContent) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+}
+// 描き直した絵（同じ src の img と SVG の image）は、前の要素を差し戻して使う。新しい要素は絵を読み直す間の 1 コマが空になり、
+//  開いた枠で時間帯を切り替えたときに絵がちらつく（属性は新しい要素のものに替える）
+//  （動きを減らす設定でも同じ個体の描き直しなら行う。動きでなくちらつきを防ぐため）
+function imagesOf(root) {
+  const m = new Map();
+  for (const el of root.querySelectorAll("img[src], image[href]")) { const u = el.getAttribute("src") ?? el.getAttribute("href"); if (!m.has(u)) m.set(u, []); m.get(u).push(el); }
+  return m;
+}
+function keepImages(root, ims) {
+  for (const el of root.querySelectorAll("img[src], image[href]")) {
+    const u = el.getAttribute("src") ?? el.getAttribute("href"), old = ims.get(u)?.shift();
+    if (!old || old.tagName !== el.tagName || old.isConnected) continue;
+    for (const a of [...old.attributes]) if (!el.hasAttribute(a.name)) old.removeAttribute(a.name);
+    for (const a of el.attributes) if (old.getAttribute(a.name) !== a.value) old.setAttribute(a.name, a.value);
+    el.replaceWith(old);
+  }
+}
+// 繰り返す CSS の動き（順位のきらめき、光る輪）は、描き直しても頭からやり直さず、ページの時計にそろえる（やり直すと光が一度消えてちらつく）
+function syncLoops(root) {
+  for (const a of root.getAnimations?.({ subtree: true }) ?? []) if (a.animationName && a.effect?.getTiming().iterations === Infinity) a.startTime = 0;
 }

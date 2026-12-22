@@ -214,7 +214,7 @@ function pieSkill(id, h, ind, img) {
     x += w + TAG_GAP;
   });
   const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
-  const bg = img ? `<image class="pim pbg" href="${img}" x="-30" y="-30" width="60" height="60"/>` : "";
+  const bg = img ? `<image class="pim pbg" href="${img}" x="-48" y="-48" width="96" height="96"/>` : ""; // 環の内側いっぱいに近い大きさ
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/><text class="pc1" x="0" y="-11">${fmtS(h.skill)}</text><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>`;
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
@@ -365,7 +365,7 @@ function resultCells(id) {
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
   const side = open >= 0 ? detSide(id) : "";
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${BAND === "aw" && DET === "i" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
 // 内訳（data-res2。稼働のスライダーで一緒に差し替える）：開いた枠の円グラフ（framePie）の下に置く、右の入口（または睡眠中のいつのまに育成）と。高さは中身で決まる
 //  きのみ：睡眠中のいつのまに育成だけ。食材：起床中は「食材活用 ›」、睡眠中はいつのまに育成
@@ -381,10 +381,11 @@ function detailBody(id) {
   // きのみと食材の個数とエナジーは、開いた枠の円グラフ（framePie）に出し、右の入口は図の右下（detSide）。ここに置くものは無い
   return ""; // スキルの得るものは、開いた枠の環の下の縁の札（pieSkill）
 }
-// 開いた枠の右の入口：起床中は食材が「食材活用 ›」、スキルが「確率分布 ›」。睡眠中はいつのまに育成（スキルの枠は除く）
+// 開いた枠の入口：スキルはどの時間帯でも「確率分布 ›」、起床中の食材は「食材活用 ›」（どちらも円の真ん中の値の下）。睡眠中のきのみと食材はいつのまに育成（図の右下）
 function detSide(id) {
-  if (BAND === "aw") return DET === "i" ? uc5Drill(id) : DET === "s" ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : "";
-  if (BAND !== "sl" || DET === "s") return "";
+  if (DET === "s") return `<button class="drill sm" type="button" data-act="skill">確率分布</button>`; // スキルはどの時間帯でも（確率分布の面は起床中のグラフと睡眠中の値）
+  if (BAND === "aw") return DET === "i" ? uc5Drill(id) : "";
+  if (BAND !== "sl") return "";
   const c = cond(id);
   return sneakyNote(sim(id, c.lv, "sleep", c.sleep));
 }
