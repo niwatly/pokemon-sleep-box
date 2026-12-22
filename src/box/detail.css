@@ -26,6 +26,19 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv.hi .yring::after { width: 7px; height: 7px; bottom: 1px; left: 0; animation-delay: 1.2s; }
 @keyframes ytw { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .yv.hi .yring::before, .yv.hi .yring::after { animation: none; } }
+/* 99.9 %ile（.yv.top。22-rating.js）：輪そのものが「良い」の色で光り（外にふくらんで引く）、星を 6 つに増やして大きくし、%ile の文字も光る */
+.yst { display: none; } .yv.top:not([aria-expanded="true"]) .yring .yst { display: contents; }
+.yv.top .yring > svg { animation: yglow 1.6s ease-in-out infinite; }
+.yv.top .yring::before { width: 14px; height: 14px; top: -4px; right: -4px; } .yv.top .yring::after { width: 10px; height: 10px; bottom: -1px; left: -2px; }
+.yv.top .yst i { position: absolute; z-index: 1; background: var(--ok); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; animation: ytw 1.4s ease-in-out infinite; }
+.yv.top .yst i:nth-child(1) { width: 11px; height: 11px; top: 2px; left: -7px; animation-delay: .5s; } .yv.top .yst i:nth-child(2) { width: 12px; height: 12px; bottom: -6px; right: 2px; animation-delay: .9s; }
+.yv.top .yst i:nth-child(3) { width: 9px; height: 9px; top: -8px; left: 18px; animation-delay: .3s; } .yv.top .yst i:nth-child(4) { width: 8px; height: 8px; bottom: 6px; right: -9px; animation-delay: 1s; }
+.yv.top .yrk .odds, .yv.top .yrate .yrp { animation: ytxt 1.6s ease-in-out infinite; }
+.yv.top .yrate .yrr { animation: yglow2 1.6s ease-in-out infinite; }
+@keyframes yglow { 0%, 100% { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ok) 30%, transparent)); } 50% { filter: drop-shadow(0 0 4px var(--ok)) drop-shadow(0 0 10px color-mix(in srgb, var(--ok) 85%, transparent)); } }
+@keyframes yglow2 { 0%, 100% { box-shadow: inset 0 0 0 3px var(--ok), 0 0 1px 0 color-mix(in srgb, var(--ok) 30%, transparent); } 50% { box-shadow: inset 0 0 0 3px var(--ok), 0 0 8px 3px color-mix(in srgb, var(--ok) 85%, transparent); } }
+@keyframes ytxt { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 8px color-mix(in srgb, var(--ok) 70%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp, .yv.top .yrate .yrr { animation: none; } }
 /* おてつだいの「?」の中：見出しの行（内訳の名前）は点を付けない。輪の色と %ile の対応の表 */
 .pop li:has(> b:only-child) { list-style: none; margin: 4px 0 0 -18px; }
 .pop .rkl { width: 100%; margin-top: 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }

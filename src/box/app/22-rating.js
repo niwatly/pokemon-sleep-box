@@ -99,11 +99,13 @@ function rankHtml(id, k) {
   return `<span class="odds" data-ms="${Math.round(r.ms)}">${rankText(pct)}</span>`;
 }
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
-// 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）。99 %ile 以上は輪を控えめにきらめかせる（.yv.hi）
-const RANK_HI = 99;
+// 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）。99 %ile 以上は輪を控えめにきらめかせる（.yv.hi）。
+// 99.9 %ile（%ile の上限）は、輪そのものが光り、星を増やし、%ile の文字も光らせる（.yv.top）
+const RANK_HI = 99, RANK_TOP = 99.9;
 function rankTop(id, k) { const r = rankMemo.get(rankKey(id)); return RANK_KS.includes(k) && r && !r.err ? r.top[BAND]?.[k] ?? null : null; }
 const rankLv = (id, k) => { const t = rankTop(id, k); return t != null ? `${Math.round(rankLevel(t) * 100)}%` : ""; };
 const rankHi = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_HI; };
+const rankTop9 = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_TOP; };
 function rankPatch(id) {
   for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) {
     el.innerHTML = rankHtml(id, el.dataset.rank);
@@ -111,6 +113,7 @@ function rankPatch(id) {
     if (!yv) continue;
     lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
     yv.classList.toggle("hi", rankHi(id, k));
+    yv.classList.toggle("top", rankTop9(id, k));
   }
   // 開いた枠の評価（20-detail.js の yRate）も、順位が出たら書き直す
   for (const el of $("detail")?.querySelectorAll("[data-rate]") ?? []) {
@@ -118,6 +121,7 @@ function rankPatch(id) {
     el.innerHTML = yRate(id, k);
     lv ? el.style.setProperty("--lv", lv) : el.style.removeProperty("--lv");
     el.classList.toggle("hi", rankHi(id, k));
+    el.classList.toggle("top", rankTop9(id, k));
   }
 }
 // 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（色は連続で変わるので、範囲の両端の色を帯で見せる）
