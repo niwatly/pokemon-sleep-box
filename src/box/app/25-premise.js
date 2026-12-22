@@ -52,7 +52,7 @@ function skillPre(id, k, ctx, lb) {
   if (k === "i" && ctx.kind === "ing") {
     const cands = drawCands(id, lv);
     if (cands?.any) out.push(`${lb}：食材配列の食材を 1 回に各 ${P.pyFixed(ctx.per / cands.any, 1)} 個（全食材を入手済みとして計算）`);
-    else if (Array.isArray(cands)) out.push(`${lb}：食材配列の食材を 1 回に各 ${P.pyG(Math.round(ctx.per / ingFactor(ctx)))} 個${en === "Ingredient Draw S (Super Luck)" ? "（食材の獲得は確率 86%）" : ""}`);
+    else if (Array.isArray(cands)) out.push(`${lb}：候補の食材 ${cands.length} 種類のどれかを 1 回に ${P.pyG(Math.round(ctx.per / ingFactor(ctx)))} 個${en === "Ingredient Draw S (Super Luck)" ? "（食材の獲得は確率 86%）" : ""}`);
     if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}の大成功（確率 ${P.pyG(Math.round((ingFactor(ctx) - 1) * 10000) / 100)}%、獲得量 2 倍）を含む`);
   }
   if (k === "b" && ctx.kind === "berry") {
