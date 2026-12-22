@@ -23,11 +23,11 @@ test("トークン（--duration）を読む式は 200、掛けた式と読めな
   assert.deepEqual(ms("el.animate([], opts())"), [null]);
   assert.deepEqual(ms("el.animate([{ opacity: 0 }])"), [null]);
 });
-// 例外は産量の枠の回転木馬（box/app/20-detail.js の YSPIN_MS、500ms。test/app.spec.mjs の「動きの長さ」と同じ）
+// 例外は産量の枠の回転木馬（box/app/20-detail.js の YSPIN_MS、350ms。test/app.spec.mjs の「動きの長さ」と同じ）
 test("今のページの animate は全部読めて、200ms 以内", () => {
   const root = fileURLToPath(new URL("../src/", import.meta.url));
   const found = [];
-  for (const d of ["box/app/", "uc5/app/"]) for (const f of readdirSync(root + d).filter((f) => f.endsWith(".js"))) for (const a of animateDurations(readFileSync(root + d + f, "utf8"))) found.push([`${d}${f}:${a.at}`, a.ms, d + f === "box/app/20-detail.js" && a.expr === "YSPIN_MS" ? 500 : 200]);
+  for (const d of ["box/app/", "uc5/app/"]) for (const f of readdirSync(root + d).filter((f) => f.endsWith(".js"))) for (const a of animateDurations(readFileSync(root + d + f, "utf8"))) found.push([`${d}${f}:${a.at}`, a.ms, d + f === "box/app/20-detail.js" && a.expr === "YSPIN_MS" ? 350 : 200]);
   assert.ok(found.length >= 10, `animate が ${found.length} か所しか見つからない`);
   assert.deepEqual(found.filter(([, v, max]) => v == null || v > max), []);
 });
