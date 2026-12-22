@@ -169,6 +169,25 @@ function framePie(id, k, h, ind, ctx, kinds) {
   }
   return [pieDist(skillDistOf(id), h.skill), ""];
 }
+// 枠を開け閉めする動き：描き直す前の形（列の幅、高さ、輪の幅）を取っておき、描き直した後に前の形から今の形へ動かす。
+//  面を丸ごと描き直すので CSS の transition は効かない。動きを減らす設定では動かさない
+function yvalsSnap() {
+  const g = $("detail").querySelector(".yvals");
+  return g ? { cols: getComputedStyle(g).gridTemplateColumns, h: g.offsetHeight, rings: Object.fromEntries([...g.querySelectorAll(".yv")].map((b) => [b.dataset.det, b.querySelector(".yring")?.offsetWidth])) } : null;
+}
+function yvalsAnim(s) {
+  const g = $("detail").querySelector(".yvals");
+  if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const yAnimOpt = { duration: durationMs(), easing: "ease-out" };
+  const cols = getComputedStyle(g).gridTemplateColumns, h = g.offsetHeight;
+  if (cols !== s.cols) g.animate({ gridTemplateColumns: [s.cols, cols] }, yAnimOpt);
+  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`] }, yAnimOpt);
+  for (const b of g.querySelectorAll(".yv")) {
+    const r = b.querySelector(".yring"), w0 = s.rings[b.dataset.det], w1 = r?.offsetWidth;
+    if (r && w0 && w0 !== w1) r.animate({ width: [`${w0}px`, `${w1}px`] }, yAnimOpt);
+  }
+  for (const el of g.querySelectorAll('.yv[aria-expanded="true"] .ypw, .yv[aria-expanded="true"] .yft, .yrate')) el.animate({ opacity: [0, 1] }, yAnimOpt);
+}
 // スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
 function skillDistOf(id) {
   const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);

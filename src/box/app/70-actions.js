@@ -106,7 +106,7 @@ $("detail").addEventListener("click", (e) => {
     return;
   }
   const dt = e.target.closest("[data-det]");
-  if (dt) { setDet(DET === dt.dataset.det ? null : dt.dataset.det); renderDetail(); $("detail").querySelector(`[data-det="${dt.dataset.det}"]`)?.focus({ preventScroll: true }); return; }
+  if (dt) { const snap = yvalsSnap(); setDet(DET === dt.dataset.det ? null : dt.dataset.det); renderDetail(); yvalsAnim(snap); $("detail").querySelector(`[data-det="${dt.dataset.det}"]`)?.focus({ preventScroll: true }); return; }
   const bd = e.target.closest("[data-band]");
   //  「起床中」「睡眠中」の 2 つのボタン。押すとその時間帯、もう一度押すと 1 日に戻る
   if (bd) { const b2 = bd.dataset.band; setBand(BAND === b2 ? "day" : b2); renderDetail(); $("detail").querySelector(`[data-band="${b2}"]`)?.focus({ preventScroll: true }); return; }
