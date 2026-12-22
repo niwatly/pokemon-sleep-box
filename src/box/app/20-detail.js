@@ -4,12 +4,14 @@
 // simulate の結果は (個体, 計算レベル, キャンチケ, 起床中か睡眠中か, 分) で 1 つに決まるので、Map に覚えて
 // おてつだいの札（uc1Values）、1日のおてつだい（helpDay）、確率分布（distAt）で使い回す。条件が変われば鍵が変わるので
 // 消さなくてよく、個体のデータを読み直したとき（clearMemos）だけ消す
+// スキル回数の分布（dist）は確率分布の面だけが使うので、そこだけ dist で頼む（作ると重い）。大成功のあるスキル（skillGreat）は
+// 大成功の確率（greatProb）を分布から出すので、いつも作る
 const simMemo = new Map();
-function sim(id, lv, mode, min) {
-  const key = `${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
+function sim(id, lv, mode, min, dist = false) {
+  const key = `${dist ? "d|" : ""}${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
   if (!simMemo.has(key)) {
-    const [ind] = loadInd(id, lv);
-    simMemo.set(key, mode === "awake" ? U.simulate(ind, "awake", min * 60, null, undefined, { sneaky: SNEAKY }) : U.simulate(ind, "sleep", min * 60, null, U.DEFAULTS.sleep_energy, { sneaky: SNEAKY }));
+    const [ind] = loadInd(id, lv), vt = U.versatileTarget(ind.main_skill), o = { sneaky: SNEAKY, dist: dist || !!U.skillGreat(vt ? `オールマイティー（${vt}）` : ind.main_skill.name) };
+    simMemo.set(key, U.simulate(ind, mode, min * 60, null, mode === "awake" ? undefined : U.DEFAULTS.sleep_energy, o));
   }
   return simMemo.get(key);
 }
@@ -29,7 +31,8 @@ function skillCtx(id) {
   const skillName = vt ? `オールマイティー（${vt}）` : ms.name;
   const [kind, per] = U.skillItems(skillName, ms.level);
   const ingKeys = [...new Set(ind.ingredients.filter((g) => g.key && ind.level >= g.slot_level).map((g) => g.key))];
-  return { ind, kind, per, skillName, lv: ms.level, ingKeys, berryIcon: (px) => berryImg({ species_ja: ind.base?.name_ja ?? rows.find((r) => r.p.id === id).p.species_ja }, px) }; // 進化でタイプが変われば、進化後のきのみ
+  const spJa = ind.base?.name_ja ?? rows.find((r) => r.p.id === id).p.species_ja;
+  return { ind, kind, per, skillName, lv: ms.level, ingKeys, berryIcon: (px) => berryImg({ species_ja: spJa }, px), berryName: EN.BERRY_JA[SP_BY[spJa]?.type] ?? "きのみ" }; // 進化でタイプが変われば、進化後のきのみ
 }
 
 // ── おてつだい結果──
@@ -37,6 +40,7 @@ function skillCtx(id) {
 //  ほかを 2 行目に 2 列で小さく。スキルで持ってくる分は実際のきのみと食材に足し込んである
 //  数の下の名前は付けない。
 //  条件（時間帯、稼働、いいキャンプチケット、銀種ブースト・金種ブースト、眠った時間）はカードの下
+const fmtE = (v) => (v < 0.5 ? "—" : Math.round(v).toLocaleString("ja-JP")); // エナジー（整数）。0 は「—」
 const fmtQ = (v, d = 1) => (v < 0.05 ? "—" : v >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, d)); // 0 は「—」。100 以上は小数を落とす
 const fmtS = (v) => (v < 0.005 ? "—" : v >= 10 ? P.pyFixed(v, 1) : P.pyFixed(v, 2));
 // ゆめのかけらを持ってくるスキルの 1 回の量（表は calc/js/box.js の DS_PER）
@@ -53,69 +57,121 @@ function statsStrip(id) {
     ["食材確率", pct(d.ing_rate), n && d.ing_rate > n.ing_rate + 1e-9], ["スキル確率", pct(d.skill_rate), n && d.skill_rate > n.skill_rate + 1e-9]];
   return `<div class="slim vals" role="group" aria-label="ステータス">${it.map(([k, v, b], i) => `<span class="val"><small>${k}</small><b data-v="st${i}">${v}${up(b)}</b></span>`).join("")}</div>`; // 値の並び（参考の値。src/ds.css の .vals）
 }
-// 産量の値の列：きのみ、食材、スキル、ゆめのかけら（持ってくるスキルだけ）
+// 産量の値の列：きのみ、食材、スキル（いつも 3 枠）。
+//  ゆめのかけらは、スキルの枠の内訳の行に入る
 function yieldCols(id) {
-  const c = cond(id), H = helpBands(id, c.lv), p = rows.find((r) => r.p.id === id).p, ctx = skillCtx(id), ds = dsPer(ctx);
+  const c = cond(id), H = helpBands(id, c.lv), ctx = skillCtx(id), [ind] = loadInd(id);
   const kinds = Object.entries(H.day.byKind).filter(([, v]) => v >= 0.05).sort((x, y) => y[1] - x[1]).map(([k]) => k);
   const ii = (k, px) => `<img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="${px}" height="${px}">`;
+  // スキルの分が入る枠は、丸の中にスキルの絵も寄せる（食材が 2 種類以上のときと同じ置き方。きのみ＋スキル、食材＋スキル）
+  const feed = skillFeeds(ind), sk16 = skillImg(ctx.skillName, 16);
+  const bImg = feed.b && sk16 ? ctx.berryIcon(16) + sk16 : ctx.berryIcon(28);
+  const iKs = kinds.slice(0, feed.i && sk16 ? 3 : 4), iN = iKs.length + (feed.i && sk16 ? 1 : 0);
+  const iImg = iN > 1 ? iKs.map((k) => ii(k, 16)).join("") + (feed.i && sk16 ? sk16 : "") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`;
   const cols = [
-    { k: "b", label: "きのみ", img: ctx.berryIcon(28), v: (h) => h.berry, f: fmtQ },
-    { k: "i", label: "食材", img: kinds.length > 1 ? kinds.slice(0, 4).map((k) => ii(k, 22)).join("") : kinds.length ? ii(kinds[0], 28) : `<span class="nimg"></span>`, multi: kinds.length > 1, v: (h) => h.ing, f: fmtQ },
-    { k: "s", label: "スキル", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS },
-    ...(ds == null ? [] : [{ k: "ds", label: "ゆめのかけら", img: `<img src="${imgUrl(`item/shard.webp`)}" alt="" width="28" height="28">`, v: (h) => h.skill * ds, f: (x) => (x < 0.5 ? "—" : Math.round(x).toLocaleString("ja-JP")) }]),
+    { k: "b", label: "きのみのエナジー", img: bImg, multi: feed.b && sk16 ? 2 : 0, v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
+    { k: "i", label: "食材のエナジー", img: iImg, multi: iN, v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
+    { k: "s", label: "スキルの発動回数", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS },
   ];
-  return { H, cols, kinds };
+  return { H, cols, kinds, ind, ctx };
 }
-// 数の行（稼働のスライダーで差し替える所。data-res）：値。値の下に起床中と睡眠中の割合の 2 色の帯。
-//  詳細のある指標（食材、スキル）は押せるボタンで、数と帯の下に「▾」。押すと値の行の下に詳細が開く。きのみ・ゆめのかけらは今は詳細なし
-const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
+// 数の行（稼働のスライダーで差し替える所。data-res）：絵、値、順位。どの枠も押せるボタンで、押すと値の行の下に内訳が開く
+// 枠の絵：丸の周りの輪は一周閉じ、同じ種族の中の順位が良いほど「良い」の色に濃くする（色は 22-rating.js が枠の --lv に書く。計算が済むまでは線の色）。
+//  起床中と睡眠中の割合は、内訳を開いているとき時間帯の切り替えのボタンの中（bandEm）に出す。食材が 2 種類以上なら、絵を小さくして丸の中に寄せる（multi は種類の数、最大 4）
+const RING_R = 22.5;
+function yRing(img, multi = 0, pie = "") {
+  return `<span class="yring"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true"><circle class="rk" cx="25" cy="25" r="${RING_R}"/></svg>`
+    + `<span class="yi${multi > 1 ? ` m${multi}` : ""}">${img}</span>${pie}<span class="yst" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>`;
+}
+// 開いている枠の、起床中と睡眠中の割合（%。起床中の分）。時間帯の切り替えのボタンの中に出す（detBandPct）
+function bandPct(o, H) {
+  const aw = o.v(H.aw), sl = o.v(H.sl);
+  return Math.round((aw + sl > 0 ? aw / (aw + sl) : 0.5) * 100);
+}
+// 内訳を開いていれば、その枠の割合（{ aw, sl }。%）。閉じていれば null
+function detBandPct(id) {
+  if (!DET) return null;
+  const { H, cols } = yieldCols(id), col = cols.find((o) => o.k === DET);
+  if (!col) return null;
+  const pa = bandPct(col, H);
+  return { aw: pa, sl: 100 - pa };
+}
+// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
+function yRate(id, k) {
+  const t = rankTop(id, k);
+  if (t == null) return "";
+  const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
+  return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
+}
+const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
 function resultCells(id) {
-  const { H, cols } = yieldCols(id), h = H[BAND];
-  preQ("detail", [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id)]); // 中身だけ置く。「?」は切り替えの右（resultView）
-  const cell = (o) => {
-    const aw = o.v(H.aw), sl = o.v(H.sl), r = aw + sl > 0 ? aw / (aw + sl) : 0.5, det = o.k === "i" || o.k === "s" ? o.k : null;
-    const inner = `<span class="yi${o.multi ? " stk" : ""}">${o.img}</span><b data-v="y${o.k}">${o.f(o.v(h))}</b><span class="split" aria-hidden="true"><i style="flex:${r}"></i><i style="flex:${1 - r}"></i></span>`;
-    return det ? `<button type="button" class="yv" data-label="${o.label}" data-det="${det}" aria-expanded="${DET === det}" aria-controls="ydet" aria-label="${det === "i" ? "食材の内訳" : "スキルの発動回数"}">${inner}${CHEV}</button>`
-      : `<span class="yv" role="group" aria-label="${o.label}" data-label="${o.label}">${inner}<span class="nochev"></span></span>`;
+  const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
+  // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている枠の前提（detPre）も後ろに足す
+  const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()], dp = DET ? detPre(id, DET, h, ind, ctx) : [];
+  preQ("detail", () => [...base, ...(dp.length ? [`<b>${DET_NAME[DET]}</b>`, ...dp] : [])]);
+  const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open);
+  const cell = (o, i) => {
+    // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
+    const pie = framePie(id, o.k, h, ind, ctx, kinds);
+    // 開いた枠は、円グラフの上に評価の 1 行、下に凡例。同じ種族の中の順位（22-rating.js）
+    const inner = `<span class="yrt"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span></span>${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`;
+    const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
+    const [bx, by] = open >= 0 && i !== open ? yRingPos(i * 360 / n + rot).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
+    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}${rankTop9(id, o.k) ? " top" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-label="${yvName(id, o.k, o.label, o.f(o.v(h)))}">${inner}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
-  return `<div class="yvals" data-band-on="${BAND}" style="--n:${cols.length}">${cols.map(cell).join("")}</div>`;
+  //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
+  const side = open >= 0 ? detSide(id) : "";
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
-// 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
-const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
-// 詳細（data-res2。稼働のスライダーで一緒に差し替える）：
-//  高さは中身によらず同じ：1 行目に見出しと右に入口（または睡眠中のいつのまに育成）、2 行目に中身
-//  食材：種類ごとの数。睡眠中はいつのまに育成、起床中は「食材活用 ›」。食材が 1 種類の個体も押せる（食材活用の入口がここだけなので）
-//  スキル：発動回数の分布を、回数の少ない方から積み上げた帯（回数が多いほど濃い。10% 以上の所に「N回 xx%」）。起床中は「確率分布 ›」
 // 睡眠中のいつのまに育成
-const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span>`; };
-function detailBody(id) {
-  if (!DET) return "";
-  const c = cond(id), { H, kinds } = yieldCols(id), h = H[BAND], aw = BAND === "aw";
-  if (DET === "i") {
-    const z = sim(id, c.lv, "sleep", c.sleep), sat = sneakyAt(z), ks = kinds.length ? kinds : Object.keys(h.byKind);
-    const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : "";
-    return `<div class="ydet b-${BAND}"><div class="gh">食材の内訳${side}</div><div class="dings">${ks.map((k) => `<span><img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}" width="24" height="24"><b data-v="dk-${k}">${fmtQ(h.byKind[k] ?? 0)}</b></span>`).join("")}</div></div>`;
+const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
+const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
+// 開いた枠の入口：スキルはどの時間帯でも「確率分布 ›」、起床中の食材は「食材活用 ›」（どちらも円の真ん中の値の下）。睡眠中のきのみと食材はいつのまに育成（図の右下）
+function detSide(id) {
+  if (DET === "s") return `<button class="drill sm" type="button" data-act="skill">確率分布</button>`; // スキルはどの時間帯でも（確率分布の面は起床中のグラフと睡眠中の値）
+  if (BAND === "aw") return DET === "i" ? uc5Drill(id) : "";
+  if (BAND !== "sl") return "";
+  const c = cond(id);
+  return sneakyNote(sim(id, c.lv, "sleep", c.sleep));
+}
+// 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
+function detPre(id, k, h, ind, ctx) {
+  const out = [], f = fxOf(ind), u = EN.unitEnergy(ind, f.eff), lb = skillLabel(ctx.skillName);
+  const slv = f.lv != null ? `スキル Lv${f.lv}` : "スキル Lv は未登録のため Lv1"; // 未登録の Lv は効果の表が Lv1 として引く（calc/js/effects.js の at）
+  if (k === "b") {
+    out.push(`きのみ 1 個は ${P.pyG(u.berry)} エナジー（Lv${ind.level}。フィールドのボーナスと好きなきのみの倍率は含めない）`);
+    if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（${slv}）`);
+    if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push("きのみゾーンで上がるエナジーは数えない（スキルの内訳に割合で出す）");
+  } else if (k === "i") {
+    const ks = Object.keys(h.byKind).filter((x) => ingE(x) > 0);
+    out.push(`食材 1 個のエナジーは食材ごとの基本の値（${ks.map((x) => `${U.INGREDIENT_JA[x] || x} ${ingE(x)}`).join("、")}。料理は含めない）`);
+    out.push(...skillPre(id).filter((x) => x.startsWith("食材") || x.includes("すべての食材")));
+    if ((h.other ?? 0) > 0) out.push("食材ゲットで出る、食材の並びにない食材は数えない（スキルの内訳に個数で出す）");
+  } else {
+    const fx = FX.skillRows(f.en, f.vt, f.lv);
+    for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（${slv}${r.reach ? `、${r.reach}` : ""}）`);
+    if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは 1 回に仲間 4 匹へ 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個。きのみの種類と Lv は仲間ごとに違うので、エナジーにせず個数で出し、きのみの枠の値と順位には入れない`);
+    if ((h.other ?? 0) > 0) out.push("その他の食材は、食材ゲットで出る食材の並びにない食材。どの食材が出るかが決まらないので、エナジーにせず個数で出し、食材の枠の値と順位には入れない");
+    if (FX.isCopySkill(f.en, f.vt)) out.push("ゆびをふるとスキルコピーは、どのスキルがどの割合で出るかを確かめていないので、効果の量を出さない");
+    out.push("量はスキル Lv ごとの表から出した期待値。確率で起きる効果は確率を掛けた値");
+    out.push("チーム全体では、効果が仲間に分かれて届く量の合計。仲間は自分を含めて 5 匹の仮定");
   }
-  const a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);
-  const d = BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
-  const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((s2, k) => s2 + d[k], 0) || 1, n = ks.length;
-  let acc = 0; const labs = [];
-  const segs = ks.map((k, i) => { const p = d[k] / tot; if (p >= 0.1) labs.push(`<span style="left:${((acc + p / 2) * 100).toFixed(1)}%"><b>${k}回</b>${Math.round(p * 100)}%</span>`); acc += p; return `<i style="flex:${p.toFixed(4)};opacity:${(0.3 + 0.7 * (n > 1 ? i / (n - 1) : 1)).toFixed(2)}"></i>`; });
-  return `<div class="ydet b-${BAND}"><div class="gh">スキルの発動回数${aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : ""}</div><div class="dsk"><div class="dbar" role="img" aria-label="${ks.filter((k) => d[k] / tot >= 0.1).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}">${segs.join("")}</div><div class="dlab">${labs.join("")}</div></div></div>`;
+  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置。スキル Lv は相手も同じとし、スキルレベルアップは数えない。銀種と真っ白ミントは自分だけに当て、相手には当てない");
+  return out;
 }
 // 計算の前提のうち、スキルに効く行：
 //  1 行目は「<きのみ・食材・ゆめのかけら>は<スキル>の獲得分（…）を含む」、2 行目は「<スキル>は…で計算」。おてつだいの回数を増やすスキルは「きのみと食材は<スキル>によるおてつだい回数の増加分を含む」
-const ING_FACTOR = { "Ingredient Draw S (Super Luck)": 0.86, "Ingredient Draw S (Hyper Cutter)": 1 + 0.1668 }; // calc/js/uc1.js の SKILL_ING_FACTOR（1 回の量に掛けた期待値の係数）
+const ingFactor = (ctx) => U.SKILL_ING_FACTOR[ctx.skillName] ?? 1; // 1 回の量に掛けた期待値の係数（表は calc/js/uc1.js の SKILL_ING_FACTOR）
 function skillPre(id) {
   const out = [];
   try {
     const ctx = skillCtx(id), en = ctx.ind.base.skill, lb = skillLabel(ctx.skillName), lv = cond(id).lv;
     if (ctx.kind === "ing") {
-      const cands = drawCands(id, lv), raw = ctx.per / (ING_FACTOR[en] ?? 1);
+      const cands = drawCands(id, lv), raw = ctx.per / ingFactor(ctx);
       if (cands?.any) out.push(`食材は${lb}の獲得分（食材あたり ${P.pyFixed(ctx.per / cands.any, 1)} 個）を含む`, `${lb}は、すべての食材を入手済みと仮定して計算`); // 
       else if (Array.isArray(cands)) out.push(`食材は${lb}の獲得分（${en === "Ingredient Draw S (Super Luck)" ? "86% で" : ""}食材あたり ${P.pyG(Math.round(raw))} 個）を含む`); // 候補の割り方は書かない
-      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ING_FACTOR[en] - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 
+      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ingFactor(ctx) - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 
       if (en === "Ingredient Draw S (Super Luck)") { const n = Math.round(dsPer(ctx) / 0.252); out.push(`ゆめのかけらは${lb}の獲得分（11.2% で ${n.toLocaleString("ja-JP")} 個、2.8% で ${(n * 5).toLocaleString("ja-JP")} 個）を含む`); }
     } else if (ctx.kind === "berry") {
       const g = U.skillGreat(ctx.skillName);
@@ -130,22 +186,23 @@ function skillPre(id) {
   return out;
 }
 // 稼働のスライダーや条件を変えたら、数の所（値と詳細）だけを差し替える（ボタンとスライダーは描き直さない）
+//  差し替えは時間帯の切り替えと同じ morph（60-render.js）で通す。順位の計算が済んだときもここで描き直す
 function patchResult(id) {
-  const v = $("detail").querySelector("[data-res]"); if (v) v.innerHTML = resultCells(id);
-  const s = $("detail").querySelector("[data-res2]"); if (s) s.innerHTML = detailBody(id);
+  const v = $("detail").querySelector("[data-res]"); if (v) morph(v, resultCells(id));
   const c = cond(id), hc = { aw: sim(id, c.lv, "awake", c.awake).helps, sl: sim(id, c.lv, "sleep", c.sleep).helps }; // 切り替えのボタンの中のおてつだいの回数
-  for (const b of ["aw", "sl"]) { const e = $("detail").querySelector(`[data-v="hp${b}"]`); if (e) e.textContent = `${hc[b]}回`; }
+  const sp = detBandPct(id); // 開いている枠の割合
+  for (const b of ["aw", "sl"]) { const e = $("detail").querySelector(`[data-v="hp${b}"]`); if (e) e.textContent = `${hc[b]}回`; const m = $("detail").querySelector(`[data-v="hs${b}"]`); if (m && sp) m.textContent = `${sp[b]}%`; }
 }
 const sech = (t, right = "") => `<div class="sh sech"><h3>${t}</h3>${right ? `<span class="end">${right}</span>` : ""}</div>`; // section の見出し（src/ds.css の .sh）
 function resultView(p) {
   const id = p.id;
-  // 詳細は値の行のすぐ下。開け閉めは 60-render.js の keepMotion が高さを動かす（data-h）
   const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep), hc = { aw: a.helps, sl: z.helps };
   const q = `<button class="qb" type="button" data-pre="detail" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button>`; // 中身は resultCells が PRE.detail に置く
   return `<section class="yld" aria-label="産量"><div data-res>${resultCells(id)}</div>
-    <div class="ydetw" id="ydet" data-h="ydet" data-res2>${detailBody(id)}</div>
-    <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small></button>`).join("")}</div>${PRE.detail?.length ? q : ""}</div></section>`;
+    <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small>${bandEm(id, b)}</button>`).join("")}</div>${q}</div></section>`;
 }
+// 時間帯の切り替えのボタンの中の、開いている枠の割合（内訳を閉じていれば出さない）
+const bandEm = (id, b) => { const s = detBandPct(id); return s ? `<em class="bpc" data-v="hs${b}">${s[b]}%</em>` : ""; };
 // 計算レベルの選び方：育成計画の道（長さはアメの数、塗りは手持ちのアメ、点の下にそこまでのアメの数）の点を押す
 //  //  せいかくが未登録などで道が組めない個体だけ、区切りのボタン
 function lvPick(p, lvs, ok) {
@@ -241,5 +298,7 @@ function yieldPre(id) {
   // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。文は 見本のコメントの形
   const out = ["スキル天井込で計算", "起床中は常にげんき 81 以上を維持する仮定で計算", "睡眠中はげんき 100 から減る仮定で計算"];
   if (!SNEAKY) out.push("起床中はおてつだいの度に回収する仮定で計算"); // 真っ白ミントは chip（使用済みは押せない chip）に出ているので書かない
+  out.push("きのみと食材はエナジーで表示（スキルのエナジーはきのみに含む。フィールドのボーナスと料理は含めない）"); // 22-rating.js の yieldVal
+  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置（サブスキルの色は 1 枠ごとに金 14・青 33・白 53%。フレンドメダルの金の確定枠は、きのみの順位で 1 枠、食材とスキルの順位で 0 枠とし、きのみでは相手の 1 枠目を金にする。ただしこの子の 1 枠目が金でなければ当てない）。スキル Lv は相手も同じとし、スキルレベルアップは数えない（睡眠中は所持数が平均の速さで埋まる仮定で概算）");
   return out;
 }

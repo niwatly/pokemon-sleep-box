@@ -3,21 +3,15 @@
 // 大成功の上乗せ、ゆめのかけらの量）と、比較の条件で個体を作る決まりを持つ。
 // 計算の部品は引数の ctx で受け取る：{ U（uc1.js に withTeam(TEAM_BOX) を重ねたもの）, D5（uc5data.js に withTeam(TEAM_BOX) を重ねたもの。無ければ null）, data（{ db, species, evolution }）}。
 // ページは 70-actions.js の start が読み、チャットは scripts/pokesleep.mjs が読む（boxCtx）
+import { SKILL_ROWS } from "./effects.js";
 
 /** チャットの入口が、ページと同じ前提（TEAM_BOX。ラティオスとラティアスを一緒に編成する）の部品をそろえる */
 export function boxCtx(U, D, data) {
   return { U: { ...U, ...U.withTeam(U.TEAM_BOX) }, D5: D ? { ...D, ...D.withTeam(U.TEAM_BOX) } : null, data };
 }
 
-// ゆめのかけらを持ってくるスキル：
-//  スキル Lv ごとの 1 回の量（出典：nitoyon/pokesleep-tool の src/util/MainSkill.ts。getSkillValue と getSkillSubValue）。
-//  ランダムは期待値。きょううんは、かけらが ×1 で出る確率 0.112 と ×5 で出る確率 0.028 を掛けた期待値（0.112 + 0.028 × 5 = 0.252）
-export const DS_PER = {
-  "Dream Shard Magnet S": [240, 340, 480, 670, 920, 1260, 1800, 2500],
-  "Dream Shard Magnet S (Aura Sphere)": [240, 340, 480, 670, 920, 1260, 1800, 2500],
-  "Dream Shard Magnet S (Random)": [300, 425, 600, 837.5, 1150, 1575, 2250, 2875],
-  "Ingredient Draw S (Super Luck)": [500, 720, 1030, 1440, 2000, 2800, 4000].map((x) => x * 0.252),
-};
+// ゆめのかけらを持ってくるスキルの、スキル Lv ごとの 1 回の量。正本はスキルの効果の表（calc/js/effects.js の SKILL_ROWS の「ゆめのかけらをゲット」）
+export const DS_PER = Object.fromEntries(Object.entries(SKILL_ROWS).flatMap(([en, rows]) => rows.filter((r) => r.name === "ゆめのかけらをゲット").map((r) => [en, r.per])));
 /** スキル（英名）とスキル Lv から、1 回の発動で得るゆめのかけら。持ってこないスキルは null */
 export const dsPer = (skillEn, lv) => DS_PER[skillEn]?.[Math.max(1, lv ?? 1) - 1] ?? null;
 
@@ -66,18 +60,22 @@ export function helpSum({ U }, a, z, cands, per, gb = U.greatBerry(a, z).day) {
   //  食材ゲットは、個体の食材の並びにある食材（その時間帯におてつだいで持ってくる食材）にだけ、1 種類あたり 1/食材の種類の数 を足す（drawFor。並びにない食材の分は足さない）
   const pool = (a.ing_from_skill_total ?? 0) + (z.ing_from_skill_total ?? 0), ks = Array.isArray(cands) ? cands : cands?.any ? Object.keys(byKind) : [];
   const each = Array.isArray(cands) ? pool / cands.length : cands?.any ? pool / cands.any : 0, drawn = each * ks.length;
-  if (each > 0) for (const k of ks) byKind[k] = (byKind[k] ?? 0) + each;
+  const skKind = {}; // byKind のうちスキルで得た分（食材ゲット・セレクト、おてつだいサポート・ブーストで自分に当たった分）
+  if (each > 0) for (const k of ks) { byKind[k] = (byKind[k] ?? 0) + each; skKind[k] = (skKind[k] ?? 0) + each; }
   // おてつだいサポートとブーストは、自分に当たる分のおてつだいを足す。1 回あたりは、その日のおてつだいの平均（いつのまに育成で持ってこない回も含めて割る）。足したおてつだいでスキルの抽選はしない（食材活用と同じ）
   // サポートはチームが 5 体いる前提で自分に当たる 1/5、ブーストはチームに同じタイプ 3 体の数
   const xh = per * (a.skill_count + z.skill_count), nh = a.helps + z.helps;
   let xberry = 0;
   if (xh > 0 && nh > 0) {
     xberry = xh * (a.berry_from_help + z.berry_from_help) / nh;
-    for (const o of [a.ing_from_help, z.ing_from_help]) for (const [k, v] of Object.entries(o)) byKind[k] += xh * v / nh;
+    for (const o of [a.ing_from_help, z.ing_from_help]) for (const [k, v] of Object.entries(o)) { byKind[k] += xh * v / nh; skKind[k] = (skKind[k] ?? 0) + xh * v / nh; }
   }
   const xing = xh > 0 && nh > 0 ? xh * (sum(a.ing_from_help) + sum(z.ing_from_help)) / nh : 0;
   // きのみはスキル（きのみバーストなど、自分が得る分）も足す
-  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind };
+  // berrySkill：berry のうちスキルで得た分（きのみバーストなどで自分が得る分、大成功の上乗せ、おてつだいサポート・ブーストで自分に当たった分）
+  // skKind：byKind のうちスキルで得た分（種類ごと）
+  // other：食材ゲットで並びにない食材の個数（byKind と ing には入れず、エナジーにもしない。スキルの内訳に個数で出す）
+  return { berry: a.berry_from_help + z.berry_from_help + (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, ing: sum(a.ing_from_help) + sum(z.ing_from_help) + drawn + xing, skill: a.skill_count + z.skill_count, byKind, skKind, berrySkill: (a.berry_from_skill ?? 0) + (z.berry_from_skill ?? 0) + gb + xberry, other: cands?.any ? pool - drawn : 0 };
 }
 
 // 時間帯ごとの足し合わせ：1 日（day）、起床中だけ（aw）、睡眠中だけ（sl）。もう片方の時間帯を空の結果にして helpSum に通す。

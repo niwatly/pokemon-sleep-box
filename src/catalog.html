@@ -454,6 +454,11 @@ html.shoot .cat-pane { overflow: visible; }
         </div></div>
       </div>
     </article>
+    <article class="cat-item" data-ds="産量の枠">
+      <h3>産量の枠 <small>おてつだいのきのみ、食材、スキル（このアプリだけ）</small></h3>
+      <p class="cat-when">丸の絵と周りの一周の輪（同じ種族の中の順位が良いほど「良い」の色に濃い）、値、順位の 1 行（「99.8 %ile」。文字も輪と同じ濃さ）の 3 段。99 %ile 以上は輪の周りが控えめにきらめく。99.9 %ile は輪が光る。枠を押すと、その枠が回転木馬で手前に回ってきて大きくなり、円グラフに替わる。ほかの枠は輪の奥に小さく下がる。円グラフの上に評価（%ile、○匹に 1 匹）を置く。枠はいつも 3 つ。実物はおてつだいの画面にある。</p>
+      <p class="cat-impl"><code>.yvals</code> <code>button.yv</code> <code>.yring</code> <code>.yi</code> <code>.yrk</code> <code>.odds</code> <code>.ypw</code> <code>.ypie</code> <code>.stag</code> <code>.yrate</code> — src/box/detail.css（中身は src/box/app/20-detail.js、src/box/app/21-yield.js、src/box/app/22-rating.js）</p>
+    </article>
   </section>
 
   <section class="cat-group" id="g-list">

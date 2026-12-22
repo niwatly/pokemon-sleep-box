@@ -15,10 +15,8 @@
 //  （Muse はチャットへ移ると前面から外れるので、組を一度に全部置く）
 const BU_PER = 4, BU_PARALLEL = Math.max(1, Number(window.claude?.hints?.readParallel) || 2);
 const BU_LOCK = [10, 25, 50, 70, 80]; // サブスキルの開放レベル
-// サブスキルの等級（金 1・銀 2・白 3）
-const BU_TIER = { "きのみの数S": 1, "おてつだいボーナス": 1, "睡眠EXPボーナス": 1, "げんき回復ボーナス": 1, "ゆめのかけらボーナス": 1, "リサーチEXPボーナス": 1, "スキルレベルアップM": 1,
-  "おてつだいスピードM": 2, "食材確率アップM": 2, "スキル確率アップM": 2, "スキルレベルアップS": 2, "最大所持数アップM": 2, "最大所持数アップL": 2,
-  "おてつだいスピードS": 3, "食材確率アップS": 3, "スキル確率アップS": 3, "最大所持数アップS": 3 };
+// サブスキルの等級（金 1・銀 2・白 3）。正本は calc/js/rating.js の SUB_TIER（順位の母集団と同じ表）
+const BU_TIER = RK.SUB_TIER;
 const bu = { view: "before", rate: 1, run: null, sel: null, items: [], off: new Set(), skip: new Set(), show: new Set(), rows: new Set(), pv: null, shots: [], dialog: false, saved: null, focus: null, prog: null, error: null, failed: 0, seconds: 0, use: null, prevMed: null, prevRate: null };
 let BU_E = null, BU_DEX = null, BU_READ = null, BU_BATCH = null, BU_RUN = null, BU_ST = null, buSample = undefined, buAssets = undefined, buVideo = null, buFrames = [], buTiles = [], buGroups = [], buScreens = [], buBatches = [];
 

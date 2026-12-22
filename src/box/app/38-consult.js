@@ -57,7 +57,7 @@ const csConditions = () => {
 //  innerText のままだと項目名と値が 1 行ずつに割れて読めない（2026-12-10 iPhone で送った知らせ）ので、
 //  3 語までの要素と、中の要素がどれも 1 語までの要素（値の並びの 1 つ、chip、名前の行）を 1 行にまとめ、「おてつだい時間 32分45秒」の形にする。
 //  条件の組（.cgrid）は、中立と違う条件（仮定の印 .chg）だけを「条件：」の 1 行にする。絵は alt を語にする
-const CS_SKIP = "select, option, .qb, .creset, .lvtg, .split, .chev, .nochev, [aria-hidden='true']";
+const CS_SKIP = "select, option, .yrk, .qb, .creset, .lvtg, .chev, [aria-hidden='true']";
 const csVis = (el) => { const s = getComputedStyle(el); return s.display !== "none" && s.visibility !== "hidden" && !el.closest("[inert]"); };
 const csKids = (el) => [...el.children].filter((c) => !c.matches(CS_SKIP) && csVis(c));
 function csTok(el, out = []) {
@@ -98,7 +98,8 @@ function csLines(el, out = []) {
   if (!toks.length) return out;
   const kids = csKids(el);
   if (el.dataset.label || (!el.querySelector("[data-label]") && (toks.length <= 3 || kids.every((c) => csTok(c).length <= 1)))) { // 名前を持つ値（data-label）は、それぞれの行にする
-    out.push(`${el.dataset.label ? `${el.dataset.label} ` : ""}${toks.join(" ")}${csOn(el) ? "（選択中）" : ""}`);
+    const rk = el.querySelector(".yrk"), rt = rk && csVis(rk) ? csTok(rk).join(" ") : ""; // 産量の枠の同じ種族の中の順位（22-rating.js）は値の後ろに括弧で添える
+    out.push(`${el.dataset.label ? `${el.dataset.label} ` : ""}${toks.join(" ")}${rt ? `（同じ種族の中で ${rt}）` : ""}${csOn(el) ? "（選択中）" : ""}`);
     return out;
   }
   for (const n of el.childNodes) {
