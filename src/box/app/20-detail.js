@@ -159,12 +159,15 @@ function pieSvg(items, center, label, skimg) {
           + `<path d="M${+(xb + sl + 0.6).toFixed(2)} ${y}H${xr - r}A${r} ${r} 0 0 1 ${xr - r} ${y + h}H${+(xb - sl + 0.6).toFixed(2)}Z" style="fill:${PIE_SK}"/>`;
       } else t += `<line x1="${xl}" y1="${y + PIE_BH / 2}" x2="${xl + w}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       const up = x.u ? `${fmtS(x.sq)}<tspan class="pu">${x.u}</tspan>` : `${x.q >= 0.05 ? fmtQ(x.q) : 0}<tspan class="pu">個</tspan>`;
-      if (x.img) im += pim(x.img, xl + 8, y - 11);
-      t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 20 : 2)}" y="${y - 5}">${up}</text>`;
-      if (!x.u && x.sq >= 0.05) {
-        // 線の下のスキルの量は右寄せで、スキルの絵はその後ろ（行の右端）
-        if (skimg) im += pim(skimg, xl + w - 8, y + 18);
-        t += `<text class="pq pl pr" x="${xl + w - (skimg ? 19 : 0)}" y="${y + 24}">${fmtQ(x.sq)}<tspan class="pu">個</tspan></text>`;
+      if (!x.u) {
+        if (x.img) im += pim(x.img, xl + 8, y - 11);
+        t += `<text class="pq pl${x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 20 : 2)}" y="${y - 5}">${up}</text>`;
+      }
+      if (x.u || x.sq >= 0.05) {
+        // スキルの分は線の下に右寄せで、スキルの絵はその後ろ（行の右端）。スキルだけの扇（スキルのエナジー）は線の上に何も置かない
+        const si = x.u ? x.img || skimg : skimg, sv = x.u ? up : `${fmtQ(x.sq)}<tspan class="pu">個</tspan>`;
+        if (si) im += pim(si, xl + w - 8, y + 18);
+        t += `<text class="pq pl pr" x="${xl + w - (si ? 19 : 0)}" y="${y + 24}">${sv}</text>`;
       }
     });
   }
