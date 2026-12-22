@@ -152,16 +152,16 @@ function pieSvg(items, center, label, skimg) {
       } else t += `<line x1="${xl}" y1="${y + PIE_BH / 2}" x2="${xl + w}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       const up = x.u ? `${fmtS(x.sq)}<tspan class="pu">${x.u}</tspan>` : `${x.q >= 0.05 ? fmtQ(x.q) : 0}<tspan class="pu">個</tspan>`;
       if (x.img) im += pim(x.img, xl + 10, y - 12);
-      t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 24 : 2)}" y="${y - 11}">${up}</text>`;
+      t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 24 : 2)}" y="${y - 5}">${up}</text>`;
       if (!x.u && x.sq >= 0.05) {
-        // 線の下のスキルの量は右寄せ。絵は量の文字の左（文字の幅は数字 8.3px、単位 10px で見積もる）
-        const sq = fmtQ(x.sq), tw = sq.length * 8.3 + 10;
+        // 線の下のスキルの量は右寄せ。絵は量の文字の左（文字の幅は数字 9.5px、単位 12px で見積もる）
+        const sq = fmtQ(x.sq), tw = sq.length * 9.5 + 12;
         if (skimg) im += pim(skimg, xl + w - tw - 14, y + 18);
-        t += `<text class="pq pl pr" x="${xl + w}" y="${y + 18}">${sq}<tspan class="pu">個</tspan></text>`;
+        t += `<text class="pq pl pr" x="${xl + w}" y="${y + 24}">${sq}<tspan class="pu">個</tspan></text>`;
       }
     });
   }
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${cut}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${cut}${t}<text class="pc1" x="0" y="-5">${center[0]}</text><text class="pc2" x="0" y="14">${center[1]}</text></g>${im}</svg>`;
 }
 // スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
 //  真ん中に閉じた形の丸の中のスキルの絵を薄く大きく敷く（開け閉めで消さずに動かす）
@@ -181,7 +181,7 @@ function pieDist(d, mean, img) {
   });
   const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;
   const bg = img ? `<image class="pim pbg" href="${img}" x="-30" y="-30" width="60" height="60"/>` : "";
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb">${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></g></svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb">${g}${t}<text class="pc1" x="0" y="-5">${fmtS(mean)}</text><text class="pc2" x="0" y="14">回（平均）</text></g></svg>`;
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
 function framePie(id, k, h, ind, ctx, kinds) {
@@ -314,7 +314,7 @@ function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
   const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
-  return `<span class="yrr" aria-hidden="true"></span><span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
+  return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
 function resultCells(id) {

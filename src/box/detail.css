@@ -33,11 +33,10 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv.top .yst i:nth-child(1) { width: 11px; height: 11px; top: 2px; left: -7px; animation-delay: .5s; } .yv.top .yst i:nth-child(2) { width: 12px; height: 12px; bottom: -6px; right: 2px; animation-delay: .9s; }
 .yv.top .yst i:nth-child(3) { width: 9px; height: 9px; top: -8px; left: 18px; animation-delay: .3s; } .yv.top .yst i:nth-child(4) { width: 8px; height: 8px; bottom: 6px; right: -9px; animation-delay: 1s; }
 .yv.top .yrk .odds, .yv.top .yrate .yrp { animation: ytxt 1.6s ease-in-out infinite; }
-.yv.top .yrate .yrr { animation: yglow2 1.6s ease-in-out infinite; }
 @keyframes yglow { 0%, 100% { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ok) 30%, transparent)); } 50% { filter: drop-shadow(0 0 4px var(--ok)) drop-shadow(0 0 10px color-mix(in srgb, var(--ok) 85%, transparent)); } }
 @keyframes yglow2 { 0%, 100% { box-shadow: inset 0 0 0 3px var(--ok), 0 0 1px 0 color-mix(in srgb, var(--ok) 30%, transparent); } 50% { box-shadow: inset 0 0 0 3px var(--ok), 0 0 8px 3px color-mix(in srgb, var(--ok) 85%, transparent); } }
 @keyframes ytxt { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 8px color-mix(in srgb, var(--ok) 70%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .yv.top .ypie .pring, .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp, .yv.top .yrate .yrr { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .yv.top .ypie .pring, .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp { animation: none; } }
 /* おてつだいの「?」の中：見出しの行（内訳の名前）は点を付けない。輪の色と %ile の対応の表 */
 .pop li:has(> b:only-child) { list-style: none; margin: 4px 0 0 -18px; }
 .pop .rkl { width: 100%; margin-top: 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -126,11 +125,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .ypie text { text-anchor: middle; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
 .ypie .pq.pin, .ypie .pq.pin .pu { fill: var(--surface); } .ypie .pq.pin { font-size: 11px; } /* 濃い扇（おてつだいの分）の上の個数は地の色の文字。分布の扇は薄いので文字の色のまま */
 .ypie .pq { font-size: 12px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pu { font-size: 9px; font-weight: var(--weight-medium); fill: var(--ink2); } .ypie .ps { font-size: 9px; fill: var(--ink2); }
-.ypie .pq.pl { text-anchor: start; font-size: 14px; } .ypie .pq.pl .pu { font-size: 10px; } .ypie .pq.pz { fill: var(--ink3); } .ypie .pq.pl.pr { text-anchor: end; } .yv.top .ypie .pring { animation: yglow 1.6s ease-in-out infinite; } .ypie .pc1 { font-size: 18px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 9px; fill: var(--ink2); }
+.ypie .pq.pl { text-anchor: start; font-size: 16px; dominant-baseline: alphabetic; } .ypie .pq.pl .pu { font-size: 12px; dominant-baseline: alphabetic; } /* 単位は数の下端にそろえる */ .ypie .pq.pz { fill: var(--ink3); } .ypie .pq.pl.pr { text-anchor: end; } .yv.top .ypie .pring { animation: yglow 1.6s ease-in-out infinite; } .ypie .pc1 { font-size: 22px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 10px; fill: var(--ink2); }
 /* 評価：小さな順位の輪、%ile、○匹に 1 匹。色は輪と同じ濃さ。99 %ile 以上は輪の周りの星がきらめく */
 .yrate { display: inline-flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); white-space: nowrap; font-variant-numeric: tabular-nums; } /* 開いた枠の円グラフの下の評価の 1 行 */
 .yrate:empty { display: none; } .yrate .yrp, .yrate .yro { font-size: var(--text-m); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: var(--text-l); }
-.yrate .yrr { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); }
-.yv.hi .yrate .yrr::before, .yv.hi .yrate .yrr::after { content: ""; position: absolute; background: var(--ok); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: ytw 2.4s ease-in-out infinite; }
-.yv.hi .yrate .yrr::before { width: 9px; height: 9px; top: -4px; right: -5px; } .yv.hi .yrate .yrr::after { width: 6px; height: 6px; bottom: -2px; left: -4px; animation-delay: 1.2s; }
-@media (prefers-reduced-motion: reduce) { .yv.hi .yrate .yrr::before, .yv.hi .yrate .yrr::after { animation: none; } }
