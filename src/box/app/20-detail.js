@@ -108,28 +108,35 @@ function pieArc(r, w, a0, a1, fill) {
   return `<path d="M${x0} ${y0}A${ro} ${ro} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${big} 0 ${x3} ${y3}Z" style="fill:${fill}"/>`;
 }
 const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--surface))";
-// items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）}]。center：[大きい文字, 小さい文字]
-//  環は 1 重（きのみも食材も同じ形）。個数は環の中に書き、扇が狭くて入らないときは環の外（絵の下）に書く。絵は環の外
-const PIE_R = 58, PIE_W = 34, PIE_FIT = 42;
+// items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）, u（単位。既定は「個」）}]。center：[大きい文字, 小さい文字]
+//  環は 1 重（きのみも食材も同じ形）。扇の大きさはエナジーの割合、扇に書くのは具体の量（個数、スキルの回数）。
+//  量は環の中に書き、扇が狭くて入らないときは環の外（絵の下）に書く。絵は環の外
+const PIE_R = 58, PIE_W = 36, PIE_FIT = 42;
 function pieSvg(items, center, label) {
   const one = items.length === 1, GAP = one ? 0 : 2.5;
-  const Q = items.reduce((t, x) => t + x.q + x.sq, 0) || 1;
+  const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1;
   let aq = 0, g = "", t = "";
   for (const x of items) {
-    const dq = (x.q + x.sq) / Q * 360, dh = (x.q + x.sq) > 0 ? x.q / (x.q + x.sq) * dq : dq, mid = one ? 0 : aq + dq / 2;
+    const dq = (x.e + x.se) / Q * 360, dh = (x.e + x.se) > 0 ? x.e / (x.e + x.se) * dq : dq, mid = one ? 0 : aq + dq / 2;
     g += pieArc(PIE_R, PIE_W, aq + GAP / 2, aq + Math.max(dh, GAP / 2), PIE_ON) + pieArc(PIE_R, PIE_W, aq + dh, aq + dq - GAP / 2, PIE_SK);
-    const sub = x.sq >= 0.05, qs = `${fmtQ(x.q + x.sq)}<tspan class="pu">個</tspan>`, ss = `うちスキル ${fmtQ(x.sq)}`;
+    const sub = !x.u && x.sq >= 0.05, qs = `${x.u ? fmtS(x.q + x.sq) : fmtQ(x.q + x.sq)}<tspan class="pu">${x.u ?? "個"}</tspan>`, ss = `うちスキル ${fmtQ(x.sq)}`;
     if (one || dq >= PIE_FIT) {
       const [cx, cy] = pieXY(PIE_R, mid);
       // 環の中は個数だけ（横書きの文字は、左右の扇では環の太さに収める。スキルの分は薄い扇で分かる）
-      t += `<text class="pq pin" x="${cx}" y="${cy}">${qs}</text>`;
+      t += `<text class="pq${dh >= dq / 2 ? " pin" : ""}" x="${cx}" y="${cy}">${qs}</text>`; // 濃い扇の上は地の色の文字
       if (x.img) { const [ix, iy] = pieXY(PIE_R + PIE_W / 2 + 13, mid); t += `<image href="${x.img}" x="${ix - 8}" y="${iy - 8}" width="16" height="16"/>`; }
     } else {
-      // 狭い扇：環の外に、絵と個数とスキルの分を縦に積む
-      const [lx, ly0] = pieXY(PIE_R + PIE_W / 2 + 22, mid), hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
-      if (x.img) t += `<image href="${x.img}" x="${lx - 8}" y="${top}" width="16" height="16"/>`;
-      const ly = top + (x.img ? 18 : 0) + 6;
-      t += `<text class="pq" x="${lx}" y="${ly}">${qs}</text>` + (sub ? `<text class="ps" x="${lx}" y="${ly + 12}">${ss}</text>` : "");
+      // 狭い扇：環の外に置く。左右は絵と量を縦に積み、上下は横に並べる（縦に積むと図の上下からはみ出す）
+      const [ox, oy] = pieXY(1, mid), side = Math.abs(ox) >= Math.abs(oy), ss2 = sub ? `<text class="ps" x="0" y="12">${ss}</text>` : "";
+      if (side) {
+        const [lx, ly0] = pieXY(PIE_R + PIE_W / 2 + 22, mid), hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
+        if (x.img) t += `<image href="${x.img}" x="${lx - 8}" y="${top}" width="16" height="16"/>`;
+        const ly = top + (x.img ? 18 : 0) + 6;
+        t += `<text class="pq" x="${lx}" y="${ly}">${qs}</text>` + (sub ? `<text class="ps" x="${lx}" y="${ly + 12}">${ss}</text>` : "");
+      } else {
+        const [lx, ly] = pieXY(PIE_R + PIE_W / 2 + 12, mid), w = x.img ? 18 : 0;
+        t += `<g transform="translate(${lx} ${ly})">` + (x.img ? `<image href="${x.img}" x="${-w - 6}" y="-8" width="16" height="16"/>` : "") + `<text class="pq" x="${w / 2}" y="0">${qs}</text>${ss2}</g>`;
+      }
     }
     aq += dq;
   }
@@ -156,10 +163,12 @@ function pieDist(d, mean) {
 function framePie(id, k, h, ind, ctx, kinds) {
   const leg = (on) => (on ? `<span class="ylg"><i></i>おてつだい<i class="l"></i>スキル</span>` : "");
   if (k === "b") {
+    // きのみの枠の値はきのみとスキルのエナジー。スキルのエナジー（エナジーチャージなど）は環の薄い扇で、量は発動回数
     const p = berryParts(h, ind), bs = h.berrySkill ?? 0, bq = h.berry - bs;
     const it = [{ name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
-    const extra = p.skill >= 0.5 ? `<span class="yex">${skillImg(ctx.skillName, 16)}${skillLabel(ctx.skillName)} <b>+${fmtE(p.skill)}</b></span>` : "";
-    return [pieSvg(it, [fmtE(h.berry * p.per), "エナジー"], `${ctx.berryName} ${fmtQ(h.berry)} 個`), leg(bs >= 0.05) + extra];
+    if (p.skill >= 0.5) it.push({ img: skillImg(ctx.skillName, 16).match(/src="([^"]+)"/)?.[1], name: skillLabel(ctx.skillName), e: 0, q: 0, se: p.skill, sq: h.skill, u: "回" });
+    const lab = `${ctx.berryName} ${fmtQ(h.berry)} 個` + (it[1] ? `、${it[1].name} ${fmtS(h.skill)} 回 ${fmtE(p.skill)} エナジー` : "");
+    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab), leg(bs >= 0.05 || !!it[1])];
   }
   if (k === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind), sk = h.skKind ?? {};

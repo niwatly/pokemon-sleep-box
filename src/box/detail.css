@@ -116,11 +116,10 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .yvals:has(> .yv[aria-expanded="true"]) > .yv:not([aria-expanded="true"]) .yi { scale: .72; }
 .yvals:has(> .yv[aria-expanded="true"]) > .yv:not([aria-expanded="true"]) > b { font-size: var(--text-s); }
 .ypie text { text-anchor: middle; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
-.ypie .pin, .ypie .pin .pu { fill: var(--surface); } /* 濃い扇（おてつだいの分）の上の個数は地の色の文字。分布の扇は薄いので文字の色のまま */
+.ypie .pq.pin, .ypie .pq.pin .pu { fill: var(--surface); } .ypie .pq.pin { font-size: 11px; } /* 濃い扇（おてつだいの分）の上の個数は地の色の文字。分布の扇は薄いので文字の色のまま */
 .ypie .pq { font-size: 12px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pu { font-size: 9px; font-weight: var(--weight-medium); fill: var(--ink2); } .ypie .ps { font-size: 9px; fill: var(--ink2); }
 .ypie .pc1 { font-size: 18px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 9px; fill: var(--ink2); }
 .ylg { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--ink2); } .ylg i { display: inline-block; width: 10px; height: 6px; border-radius: 2px; background: var(--hue); } .ylg i.l { margin-left: 6px; background: color-mix(in srgb, var(--hue) 38%, var(--surface)); }
-.yex { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--ink2); } .yex img { width: 16px; height: 16px; } .yex b { color: var(--ink); }
 /* 評価：小さな順位の輪、%ile、○匹に 1 匹。色は輪と同じ濃さ。99 %ile 以上は輪の周りの星がきらめく */
 .yrate { display: none; grid-row: 2; align-self: start; justify-self: center; justify-items: start; gap: 2px; margin-top: var(--space-2); color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .yvals:has(> .yv[data-det="b"][aria-expanded="true"]) > .yrate[data-for="b"], .yvals:has(> .yv[data-det="i"][aria-expanded="true"]) > .yrate[data-for="i"], .yvals:has(> .yv[data-det="s"][aria-expanded="true"]) > .yrate[data-for="s"] { display: grid; }
