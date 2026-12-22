@@ -98,7 +98,7 @@ function detBandPct(id) {
 //  枠を押すと、その枠がその場で大きくなり、丸と輪が円グラフに替わる（並びは変えない）。ほかの枠は小さくなり、円グラフの下に評価（yRate）を置く。
 //  色は順位の輪の色を灰に寄せた色（--hue）の濃淡で、外周に順位の色の細い輪：濃いのがおてつだい、薄いのがスキルで得た分。きのみと食材は個数の 1 重の環（食材ごとに隙間で分け、絵を外に置く）。
 //  スキルの枠は発動回数の分布（回数が多いほど濃い）。真ん中は合計（きのみはきのみのエナジーだけ）
-const PIE_VB = "-122 -100 244 200";
+const PIE_VB = "-170 -100 340 200", PIE_VW = 340;
 const pieXY = (r, a) => [+(r * Math.cos((a - 90) * Math.PI / 180)).toFixed(2), +(r * Math.sin((a - 90) * Math.PI / 180)).toFixed(2)];
 function pieArc(r, w, a0, a1, fill) {
   if (a1 - a0 <= 0.05) return "";
@@ -107,55 +107,84 @@ function pieArc(r, w, a0, a1, fill) {
   const [x0, y0] = pieXY(ro, a0), [x1, y1] = pieXY(ro, a1), [x2, y2] = pieXY(ri, a1), [x3, y3] = pieXY(ri, a0);
   return `<path d="M${x0} ${y0}A${ro} ${ro} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${big} 0 ${x3} ${y3}Z" style="fill:${fill}"/>`;
 }
-const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--surface))";
+// 環の塗りは閉じた形の輪と同じ色（--pc）。量の棒のスキルの分は、その色を地に寄せた色
+const PIE_ON = "var(--pc)", PIE_SK = "color-mix(in srgb, var(--pc) 40%, var(--surface))";
 // items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）, u（単位。既定は「個」）}]。center：[大きい文字, 小さい文字]
-//  環は 1 重（きのみも食材も同じ形）。扇の大きさはエナジーの割合、扇に書くのは具体の量（個数、スキルの回数）。
-//  絵と量は環の中に縦に並べて書き、扇が狭くて入らないときは環の外に書く。
+//  環は細い 1 重で、閉じた形の輪と同じ色。エナジーの割合の境目に、地の色の区切り線を上から引く。
+//  量は環の左右の決まった高さ（PIE_SLOTS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
+//  下線の上に絵とおてつだいの量、下にスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（おてつだい／スキル）にする。
+//  扇の中心の角度が右半分なら右、左半分なら左の列（4 つのときは 2 つずつ）。高さは扇に近い所を、上下の並びを崩さずに選ぶ。
 //  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
-const PIE_R = 58, PIE_W = 36, PIE_FIT = 42;
+const PIE_R = 70, PIE_W = 9;
+const PIE_SLOTS = [-58, -14, 30, 74]; // 左右の列の下線の高さ。右の列の一番下は使わない（図の右下の入口「食材活用 ›」などと重なる）
+const PIE_LX0 = 80, PIE_LX1 = 142; // 下線の横の範囲（環の側の端、外の端）
+const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
+// 鍵線の扇の側の端：扇の真ん中から始め、まっすぐ結ぶと環を横切るときは扇の中で下線に近い方へずらす
+function pieLead(a0, a1, bx, by) {
+  const ro = PIE_R + PIE_W / 2 + 2, m = (a0 + a1) / 2, ab = (Math.atan2(by, bx) * 180 / Math.PI + 450) % 360, dir = ((ab - m + 540) % 360) - 180 > 0 ? 1 : -1;
+  for (let a = m; dir > 0 ? a <= a1 : a >= a0; a += dir * 2) { const [x, y] = pieXY(ro, a); if (!pieCross(x, y, bx, by, ro)) return [x, y]; }
+  return pieXY(ro, dir > 0 ? a1 : a0);
+}
+// 上下の並びを崩さずに、扇に近い高さを選ぶ（n ≤ 4）
+function pieSlots(ys, right) {
+  const S = right ? PIE_SLOTS.slice(0, 3) : PIE_SLOTS;
+  let best = null, bc = Infinity;
+  const pick = (i, from, acc) => { if (i === ys.length) { const c = acc.reduce((t, k, j) => t + Math.abs(S[k] - ys[j]), 0); if (c < bc) { bc = c; best = acc.slice(); } return; } for (let k = from; k <= S.length - (ys.length - i); k++) pick(i + 1, k + 1, [...acc, k]); };
+  pick(0, 0, []);
+  return best.map((k) => S[k]);
+}
 function pieSvg(items, center, label) {
-  const one = items.length === 1, GAP = one ? 0 : 2.5;
-  const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1;
-  let aq = 0, g = "", t = "", im = "";
-  const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 8).toFixed(2)}" y="${+(y - 8).toFixed(2)}" width="16" height="16"/>`;
+  const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1, n = items.length;
+  let aq = 0, g = `<circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/>`, cut = "", t = "", im = "";
+  const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 10).toFixed(2)}" y="${+(y - 10).toFixed(2)}" width="20" height="20"/>`;
+  const side = { l: [], r: [] };
   for (const x of items) {
-    const dq = (x.e + x.se) / Q * 360, dh = (x.e + x.se) > 0 ? x.e / (x.e + x.se) * dq : dq, mid = one ? 0 : aq + dq / 2;
-    g += pieArc(PIE_R, PIE_W, aq + GAP / 2, aq + Math.max(dh, GAP / 2), PIE_ON) + pieArc(PIE_R, PIE_W, aq + dh, aq + dq - GAP / 2, PIE_SK);
-    const sub = !x.u && x.sq >= 0.05, qs = `${x.u ? fmtS(x.q + x.sq) : fmtQ(x.q + x.sq)}<tspan class="pu">${x.u ?? "個"}</tspan>`, ss = `うちスキル ${fmtQ(x.sq)}`;
-    if (one || dq >= PIE_FIT) {
-      const [cx, cy] = pieXY(PIE_R, mid);
-      // 環の中に絵と量を縦に並べる（横書きの文字は、左右の扇では環の太さに収める。スキルの分は薄い扇で分かる）
-      t += `<text class="pq${dh >= dq / 2 ? " pin" : ""}" x="${cx}" y="${x.img ? cy + 8 : cy}">${qs}</text>`; // 濃い扇の上は地の色の文字
-      if (x.img) im += pim(x.img, cx, cy - 8);
-    } else {
-      // 狭い扇：環の外に置く。左右は絵と量を縦に積み、上下は横に並べる（縦に積むと図の上下からはみ出す）
-      const [ox, oy] = pieXY(1, mid), side = Math.abs(ox) >= Math.abs(oy), ss2 = sub ? `<text class="ps" x="0" y="12">${ss}</text>` : "";
-      if (side) {
-        const [lx, ly0] = pieXY(PIE_R + PIE_W / 2 + 22, mid), hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
-        if (x.img) im += pim(x.img, lx, top + 8);
-        const ly = top + (x.img ? 18 : 0) + 6;
-        t += `<text class="pq" x="${lx}" y="${ly}">${qs}</text>` + (sub ? `<text class="ps" x="${lx}" y="${ly + 12}">${ss}</text>` : "");
-      } else {
-        const [lx, ly] = pieXY(PIE_R + PIE_W / 2 + 12, mid), w = x.img ? 18 : 0;
-        if (x.img) im += pim(x.img, lx - w - 6 + 8, ly);
-        t += `<g transform="translate(${lx} ${ly})"><text class="pq" x="${w / 2}" y="0">${qs}</text>${ss2}</g>`;
-      }
-    }
+    const dq = (x.e + x.se) / Q * 360, mid = n === 1 ? 90 : aq + dq / 2;
+    if (n > 1) { const [x0, y0] = pieXY(PIE_R - PIE_W / 2 - 1, aq), [x1, y1] = pieXY(PIE_R + PIE_W / 2 + 1, aq); cut += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:var(--surface);stroke-width:2.5"/>`; }
+    (mid % 360 < 180 ? side.r : side.l).push({ x, mid, a0: n === 1 ? 0 : aq, a1: n === 1 ? 180 : aq + dq });
     aq += dq;
   }
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
+  if (n === 4 && side.r.length !== 2) {
+    // 4 つのときは左右に 2 つずつ：角度の順で隣り合う 2 つのうち、右の真ん中（90 度）にいちばん近い組を右に
+    const all = [...side.r, ...side.l].sort((p, q) => p.mid - q.mid), d = (a) => Math.abs(((a - 90 + 540) % 360) - 180);
+    let bi = 0;
+    for (let i = 1; i < 4; i++) if (d(all[i].mid) + d(all[(i + 1) % 4].mid) < d(all[bi].mid) + d(all[(bi + 1) % 4].mid)) bi = i;
+    side.r = [all[bi], all[(bi + 1) % 4]]; side.l = all.filter((o) => !side.r.includes(o));
+  }
+  for (const [k, list] of Object.entries(side)) {
+    if (!list.length) continue;
+    list.sort((p, q) => pieXY(1, p.mid)[1] - pieXY(1, q.mid)[1]);
+    const ys = pieSlots(list.map((o) => pieXY(PIE_R, o.mid)[1]), k === "r"), sg = k === "r" ? 1 : -1;
+    list.forEach(({ x, a0, a1 }, i) => {
+      const y = ys[i], xi = sg * PIE_LX0, xl = k === "r" ? PIE_LX0 : -PIE_LX1, w = PIE_LX1 - PIE_LX0;
+      const split = !x.u && x.q >= 0.05 && x.sq >= 0.05, fh = split ? x.q / (x.q + x.sq) : 1;
+      const [ex, ey] = pieLead(a0, a1, xi, y + 1);
+      t += `<line x1="${ex}" y1="${ey}" x2="${xi}" y2="${y + 1}" style="stroke:var(--ink3);stroke-width:1"/>`;
+      if (split) {
+        // 下線：量の棒（おてつだいの分は環の側から）
+        const wh = +(w * fh).toFixed(2), xa = k === "r" ? xl : xl + w - wh, xb = k === "r" ? xl + wh : xl;
+        t += `<rect x="${xa}" y="${y}" width="${wh}" height="3" style="fill:${PIE_ON}"/><rect x="${xb}" y="${y}" width="${+(w - wh).toFixed(2)}" height="3" style="fill:${PIE_SK}"/>`;
+      } else t += `<line x1="${xl}" y1="${y + 1}" x2="${xl + w}" y2="${y + 1}" style="stroke:var(--ink3);stroke-width:1"/>`;
+      const up = x.u ? `${fmtS(x.sq)}<tspan class="pu">${x.u}</tspan>` : `${x.q >= 0.05 ? fmtQ(x.q) : 0}<tspan class="pu">個</tspan>`;
+      if (x.img) im += pim(x.img, xl + 10, y - 12);
+      t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 24 : 2)}" y="${y - 11}">${up}</text>`;
+      if (!x.u && x.sq >= 0.05) t += `<text class="pq pl" x="${xl + 24}" y="${y + 14}">${fmtQ(x.sq)}<tspan class="pu">個</tspan></text>`;
+    });
+  }
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${cut}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
 }
 // スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
 //  真ん中に閉じた形の丸の中のスキルの絵を薄く大きく敷く（開け閉めで消さずに動かす）
+const DIST_R = 58, DIST_W = 36, DIST_FIT = 42;
 function pieDist(d, mean, img) {
   const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((t, k) => t + d[k], 0) || 1, n = ks.length;
   let a = 0, g = "", t = "";
   ks.forEach((k, i) => {
     const p = d[k] / tot, da = p * 360;
-    g += pieArc(PIE_R, PIE_W, a + (n > 1 ? 1 : 0), a + da - (n > 1 ? 1 : 0), `color-mix(in srgb, var(--hue) ${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%, var(--surface))`);
+    g += pieArc(DIST_R, DIST_W, a + (n > 1 ? 1 : 0), a + da - (n > 1 ? 1 : 0), `color-mix(in srgb, var(--hue) ${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%, var(--surface))`);
     if (p >= 0.08) {
       // 環の中に回数と割合。扇が狭ければ環の外
-      const inn = da >= PIE_FIT, [lx, ly] = pieXY(inn ? PIE_R : PIE_R + PIE_W / 2 + 20, a + da / 2);
+      const inn = da >= DIST_FIT, [lx, ly] = pieXY(inn ? DIST_R : DIST_R + DIST_W / 2 + 20, a + da / 2);
       t += inn ? `<text class="pq" x="${lx}" y="${ly - 5}">${k}回</text><text class="ps" x="${lx}" y="${ly + 8}">${Math.round(p * 100)}%</text>` : `<text class="pq" x="${lx}" y="${ly}">${k}回<tspan class="pu"> ${Math.round(p * 100)}%</tspan></text>`;
     }
     a += da;
@@ -166,20 +195,20 @@ function pieDist(d, mean, img) {
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
 function framePie(id, k, h, ind, ctx, kinds) {
-  const src = (html) => html?.match(/src="([^"]+)"/)?.[1], leg = (on) => (on ? `<span class="ylg"><i></i>おてつだい<i class="l"></i>スキル</span>` : "");
+  const src = (html) => html?.match(/src="([^"]+)"/)?.[1];
   if (k === "b") {
     // きのみの枠の値はきのみとスキルのエナジー。スキルのエナジー（エナジーチャージなど）は環の薄い扇で、量は発動回数
     const p = berryParts(h, ind), bs = h.berrySkill ?? 0, bq = h.berry - bs;
     const it = [{ img: src(ctx.berryIcon(16)), name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
     if (p.skill >= 0.5) it.push({ img: src(skillImg(ctx.skillName, 16)), name: skillLabel(ctx.skillName), e: 0, q: 0, se: p.skill, sq: h.skill, u: "回" });
     const lab = `${ctx.berryName} ${fmtQ(h.berry)} 個` + (it[1] ? `、${it[1].name} ${fmtS(h.skill)} 回 ${fmtE(p.skill)} エナジー` : "");
-    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab), leg(bs >= 0.05)]; // 凡例は食材と同じく、同じ扇におてつだいとスキルの分があるときだけ（スキルのエナジーの扇はスキルの絵で分かる）
+    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab), ""];
   }
   if (k === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind), sk = h.skKind ?? {};
     const it = ks.map((x) => { const sq = sk[x] ?? 0, q = (h.byKind[x] ?? 0) - sq; return { img: imgUrl(`ing/${x}.webp`), name: U.INGREDIENT_JA[x] || x, e: q * ingE(x), q, se: sq * ingE(x), sq }; });
     const E = it.reduce((t, x) => t + x.e + x.se, 0);
-    return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、")), leg(it.some((x) => x.sq >= 0.05))];
+    return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、")), ""];
   }
   return [pieDist(skillDistOf(id), h.skill, src(skillImg(ctx.skillName, 28))), ""];
 }
@@ -189,7 +218,7 @@ function framePie(id, k, h, ind, ctx, kinds) {
 //  面を丸ごと描き直すので、描き直す前の形（輪の真ん中の位置と幅、薄さ、輪の向き）を取っておき、輪に沿って今の形まで動かす。動きを減らす設定では動かさない
 //  長さはデザインシステムの例外の 0.35 秒（YSPIN_MS。回る道筋を目で追えるように）
 const YSPIN_MS = 350;
-const YSPIN = { 2: { ax: 162, ay: 35 }, 3: { ax: 162, ay: 42 } }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±140, -63)
+const YSPIN = { 2: { ax: 185, ay: 44 }, 3: { ax: 185, ay: 53 } }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±160, -80)。円グラフの左右の量の列の上の隅に置く
 const YPHI = 25.6; // 2 枠の輪を斜めから見る角度（度）
 let YROT = null; // 輪の向き（度）。前の向きから近い方へ回して持つ（回る向きを短い方にする）
 function yRotFor(n, open) {
@@ -211,7 +240,7 @@ function yIcons(b, rr) {
     const r = el.getBoundingClientRect(), k = el.getAttribute("href") ?? el.getAttribute("src");
     if (!k || out[k] || !r.width) continue;
     const svg = el.ownerSVGElement; // 円グラフの中は、図の座標の 1 が輪の箱の幅の f 倍
-    out[k] = { x: (r.left + r.width / 2 - rr.left - rr.width / 2) / rr.width, y: (r.top + r.height / 2 - rr.top - rr.height / 2) / rr.width, w: r.width / rr.width, o: +getComputedStyle(el).opacity, f: svg ? svg.getBoundingClientRect().width / 244 / rr.width : 0, el };
+    out[k] = { x: (r.left + r.width / 2 - rr.left - rr.width / 2) / rr.width, y: (r.top + r.height / 2 - rr.top - rr.height / 2) / rr.width, w: r.width / rr.width, o: +getComputedStyle(el).opacity, f: svg ? svg.getBoundingClientRect().width / PIE_VW / rr.width : 0, el };
   }
   return out;
 }

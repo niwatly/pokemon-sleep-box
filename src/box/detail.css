@@ -37,7 +37,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 @keyframes yglow { 0%, 100% { filter: drop-shadow(0 0 1px color-mix(in srgb, var(--ok) 30%, transparent)); } 50% { filter: drop-shadow(0 0 4px var(--ok)) drop-shadow(0 0 10px color-mix(in srgb, var(--ok) 85%, transparent)); } }
 @keyframes yglow2 { 0%, 100% { box-shadow: inset 0 0 0 3px var(--ok), 0 0 1px 0 color-mix(in srgb, var(--ok) 30%, transparent); } 50% { box-shadow: inset 0 0 0 3px var(--ok), 0 0 8px 3px color-mix(in srgb, var(--ok) 85%, transparent); } }
 @keyframes ytxt { 0%, 100% { text-shadow: none; } 50% { text-shadow: 0 0 8px color-mix(in srgb, var(--ok) 70%, transparent); } }
-@media (prefers-reduced-motion: reduce) { .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp, .yv.top .yrate .yrr { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .yv.top .ypie .pring, .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp, .yv.top .yrate .yrr { animation: none; } }
 /* おてつだいの「?」の中：見出しの行（内訳の名前）は点を付けない。輪の色と %ile の対応の表 */
 .pop li:has(> b:only-child) { list-style: none; margin: 4px 0 0 -18px; }
 .pop .rkl { width: 100%; margin-top: 4px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -105,27 +105,32 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 /* 枠を開いた形（.yspin。20-detail.js の framePie、yRate、yvalsAnim）：上から見下ろした回転木馬。押した枠が手前に回ってきて大きくなり、丸と輪が円グラフに替わる。
    ほかの枠は輪の奥（左上と右上）に小さく薄く下がり、押すとその枠が手前に回ってくる。奥の枠の位置（--x、--y）は開いた枠の輪の真ん中から見た位置 */
 .yvals.yspin { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-.yspin > .yv[aria-expanded="true"] { width: min(100%, 236px); transform-origin: 50% calc(24px + 96.72px); z-index: 3; } /* 輪の真ん中（評価の 1 行 20px と隙間 4px の下の、236 × 200 / 244 の半分）を中心に動かす */
-.yspin > .yv:not([aria-expanded="true"]) { position: absolute; grid-row: auto; /* 行を外して、面の内側の余白の端から置く */ left: 50%; top: calc(var(--space-1) + 24px + 96.72px - 25px); translate: calc(-50% + var(--x)) var(--y); scale: .8; opacity: .7; z-index: 1; }
-.yv[aria-expanded="true"] .yring { width: min(100%, 236px); aspect-ratio: 244 / 200; }
+.yspin > .yv[aria-expanded="true"] { width: min(100%, 340px); transform-origin: 50% calc(10px + 100px); z-index: 3; } /* 輪の真ん中（評価の 1 行 24px と隙間 4px から、環の上の空きに 18px 寄せた下の、340 × 200 / 340 の半分）を中心に動かす */
+.yspin > .yv:not([aria-expanded="true"]) { position: absolute; grid-row: auto; /* 行を外して、面の内側の余白の端から置く */ left: 50%; top: calc(var(--space-1) + 10px + 100px - 25px); translate: calc(-50% + var(--x)) var(--y); scale: .8; opacity: .7; z-index: 4; } /* 開いた枠（幅 340px）より上に重ねる。下だと奥の枠が開いた枠の箱に隠れて押せない */
+.yspin > .yv:not([aria-expanded="true"]) > :is(b, .yrk) { opacity: 0; } /* 奥の枠は丸と輪の絵だけ（値と %ile は円グラフの左右の量の列と重なるので出さない。押せば手前に回って出る） */
+.yv[aria-expanded="true"] .yring { width: min(100%, 340px); aspect-ratio: 340 / 200; }
 .yv[aria-expanded="true"] :is(.yring > svg, .yi) { opacity: 0; }
 .yv[aria-expanded="true"] > :is(b, .yrk) { display: none; } /* 値は円グラフの真ん中、%ile は評価へ */
-.yv.hi[aria-expanded="true"] .yring::before, .yv.hi[aria-expanded="true"] .yring::after { display: none; }
+/* 開いた形でも閉じた形と同じ星を、円グラフの環（半径 74.5px）の右上と左下に大きくして置く。99.9 %ile は 4 つの星も環の周りに */
+.yv.hi[aria-expanded="true"] .yring::before { width: 14px; height: 14px; top: calc(50% - 64px); right: auto; left: calc(50% + 50px); }
+.yv.hi[aria-expanded="true"] .yring::after { width: 10px; height: 10px; bottom: auto; top: calc(50% + 50px); left: calc(50% - 62px); }
+.yv.top[aria-expanded="true"] .yring .yst { display: contents; }
+.yv.top[aria-expanded="true"] .yst i:nth-child(1) { bottom: auto; right: auto; top: calc(50% + -77.5px); left: calc(50% + -49.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(2) { bottom: auto; right: auto; top: calc(50% + 68px); left: calc(50% + 34px); }
+.yv.top[aria-expanded="true"] .yst i:nth-child(3) { bottom: auto; right: auto; top: calc(50% + -66.5px); left: calc(50% + 57.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(4) { bottom: auto; right: auto; top: calc(50% + 56px); left: calc(50% + -68px); }
 .ypw { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; } /* 閉じている間は読み上げと相談の写しにも入れない */ .ypw svg { display: block; width: 100%; height: 100%; }
 .yv[aria-expanded="true"] .ypw { opacity: 1; visibility: visible; transition: opacity .2s .1s, visibility 0s; }
 .yv :is(.yft, .yrt) { display: none; } .yv[aria-expanded="true"] .yft { display: grid; justify-items: center; gap: 2px; }
-.yv[aria-expanded="true"] .yrt { display: flex; align-items: center; justify-content: center; height: 20px; } /* 評価の 1 行は円グラフの上 */
+.yv[aria-expanded="true"] .yrt { display: flex; align-items: center; justify-content: center; height: 24px; margin-bottom: -18px; position: relative; z-index: 1; } /* 評価の 1 行は円グラフの上 */
 .yside { position: absolute; right: var(--space-2); bottom: 0; z-index: 4; } /* 開いた枠の右の入口（「食材活用 ›」など）は図の右下 */
 .ypie image { transform-box: fill-box; transform-origin: center; } .ypie .pbg { opacity: .12; } /* スキルの分布の真ん中に薄く敷くスキルの絵 */
 .ypie text { text-anchor: middle; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
 .ypie .pq.pin, .ypie .pq.pin .pu { fill: var(--surface); } .ypie .pq.pin { font-size: 11px; } /* 濃い扇（おてつだいの分）の上の個数は地の色の文字。分布の扇は薄いので文字の色のまま */
 .ypie .pq { font-size: 12px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pu { font-size: 9px; font-weight: var(--weight-medium); fill: var(--ink2); } .ypie .ps { font-size: 9px; fill: var(--ink2); }
-.ypie .pc1 { font-size: 18px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 9px; fill: var(--ink2); }
-.ylg { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--ink2); } .ylg i { display: inline-block; width: 10px; height: 6px; border-radius: 2px; background: var(--hue); } .ylg i.l { margin-left: 6px; background: color-mix(in srgb, var(--hue) 38%, var(--surface)); }
+.ypie .pq.pl { text-anchor: start; font-size: 14px; } .ypie .pq.pl .pu { font-size: 10px; } .ypie .pq.pz { fill: var(--ink3); } .yv.top .ypie .pring { animation: yglow 1.6s ease-in-out infinite; } .ypie .pc1 { font-size: 18px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 9px; fill: var(--ink2); }
 /* 評価：小さな順位の輪、%ile、○匹に 1 匹。色は輪と同じ濃さ。99 %ile 以上は輪の周りの星がきらめく */
 .yrate { display: inline-flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); white-space: nowrap; font-variant-numeric: tabular-nums; } /* 開いた枠の円グラフの下の評価の 1 行 */
-.yrate:empty { display: none; } .yrate .yrp, .yrate .yro { font-size: var(--text-s); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: var(--text-m); }
-.yrate .yrr { position: relative; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); }
+.yrate:empty { display: none; } .yrate .yrp, .yrate .yro { font-size: var(--text-m); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: var(--text-l); }
+.yrate .yrr { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); }
 .yv.hi .yrate .yrr::before, .yv.hi .yrate .yrr::after { content: ""; position: absolute; background: var(--ok); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: ytw 2.4s ease-in-out infinite; }
 .yv.hi .yrate .yrr::before { width: 9px; height: 9px; top: -4px; right: -5px; } .yv.hi .yrate .yrr::after { width: 6px; height: 6px; bottom: -2px; left: -4px; animation-delay: 1.2s; }
 @media (prefers-reduced-motion: reduce) { .yv.hi .yrate .yrr::before, .yv.hi .yrate .yrr::after { animation: none; } }
