@@ -113,8 +113,6 @@ const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--
 //  絵と量は環の中に縦に並べて書き、扇が狭くて入らないときは環の外に書く。
 //  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
 const PIE_R = 58, PIE_W = 36, PIE_FIT = 42;
-// 環の外周の細い輪：閉じた枠の順位の輪と同じ色（順位の色）。扇は同じ色を灰に寄せた色（--hue。detail.css）で、開いても色がつながる
-const PIE_OUT = `<circle class="pout" r="${PIE_R + PIE_W / 2 + 4}"/>`;
 function pieSvg(items, center, label) {
   const one = items.length === 1, GAP = one ? 0 : 2.5;
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1;
@@ -145,7 +143,7 @@ function pieSvg(items, center, label) {
     }
     aq += dq;
   }
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
 }
 // スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
 //  真ん中に閉じた形の丸の中のスキルの絵を薄く大きく敷く（開け閉めで消さずに動かす）
@@ -164,7 +162,7 @@ function pieDist(d, mean, img) {
   });
   const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;
   const bg = img ? `<image class="pim pbg" href="${img}" x="-30" y="-30" width="60" height="60"/>` : "";
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></g></svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb">${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></g></svg>`;
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
 function framePie(id, k, h, ind, ctx, kinds) {
