@@ -114,9 +114,9 @@ const PIE_ON = "var(--pc)", PIE_SK = "var(--skill)";
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
 //  下線の上に絵とおてつだいの量、下にスキルの絵とスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（左がおてつだい、右がスキル）にする。
 //  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
-const PIE_R = 62, PIE_W = 9;
+const PIE_R = 67, PIE_W = 9;
 const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
-const PIE_LX0 = 72, PIE_LX1 = 168, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
+const PIE_LX0 = 77, PIE_LX1 = 169, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
 // 鍵線の扇の側の端：扇の真ん中から始め、まっすぐ結ぶと環を横切るときは扇の中で下線に近い方へずらす
 function pieLead(a0, a1, bx, by) {

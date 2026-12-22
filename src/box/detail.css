@@ -110,12 +110,12 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv[aria-expanded="true"] .yring { width: min(100%, 340px); aspect-ratio: 340 / 200; }
 .yv[aria-expanded="true"] :is(.yring > svg, .yi) { opacity: 0; }
 .yv[aria-expanded="true"] > :is(b, .yrk) { display: none; } /* 値は円グラフの真ん中、%ile は評価へ */
-/* 開いた形でも閉じた形と同じ星を、円グラフの環（外の半径 66.5px）の右上と左下に大きくして置く。99.9 %ile は 4 つの星も環の周りに */
-.yv.hi[aria-expanded="true"] .yring::before { width: 14px; height: 14px; top: calc(50% - 57px); right: auto; left: calc(50% + 44px); }
-.yv.hi[aria-expanded="true"] .yring::after { width: 10px; height: 10px; bottom: auto; top: calc(50% + 44px); left: calc(50% - 55px); }
+/* 開いた形でも閉じた形と同じ星を、円グラフの環（外の半径 71.5px）の右上と左下に大きくして置く。99.9 %ile は 4 つの星も環の周りに */
+.yv.hi[aria-expanded="true"] .yring::before { width: 14px; height: 14px; top: calc(50% - 61px); right: auto; left: calc(50% + 48px); }
+.yv.hi[aria-expanded="true"] .yring::after { width: 10px; height: 10px; bottom: auto; top: calc(50% + 48px); left: calc(50% - 59px); }
 .yv.top[aria-expanded="true"] .yring .yst { display: contents; }
-.yv.top[aria-expanded="true"] .yst i:nth-child(1) { bottom: auto; right: auto; top: calc(50% + -69.5px); left: calc(50% + -44.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(2) { bottom: auto; right: auto; top: calc(50% + 60px); left: calc(50% + 30px); }
-.yv.top[aria-expanded="true"] .yst i:nth-child(3) { bottom: auto; right: auto; top: calc(50% + -59.5px); left: calc(50% + 50.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(4) { bottom: auto; right: auto; top: calc(50% + 49px); left: calc(50% + -61px); }
+.yv.top[aria-expanded="true"] .yst i:nth-child(1) { bottom: auto; right: auto; top: calc(50% + -74.5px); left: calc(50% + -47.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(2) { bottom: auto; right: auto; top: calc(50% + 65px); left: calc(50% + 33px); }
+.yv.top[aria-expanded="true"] .yst i:nth-child(3) { bottom: auto; right: auto; top: calc(50% + -63.5px); left: calc(50% + 54.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(4) { bottom: auto; right: auto; top: calc(50% + 53px); left: calc(50% + -66px); }
 .ypw { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; } /* 閉じている間は読み上げと相談の写しにも入れない */ .ypw svg { display: block; width: 100%; height: 100%; }
 .yv[aria-expanded="true"] .ypw { opacity: 1; visibility: visible; transition: opacity .2s .1s, visibility 0s; }
 .yv :is(.yft, .yrt) { display: none; } .yv[aria-expanded="true"] .yft { display: grid; justify-items: center; gap: 2px; }
@@ -129,4 +129,4 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .ypie .pq.pl { text-anchor: start; font-size: 16px; dominant-baseline: alphabetic; } .ypie .pq.pl .pu { font-size: 12px; dominant-baseline: alphabetic; } /* 単位は数の下端にそろえる */ .ypie .pq.pz { fill: var(--ink3); } .ypie .pq.pl.pr { text-anchor: end; } .yv.top .ypie .pring { animation: yglow 1.6s ease-in-out infinite; } .ypie .pc1 { font-size: 22px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 10px; fill: var(--ink2); }
 /* 評価：小さな順位の輪、%ile、○匹に 1 匹。色は輪と同じ濃さ。99 %ile 以上は輪の周りの星がきらめく */
 .yrate { display: inline-flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); white-space: nowrap; font-variant-numeric: tabular-nums; } /* 開いた枠の円グラフの下の評価の 1 行 */
-.yrate:empty { display: none; } .yrate .yrp, .yrate .yro { font-size: var(--text-m); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: var(--text-l); }
+.yrate:empty { display: none; } .yrate .yrp, .yrate .yro { font-size: var(--text-s); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: var(--text-m); }
