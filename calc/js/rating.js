@@ -177,8 +177,6 @@ export function reweight(U, ind, pop, { relevant = SLEEP_SUBS, gold = 0 } = {}) 
   return pop.map((m) => (sw.get(m.subs.join("|")) ?? 0) * nw.get(m.nature));
 }
 
-/** 起床中だけの母集団（population の relevant を AWAKE_SUBS にしたもの） */
-export const awakePopulation = (U, ind, o = {}) => population(U, ind, { ...o, relevant: AWAKE_SUBS });
 
 /** 母集団の 1 体を ind に当てて fn(ind) を呼び、ind を元に戻す */
 export function withMember(ind, m, fn) {

@@ -95,9 +95,9 @@ function detBandPct(id) {
   return { aw: pa, sl: 100 - pa };
 }
 // ── 開いた枠の円グラフ ──
-//  枠を押すと、その枠がその場で大きくなり、丸と輪が円グラフに替わる（並びは変えない）。ほかの枠は小さくなり、円グラフの下に評価（yRate）を置く。
-//  色は順位の輪の色を灰に寄せた色（--hue）の濃淡で、外周に順位の色の細い輪：濃いのがおてつだい、薄いのがスキルで得た分。きのみと食材は個数の 1 重の環（食材ごとに隙間で分け、絵を外に置く）。
-//  スキルの枠は発動回数の分布（回数が多いほど濃い）。真ん中は合計（きのみはきのみのエナジーだけ）
+//  枠を押すと、その枠が回転木馬で手前に回ってきて大きくなり、丸と輪が円グラフ（1 重の環）に替わる（動きは yvalsAnim）。
+//  環はエナジーの割合で扇に分け、境目に区切り線を引く。量は決まった 4 か所の下線の上に書き、鍵線で扇へ結ぶ。
+//  塗りは順位の輪の色（--pc）、スキルの量の棒は --psk。スキルの枠は発動回数の分布の円。評価は円の上の 1 行（yRate）
 const PIE_VB = "-170 -100 340 200", PIE_VW = 340;
 const pieXY = (r, a) => [+(r * Math.cos((a - 90) * Math.PI / 180)).toFixed(2), +(r * Math.sin((a - 90) * Math.PI / 180)).toFixed(2)];
 function pieArc(r, w, a0, a1, fill) {
@@ -186,9 +186,9 @@ function skillTags(id, h, ind) {
   if (!FX.isCopySkill(f.en, f.vt)) {
     for (const r of FX.skillRows(f.en, f.vt, f.lv)) {
       const v = Math.min(r.max ?? Infinity, r.per * h.skill);
-      if (Math.abs(v) >= 0.05) out.push({ w: FX_SHORT[`${r.name}|${r.reach}`] ?? FX_SHORT[r.name] ?? r.name, v: `${r.sign}${fmtFx(v)}${r.unit === "%" ? "%" : ""}`, r: "" });
+      if (Math.abs(v) >= 0.05) out.push({ w: FX_SHORT[`${r.name}|${r.reach}`] ?? FX_SHORT[r.name] ?? r.name, v: `${r.sign}${fmtFx(v)}${r.unit === "%" ? "%" : ""}` });
     }
-    if ((h.other ?? 0) >= 0.05) out.push({ w: "その他の食材", v: `+${fmtFx(h.other)}`, r: "" });
+    if ((h.other ?? 0) >= 0.05) out.push({ w: "その他の食材", v: `+${fmtFx(h.other)}` });
   }
   return out.slice(0, 2);
 }
@@ -204,13 +204,13 @@ function sendTag(side, e) {
   return `<g class="stag off"><rect x="${x}" y="${SEND_Y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${x + w / 2}" y="${SEND_Y + TAG_H / 2 + 1}">エナジー <tspan class="sv">+${fmtE(e)}</tspan></text></g>`;
 }
 function pieSkill(id, h, ind, img) {
-  const tags = skillTags(id, h, ind), snd = skillSends(h, ind), txt = (t) => `${t.r ? `${t.r} ` : ""}${t.w} ${t.v}`, ws = tags.map((t) => tagW(txt(t)));
+  const tags = skillTags(id, h, ind), snd = skillSends(h, ind), txt = (t) => `${t.w} ${t.v}`, ws = tags.map((t) => tagW(txt(t)));
   // 2 枚が横に収まらなければ縦に 2 段（下の段が図の下の端に収まるよう、上の段を上げる）
   const row = ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1) <= TAG_ROW, y0 = PIE_R - 4 - (row ? 0 : TAG_H + 4);
   let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = (snd.b ? sendTag(1, snd.b) : "") + (snd.i ? sendTag(-1, snd.i) : "");
   tags.forEach((t, i) => {
     const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + 4);
-    tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_H / 2 + 1}">${t.r ? `<tspan class="sr">${esc(t.r)} </tspan>` : ""}${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
+    tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_H / 2 + 1}">${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
     x += w + TAG_GAP;
   });
   const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
@@ -226,24 +226,22 @@ function framePie(id, k, h, ind, ctx, kinds) {
     const it = [{ img: src(ctx.berryIcon(16)), name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
     if (p.skill >= 0.5) it.push({ img: src(skillImg(ctx.skillName, 16)), name: skillLabel(ctx.skillName), e: 0, q: 0, se: p.skill, sq: h.skill, u: "回" });
     const lab = `${ctx.berryName} ${fmtQ(h.berry)} 個` + (it[1] ? `、${it[1].name} ${fmtS(h.skill)} 回 ${fmtE(p.skill)} エナジー` : "");
-    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab, src(skillImg(ctx.skillName, 16))), ""];
+    return pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab, src(skillImg(ctx.skillName, 16)));
   }
   if (k === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind), sk = h.skKind ?? {};
     const it = ks.map((x) => { const sq = sk[x] ?? 0, q = (h.byKind[x] ?? 0) - sq; return { img: imgUrl(`ing/${x}.webp`), name: U.INGREDIENT_JA[x] || x, e: q * ingE(x), q, se: sq * ingE(x), sq }; });
     const E = it.reduce((t, x) => t + x.e + x.se, 0);
-    return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、"), src(skillImg(ctx.skillName, 16))), ""];
+    return pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、"), src(skillImg(ctx.skillName, 16)));
   }
-  return [pieSkill(id, h, ind, src(skillImg(ctx.skillName, 28))), ""];
+  return pieSkill(id, h, ind, src(skillImg(ctx.skillName, 28)));
 }
 // 枠を開け閉めする動き（回転木馬）：枠は上から見下ろした輪の上に等間隔に並び、開いた枠が手前に回ってきて大きくなる。
-//  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中（2 枠は 2 つの間）を手前に向けた輪とみる。
-//  2 枠の奥は真後ろだと開いた枠の上に重なるので、輪を斜めから見て（YPHI）、奥の枠を 3 枠と同じ右上（左の枠を開いたとき）か左上に置く。
+//  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中を手前に向けた輪とみる。枠はいつも 3 つ
 //  面を丸ごと描き直すので、描き直す前の形（輪の真ん中の位置と幅、薄さ、輪の向き）を取っておき、輪に沿って今の形まで動かす。動きを減らす設定では動かさない
 //  長さはデザインシステムの例外の 0.35 秒（YSPIN_MS。回る道筋を目で追えるように）
 const YSPIN_MS = 350;
-const YSPIN = { 2: { ax: 185, ay: 44 }, 3: { ax: 185, ay: 53 } }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±160, -80)。円グラフの左右の量の列の上の隅に置く
-const YPHI = 25.6; // 2 枠の輪を斜めから見る角度（度）
+const YSPIN = { ax: 185, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±160, -80)。円グラフの左右の量の列の上の隅に置く
 let YROT = null; // 輪の向き（度）。前の向きから近い方へ回して持つ（回る向きを短い方にする）
 function yRotFor(n, open) {
   const step = 360 / n;
@@ -251,11 +249,10 @@ function yRotFor(n, open) {
   if (YROT != null) { while (t - YROT > 180) t -= 360; while (t - YROT < -180) t += 360; }
   return (YROT = t);
 }
-const yPhi = (n, open) => n === 2 && open >= 0 ? (open ? YPHI : -YPHI) : 0;
 // 輪の上の deg 度の点の、手前の点（0 度）から見た位置と手前らしさ（1 が手前、-1 が奥）
-function yRingPos(n, deg, phi) {
-  const c = YSPIN[n] ?? YSPIN[3], a = (deg + phi) * Math.PI / 180, f = phi * Math.PI / 180;
-  return [c.ax * (Math.sin(a) - Math.sin(f)), c.ay * (Math.cos(a) - Math.cos(f)), Math.cos(deg * Math.PI / 180)];
+function yRingPos(deg) {
+  const a = deg * Math.PI / 180;
+  return [YSPIN.ax * Math.sin(a), YSPIN.ay * (Math.cos(a) - 1), Math.cos(a)];
 }
 // 枠の輪（閉じた形は丸の周りの輪、開いた形は円グラフの環）の真ん中の位置と、輪の直径（画面の px）。
 //  開け閉めの動きは、前の輪が今の輪に重なるように枠を動かす（箱の大きさでなく輪の大きさで拡大・縮小する）
@@ -283,7 +280,7 @@ function yvalsSnap() {
     const ring = yRingOf(b);
     nodes[b.dataset.det] = { x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring) };
   }
-  return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, phi: +g.dataset.phi, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
+  return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
 }
 // 開け閉めの動きの決まり：
 //  1. 拡大・縮小するのは枠（輪と絵）だけ。前の輪が今の輪にちょうど重なる倍率から始める
@@ -293,7 +290,7 @@ function yvalsSnap() {
 function yvalsAnim(s) {
   const g = $("detail").querySelector(".yvals");
   if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const n = +g.dataset.n, rot = +g.dataset.rot, phi = +g.dataset.phi;
+  const n = +g.dataset.n, rot = +g.dataset.rot;
   if (s.n !== n) return;
   const ySpinOpt = { duration: YSPIN_MS, easing: "linear" }; // 道筋は下で間引いて置く（ease は ease(u) で掛ける）
   const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.33, 1, .68, 1)" }; // 面の高さは ease(u) と同じ曲線
@@ -305,17 +302,17 @@ function yvalsAnim(s) {
     return { b, i, x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, sc, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), was: s.nodes[b.dataset.det] };
   });
   // 輪の上の位置（手前の点を面の真ん中に置く）。手前の点の高さは今の形の枠の位置の平均から決め、ずれは端で打ち消す
-  const fy = now.reduce((t, o) => t + o.y - yRingPos(n, o.i * step + rot, phi)[1], 0) / now.length;
-  const E = (deg, f) => { const [x, y, z] = yRingPos(n, deg, f); return [gr.width / 2 + x, fy + y, z]; };
+  const fy = now.reduce((t, o) => t + o.y - yRingPos(o.i * step + rot)[1], 0) / now.length;
+  const E = (deg) => { const [x, y, z] = yRingPos(deg); return [gr.width / 2 + x, fy + y, z]; };
   // 終わりの濃さまで、後半で薄く出す（終わりに見えないものは動かさない）
   const fadeTo = (el, from = 0.4) => { if (!el) return; const cs = getComputedStyle(el), o = +cs.opacity; if (cs.display === "none" || !o) return; el.animate([{ opacity: 0 }, { opacity: 0, offset: from }, { opacity: o }], ySpinOpt); };
   const hide = (el) => el?.animate([{ opacity: 0 }, { opacity: 0 }], ySpinOpt);
   for (const o of now) {
     if (!o.was) continue;
-    const t0 = o.i * step + s.rot, t1 = o.i * step + rot, [ex0, ey0] = E(t0, s.phi), [ex1, ey1] = E(t1, phi);
+    const t0 = o.i * step + s.rot, t1 = o.i * step + rot, [ex0, ey0] = E(t0), [ex1, ey1] = E(t1);
     const kf = [];
     for (let k = 0; k <= N; k++) {
-      const u = k / N, e = ease(u), [ex, ey, z] = E(t0 + (t1 - t0) * e, s.phi + (phi - s.phi) * e);
+      const u = k / N, e = ease(u), [ex, ey, z] = E(t0 + (t1 - t0) * e);
       const px = ex + (1 - e) * (o.was.x - ex0) + e * (o.x - ex1), py = ey + (1 - e) * (o.was.y - ey0) + e * (o.y - ey1);
       const w = Math.exp(Math.log(o.was.w) + (Math.log(o.w) - Math.log(o.was.w)) * e);
       kf.push({ offset: u, transform: `translate(${(px - o.x) / o.sc}px, ${(py - o.y) / o.sc}px) scale(${w / o.w})`, opacity: o.was.o + (o.o - o.was.o) * e, zIndex: Math.round(3 + 2 * z) });
@@ -349,7 +346,7 @@ function yvalsAnim(s) {
     const yi = o.b.querySelector(".yi"), rsvg = o.b.querySelector(".yring > svg");
     if (open) {
       o.b.querySelector(".ypie .pb")?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
-      fadeTo(o.b.querySelector(".yrt")); fadeTo(o.b.querySelector(".yft"));
+      fadeTo(o.b.querySelector(".yrt"));
       // 閉じた形の輪は、円グラフの環と同じ直径に置いたまま薄くする（大きさは変えない）
       const sw = `${dl * 50 / (2 * RING_R)}px`; // 動きを付けた後は箱の大きさを測り直さない（測ると動きの中の大きさになる）
       rsvg?.animate([{ opacity: 1, width: sw }, { opacity: 0, width: sw, offset: 0.4 }, { opacity: 0, width: sw }], ySpinOpt);
@@ -380,39 +377,27 @@ function yRate(id, k) {
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
 function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
-  if (DET && !cols.some((o) => o.k === DET)) setDet(null); // スキルの枠が無い個体に移ったら閉じる
-  // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている内訳の前提（detailBody が PRE.ydet に置く）も後ろに足す
-  const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()];
-  preQ("detail", () => [...base, ...(DET && PRE.ydet?.length ? [`<b>${DET_NAME[DET]}</b>`, ...PRE.ydet] : [])]);
-  const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open), phi = yPhi(n, open);
+  // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている枠の前提（detPre）も後ろに足す
+  const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()], dp = DET ? detPre(id, DET, h, ind, ctx) : [];
+  preQ("detail", () => [...base, ...(dp.length ? [`<b>${DET_NAME[DET]}</b>`, ...dp] : [])]);
+  const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open);
   const cell = (o, i) => {
     // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
-    const [pie, foot] = framePie(id, o.k, h, ind, ctx, kinds);
+    const pie = framePie(id, o.k, h, ind, ctx, kinds);
     // 開いた枠は、円グラフの上に評価の 1 行、下に凡例。同じ種族の中の順位（22-rating.js）
-    const inner = `<span class="yrt"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span></span>${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}${foot ? `<span class="yft">${foot}</span>` : ""}`;
+    const inner = `<span class="yrt"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span></span>${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`;
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
-    const [bx, by] = open >= 0 && i !== open ? yRingPos(n, i * 360 / n + rot, phi).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
+    const [bx, by] = open >= 0 && i !== open ? yRingPos(i * 360 / n + rot).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
     return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}${rankTop9(id, o.k) ? " top" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-label="${yvName(id, o.k, o.label, o.f(o.v(h)))}">${inner}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
   const side = open >= 0 ? detSide(id) : "";
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
-// 内訳（data-res2。稼働のスライダーで一緒に差し替える）：開いた枠の円グラフ（framePie）の下に置く、右の入口（または睡眠中のいつのまに育成）と。高さは中身で決まる
-//  きのみ：睡眠中のいつのまに育成だけ。食材：起床中は「食材活用 ›」、睡眠中はいつのまに育成
-//  スキル：起床中は「確率分布 ›」（得るものは開いた枠の札）
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
-function detailBody(id) {
-  if (!DET) return "";
-  const { H, ind, ctx } = yieldCols(id), h = H[BAND];
-  PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
-  // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。起床中と睡眠中の割合は、時間帯の切り替えのボタンの中（resultView）
-  // きのみと食材の個数とエナジーは、開いた枠の円グラフ（framePie）に出し、右の入口は図の右下（detSide）。ここに置くものは無い
-  return ""; // スキルの得るものは、開いた枠の環の下の縁の札（pieSkill）
-}
 // 開いた枠の入口：スキルはどの時間帯でも「確率分布 ›」、起床中の食材は「食材活用 ›」（どちらも円の真ん中の値の下）。睡眠中のきのみと食材はいつのまに育成（図の右下）
 function detSide(id) {
   if (DET === "s") return `<button class="drill sm" type="button" data-act="skill">確率分布</button>`; // スキルはどの時間帯でも（確率分布の面は起床中のグラフと睡眠中の値）
@@ -475,7 +460,6 @@ function skillPre(id) {
 function patchResult(id) {
   swapKeep($("detail"), () => {
     const v = $("detail").querySelector("[data-res]"); if (v) v.innerHTML = resultCells(id);
-    const s = $("detail").querySelector("[data-res2]"); if (s) s.innerHTML = detailBody(id);
   });
   const c = cond(id), hc = { aw: sim(id, c.lv, "awake", c.awake).helps, sl: sim(id, c.lv, "sleep", c.sleep).helps }; // 切り替えのボタンの中のおてつだいの回数
   const sp = detBandPct(id); // 開いている枠の割合
@@ -484,11 +468,9 @@ function patchResult(id) {
 const sech = (t, right = "") => `<div class="sh sech"><h3>${t}</h3>${right ? `<span class="end">${right}</span>` : ""}</div>`; // section の見出し（src/ds.css の .sh）
 function resultView(p) {
   const id = p.id;
-  // 詳細は値の行のすぐ下。開け閉めは 60-render.js の keepMotion が高さを動かす（data-h）
   const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep), hc = { aw: a.helps, sl: z.helps };
   const q = `<button class="qb" type="button" data-pre="detail" aria-haspopup="dialog" aria-expanded="false" aria-label="計算の前提"></button>`; // 中身は resultCells が PRE.detail に置く
   return `<section class="yld" aria-label="産量"><div data-res>${resultCells(id)}</div>
-    <div class="ydetw" id="ydet" data-h="ydet" data-res2>${detailBody(id)}</div>
     <div class="ybw"><div class="ybands" role="group" aria-label="時間帯">${[["aw", "起床中"], ["sl", "睡眠中"]].map(([b, l]) => `<button type="button" class="chc" data-band="${b}" aria-pressed="${BAND === b}">${b === "aw" ? SUN : MOON}${l} <small data-v="hp${b}">${hc[b]}回</small>${bandEm(id, b)}</button>`).join("")}</div>${q}</div></section>`;
 }
 // 時間帯の切り替えのボタンの中の、開いている枠の割合（内訳を閉じていれば出さない）

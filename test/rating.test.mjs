@@ -97,7 +97,7 @@ test("母集団に当てた個体は元に戻り、自分と同じ組なら同�
   const p = data.db.pokemon.find((x) => { try { U.loadIndividual(data, x.id); return x.level >= 25; } catch (e) { return false; } });
   const [ind] = U.loadIndividual(data, p.id), before = JSON.stringify([ind.nature, ind.subskills, ind.main_skill, ind.help_bonus]);
   const val = (x) => { const a = RK.awakeMean(U, x, AW); return BX.helpSum({ U }, a, BX.SIM0, null, 0, U.greatBerry(a, BX.SIM0).aw).berry; };
-  const pop = RK.awakePopulation(U, ind);
+  const pop = RK.population(U, ind, { relevant: RK.AWAKE_SUBS });
   close(pop.reduce((a, m) => a + m.w, 0), 1);
   const vals = pop.map((m) => RK.withMember(ind, m, val));
   assert.equal(JSON.stringify([ind.nature, ind.subskills, ind.main_skill, ind.help_bonus]), before);

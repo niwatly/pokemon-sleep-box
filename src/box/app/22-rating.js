@@ -76,7 +76,6 @@ async function rankRun(id) {
     ["aw", "sl", "day"].forEach((b, bi) => { top[b] = {}; RANK_KS.forEach((k, ki) => { top[b][k] = RK.topPercent(vals[bi * 3 + ki], wsOf[ki], mine[bi * 3 + ki]); }); });
     const ms = performance.now() - t0;
     rankMemo.set(key, { top, ms, n });
-    console.log(`[rank] ${id} ${n} 組 ${Math.round(ms)}ms`);
   } catch (e) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
