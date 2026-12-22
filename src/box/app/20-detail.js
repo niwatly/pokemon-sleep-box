@@ -133,7 +133,7 @@ function pieSvg(items, center, label, skimg) {
   const seq = [1, 3, ...items.keys()].filter((i, j, a) => i < n && (i < 4 ? a.indexOf(i) === j : true)).filter((i) => i !== 2 && i !== 0).concat([2, 0].filter((i) => i < n)), at = new Map();
   for (const i of seq) {
     const x = items[i], dq = (x.e + x.se) / Q * 360;
-    if (n > 1) { const [x0, y0] = pieXY(PIE_R - PIE_W / 2 - 1, aq), [x1, y1] = pieXY(PIE_R + PIE_W / 2 + 1, aq); cut += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:var(--surface);stroke-width:2.5"/>`; }
+    if (n > 1) { const [x0, y0] = pieXY(PIE_R - PIE_W / 2 - 3, aq), [x1, y1] = pieXY(PIE_R + PIE_W / 2 + 3, aq); cut += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:var(--ink);stroke-width:2"/>`; } // 区切り線は地と反対の色で、環の幅から少しはみ出す
     at.set(i, n === 1 ? { a0: 180, a1: 360 } : { a0: aq, a1: aq + dq });
     aq += dq;
   }
