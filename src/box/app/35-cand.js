@@ -348,7 +348,7 @@ function openDetailFromCand(id, { info = false } = {}) {
   if (cond(current).lv != null) { try { loadInd(current); } catch (err) { cond(current).lv = null; } }
   // 選抜のおてつだいボーナスの数が自分の開放分以下なら、おてつだいの面では中立（自分の開放分）と同じなので持たない
   if (cond(current).hb != null) { try { const [ind] = loadInd(current); if (cond(current).hb <= ownHelpBonus(ind)) delete cond(current).hb; } catch (err) { delete cond(current).hb; } }
-  if (info) { setThird("info"); uc5Show(false); } else if (!(third === "uc5" && uc5Frame())) { setGrowth(""); uc5Show(false); }
+  if (info) { setThird("info"); uc5Show(false); } else if (!(third === "uc5" && uc5Frame())) { setThird("info"); setGrowth(""); uc5Show(false); }
   document.documentElement.dataset.flow = "candd";
   setCrumb();
   for (const el of $("cand").querySelectorAll(".cvr[data-id]")) el.dataset.id === current ? el.setAttribute("aria-current", "true") : el.removeAttribute("aria-current");

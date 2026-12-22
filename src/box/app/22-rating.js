@@ -30,6 +30,15 @@ const skillFeeds = (ind) => { const f = fxOf(ind), x = extraHelpsOf(ind) > 0, ki
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0, rankBusyKey = null; // rankBusyKey：いま計算している鍵（同じ鍵で描き直しても、走っている計算を捨てない）
+// 直前に出した順位（同じ個体だけ）。条件を変えた直後、計算が済むまでは前の順位を出し続け、%ile と星を消さない
+let rankLast = null; // { id, r }
+// 今の条件の順位。まだ無ければ計算を始め、同じ個体の直前の順位を返す（別の個体なら null）
+function rankGet(id) {
+  const r = rankMemo.get(rankKey(id));
+  if (r) { rankLast = { id, r }; return r; }
+  queueMicrotask(() => rankRun(id));
+  return rankLast?.id === id ? rankLast.r : null;
+}
 const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}|${c.hb ?? ""}`; };
 const rankLater = () => new Promise((r) => setTimeout(r, 0));
 const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
@@ -91,21 +100,20 @@ const RANK_STEPS = [[99.9, 1, "top"], [99, 1, "hi"], [95, 0.82], [90, 0.65], [80
 const rankLevel = (top) => { const pct = rankPct(top); return RANK_STEPS.find(([a]) => pct >= a)?.[1] ?? 0.05; };
 const rankPct = (top) => Math.min(99.9, Math.max(0, Math.round((100 - top) * 10) / 10)); // 下から何 %（小数 1 桁、100 は出さない）。輪の濃さ、きらめき、光もこの出す値で決め、文字と食い違わせない
 const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;
-// 枠の順位の所（data-rank="<k>"）。計算が済むまでは高さだけを取る（産量の高さを変えない）
+// 枠の順位の所（data-rank="<k>"）。順位が無い間は高さだけを取る（産量の高さを変えない）
 function rankHtml(id, k) {
-  const r = rankMemo.get(rankKey(id));
-  if (!r) { queueMicrotask(() => rankRun(id)); return ""; }
-  if (r.err) return "";
+  const r = rankGet(id);
+  if (!r || r.err) return "";
   const top = r.top[BAND]?.[k];
   if (top == null) return "";
   const pct = rankPct(top);
   return `<span class="odds" data-ms="${Math.round(r.ms)}">${rankText(pct)}</span>`;
 }
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
-// 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）。99 %ile 以上は輪を控えめにきらめかせる（.yv.hi）。
+// 輪と文字の濃さ（枠 .yv の --lv）。順位が無いとき（別の個体を開いた直後）は空（輪は線の色）。99 %ile 以上は輪を控えめにきらめかせる（.yv.hi）。
 // 99.9 %ile（%ile の上限）は、輪そのものが光り、星を増やし、%ile の文字も光らせる（.yv.top）
 const RANK_HI = RANK_STEPS.find((x) => x[2] === "hi")[0], RANK_TOP = RANK_STEPS.find((x) => x[2] === "top")[0];
-function rankTop(id, k) { const r = rankMemo.get(rankKey(id)); return RANK_KS.includes(k) && r && !r.err ? r.top[BAND]?.[k] ?? null : null; }
+function rankTop(id, k) { const r = rankGet(id); return RANK_KS.includes(k) && r && !r.err ? r.top[BAND]?.[k] ?? null : null; }
 const rankLv = (id, k) => { const t = rankTop(id, k); return t != null ? `${Math.round(rankLevel(t) * 100)}%` : ""; };
 const rankHi = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_HI; };
 const rankTop9 = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_TOP; };
