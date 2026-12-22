@@ -23,6 +23,8 @@
   --nat-down: #066BBE;
   /* スキルの絵の色（ゲームの絵のだいだい）。円グラフの量の棒のスキルの分だけに使う（文字には使わない） */
   --skill: #F5A623;
+  /* 起床中の色（テンプレートの分類色 --cat3 を上書き）。順位の色にも使うので、スキルのだいだいと紛れないよう茶を抜いた黄にした */
+  --cat3: #7F7400;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -35,6 +37,7 @@
     --team5: #A4A7AF;
     --nat-up: #F86030;
     --nat-down: #2098F8;
+    --cat3: #D8C53C;
   }
 }
 :root[data-theme="dark"] {
@@ -47,4 +50,5 @@
   --team5: #A4A7AF;
   --nat-up: #F86030;
   --nat-down: #2098F8;
+  --cat3: #D8C53C;
 }
