@@ -81,10 +81,11 @@ async function rankRun(id) {
   }
 }
 
-// 順位の見せ方：枠の丸の周りの輪の色（良いほど「良い」の色に濃い。濃さ ＝ log10(100 ÷ 上位 %) ÷ 4。50% で薄く、1% で半分、0.01% で一番濃い）と、
-//  パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。選抜の並び替えにも同じ値を使える）。文字も輪と同じ濃さにする。
-//  表記は「99.8 %ile」。替えるときは rankText だけを直す
-const rankLevel = (top) => Math.max(0.03, Math.min(1, Math.log10(100 / Math.max(top, 0.01)) / 4));
+// 順位の見せ方：枠の丸の周りの輪の色（良いほど時間帯の色に濃い）と、パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。
+//  選抜の並び替えにも同じ値を使える）。文字も輪と同じ濃さにする。表記は「99.8 %ile」。替えるときは rankText だけを直す
+// 濃さは %ile の区間ごとに決めた値（式で続けて変えると 90 台の差が見えにくい）。[区間の下の端の %ile, 濃さ]、上から順に当てる
+const RANK_STEPS = [[99, 1], [95, 0.82], [90, 0.65], [80, 0.5], [50, 0.25], [0, 0.05]];
+const rankLevel = (top) => { const pct = 100 - top; return RANK_STEPS.find(([a]) => pct >= a)?.[1] ?? 0.05; };
 const rankPct = (top) => Math.min(99.9, Math.max(0, 100 - top)); // 下から何 %（100 は出さない）
 const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;
 // 枠の順位の所（data-rank="<k>"）。計算が済むまでは高さだけを取る（産量の高さを変えない）
@@ -123,11 +124,11 @@ function rankPatch(id) {
     el.classList.toggle("top", rankTop9(id, k));
   }
 }
-// 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（色は連続で変わるので、範囲の両端の色を帯で見せる）
-const RANK_BANDS = [[0, 50, "500 匹"], [50, 90, "400 匹"], [90, 99, "90 匹"], [99, 99.9, "9 匹"], [99.9, 100, "1 匹"]];
+// 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（区間は RANK_STEPS と同じ）
+const RANK_BANDS = [[0, 50, "500 匹"], [50, 80, "300 匹"], [80, 90, "100 匹"], [90, 95, "50 匹"], [95, 99, "40 匹"], [99, 99.9, "9 匹"], [99.9, 100, "1 匹"]];
 function rankLegend() {
-  const col = (pct) => `color-mix(in srgb, var(--ok) ${Math.round(rankLevel(Math.max(100 - pct, 0.01)) * 100)}%, var(--line))`;
-  const rows = RANK_BANDS.map(([a, b, n]) => `<tr><td>${a === 0 ? "50 未満" : b === 100 ? `${a} 以上` : `${a}〜${b}`}</td><td><i style="background:linear-gradient(90deg, ${col(a)}, ${col(Math.min(b, 99.99))})"></i></td><td>${n}</td></tr>`).join("");
-  return `輪の色と順位（%ile）の対応。99 以上は輪がきらめく<table class="rkl"><tr><th>%ile</th><th>輪の色</th><th>1,000 匹のうち</th></tr>${rows}</table>`;
+  const col = (pct) => `color-mix(in srgb, var(--ok) ${Math.round(rankLevel(100 - pct) * 100)}%, var(--line))`;
+  const rows = RANK_BANDS.map(([a, b, n]) => `<tr><td>${a === 0 ? "50 未満" : b === 100 ? `${a} 以上` : `${a}〜${b}`}</td><td><i style="background:${col(a)}"></i></td><td>${n}</td></tr>`).join("");
+  return `輪の色と順位（%ile）の対応。99 以上は輪がきらめき、99.9 は輪が光る<table class="rkl"><tr><th>%ile</th><th>輪の色</th><th>1,000 匹のうち</th></tr>${rows}</table>`;
 }
 const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; };

@@ -108,7 +108,7 @@ function pieArc(r, w, a0, a1, fill) {
   return `<path d="M${x0} ${y0}A${ro} ${ro} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${big} 0 ${x3} ${y3}Z" style="fill:${fill}"/>`;
 }
 // 環の塗りは閉じた形の輪と同じ色（--pc）。量の棒のスキルの分はスキルの絵の色（--skill）
-const PIE_ON = "var(--pc)", PIE_SK = "var(--skill)";
+const PIE_ON = "var(--pc)", PIE_SK = "var(--psk)"; // スキルの量の棒も順位の濃さで薄める（--psk、src/box/detail.css）
 // items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）, u（単位。既定は「個」）}]。center：[大きい文字, 小さい文字]
 //  環は細い 1 重で、閉じた形の輪と同じ色。エナジーの割合の境目に、地の色の区切り線を上から引く。
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
