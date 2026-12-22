@@ -110,42 +110,46 @@ function pieArc(r, w, a0, a1, fill) {
 const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--surface))";
 // items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）, u（単位。既定は「個」）}]。center：[大きい文字, 小さい文字]
 //  環は 1 重（きのみも食材も同じ形）。扇の大きさはエナジーの割合、扇に書くのは具体の量（個数、スキルの回数）。
-//  量は環の中に書き、扇が狭くて入らないときは環の外（絵の下）に書く。絵は環の外
+//  絵と量は環の中に縦に並べて書き、扇が狭くて入らないときは環の外に書く。
+//  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
 const PIE_R = 58, PIE_W = 36, PIE_FIT = 42;
 // 環の外周の細い輪：閉じた枠の順位の輪と同じ色（順位の色）。扇は同じ色を灰に寄せた色（--hue。detail.css）で、開いても色がつながる
 const PIE_OUT = `<circle class="pout" r="${PIE_R + PIE_W / 2 + 4}"/>`;
 function pieSvg(items, center, label) {
   const one = items.length === 1, GAP = one ? 0 : 2.5;
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1;
-  let aq = 0, g = "", t = "";
+  let aq = 0, g = "", t = "", im = "";
+  const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 8).toFixed(2)}" y="${+(y - 8).toFixed(2)}" width="16" height="16"/>`;
   for (const x of items) {
     const dq = (x.e + x.se) / Q * 360, dh = (x.e + x.se) > 0 ? x.e / (x.e + x.se) * dq : dq, mid = one ? 0 : aq + dq / 2;
     g += pieArc(PIE_R, PIE_W, aq + GAP / 2, aq + Math.max(dh, GAP / 2), PIE_ON) + pieArc(PIE_R, PIE_W, aq + dh, aq + dq - GAP / 2, PIE_SK);
     const sub = !x.u && x.sq >= 0.05, qs = `${x.u ? fmtS(x.q + x.sq) : fmtQ(x.q + x.sq)}<tspan class="pu">${x.u ?? "個"}</tspan>`, ss = `うちスキル ${fmtQ(x.sq)}`;
     if (one || dq >= PIE_FIT) {
       const [cx, cy] = pieXY(PIE_R, mid);
-      // 環の中は個数だけ（横書きの文字は、左右の扇では環の太さに収める。スキルの分は薄い扇で分かる）
-      t += `<text class="pq${dh >= dq / 2 ? " pin" : ""}" x="${cx}" y="${cy}">${qs}</text>`; // 濃い扇の上は地の色の文字
-      if (x.img) { const [ix, iy] = pieXY(PIE_R + PIE_W / 2 + 13, mid); t += `<image href="${x.img}" x="${ix - 8}" y="${iy - 8}" width="16" height="16"/>`; }
+      // 環の中に絵と量を縦に並べる（横書きの文字は、左右の扇では環の太さに収める。スキルの分は薄い扇で分かる）
+      t += `<text class="pq${dh >= dq / 2 ? " pin" : ""}" x="${cx}" y="${x.img ? cy + 8 : cy}">${qs}</text>`; // 濃い扇の上は地の色の文字
+      if (x.img) im += pim(x.img, cx, cy - 8);
     } else {
       // 狭い扇：環の外に置く。左右は絵と量を縦に積み、上下は横に並べる（縦に積むと図の上下からはみ出す）
       const [ox, oy] = pieXY(1, mid), side = Math.abs(ox) >= Math.abs(oy), ss2 = sub ? `<text class="ps" x="0" y="12">${ss}</text>` : "";
       if (side) {
         const [lx, ly0] = pieXY(PIE_R + PIE_W / 2 + 22, mid), hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
-        if (x.img) t += `<image href="${x.img}" x="${lx - 8}" y="${top}" width="16" height="16"/>`;
+        if (x.img) im += pim(x.img, lx, top + 8);
         const ly = top + (x.img ? 18 : 0) + 6;
         t += `<text class="pq" x="${lx}" y="${ly}">${qs}</text>` + (sub ? `<text class="ps" x="${lx}" y="${ly + 12}">${ss}</text>` : "");
       } else {
         const [lx, ly] = pieXY(PIE_R + PIE_W / 2 + 12, mid), w = x.img ? 18 : 0;
-        t += `<g transform="translate(${lx} ${ly})">` + (x.img ? `<image href="${x.img}" x="${-w - 6}" y="-8" width="16" height="16"/>` : "") + `<text class="pq" x="${w / 2}" y="0">${qs}</text>${ss2}</g>`;
+        if (x.img) im += pim(x.img, lx - w - 6 + 8, ly);
+        t += `<g transform="translate(${lx} ${ly})"><text class="pq" x="${w / 2}" y="0">${qs}</text>${ss2}</g>`;
       }
     }
     aq += dq;
   }
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
 }
 // スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
-function pieDist(d, mean) {
+//  真ん中に閉じた形の丸の中のスキルの絵を薄く大きく敷く（開け閉めで消さずに動かす）
+function pieDist(d, mean, img) {
   const ks = Object.keys(d).map(Number).filter((k) => d[k] >= 0.001).sort((x, y) => x - y), tot = ks.reduce((t, k) => t + d[k], 0) || 1, n = ks.length;
   let a = 0, g = "", t = "";
   ks.forEach((k, i) => {
@@ -159,18 +163,19 @@ function pieDist(d, mean) {
     a += da;
   });
   const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></svg>`;
+  const bg = img ? `<image class="pim pbg" href="${img}" x="-30" y="-30" width="60" height="60"/>` : "";
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></g></svg>`;
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
 function framePie(id, k, h, ind, ctx, kinds) {
-  const leg = (on) => (on ? `<span class="ylg"><i></i>おてつだい<i class="l"></i>スキル</span>` : "");
+  const src = (html) => html?.match(/src="([^"]+)"/)?.[1], leg = (on) => (on ? `<span class="ylg"><i></i>おてつだい<i class="l"></i>スキル</span>` : "");
   if (k === "b") {
     // きのみの枠の値はきのみとスキルのエナジー。スキルのエナジー（エナジーチャージなど）は環の薄い扇で、量は発動回数
     const p = berryParts(h, ind), bs = h.berrySkill ?? 0, bq = h.berry - bs;
-    const it = [{ name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
-    if (p.skill >= 0.5) it.push({ img: skillImg(ctx.skillName, 16).match(/src="([^"]+)"/)?.[1], name: skillLabel(ctx.skillName), e: 0, q: 0, se: p.skill, sq: h.skill, u: "回" });
+    const it = [{ img: src(ctx.berryIcon(16)), name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
+    if (p.skill >= 0.5) it.push({ img: src(skillImg(ctx.skillName, 16)), name: skillLabel(ctx.skillName), e: 0, q: 0, se: p.skill, sq: h.skill, u: "回" });
     const lab = `${ctx.berryName} ${fmtQ(h.berry)} 個` + (it[1] ? `、${it[1].name} ${fmtS(h.skill)} 回 ${fmtE(p.skill)} エナジー` : "");
-    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab), leg(bs >= 0.05 || !!it[1])];
+    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab), leg(bs >= 0.05)]; // 凡例は食材と同じく、同じ扇におてつだいとスキルの分があるときだけ（スキルのエナジーの扇はスキルの絵で分かる）
   }
   if (k === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind), sk = h.skKind ?? {};
@@ -178,7 +183,7 @@ function framePie(id, k, h, ind, ctx, kinds) {
     const E = it.reduce((t, x) => t + x.e + x.se, 0);
     return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、")), leg(it.some((x) => x.sq >= 0.05))];
   }
-  return [pieDist(skillDistOf(id), h.skill), ""];
+  return [pieDist(skillDistOf(id), h.skill, src(skillImg(ctx.skillName, 28))), ""];
 }
 // 枠を開け閉めする動き（回転木馬）：枠は上から見下ろした輪の上に等間隔に並び、開いた枠が手前に回ってきて大きくなる。
 //  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中（2 枠は 2 つの間）を手前に向けた輪とみる。
@@ -201,13 +206,24 @@ function yRingPos(n, deg, phi) {
   const c = YSPIN[n] ?? YSPIN[3], a = (deg + phi) * Math.PI / 180, f = phi * Math.PI / 180;
   return [c.ax * (Math.sin(a) - Math.sin(f)), c.ay * (Math.cos(a) - Math.cos(f)), Math.cos(deg * Math.PI / 180)];
 }
+// 枠の中の絵（閉じた形は丸の中の img、開いた形は円グラフの image）：絵の URL ごとに、輪の箱の真ん中から見た位置と大きさ（輪の箱の幅を 1 とする）、薄さ
+function yIcons(b, rr) {
+  const els = b.getAttribute("aria-expanded") === "true" ? b.querySelectorAll(".ypie .pim") : b.querySelectorAll(".yi img"), out = {};
+  for (const el of els) {
+    const r = el.getBoundingClientRect(), k = el.getAttribute("href") ?? el.getAttribute("src");
+    if (!k || out[k] || !r.width) continue;
+    const svg = el.ownerSVGElement; // 円グラフの中は、図の座標の 1 が輪の箱の幅の f 倍
+    out[k] = { x: (r.left + r.width / 2 - rr.left - rr.width / 2) / rr.width, y: (r.top + r.height / 2 - rr.top - rr.height / 2) / rr.width, w: r.width / rr.width, o: +getComputedStyle(el).opacity, f: svg ? svg.getBoundingClientRect().width / 244 / rr.width : 0, el };
+  }
+  return out;
+}
 function yvalsSnap() {
   const g = $("detail").querySelector(".yvals");
   if (!g) return null;
   const gr = g.getBoundingClientRect(), nodes = {};
   for (const b of g.querySelectorAll(".yv")) {
     const r = b.querySelector(".yring").getBoundingClientRect();
-    nodes[b.dataset.det] = { x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top, w: r.width, o: +getComputedStyle(b).opacity };
+    nodes[b.dataset.det] = { x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top, w: r.width, o: +getComputedStyle(b).opacity, icons: yIcons(b, r) };
   }
   return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, phi: +g.dataset.phi, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
 }
@@ -223,7 +239,7 @@ function yvalsAnim(s) {
   if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], overflow: ["clip", "clip"] }, yHeightOpt); // 中身が一瞬はみ出しても下の部品に重ねない
   const now = [...g.querySelectorAll(".yv")].map((b, i) => {
     const r = b.querySelector(".yring"), rr = r.getBoundingClientRect();
-    return { b, i, x: rr.left + rr.width / 2 - gr.left, y: rr.top + rr.height / 2 - gr.top, w: rr.width, sc: rr.width / (r.offsetWidth || 1), o: +getComputedStyle(b).opacity, was: s.nodes[b.dataset.det] };
+    return { b, i, x: rr.left + rr.width / 2 - gr.left, y: rr.top + rr.height / 2 - gr.top, w: rr.width, sc: rr.width / (r.offsetWidth || 1), lw: r.offsetWidth, o: +getComputedStyle(b).opacity, icons: yIcons(b, rr), was: s.nodes[b.dataset.det] };
   });
   // 輪の上の位置（手前の点を面の真ん中に置く）。手前の点の高さは今の形の枠の位置の平均から決め、ずれは端で打ち消す
   const fy = now.reduce((t, o) => t + o.y - yRingPos(n, o.i * step + rot, phi)[1], 0) / now.length;
@@ -239,36 +255,50 @@ function yvalsAnim(s) {
       kf.push({ offset: u, transform: `translate(${(px - o.x) / o.sc}px, ${(py - o.y) / o.sc}px) scale(${w / o.w})`, opacity: o.was.o + (o.o - o.was.o) * e, zIndex: Math.round(3 + 2 * z) });
     }
     o.b.animate(kf, ySpinOpt);
-    // 開いた形と閉じた形が入れ替わる枠：円グラフと、丸と輪・値・%ile を薄く入れ替える
+    // 開いた形と閉じた形が入れ替わる枠：絵は消さずに前の位置から今の位置へ動かし、ほかは薄く入れ替える
     const open = o.b.getAttribute("aria-expanded") === "true", wasOpen = s.open === o.b.dataset.det;
     if (open === wasOpen) continue;
-    const fadeIn = [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], fadeOut = [{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible", offset: 0.5 }, { opacity: 0, visibility: "visible" }];
+    const fadeIn = [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }];
+    for (const [k, ic] of Object.entries(o.icons)) {
+      const w0 = o.was.icons[k], f = ic.f ? ic.f * o.lw : 1; // 円グラフの中は、図の座標の 1 が f px（輪の箱の中の px）
+      if (!w0) { ic.el.animate(fadeIn, ySpinOpt); continue; }
+      const kf = [];
+      for (let k2 = 0; k2 <= N; k2++) {
+        const u = k2 / N, e = ease(u), L = (v0, v1) => v0 + (v1 - v0) * e;
+        kf.push({ offset: u, transform: `translate(${(L(w0.x, ic.x) - ic.x) * o.lw / f}px, ${(L(w0.y, ic.y) - ic.y) * o.lw / f}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
+      }
+      ic.el.animate(kf, ySpinOpt);
+    }
     if (open) {
-      o.b.querySelector(".ypw").animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
-      // 閉じた形の丸と輪は、大きくなった箱いっぱいに広げてから薄くする（小さく始まる円グラフと大きさをそろえる）
-      const r = o.b.querySelector(".yring"), k = r.offsetWidth / 50, out = { offset: 0.4, opacity: 0 };
-      r.querySelector(":scope > svg")?.animate([{ opacity: 1, width: "100%" }, { ...out, width: "100%" }, { opacity: 0, width: "100%" }], ySpinOpt);
-      r.querySelector(".yi")?.animate([{ opacity: 1, scale: k }, { ...out, scale: k }, { opacity: 0, scale: k }], ySpinOpt);
+      o.b.querySelector(".ypie .pb")?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
+      o.b.querySelector(".yrt")?.animate(fadeIn, ySpinOpt);
       o.b.querySelector(".yft")?.animate(fadeIn, ySpinOpt);
+      // 閉じた形の丸と輪は、大きくなった箱いっぱいに広げてから薄くする（小さく始まる円グラフと大きさをそろえる）
+      o.b.querySelector(".yring > svg")?.animate([{ opacity: 1, width: "100%" }, { opacity: 0, width: "100%", offset: 0.4 }, { opacity: 0, width: "100%" }], ySpinOpt);
     } else {
-      o.b.querySelector(".ypw").animate(fadeOut, ySpinOpt);
-      for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk, .chev), .yring > svg, .yi")) el.animate(fadeIn, ySpinOpt);
+      // 閉じた枠の円グラフ（ふだんは隠れている）を出して薄くする。絵は丸の中の絵が受け持つ
+      const vis = { visibility: "visible" };
+      o.b.querySelector(".ypw")?.animate([{ ...vis, opacity: 1 }, { ...vis, opacity: 1 }], ySpinOpt);
+      o.b.querySelector(".ypie .pb")?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], ySpinOpt);
+      for (const el of o.b.querySelectorAll(".ypie .pim")) el.animate([{ opacity: 0 }, { opacity: 0 }], ySpinOpt);
+      for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk), .yring > svg")) el.animate(fadeIn, ySpinOpt);
     }
   }
+  const side = g.querySelector(".yside");
+  if (side && !s.open) side.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], ySpinOpt);
 }
 // スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
 function skillDistOf(id) {
   const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);
   return BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
 }
-// 開いた枠の評価の 1 行（円グラフの下）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
+// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
   const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
   return `<span class="yrr" aria-hidden="true"></span><span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
-const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
 function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
@@ -280,13 +310,16 @@ function resultCells(id) {
   const cell = (o, i) => {
     // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
     const [pie, foot] = framePie(id, o.k, h, ind, ctx, kinds);
-    const inner = `${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}<span class="yft"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span>${foot}</span>`; // 開いた枠の円グラフの下に、評価の 1 行と凡例。 同じ種族の中の順位（22-rating.js）
+    // 開いた枠は、円グラフの上に評価の 1 行、下に凡例。同じ種族の中の順位（22-rating.js）
+    const inner = `<span class="yrt"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span></span>${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}${foot ? `<span class="yft">${foot}</span>` : ""}`;
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
     const [bx, by] = open >= 0 && i !== open ? yRingPos(n, i * 360 / n + rot, phi).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
-    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
+    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}</div>`;
+  //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
+  const side = open >= 0 ? detSide(id) : "";
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside">${side}</div>` : ""}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
@@ -300,21 +333,24 @@ const dRow = (img, name, sub, v, unit = "") => `<div class="drow">${img ? `<span
 const fmtFx = (v) => (Math.abs(v) < 0.05 ? "—" : Math.abs(v) >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, 1));
 function detailBody(id) {
   if (!DET) return "";
-  const c = cond(id), { H, kinds, ind, ctx } = yieldCols(id), h = H[BAND], aw = BAND === "aw", z = sim(id, c.lv, "sleep", c.sleep);
+  const { H, ind, ctx } = yieldCols(id), h = H[BAND];
   PRE.ydet = detPre(id, DET, h, ind, ctx); // 内訳の前提は、おてつだいの「?」の後ろに足す（resultCells）
-  // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。頭の行は右の入口だけ（起床中と睡眠中の割合は、時間帯の切り替えのボタンの中。resultView）
-  const head = (right) => (right ? `<div class="gh">${right}</div>` : "");
-  // きのみと食材の個数とエナジーは、開いた枠の円グラフ（framePie）に出す。ここは右の入口（睡眠中はいつのまに育成）だけ
-  //  入口だけのときは面に載せず、右寄せの 1 行（.ydet.only）
-  if (DET === "b") return BAND === "sl" ? `<div class="ydet only b-${BAND}">${head(sneakyNote(z))}</div>` : "";
-  if (DET === "i") { const side = BAND === "sl" ? sneakyNote(z) : aw ? uc5Drill(id) : ""; return side ? `<div class="ydet only b-${BAND}">${head(side)}</div>` : ""; }
+  // 見出しの文字は置かない（枠のすぐ下に開くので、どの内訳かは分かる）。起床中と睡眠中の割合は、時間帯の切り替えのボタンの中（resultView）
+  // きのみと食材の個数とエナジーは、開いた枠の円グラフ（framePie）に出し、右の入口は図の右下（detSide）。ここに置くものは無い
+  if (DET !== "s") return "";
   // スキル：効果ごとの行。発動回数の分布は開いた枠の円グラフ
   const f = fxOf(ind), fx = FX.skillRows(f.en, f.vt, f.lv);
   const rows = FX.isCopySkill(f.en, f.vt) ? [] // ゆびをふる・スキルコピーは出るスキルで効果が変わるので、効果の行を置かない（分布だけ）
     : fx.map((r) => dRow("", r.name, r.reach, `${r.sign}${fmtFx(Math.min(r.max ?? Infinity, r.per * h.skill))}`, r.unit));
   if ((h.other ?? 0) >= 0.05) rows.push(dRow("", "その他の食材をゲット", "", `+${fmtFx(h.other)}`, "個")); // 食材ゲットで並びにない食材
-  const side = aw ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : BAND === "sl" ? sneakyNote(z) : "";
-  return side || rows.length ? `<div class="ydet${rows.length ? "" : " only"} b-${BAND}">${head(side)}${rows.length ? `<div class="drows dfx">${rows.join("")}</div>` : ""}</div>` : "";
+  return rows.length ? `<div class="ydet b-${BAND}"><div class="drows dfx">${rows.join("")}</div></div>` : "";
+}
+// 開いた枠の右の入口：起床中は食材が「食材活用 ›」、スキルが「確率分布 ›」。睡眠中はいつのまに育成（スキルの枠は除く）
+function detSide(id) {
+  if (BAND === "aw") return DET === "i" ? uc5Drill(id) : DET === "s" ? `<button class="drill sm" type="button" data-act="skill">確率分布</button>` : "";
+  if (BAND !== "sl" || DET === "s") return "";
+  const c = cond(id);
+  return sneakyNote(sim(id, c.lv, "sleep", c.sleep));
 }
 // 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
 function detPre(id, k, h, ind, ctx) {

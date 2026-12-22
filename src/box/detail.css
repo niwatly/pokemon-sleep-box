@@ -39,14 +39,8 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yi.m2 img:nth-child(1) { left: 4px; top: 6px; } .yi.m2 img:nth-child(2) { left: 18px; top: 16px; }
 .yi.m3 img:nth-child(1) { left: 11px; top: 3px; } .yi.m3 img:nth-child(2) { left: 3px; top: 17px; } .yi.m3 img:nth-child(3) { left: 19px; top: 17px; }
 .yi.m4 img:nth-child(1) { left: 3px; top: 3px; } .yi.m4 img:nth-child(2) { left: 19px; top: 3px; } .yi.m4 img:nth-child(3) { left: 3px; top: 19px; } .yi.m4 img:nth-child(4) { left: 19px; top: 19px; }
-/* 産量の指標の詳細：
-   押せる指標（食材、スキル）は数と帯の下に藍の「▾」。開くと上向きに回る。押せない指標は同じ高さを空ける */
-button.yv .chev { width: 16px; height: 16px; fill: none; stroke: var(--act); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: -3px 0 -1px; /* 14px から 16px にした分（2px）を上下の余白で吸い、行の高さを変えない*/ transition: transform var(--duration) ease-out; }
-button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
-.ydet.only { display: block; margin-top: 0; padding: 0 var(--space-2); background: none; } /* 入口（「食材活用 ›」など）だけのときは面に載せない */
 .ydetw { min-width: 0; min-height: 0; overflow: clip; } .ydetw:empty { display: none; }
-.ydet { display: grid; grid-template-rows: 28px auto; gap: var(--space-1); box-sizing: border-box; margin-top: var(--space-1); padding: var(--space-1) var(--space-3) var(--space-2); background: var(--surface); border-radius: var(--radius-surface); } /* 高さは中身で決まる（内訳の行の数で変わる） */
-.ydet > .gh { gap: 4px; } .ydet > .gh > .qb { margin-left: 0; } .ydet > .gh > :is(.drill, .dnote) { margin-left: auto; } /* 頭は組の見出しと「?」。右の「確率分布 ›」は奥へ進む印の小さい形 .drill.sm */
+.ydet { display: grid; gap: var(--space-1); box-sizing: border-box; margin-top: var(--space-1); padding: var(--space-1) var(--space-3) var(--space-2); background: var(--surface); border-radius: var(--radius-surface); } /* 高さは中身で決まる（内訳の行の数で変わる） */
 .ydet .drows { display: grid; gap: var(--space-2); font-variant-numeric: tabular-nums; } /* 内訳の行の縦並び。行どうしは余白で分ける */
 .ydet .drow { display: grid; grid-template-columns: auto 1fr auto 1.5em; align-items: center; gap: var(--space-2); min-height: 24px; }
 .ydet .drow:not(:has(.dic)) { grid-template-columns: 1fr auto 1.5em; }
@@ -54,10 +48,8 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .ydet .dnm { display: grid; min-width: 0; font-size: var(--text-s); line-height: 1.3; } .ydet .dnm small { font-size: var(--text-xs); color: var(--ink2); } /* 名前は値（--text-m の太字）より一段小さく、周りの補足の文（--text-s）とそろえる */
 .ydet .drow > b { font-size: var(--text-m); font-weight: var(--weight-bold); text-align: right; white-space: nowrap; }
 .ydet .dun { font-size: var(--text-s); color: var(--ink2); white-space: nowrap; } /* 単位の列は固定幅（単位の有無で数の右端をずらさない） */
-.ydet > .gh { white-space: nowrap; min-width: 0; } /* 見出しは折らない。右の文が長いときは右の文を省く */
-.ydet .dnote { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; min-height: 0; overflow: clip; text-overflow: ellipsis; } .ydet .dnote b { color: var(--ink); font-weight: var(--weight-medium); } .ydet .dnote .dnt { min-width: 0; overflow: clip; text-overflow: ellipsis; }
+:is(.ydet, .yside) .dnote { display: inline-flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto; font-size: var(--text-s); color: var(--ink2); white-space: nowrap; min-height: 0; overflow: clip; text-overflow: ellipsis; } .ydet .dnote b { color: var(--ink); font-weight: var(--weight-medium); } .ydet .dnote .dnt { min-width: 0; overflow: clip; text-overflow: ellipsis; }
 .ydet.b-aw { --hue: var(--cat3); } .ydet.b-sl { --hue: var(--cat4); } .ydet.b-day { --hue: var(--act); }
-@media (prefers-reduced-motion: reduce) { button.yv .chev { transition: none; } } /* 値の詳細の山だけ */
 .yv > b { font-size: var(--text-l); line-height: 1.3; font-weight: var(--weight-bold); } /* 数は名前より大きくしない */
 .ywork { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: var(--space-3); min-height: var(--touch); font-size: var(--text-s); color: var(--ink2); }
 .ywork.slider { grid-template-columns: max-content minmax(0, 1fr) auto; border-top: 0; color: var(--ink2); } .ywork.slider input { height: var(--touch); }
@@ -101,15 +93,18 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 /* 枠を開いた形（.yspin。20-detail.js の framePie、yRate、yvalsAnim）：上から見下ろした回転木馬。押した枠が手前に回ってきて大きくなり、丸と輪が円グラフに替わる。
    ほかの枠は輪の奥（左上と右上）に小さく薄く下がり、押すとその枠が手前に回ってくる。奥の枠の位置（--x、--y）は開いた枠の輪の真ん中から見た位置 */
 .yvals.yspin { grid-template-columns: minmax(0, 1fr); justify-items: center; }
-.yspin > .yv[aria-expanded="true"] { width: min(100%, 236px); transform-origin: 50% 96.72px; z-index: 3; } /* 輪の真ん中（236 × 200 / 244 の半分）を中心に動かす */
-.yspin > .yv:not([aria-expanded="true"]) { position: absolute; grid-row: auto; /* 行を外して、面の内側の余白の端から置く */ left: 50%; top: calc(var(--space-1) + 96.72px - 25px); translate: calc(-50% + var(--x)) var(--y); scale: .8; opacity: .7; z-index: 1; }
+.yspin > .yv[aria-expanded="true"] { width: min(100%, 236px); transform-origin: 50% calc(24px + 96.72px); z-index: 3; } /* 輪の真ん中（評価の 1 行 20px と隙間 4px の下の、236 × 200 / 244 の半分）を中心に動かす */
+.yspin > .yv:not([aria-expanded="true"]) { position: absolute; grid-row: auto; /* 行を外して、面の内側の余白の端から置く */ left: 50%; top: calc(var(--space-1) + 24px + 96.72px - 25px); translate: calc(-50% + var(--x)) var(--y); scale: .8; opacity: .7; z-index: 1; }
 .yv[aria-expanded="true"] .yring { width: min(100%, 236px); aspect-ratio: 244 / 200; }
 .yv[aria-expanded="true"] :is(.yring > svg, .yi) { opacity: 0; }
 .yv[aria-expanded="true"] > :is(b, .yrk) { display: none; } /* 値は円グラフの真ん中、%ile は評価へ */
 .yv.hi[aria-expanded="true"] .yring::before, .yv.hi[aria-expanded="true"] .yring::after { display: none; }
 .ypw { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility 0s .2s; } /* 閉じている間は読み上げと相談の写しにも入れない */ .ypw svg { display: block; width: 100%; height: 100%; }
 .yv[aria-expanded="true"] .ypw { opacity: 1; visibility: visible; transition: opacity .2s .1s, visibility 0s; }
-.yv .yft { display: none; } .yv[aria-expanded="true"] .yft { display: grid; justify-items: center; gap: 2px; }
+.yv :is(.yft, .yrt) { display: none; } .yv[aria-expanded="true"] .yft { display: grid; justify-items: center; gap: 2px; }
+.yv[aria-expanded="true"] .yrt { display: flex; align-items: center; justify-content: center; height: 20px; } /* 評価の 1 行は円グラフの上 */
+.yside { position: absolute; right: var(--space-2); bottom: 0; z-index: 4; } /* 開いた枠の右の入口（「食材活用 ›」など）は図の右下 */
+.ypie image { transform-box: fill-box; transform-origin: center; } .ypie .pbg { opacity: .12; } /* スキルの分布の真ん中に薄く敷くスキルの絵 */
 .ypie text { text-anchor: middle; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
 .ypie .pq.pin, .ypie .pq.pin .pu { fill: var(--surface); } .ypie .pq.pin { font-size: 11px; } /* 濃い扇（おてつだいの分）の上の個数は地の色の文字。分布の扇は薄いので文字の色のまま */
 .ypie .pq { font-size: 12px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pu { font-size: 9px; font-weight: var(--weight-medium); fill: var(--ink2); } .ypie .ps { font-size: 9px; fill: var(--ink2); }
