@@ -8032,5 +8032,112 @@
    }
   ],
   "shot": false
+ },
+ {
+  "id": "S206",
+  "title": "きのみの枠を開いて「計算の前提」の「?」を押すと、いつも出る行に、その個体のきのみの名前と 1 個のエナジーが足され、低い画面でも吹き出しが収まる",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "sizes": [
+   {
+    "width": 390,
+    "height": 720
+   },
+   {
+    "width": 375,
+    "height": 553
+   }
+  ],
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"b\"]"
+   },
+   {
+    "click": "#detail [data-pre=\"detail\"]"
+   },
+   {
+    "check": "(() => { const d = document.getElementById('pop'), r = d.getBoundingClientRect(), t = d.innerText; return r.top >= 0 && r.bottom <= innerHeight && t.startsWith('計算の前提') && /のみ：[\\d,]+ エナジー（Lv\\d+）/.test(t); })()"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S207",
+  "title": "枠を開いたときだけ、%ile の行の右端に「順位について」の「?」が出る。きのみの枠で押すと、理想個体から数えた順位、輪の色の帯と今の区間の印、比較対象（1 枠目が金の個体なので銅メダルの行も）が出て、低い画面でも収まる",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "sizes": [
+   {
+    "width": 390,
+    "height": 720
+   },
+   {
+    "width": 375,
+    "height": 553
+   }
+  ],
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "check": "!document.querySelector('#detail [data-pre=\"rank\"]')"
+   },
+   {
+    "click": "#detail [data-det=\"b\"]"
+   },
+   {
+    "click": "#detail [data-pre=\"rank\"]"
+   },
+   {
+    "check": "(() => { const d = document.getElementById('pop'), r = d.getBoundingClientRect(), t = d.innerText; return r.top >= 0 && r.bottom <= innerHeight && /理想個体から数えて、1,000 体中 [\\d,]+ 番目/.test(t) && t.includes('銅メダル') && !t.includes('概算') && d.querySelectorAll('.rkb .on').length === 1; })()"
+   }
+  ],
+  "raw": true
+ },
+ {
+  "id": "S208",
+  "title": "睡眠中にスキルの枠の「順位について」の「?」を押すと、「睡眠中の順位は概算」が足され、銅メダルの行は出ず、帯は睡眠中の色",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-band=\"sl\"]"
+   },
+   {
+    "click": "#detail [data-pre=\"rank\"]"
+   },
+   {
+    "check": "(() => { const d = document.getElementById('pop'), r = d.getBoundingClientRect(), t = d.innerText; return r.top >= 0 && r.bottom <= innerHeight && t.includes('睡眠中の順位は概算') && !t.includes('銅メダル'); })()"
+   }
+  ],
+  "raw": true
  }
 ]

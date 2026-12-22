@@ -78,7 +78,7 @@ async function rankRun(id) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
     if (gen === rankGen) rankBusyKey = null;
-    if (gen === rankGen && current === id) patchResult(id);
+    if (gen === rankGen && current === id) { patchResult(id); refreshPop("rank"); }
     busyOff(tag);
   }
 }
@@ -114,13 +114,10 @@ function yvName(id, k, label, val) {
   const t = rankTop(id, k);
   return `${label} ${val}${t != null ? `、${rankPct(t).toFixed(1)} パーセンタイル` : ""}`;
 }
-// 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（区間は RANK_STEPS から作る）
-const RANK_BANDS = RANK_STEPS.map(([a], i) => { const b = i ? RANK_STEPS[i - 1][0] : 100; return [a, b, `${Math.round((b - a) * 10)} 匹`]; }).reverse();
-function rankLegend() {
+// 「?」の中の、輪の色の濃さと %ile の対応の帯（区間は RANK_STEPS から作る）。pct は今の枠の %ile で、入る区間に印を付ける（null なら付けない）
+function rankBands(pct) {
   // 色は今の時間帯の輪の色（detail.css の .yvals の --rk と同じ対応：起床中 --cat3、睡眠中 --cat4、1 日 --ok）
-  const rk = { aw: "--cat3", sl: "--cat4" }[BAND] ?? "--ok";
-  const col = (pct) => `color-mix(in srgb, var(${rk}) ${Math.round(rankLevel(100 - pct) * 100)}%, var(--line))`;
-  const rows = RANK_BANDS.map(([a, b, n]) => `<tr><td>${a === 0 ? "50 未満" : b === 100 ? `${a} 以上` : `${a}〜${b}`}</td><td><i style="background:${col(a)}"></i></td><td>${n}</td></tr>`).join("");
-  return `輪の色と順位（%ile）の対応。99 以上は輪がきらめき、99.9 は輪が光る<table class="rkl"><tr><th>%ile</th><th>輪の色</th><th>1,000 匹のうち</th></tr>${rows}</table>`;
+  const rk = { aw: "--cat3", sl: "--cat4" }[BAND] ?? "--ok", at = pct == null ? null : RANK_STEPS.find(([a]) => pct >= a);
+  return `<div class="rkb">${[...RANK_STEPS].reverse().map((s) => `<span${s === at ? ' class="on"' : ""}><i style="background:color-mix(in srgb, var(${rk}) ${Math.round(s[1] * 100)}%, var(--line))"></i><small>${s[0] === 0 ? `${RANK_STEPS.at(-2)[0]} 未満` : `${s[0]}〜`}</small></span>`).join("")}</div>`;
 }
 const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; };

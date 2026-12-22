@@ -294,14 +294,25 @@ function closePop(byBack = false) {
   popOv = null;
   document.querySelectorAll('[data-pre][aria-expanded="true"]').forEach((b) => b.setAttribute("aria-expanded", "false"));
 }
+// 吹き出しの見出しと中身（key は「?」の data-pre）
+function popBody(key) {
+  const pre = PRE[key], v = (typeof pre === "function" ? pre() : pre) || [];
+  // 中身は計算の前提の箇条。見出しを替える「?」は { title, html } で渡す
+  const title = v.title ?? "計算の前提", inner = v.html ?? `<ul>${v.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  return { title, html: `<b>${title}</b>${inner}` };
+}
+// 開いている吹き出しの中身を書き直す（開いた後に計算が済んで、書く数が決まったとき）。下にはみ出すときだけ上へずらす
+function refreshPop(key) {
+  const d = $("pop"), b = document.querySelector(`[data-pre="${key}"]`);
+  if (!popOv || d?.dataset.key !== key || !b) return;
+  d.innerHTML = popBody(key).html; b.setAttribute("aria-expanded", "true");
+  const over = d.getBoundingClientRect().bottom - (document.documentElement.clientHeight - 8); if (over > 0) d.style.top = Math.max(8, parseFloat(d.style.top) - over) + "px";
+}
 function openPop(btn) {
   closePop();
-  const pre = PRE[btn.dataset.pre], v = (typeof pre === "function" ? pre() : pre) || [];
-  // 中身は計算の前提の箇条
-  const title = "計算の前提", inner = `<ul>${v.map((t) => `<li>${t}</li>`).join("")}</ul>`;
-  const d = document.createElement("div");
-  d.id = "pop"; d.className = "pop"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", title); d.tabIndex = -1;
-  d.innerHTML = `<b>${title}</b>${inner}`;
+  const key = btn.dataset.pre, { title, html } = popBody(key), d = document.createElement("div");
+  d.id = "pop"; d.className = "pop"; d.dataset.key = key; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", title); d.tabIndex = -1;
+  d.innerHTML = html;
   // 出ている間は、後ろを黒の 50% で覆い、押せないようにする（よくあるダイアログの後ろと同じ）
   const bg = document.createElement("div"); bg.id = "popbg"; bg.className = "popbg";
   appRoot().append(bg, d);

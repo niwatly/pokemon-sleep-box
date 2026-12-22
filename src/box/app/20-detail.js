@@ -43,8 +43,6 @@ function skillCtx(id) {
 const fmtE = (v) => (v < 0.5 ? "—" : Math.round(v).toLocaleString("ja-JP")); // エナジー（整数）。0 は「—」
 const fmtQ = (v, d = 1) => (v < 0.05 ? "—" : v >= 100 ? Math.round(v).toLocaleString("ja-JP") : P.pyFixed(v, d)); // 0 は「—」。100 以上は小数を落とす
 const fmtS = (v) => (v < 0.005 ? "—" : v >= 10 ? P.pyFixed(v, 1) : P.pyFixed(v, 2));
-// ゆめのかけらを持ってくるスキルの 1 回の量（表は calc/js/box.js の DS_PER）
-const dsPer = (ctx) => BX.dsPer(ctx.ind.base.skill, ctx.lv);
 // ── おてつだいの面──
 //  上から、個体の頭 → ステータスの帯 → 産量 → 条件 → 育成計画の入口（条件 → 能力値 → 結果の真ん中を見せる。操作は変わる値の下）
 const SUN = `<svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4M2.9 2.9l1.7 1.7M11.4 11.4l1.7 1.7M2.9 13.1l1.7-1.7M11.4 4.6l1.7-1.7"/></svg>`;
@@ -100,15 +98,14 @@ function detBandPct(id) {
 function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
-  const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 体に 1 体`;
+  const pct = rankPct(t), odds = pct < 50 ? "下位 50%" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 体に 1 体`;
   return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
-const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
+const RANK_Q = `<button class="qb yrq" type="button" data-pre="rank" aria-haspopup="dialog" aria-expanded="false" aria-label="順位について"></button>`;
 function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
-  // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている枠の前提（detPre）も後ろに足す
-  const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()], dp = DET ? detPre(id, DET, h, ind, ctx) : [];
-  preQ("detail", () => [...base, ...(dp.length ? [`<b>${DET_NAME[DET]}</b>`, ...dp] : [])]);
+  // 「?」の中身（25-premise.js）。計算の前提は時間帯の切り替えの右、順位についてはこの枠の並びの中の、開いた枠の %ile の行の右端に置く
+  PRE.detail = () => detailPre(id); PRE.rank = () => rankPre(id);
   const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open);
   const cell = (o, i) => {
     // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
@@ -122,7 +119,7 @@ function resultCells(id) {
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
   const side = open >= 0 ? detSide(id) : "";
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${open >= 0 ? RANK_Q : ""}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
@@ -134,56 +131,6 @@ function detSide(id) {
   if (BAND !== "sl") return "";
   const c = cond(id);
   return sneakyNote(sim(id, c.lv, "sleep", c.sleep));
-}
-// 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
-function detPre(id, k, h, ind, ctx) {
-  const out = [], f = fxOf(ind), u = EN.unitEnergy(ind, f.eff), lb = skillLabel(ctx.skillName);
-  const slv = f.lv != null ? `スキル Lv${f.lv}` : "スキル Lv は未登録のため Lv1"; // 未登録の Lv は効果の表が Lv1 として引く（calc/js/effects.js の at）
-  if (k === "b") {
-    out.push(`きのみ 1 個は ${P.pyG(u.berry)} エナジー（Lv${ind.level}。フィールドのボーナスと好きなきのみの倍率は含めない）`);
-    if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（${slv}）`);
-    if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push("きのみゾーンで上がるエナジーは数えない（スキルの内訳に割合で出す）");
-  } else if (k === "i") {
-    const ks = Object.keys(h.byKind).filter((x) => ingE(x) > 0);
-    out.push(`食材 1 個のエナジーは食材ごとの基本の値（${ks.map((x) => `${U.INGREDIENT_JA[x] || x} ${ingE(x)}`).join("、")}。料理は含めない）`);
-    out.push(...skillPre(id).filter((x) => x.startsWith("食材") || x.includes("すべての食材")));
-    if ((h.other ?? 0) > 0) out.push("食材ゲットで出る、食材の並びにない食材は数えない（スキルの内訳に個数で出す）");
-  } else {
-    const fx = FX.skillRows(f.en, f.vt, f.lv);
-    for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（${slv}${r.reach ? `、${r.reach}` : ""}）`);
-    if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは 1 回に仲間 4 匹へ 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個。きのみの種類と Lv は仲間ごとに違うので、エナジーにせず個数で出し、きのみの枠の値と順位には入れない`);
-    if ((h.other ?? 0) > 0) out.push("その他の食材は、食材ゲットで出る食材の並びにない食材。どの食材が出るかが決まらないので、エナジーにせず個数で出し、食材の枠の値と順位には入れない");
-    if (FX.isCopySkill(f.en, f.vt)) out.push("ゆびをふるとスキルコピーは、どのスキルがどの割合で出るかを確かめていないので、効果の量を出さない");
-    out.push("量はスキル Lv ごとの表から出した期待値。確率で起きる効果は確率を掛けた値");
-    out.push("チーム全体では、効果が仲間に分かれて届く量の合計。仲間は自分を含めて 5 匹の仮定");
-  }
-  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置。スキル Lv は相手も同じとし、スキルレベルアップは数えない。銀種と真っ白ミントは自分だけに当て、相手には当てない");
-  return out;
-}
-// 計算の前提のうち、スキルに効く行：
-//  1 行目は「<きのみ・食材・ゆめのかけら>は<スキル>の獲得分（…）を含む」、2 行目は「<スキル>は…で計算」。おてつだいの回数を増やすスキルは「きのみと食材は<スキル>によるおてつだい回数の増加分を含む」
-const ingFactor = (ctx) => U.SKILL_ING_FACTOR[ctx.skillName] ?? 1; // 1 回の量に掛けた期待値の係数（表は calc/js/uc1.js の SKILL_ING_FACTOR）
-function skillPre(id) {
-  const out = [];
-  try {
-    const ctx = skillCtx(id), en = ctx.ind.base.skill, lb = skillLabel(ctx.skillName), lv = cond(id).lv;
-    if (ctx.kind === "ing") {
-      const cands = drawCands(id, lv), raw = ctx.per / ingFactor(ctx);
-      if (cands?.any) out.push(`食材は${lb}の獲得分（食材あたり ${P.pyFixed(ctx.per / cands.any, 1)} 個）を含む`, `${lb}は、すべての食材を入手済みと仮定して計算`); // 
-      else if (Array.isArray(cands)) out.push(`食材は${lb}の獲得分（${en === "Ingredient Draw S (Super Luck)" ? "86% で" : ""}食材あたり ${P.pyG(Math.round(raw))} 個）を含む`); // 候補の割り方は書かない
-      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ingFactor(ctx) - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 
-      if (en === "Ingredient Draw S (Super Luck)") { const n = Math.round(dsPer(ctx) / 0.252); out.push(`ゆめのかけらは${lb}の獲得分（11.2% で ${n.toLocaleString("ja-JP")} 個、2.8% で ${(n * 5).toLocaleString("ja-JP")} 個）を含む`); }
-    } else if (ctx.kind === "berry") {
-      const g = U.skillGreat(ctx.skillName);
-      out.push(`きのみは${lb}の獲得分（${P.pyG(ctx.per)} 個）を含む`);
-      out.push(/Draco Meteor/.test(en) ? `${lb}は自身とラティアスの 2 体で計算` : g ? `${lb}は大成功（${P.pyG(g.rate * 100)}% で ${g.mult} 倍、1 日 1 回まで）込で計算` : `${lb}は自身 1 体で計算`);
-    }
-    if (extraHelps(id, lv) > 0) {
-      out.push(`きのみと食材は${lb}によるおてつだい回数の増加分を含む`);
-      if (D5.skillKind(en) === "boost") out.push(`${lb}は同じタイプ 3 体で計算`);
-    }
-  } catch (e) { /* スキルが引けなければ書かない */ }
-  return out;
 }
 // 稼働のスライダーや条件を変えたら、数の所（値と詳細）だけを差し替える（ボタンとスライダーは描き直さない）
 //  差し替えは時間帯の切り替えと同じ morph（60-render.js）で通す。順位の計算が済んだときもここで描き直す
@@ -292,13 +239,4 @@ function condView(p) {
   const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", hb, work });
   const pane = (k, html) => `<div class="lvp" data-lvp="${k}"${(k === "lv") === lv ? "" : " inert"}>${html}</div>`;
   return `<section class="cnd" aria-label="${lv ? "レベリング" : "シミュレーション"}">${sech(`<span class="lvt"><span${lv ? ' aria-hidden="true"' : ""}>シミュレーション</span><span${lv ? "" : ' aria-hidden="true"'}>レベリング</span></span>${tg}${lv ? preQ("growth", PRE.growth || []) : ""}`, resetBtn('data-act="sim-reset"', detIsDef(id)))}<div class="ccard">${lvPick(p, lvs, ok)}<div class="lvsw">${pane("sim", simBody)}${pane("lv", lvBody)}</div></div></section>`;
-}
-// 計算の前提（「?」）：持ってくるものに足し込んだ理屈のうち、この個体に効いているものだけ
-function yieldPre(id) {
-  // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。文は 見本のコメントの形
-  const out = ["スキル天井込で計算", "起床中は常にげんき 81 以上を維持する仮定で計算", "睡眠中はげんき 100 から減る仮定で計算"];
-  if (!SNEAKY) out.push("起床中はおてつだいの度に回収する仮定で計算"); // 真っ白ミントは chip（使用済みは押せない chip）に出ているので書かない
-  out.push("きのみと食材はエナジーで表示（スキルのエナジーはきのみに含む。フィールドのボーナスと料理は含めない）"); // 22-rating.js の yieldVal
-  out.push("順位は同じ種族・Lv・食材の並びの中で、せいかくとサブスキルを抽選した場合の位置（サブスキルの色は 1 枠ごとに金 14・青 33・白 53%。フレンドメダルの金の確定枠は、きのみの順位で 1 枠、食材とスキルの順位で 0 枠とし、きのみでは相手の 1 枠目を金にする。ただしこの子の 1 枠目が金でなければ当てない）。スキル Lv は相手も同じとし、スキルレベルアップは数えない（睡眠中は所持数が平均の速さで埋まる仮定で概算）");
-  return out;
 }

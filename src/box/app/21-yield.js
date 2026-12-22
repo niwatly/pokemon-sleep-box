@@ -271,7 +271,6 @@ function yvalsAnim(s) {
       for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk)")) fadeTo(el, 0.5);
     }
   }
-  // 開いた枠の入口（「食材活用 ›」「確率分布 ›」）は、円グラフが手前に回りきってから薄く現す（開くときも、開いた枠を替えるときも）
-  const side = g.querySelector(".yside");
-  if (side) side.animate([{ opacity: 0 }, { opacity: +getComputedStyle(side).opacity }], { duration: 200, delay: YSPIN_MS, easing: "ease-out", fill: "backwards" });
+  // 開いた枠の入口（「食材活用 ›」「確率分布 ›」）と順位の「?」は、円グラフが手前に回りきってから薄く現す（開くときも、開いた枠を替えるときも）
+  for (const el of g.querySelectorAll(".yside, .yrq")) el.animate([{ opacity: 0 }, { opacity: +getComputedStyle(el).opacity }], { duration: 200, delay: YSPIN_MS, easing: "ease-out", fill: "backwards" });
 }
