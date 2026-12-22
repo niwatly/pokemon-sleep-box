@@ -409,9 +409,10 @@ function detSide(id) {
 // 内訳の「?」：比べる相手の条件と、1 回あたりの量や確率の出どころ
 function detPre(id, k, h, ind, ctx) {
   const out = [], f = fxOf(ind), u = EN.unitEnergy(ind, f.eff), lb = skillLabel(ctx.skillName);
+  const slv = f.lv != null ? `スキル Lv${f.lv}` : "スキル Lv は未登録のため Lv1"; // 未登録の Lv は効果の表が Lv1 として引く（calc/js/effects.js の at）
   if (k === "b") {
     out.push(`きのみ 1 個は ${P.pyG(u.berry)} エナジー（Lv${ind.level}。フィールドのボーナスと好きなきのみの倍率は含めない）`);
-    if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（スキル Lv${f.lv}）`);
+    if (u.skill > 0) out.push(`${lb} 1 回は ${P.pyG(Math.round(u.skill))} エナジー（${slv}）`);
     if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push("きのみゾーンで上がるエナジーは数えない（スキルの内訳に割合で出す）");
   } else if (k === "i") {
     const ks = Object.keys(h.byKind).filter((x) => ingE(x) > 0);
@@ -420,7 +421,7 @@ function detPre(id, k, h, ind, ctx) {
     if ((h.other ?? 0) > 0) out.push("食材ゲットで出る、食材の並びにない食材は数えない（スキルの内訳に個数で出す）");
   } else {
     const fx = FX.skillRows(f.en, f.vt, f.lv);
-    for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（スキル Lv${f.lv}${r.reach ? `、${r.reach}` : ""}）`);
+    for (const r of fx) out.push(`${r.name}：1 回 ${r.sign}${P.pyG(Math.round(r.per * 1000) / 1000)}${r.unit}（${slv}${r.reach ? `、${r.reach}` : ""}）`);
     if (FX.teamBerry(f.eff, f.lv) > 0) out.push(`仲間のきのみは 1 回に仲間 4 匹へ 1 匹 ${FX.teamBerry(f.eff, f.lv) / FX.TEAM_MATES} 個。きのみの種類と Lv は仲間ごとに違うので、エナジーにせず個数で出し、きのみの枠の値と順位には入れない`);
     if ((h.other ?? 0) > 0) out.push("その他の食材は、食材ゲットで出る食材の並びにない食材。どの食材が出るかが決まらないので、エナジーにせず個数で出し、食材の枠の値と順位には入れない");
     if (FX.isCopySkill(f.en, f.vt)) out.push("ゆびをふるとスキルコピーは、どのスキルがどの割合で出るかを確かめていないので、効果の量を出さない");
@@ -432,16 +433,16 @@ function detPre(id, k, h, ind, ctx) {
 }
 // 計算の前提のうち、スキルに効く行：
 //  1 行目は「<きのみ・食材・ゆめのかけら>は<スキル>の獲得分（…）を含む」、2 行目は「<スキル>は…で計算」。おてつだいの回数を増やすスキルは「きのみと食材は<スキル>によるおてつだい回数の増加分を含む」
-const ING_FACTOR = { "Ingredient Draw S (Super Luck)": 0.86, "Ingredient Draw S (Hyper Cutter)": 1 + 0.1668 }; // calc/js/uc1.js の SKILL_ING_FACTOR（1 回の量に掛けた期待値の係数）
+const ingFactor = (ctx) => U.SKILL_ING_FACTOR[ctx.skillName] ?? 1; // 1 回の量に掛けた期待値の係数（表は calc/js/uc1.js の SKILL_ING_FACTOR）
 function skillPre(id) {
   const out = [];
   try {
     const ctx = skillCtx(id), en = ctx.ind.base.skill, lb = skillLabel(ctx.skillName), lv = cond(id).lv;
     if (ctx.kind === "ing") {
-      const cands = drawCands(id, lv), raw = ctx.per / (ING_FACTOR[en] ?? 1);
+      const cands = drawCands(id, lv), raw = ctx.per / ingFactor(ctx);
       if (cands?.any) out.push(`食材は${lb}の獲得分（食材あたり ${P.pyFixed(ctx.per / cands.any, 1)} 個）を含む`, `${lb}は、すべての食材を入手済みと仮定して計算`); // 
       else if (Array.isArray(cands)) out.push(`食材は${lb}の獲得分（${en === "Ingredient Draw S (Super Luck)" ? "86% で" : ""}食材あたり ${P.pyG(Math.round(raw))} 個）を含む`); // 候補の割り方は書かない
-      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ING_FACTOR[en] - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 
+      if (en === "Ingredient Draw S (Hyper Cutter)") out.push(`${lb}は大成功（${P.pyG(Math.round((ingFactor(ctx) - 1) * 10000) / 100)}% で 2 倍）込で計算`); // 
       if (en === "Ingredient Draw S (Super Luck)") { const n = Math.round(dsPer(ctx) / 0.252); out.push(`ゆめのかけらは${lb}の獲得分（11.2% で ${n.toLocaleString("ja-JP")} 個、2.8% で ${(n * 5).toLocaleString("ja-JP")} 個）を含む`); }
     } else if (ctx.kind === "berry") {
       const g = U.skillGreat(ctx.skillName);

@@ -3,21 +3,15 @@
 // 大成功の上乗せ、ゆめのかけらの量）と、比較の条件で個体を作る決まりを持つ。
 // 計算の部品は引数の ctx で受け取る：{ U（uc1.js に withTeam(TEAM_BOX) を重ねたもの）, D5（uc5data.js に withTeam(TEAM_BOX) を重ねたもの。無ければ null）, data（{ db, species, evolution }）}。
 // ページは 70-actions.js の start が読み、チャットは scripts/pokesleep.mjs が読む（boxCtx）
+import { SKILL_ROWS } from "./effects.js";
 
 /** チャットの入口が、ページと同じ前提（TEAM_BOX。ラティオスとラティアスを一緒に編成する）の部品をそろえる */
 export function boxCtx(U, D, data) {
   return { U: { ...U, ...U.withTeam(U.TEAM_BOX) }, D5: D ? { ...D, ...D.withTeam(U.TEAM_BOX) } : null, data };
 }
 
-// ゆめのかけらを持ってくるスキル：
-//  スキル Lv ごとの 1 回の量（出典：nitoyon/pokesleep-tool の src/util/MainSkill.ts。getSkillValue と getSkillSubValue）。
-//  ランダムは期待値。きょううんは、かけらが ×1 で出る確率 0.112 と ×5 で出る確率 0.028 を掛けた期待値（0.112 + 0.028 × 5 = 0.252）
-export const DS_PER = {
-  "Dream Shard Magnet S": [240, 340, 480, 670, 920, 1260, 1800, 2500],
-  "Dream Shard Magnet S (Aura Sphere)": [240, 340, 480, 670, 920, 1260, 1800, 2500],
-  "Dream Shard Magnet S (Random)": [300, 425, 600, 837.5, 1150, 1575, 2250, 2875],
-  "Ingredient Draw S (Super Luck)": [500, 720, 1030, 1440, 2000, 2800, 4000].map((x) => x * 0.252),
-};
+// ゆめのかけらを持ってくるスキルの、スキル Lv ごとの 1 回の量。正本はスキルの効果の表（calc/js/effects.js の SKILL_ROWS の「ゆめのかけらをゲット」）
+export const DS_PER = Object.fromEntries(Object.entries(SKILL_ROWS).flatMap(([en, rows]) => rows.filter((r) => r.name === "ゆめのかけらをゲット").map((r) => [en, r.per])));
 /** スキル（英名）とスキル Lv から、1 回の発動で得るゆめのかけら。持ってこないスキルは null */
 export const dsPer = (skillEn, lv) => DS_PER[skillEn]?.[Math.max(1, lv ?? 1) - 1] ?? null;
 

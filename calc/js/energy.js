@@ -48,5 +48,8 @@ export const unitEnergy = (ind, en = ind.base.skill) => ({ berry: berryEnergy(in
 export function bandEnergy(h, u, ingE) {
   let ing = 0;
   for (const [k, v] of Object.entries(h.byKind)) ing += v * (ingE[k] ?? 0);
-  return { berry: h.berry * u.berry + h.skill * u.skill, ing };
+  const b = berryParts(h, u);
+  return { berry: b.own + b.skill, ing };
 }
+/** きのみの枠のエナジーの内訳：きのみ（スキルで得た分を含む）の分 own、スキルのエナジー skill、きのみ 1 個のエナジー per。u：unitEnergy */
+export const berryParts = (h, u) => ({ own: h.berry * u.berry, skill: h.skill * u.skill, per: u.berry });

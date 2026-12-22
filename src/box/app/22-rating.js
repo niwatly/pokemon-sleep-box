@@ -14,10 +14,7 @@ function setIngE(j) { ING_E = Object.fromEntries((j?.ingredients ?? []).map((x) 
 // 個体のスキル（英名。オールマイティーはセットしたスキルも）と Lv
 const fxOf = (ind) => { const vt = U.versatileTarget(ind.main_skill); return { en: ind.base.skill, vt, eff: FX.effectiveSkill(ind.base.skill, vt), lv: ind.main_skill?.level }; };
 // きのみの枠の内訳（エナジー）：きのみ（スキルで得た分を含む）とスキルのエナジー。きのみゾーンの上乗せは数えない（スキルの内訳に割合で出す）
-function berryParts(h, ind) {
-  const f = fxOf(ind), u = EN.unitEnergy(ind, f.eff);
-  return { own: h.berry * u.berry, skill: h.skill * u.skill, per: u.berry };
-}
+const berryParts = (h, ind) => EN.berryParts(h, EN.unitEnergy(ind, fxOf(ind).eff)); // 式は calc/js/energy.js（bandEnergy と同じ）
 // 産量の枠の値（yieldCols と順位が同じものを使う）。h：helpBand の 1 つの時間帯、ind：個体（1 個・1 回のエナジーを決める）
 function yieldVal(h, k, ind) {
   if (k === "s") return h.skill;
@@ -87,8 +84,9 @@ async function rankRun(id) {
 
 // 順位の見せ方：枠の丸の周りの輪の色（良いほど時間帯の色に濃い）と、パーセンタイル（下から何 %、小数 1 桁。大きいほどよい。
 //  選抜の並び替えにも同じ値を使える）。文字も輪と同じ濃さにする。表記は「99.8 %ile」。替えるときは rankText だけを直す
-// 濃さは %ile の区間ごとに決めた値（式で続けて変えると 90 台の差が見えにくい）。[区間の下の端の %ile, 濃さ]、上から順に当てる
-const RANK_STEPS = [[99, 1], [95, 0.82], [90, 0.65], [80, 0.5], [50, 0.25], [0, 0.05]];
+// 区間の表（輪の濃さ、きらめきと光、「?」の対応表はこの 1 つから作る）。[区間の下の端の %ile, 濃さ, 飾り]、上から順に当てる
+//  濃さは区間ごとに決めた値（式で続けて変えると 90 台の差が見えにくい）。飾り：hi は輪がきらめき、top は輪が光る
+const RANK_STEPS = [[99.9, 1, "top"], [99, 1, "hi"], [95, 0.82], [90, 0.65], [80, 0.5], [50, 0.25], [0, 0.05]];
 const rankLevel = (top) => { const pct = rankPct(top); return RANK_STEPS.find(([a]) => pct >= a)?.[1] ?? 0.05; };
 const rankPct = (top) => Math.min(99.9, Math.max(0, Math.round((100 - top) * 10) / 10)); // 下から何 %（小数 1 桁、100 は出さない）。輪の濃さ、きらめき、光もこの出す値で決め、文字と食い違わせない
 const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;
@@ -105,7 +103,7 @@ function rankHtml(id, k) {
 const rankCell = (id, k) => (RANK_KS.includes(k) ? `<span class="yrk" data-rank="${k}" aria-label="同じ種族の中の順位">${rankHtml(id, k)}</span>` : "");
 // 輪と文字の濃さ（枠 .yv の --lv）。順位がまだ無いときは空（輪は線の色）。99 %ile 以上は輪を控えめにきらめかせる（.yv.hi）。
 // 99.9 %ile（%ile の上限）は、輪そのものが光り、星を増やし、%ile の文字も光らせる（.yv.top）
-const RANK_HI = 99, RANK_TOP = 99.9;
+const RANK_HI = RANK_STEPS.find((x) => x[2] === "hi")[0], RANK_TOP = RANK_STEPS.find((x) => x[2] === "top")[0];
 function rankTop(id, k) { const r = rankMemo.get(rankKey(id)); return RANK_KS.includes(k) && r && !r.err ? r.top[BAND]?.[k] ?? null : null; }
 const rankLv = (id, k) => { const t = rankTop(id, k); return t != null ? `${Math.round(rankLevel(t) * 100)}%` : ""; };
 const rankHi = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_HI; };
@@ -134,8 +132,8 @@ function rankPatch(id) {
     el.classList.toggle("top", rankTop9(id, k));
   }
 }
-// 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（区間は RANK_STEPS と同じ）
-const RANK_BANDS = [[0, 50, "500 匹"], [50, 80, "300 匹"], [80, 90, "100 匹"], [90, 95, "50 匹"], [95, 99, "40 匹"], [99, 99.9, "9 匹"], [99.9, 100, "1 匹"]];
+// 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（区間は RANK_STEPS から作る）
+const RANK_BANDS = RANK_STEPS.map(([a], i) => { const b = i ? RANK_STEPS[i - 1][0] : 100; return [a, b, `${Math.round((b - a) * 10)} 匹`]; }).reverse();
 function rankLegend() {
   // 色は今の時間帯の輪の色（detail.css の .yvals の --rk と同じ対応：起床中 --cat3、睡眠中 --cat4、1 日 --ok）
   const rk = { aw: "--cat3", sl: "--cat4" }[BAND] ?? "--ok";
