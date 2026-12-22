@@ -124,7 +124,7 @@ function pieSkill(id, h, ind, img) {
   const bg = img ? `<image class="pim pbg" href="${img}" x="-48" y="-48" width="96" height="96"/>` : ""; // 環の内側いっぱいに近い大きさ
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/><text class="pc1" x="0" y="-11">${fmtS(h.skill)}</text><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>`;
 }
-// 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
+// 枠ごとの円グラフ（SVG の文字列）
 function framePie(id, k, h, ind, ctx, kinds) {
   const src = (html) => html?.match(/src="([^"]+)"/)?.[1];
   if (k === "b") {
