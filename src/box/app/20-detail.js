@@ -96,8 +96,8 @@ function detBandPct(id) {
 }
 // ── 開いた枠の円グラフ ──
 //  枠を押すと、その枠がその場で大きくなり、丸と輪が円グラフに替わる（並びは変えない）。ほかの枠は小さくなり、空いた所に評価（yRate）を置く。
-//  色は時間帯の色（--hue）1 色の濃淡：濃いのがおてつだい、薄いのがスキルで得た分。食材が 2 種類以上なら、内側の環がエナジー、外側の環が個数（食材ごとに隙間で分け、絵を外に置く）。
-//  対象が 1 つ（きのみ、食材 1 種類）なら個数の環だけ。スキルの枠は発動回数の分布（回数が多いほど濃い）。真ん中は合計（きのみはきのみのエナジーだけ）
+//  色は灰（--hue。色は順位だけに使う）の濃淡：濃いのがおてつだい、薄いのがスキルで得た分。きのみと食材は個数の 1 重の環（食材ごとに隙間で分け、絵を外に置く）。
+//  スキルの枠は発動回数の分布（回数が多いほど濃い）。真ん中は合計（きのみはきのみのエナジーだけ）
 const PIE_VB = "-122 -100 244 200";
 const pieXY = (r, a) => [+(r * Math.cos((a - 90) * Math.PI / 180)).toFixed(2), +(r * Math.sin((a - 90) * Math.PI / 180)).toFixed(2)];
 function pieArc(r, w, a0, a1, fill) {
@@ -109,25 +109,29 @@ function pieArc(r, w, a0, a1, fill) {
 }
 const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--surface))";
 // items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）}]。center：[大きい文字, 小さい文字]
+//  環は 1 重（きのみも食材も同じ形）。個数は環の中に書き、扇が狭くて入らないときは環の外（絵の下）に書く。絵は環の外
+const PIE_R = 58, PIE_W = 34, PIE_FIT = 42;
 function pieSvg(items, center, label) {
   const one = items.length === 1, GAP = one ? 0 : 2.5;
-  const E = items.reduce((t, x) => t + x.e + x.se, 0) || 1, Q = items.reduce((t, x) => t + x.q + x.sq, 0) || 1;
-  const [R, W] = one ? [52, 22] : [62, 12];
-  let ae = 0, aq = 0, g = "", t = "";
+  const Q = items.reduce((t, x) => t + x.q + x.sq, 0) || 1;
+  let aq = 0, g = "", t = "";
   for (const x of items) {
-    const de = (x.e + x.se) / E * 360, dq = (x.q + x.sq) / Q * 360, dh = (x.q + x.sq) > 0 ? x.q / (x.q + x.sq) * dq : dq;
-    if (!one) {
-      g += pieArc(40, 22, ae + GAP / 2, ae + de - GAP / 2, PIE_ON);
-      if (de > 36) { const [lx, ly] = pieXY(40, ae + de / 2); t += `<text class="pe" x="${lx}" y="${ly}">${fmtE(x.e + x.se)}</text>`; }
+    const dq = (x.q + x.sq) / Q * 360, dh = (x.q + x.sq) > 0 ? x.q / (x.q + x.sq) * dq : dq, mid = one ? 0 : aq + dq / 2;
+    g += pieArc(PIE_R, PIE_W, aq + GAP / 2, aq + Math.max(dh, GAP / 2), PIE_ON) + pieArc(PIE_R, PIE_W, aq + dh, aq + dq - GAP / 2, PIE_SK);
+    const sub = x.sq >= 0.05, qs = `${fmtQ(x.q + x.sq)}<tspan class="pu">個</tspan>`, ss = `うちスキル ${fmtQ(x.sq)}`;
+    if (one || dq >= PIE_FIT) {
+      const [cx, cy] = pieXY(PIE_R, mid);
+      // 環の中は個数だけ（横書きの文字は、左右の扇では環の太さに収める。スキルの分は薄い扇で分かる）
+      t += `<text class="pq pin" x="${cx}" y="${cy}">${qs}</text>`;
+      if (x.img) { const [ix, iy] = pieXY(PIE_R + PIE_W / 2 + 13, mid); t += `<image href="${x.img}" x="${ix - 8}" y="${iy - 8}" width="16" height="16"/>`; }
+    } else {
+      // 狭い扇：環の外に、絵と個数とスキルの分を縦に積む
+      const [lx, ly0] = pieXY(PIE_R + PIE_W / 2 + 22, mid), hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
+      if (x.img) t += `<image href="${x.img}" x="${lx - 8}" y="${top}" width="16" height="16"/>`;
+      const ly = top + (x.img ? 18 : 0) + 6;
+      t += `<text class="pq" x="${lx}" y="${ly}">${qs}</text>` + (sub ? `<text class="ps" x="${lx}" y="${ly + 12}">${ss}</text>` : "");
     }
-    g += pieArc(R, W, aq + GAP / 2, aq + Math.max(dh, GAP / 2), PIE_ON) + pieArc(R, W, aq + dh, aq + dq - GAP / 2, PIE_SK);
-    // 環の外に、絵（あれば）と個数とスキルの分を縦に積む。積んだ塊の真ん中を環から離した所に置く
-    const [lx, ly0] = pieXY(R + W / 2 + 22, aq + dq / 2), sub = x.sq >= 0.05, hgt = (x.img ? 18 : 0) + 13 + (sub ? 12 : 0), top = ly0 - hgt / 2;
-    if (x.img) t += `<image href="${x.img}" x="${lx - 8}" y="${top}" width="16" height="16"/>`;
-    const ly = top + (x.img ? 18 : 0) + 6;
-    t += `<text class="pq" x="${lx}" y="${ly}">${fmtQ(x.q + x.sq)}<tspan class="pu">個</tspan></text>`;
-    if (sub) t += `<text class="ps" x="${lx}" y="${ly + 12}">うちスキル ${fmtQ(x.sq)}</text>`;
-    ae += de; aq += dq;
+    aq += dq;
   }
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></svg>`;
 }
@@ -137,8 +141,12 @@ function pieDist(d, mean) {
   let a = 0, g = "", t = "";
   ks.forEach((k, i) => {
     const p = d[k] / tot, da = p * 360;
-    g += pieArc(52, 26, a + (n > 1 ? 1 : 0), a + da - (n > 1 ? 1 : 0), `color-mix(in srgb, var(--hue) ${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%, var(--surface))`);
-    if (p >= 0.08) { const [lx, ly] = pieXY(86, a + da / 2); t += `<text class="pq" x="${lx}" y="${ly}">${k}回<tspan class="pu"> ${Math.round(p * 100)}%</tspan></text>`; }
+    g += pieArc(PIE_R, PIE_W, a + (n > 1 ? 1 : 0), a + da - (n > 1 ? 1 : 0), `color-mix(in srgb, var(--hue) ${Math.round(15 + 50 * (n > 1 ? i / (n - 1) : 1))}%, var(--surface))`);
+    if (p >= 0.08) {
+      // 環の中に回数と割合。扇が狭ければ環の外
+      const inn = da >= PIE_FIT, [lx, ly] = pieXY(inn ? PIE_R : PIE_R + PIE_W / 2 + 20, a + da / 2);
+      t += inn ? `<text class="pq" x="${lx}" y="${ly - 5}">${k}回</text><text class="ps" x="${lx}" y="${ly + 8}">${Math.round(p * 100)}%</text>` : `<text class="pq" x="${lx}" y="${ly}">${k}回<tspan class="pu"> ${Math.round(p * 100)}%</tspan></text>`;
+    }
     a += da;
   });
   const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;

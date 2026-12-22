@@ -10,8 +10,8 @@
 .yld .ybw { display: flex; justify-content: center; align-items: center; gap: var(--space-3); } .yld .ybw .qb { margin-left: 0; }
 .sun, .moon { width: 14px; height: 14px; flex: none; }
 .sun { fill: var(--cat3); stroke: var(--cat3); stroke-width: 1.6; stroke-linecap: round; } .moon { fill: var(--cat4); }
-.yvals { --hue: var(--cat3); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; padding: var(--space-1) var(--space-2) 0; transition: grid-template-columns var(--duration) ease; }
-.yvals[data-band-on="sl"] { --hue: var(--cat4); } .yvals[data-band-on="day"] { --hue: var(--act); } /* 円グラフの色は時間帯の色（内訳の .ydet と同じ） */
+.yvals { --hue: var(--ink3); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; padding: var(--space-1) var(--space-2) 0; transition: grid-template-columns var(--duration) ease; }
+/* 円グラフは灰の濃淡。色は順位（輪と %ile）だけに使う */
 .yv { grid-row: 1; display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 button.yv { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-part); }
 button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
@@ -116,7 +116,7 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .yvals:has(> .yv[aria-expanded="true"]) > .yv:not([aria-expanded="true"]) .yi { scale: .72; }
 .yvals:has(> .yv[aria-expanded="true"]) > .yv:not([aria-expanded="true"]) > b { font-size: var(--text-s); }
 .ypie text { text-anchor: middle; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
-.ypie .pe { font-size: 10px; font-weight: var(--weight-bold); fill: var(--surface); } /* 内側の環の中のエナジー */
+.ypie .pin, .ypie .pin .pu { fill: var(--surface); } /* 濃い扇（おてつだいの分）の上の個数は地の色の文字。分布の扇は薄いので文字の色のまま */
 .ypie .pq { font-size: 12px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pu { font-size: 9px; font-weight: var(--weight-medium); fill: var(--ink2); } .ypie .ps { font-size: 9px; fill: var(--ink2); }
 .ypie .pc1 { font-size: 18px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 9px; fill: var(--ink2); }
 .ylg { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--ink2); } .ylg i { display: inline-block; width: 10px; height: 6px; border-radius: 2px; background: var(--hue); } .ylg i.l { margin-left: 6px; background: color-mix(in srgb, var(--hue) 38%, var(--surface)); }
