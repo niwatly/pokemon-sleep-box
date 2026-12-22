@@ -118,24 +118,28 @@ const PIE_R = 67, PIE_W = 9;
 const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
 const PIE_LX0 = 77, PIE_LX1 = 169, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
-// 鍵線の扇の側の端：扇の真ん中から始め、まっすぐ結ぶと環を横切るときは扇の中で下線に近い方へずらす
+// 鍵線の扇の側の端：扇の真ん中を指す。まっすぐ結ぶと環を横切るときだけ、下線に近い方へずらす。
+//  区切り線を指して隣の扇と紛れないよう、ずらすのは扇の両端から 3 割（狭い扇でも 6 度）を残した所まで
 function pieLead(a0, a1, bx, by) {
-  const ro = PIE_R + PIE_W / 2 + 2, m = (a0 + a1) / 2, ab = (Math.atan2(by, bx) * 180 / Math.PI + 450) % 360, dir = ((ab - m + 540) % 360) - 180 > 0 ? 1 : -1;
-  for (let a = m; dir > 0 ? a <= a1 : a >= a0; a += dir * 2) { const [x, y] = pieXY(ro, a); if (!pieCross(x, y, bx, by, ro)) return [x, y]; }
-  return pieXY(ro, dir > 0 ? a1 : a0);
+  const ro = PIE_R + PIE_W / 2 + 2, m = (a0 + a1) / 2, ab = (Math.atan2(by, bx) * 180 / Math.PI + 450) % 360, dir = ((((ab - m) % 360) + 540) % 360) - 180 > 0 ? 1 : -1;
+  const pad = Math.min((a1 - a0) / 2, Math.max(6, (a1 - a0) * 0.3)), lim = dir > 0 ? a1 - pad : a0 + pad;
+  for (let a = m; dir > 0 ? a <= lim : a >= lim; a += dir * 2) { const [x, y] = pieXY(ro, a); if (!pieCross(x, y, bx, by, ro)) return [x, y]; }
+  return pieXY(ro, lim);
 }
 function pieSvg(items, center, label, skimg) {
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1, n = items.length;
   let aq = 0, g = `<circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/>`, cut = "", t = "", im = "";
   const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 8).toFixed(2)}" y="${+(y - 8).toFixed(2)}" width="16" height="16"/>`;
   // 量の行の置き場は数によらず決まった 4 か所：1 つ目は左上、2 つ目は右上、3 つ目は左下、4 つ目は右下（右下は入口と重ならない高さ）。
-  //  扇は時計回りに 2 つ目、4 つ目、3 つ目、1 つ目の順に並べ、1 つ目と 2 つ目の境を真上に置く（どの扇も自分の行の側に来る）
+  //  扇は時計回りに 2 つ目、4 つ目、3 つ目、1 つ目の順に並べ（どの扇も自分の行の側に来る）、扇の真ん中が行の向きに近づくよう全体を回す
   const seq = [1, 3, ...items.keys()].filter((i, j, a) => i < n && (i < 4 ? a.indexOf(i) === j : true)).filter((i) => i !== 2 && i !== 0).concat([2, 0].filter((i) => i < n)), at = new Map();
+  const wrap = (d) => ((d % 360) + 540) % 360 - 180, rowDir = (i) => Math.atan2((i % 2 ? 1 : -1) * PIE_LX0, -(PIE_POS[i % 4] + PIE_BH / 2)) * 180 / Math.PI;
+  for (const i of seq) { const dq = (items[i].e + items[i].se) / Q * 360; at.set(i, { a0: aq, a1: aq + dq }); aq += dq; }
+  const rot = n > 1 ? seq.reduce((t, i) => t + wrap(rowDir(i) - (at.get(i).a0 + at.get(i).a1) / 2), 0) / n : 0;
   for (const i of seq) {
-    const x = items[i], dq = (x.e + x.se) / Q * 360;
-    if (n > 1) { const [x0, y0] = pieXY(PIE_R - PIE_W / 2 - 3, aq), [x1, y1] = pieXY(PIE_R + PIE_W / 2 + 3, aq); cut += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:var(--ink);stroke-width:2"/>`; } // 区切り線は地と反対の色で、環の幅から少しはみ出す
-    at.set(i, n === 1 ? { a0: 180, a1: 360 } : { a0: aq, a1: aq + dq });
-    aq += dq;
+    const s0 = at.get(i), a0 = ((s0.a0 + rot) % 360 + 360) % 360;
+    if (n > 1) { const [x0, y0] = pieXY(PIE_R - PIE_W / 2 - 3, a0), [x1, y1] = pieXY(PIE_R + PIE_W / 2 + 3, a0); cut += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:var(--ink);stroke-width:2"/>`; } // 区切り線は地と反対の色で、環の幅から少しはみ出す
+    at.set(i, n === 1 ? { a0: 180, a1: 360 } : { a0, a1: a0 + s0.a1 - s0.a0 });
   }
   {
     items.forEach((x, i) => {
