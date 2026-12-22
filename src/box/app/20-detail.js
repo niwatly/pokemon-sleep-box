@@ -127,7 +127,7 @@ function pieLead(a0, a1, bx, by) {
 function pieSvg(items, center, label, skimg) {
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1, n = items.length;
   let aq = 0, g = `<circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/>`, cut = "", t = "", im = "";
-  const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 10).toFixed(2)}" y="${+(y - 10).toFixed(2)}" width="20" height="20"/>`;
+  const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 8).toFixed(2)}" y="${+(y - 8).toFixed(2)}" width="16" height="16"/>`;
   // 量の行の置き場は数によらず決まった 4 か所：1 つ目は左上、2 つ目は右上、3 つ目は左下、4 つ目は右下（右下は入口と重ならない高さ）。
   //  扇は時計回りに 2 つ目、4 つ目、3 つ目、1 つ目の順に並べ、1 つ目と 2 つ目の境を真上に置く（どの扇も自分の行の側に来る）
   const seq = [1, 3, ...items.keys()].filter((i, j, a) => i < n && (i < 4 ? a.indexOf(i) === j : true)).filter((i) => i !== 2 && i !== 0).concat([2, 0].filter((i) => i < n)), at = new Map();
@@ -151,13 +151,12 @@ function pieSvg(items, center, label, skimg) {
           + `<path d="M${+(xb + sl + 0.6).toFixed(2)} ${y}H${xr - r}A${r} ${r} 0 0 1 ${xr - r} ${y + h}H${+(xb - sl + 0.6).toFixed(2)}Z" style="fill:${PIE_SK}"/>`;
       } else t += `<line x1="${xl}" y1="${y + PIE_BH / 2}" x2="${xl + w}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       const up = x.u ? `${fmtS(x.sq)}<tspan class="pu">${x.u}</tspan>` : `${x.q >= 0.05 ? fmtQ(x.q) : 0}<tspan class="pu">個</tspan>`;
-      if (x.img) im += pim(x.img, xl + 10, y - 12);
-      t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 24 : 2)}" y="${y - 5}">${up}</text>`;
+      if (x.img) im += pim(x.img, xl + 8, y - 11);
+      t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 20 : 2)}" y="${y - 5}">${up}</text>`;
       if (!x.u && x.sq >= 0.05) {
-        // 線の下のスキルの量は右寄せ。絵は量の文字の左（文字の幅は数字 9.5px、単位 12px で見積もる）
-        const sq = fmtQ(x.sq), tw = sq.length * 9.5 + 12;
-        if (skimg) im += pim(skimg, xl + w - tw - 14, y + 18);
-        t += `<text class="pq pl pr" x="${xl + w}" y="${y + 24}">${sq}<tspan class="pu">個</tspan></text>`;
+        // 線の下のスキルの量は右寄せで、スキルの絵はその後ろ（行の右端）
+        if (skimg) im += pim(skimg, xl + w - 8, y + 18);
+        t += `<text class="pq pl pr" x="${xl + w - (skimg ? 19 : 0)}" y="${y + 24}">${fmtQ(x.sq)}<tspan class="pu">個</tspan></text>`;
       }
     });
   }
@@ -336,7 +335,7 @@ function resultCells(id) {
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
   const side = open >= 0 ? detSide(id) : "";
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside">${side}</div>` : ""}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}${side ? `<div class="yside${BAND === "aw" && DET === "i" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
