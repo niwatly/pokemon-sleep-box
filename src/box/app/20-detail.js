@@ -175,37 +175,44 @@ function pieSvg(items, center, label, skimg) {
 }
 // スキルの枠：グラフにせず、環の下の縁に得るものの札を留める（1 重の環は閉じた形の輪と同じ色）
 //  真ん中は閉じた形の丸の中のスキルの絵を薄く大きく敷き、その上に平均の発動回数。回数の分布は「確率分布 ›」の先
-//  札は「短い言葉 ＋ 数 ＋ 届く相手」。塗りの札はこの枠で得るもの、輪郭だけの札はほかの枠（きのみ・食材）に入る分。札は 2 枚まで
+//  札は「届く相手 ＋ 短い言葉 ＋ 数」で、右の端はいつも数。札は 2 枚まで
+//  ほかの枠に入る分（エナジー）は、奥に下がった枠（きのみは右上、食材は左上）の下に、その枠を指す輪郭だけの札で出す
 const TAG_H = 20, TAG_GAP = 6, TAG_ROW = 230; // 札を横に並べる幅の上限（右下の「確率分布 ›」に掛からない幅）
-const FX_SHORT = { "自分のげんきを回復": "げんき", "仲間のげんきを回復": "仲間のげんき", "げんきを回復": "げんき", "げんきが下がる": "げんき", "仲間のきのみをゲット": "仲間のきのみ", "きのみジュースをゲット": "きのみジュース", "おてつだいがすぐに完了": "おてつだい完了", "エスパータイプのきのみのエナジーを上げる": "エスパーのきのみ", "なべの容量を増やす": "なべ", "料理の大成功の確率を上げる": "大成功", "ゆめのかけらをゲット": "ゆめのかけら", "仲間のアメをゲット": "仲間のアメ", "その他の食材をゲット": "その他の食材" };
+const FX_SHORT = { "自分のげんきを回復": "自分のげんき", "仲間のげんきを回復": "仲間のげんき", "げんきを回復": "げんき", "げんきが下がる": "げんき", "仲間のきのみをゲット": "仲間のきのみ", "きのみジュースをゲット": "きのみジュース", "おてつだいがすぐに完了": "おてつだい完了", "エスパータイプのきのみのエナジーを上げる": "エスパーのきのみ", "なべの容量を増やす": "なべの容量", "料理の大成功の確率を上げる": "大成功の確率", "ゆめのかけらをゲット": "ゆめのかけら", "仲間のアメをゲット": "仲間のアメ", "その他の食材をゲット": "その他の食材" };
 const tagW = (t) => [...t].reduce((w, c) => w + (c.charCodeAt(0) > 0xff ? 12 : 7), 0) + 14; // 札の幅の見積もり（--text-xs の全角 12px、半角 7px と左右の内側）
 function skillTags(id, h, ind) {
   const f = fxOf(ind), out = [];
   if (!FX.isCopySkill(f.en, f.vt)) {
     for (const r of FX.skillRows(f.en, f.vt, f.lv)) {
       const v = Math.min(r.max ?? Infinity, r.per * h.skill);
-      if (Math.abs(v) >= 0.05) out.push({ w: FX_SHORT[r.name] ?? r.name, v: `${r.sign}${fmtFx(v)}${r.unit === "回" || r.unit === "%" ? r.unit : ""}`, r: r.reach, on: true });
+      if (Math.abs(v) >= 0.05) out.push({ w: FX_SHORT[r.name] ?? r.name, v: `${r.sign}${fmtFx(v)}${r.unit === "%" ? "%" : ""}`, r: r.reach });
     }
-    if ((h.other ?? 0) >= 0.05) out.push({ w: "その他の食材", v: `+${fmtFx(h.other)}`, r: "", on: true });
+    if ((h.other ?? 0) >= 0.05) out.push({ w: "その他の食材", v: `+${fmtFx(h.other)}`, r: "" });
   }
-  // ほかの枠に入る分（エナジー）：きのみの枠はスキルのエナジーとスキルで得たきのみ、食材の枠はスキルで得た食材
-  const feed = skillFeeds(ind), p = berryParts(h, ind), be = p.skill + (h.berrySkill ?? 0) * p.per;
-  const ie = Object.entries(h.skKind ?? {}).reduce((t, [k, q]) => t + q * ingE(k), 0);
-  if (feed.b && be >= 0.5) out.push({ w: "きのみの枠へ", v: `+${fmtE(be)}`, r: "", on: false });
-  if (feed.i && ie >= 0.5) out.push({ w: "食材の枠へ", v: `+${fmtE(ie)}`, r: "", on: false });
   return out.slice(0, 2);
 }
+// ほかの枠に入る分（エナジー）：きのみの枠はスキルのエナジーとスキルで得たきのみ、食材の枠はスキルで得た食材
+function skillSends(h, ind) {
+  const feed = skillFeeds(ind), p = berryParts(h, ind), be = p.skill + (h.berrySkill ?? 0) * p.per;
+  const ie = Object.entries(h.skKind ?? {}).reduce((t, [k, q]) => t + q * ingE(k), 0);
+  return { b: feed.b && be >= 0.5 ? be : 0, i: feed.i && ie >= 0.5 ? ie : 0 };
+}
+const SEND_X = 168, SEND_Y = -50; // 奥の枠（開いた枠の輪の真ん中から (±160, -80)、YSPIN）の真下に札の端をそろえる
+function sendTag(side, e) {
+  const t = `エナジー +${fmtE(e)}`, w = tagW(t), x = side > 0 ? SEND_X - w : -SEND_X, tip = side > 0 ? SEND_X - 12 : -SEND_X + 12;
+  return `<g class="stag off"><path d="M${tip - 5} ${SEND_Y} L${tip} ${SEND_Y - 6} L${tip + 5} ${SEND_Y}"/><rect x="${x}" y="${SEND_Y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${x + w / 2}" y="${SEND_Y + TAG_H / 2 + 1}">エナジー <tspan class="sv">+${fmtE(e)}</tspan></text></g>`;
+}
 function pieSkill(id, h, ind, img) {
-  const tags = skillTags(id, h, ind), ws = tags.map((t) => tagW(`${t.w} ${t.v}${t.r ? ` ${t.r}` : ""}`));
+  const tags = skillTags(id, h, ind), snd = skillSends(h, ind), txt = (t) => `${t.r ? `${t.r} ` : ""}${t.w} ${t.v}`, ws = tags.map((t) => tagW(txt(t)));
   // 2 枚が横に収まらなければ縦に 2 段（下の段が図の下の端に収まるよう、上の段を上げる）
   const row = ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1) <= TAG_ROW, y0 = PIE_R - 4 - (row ? 0 : TAG_H + 4);
-  let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = "";
+  let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = (snd.b ? sendTag(1, snd.b) : "") + (snd.i ? sendTag(-1, snd.i) : "");
   tags.forEach((t, i) => {
     const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + 4);
-    tg += `<g class="stag${t.on ? "" : " off"}"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_H / 2 + 1}">${esc(t.w)} <tspan class="sv">${t.v}</tspan>${t.r ? `<tspan class="sr"> ${esc(t.r)}</tspan>` : ""}</text></g>`;
+    tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_H / 2 + 1}">${t.r ? `<tspan class="sr">${esc(t.r)} </tspan>` : ""}${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
     x += w + TAG_GAP;
   });
-  const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${t.w} ${t.v}${t.r ? `（${t.r}）` : ""}`).join("");
+  const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
   const bg = img ? `<image class="pim pbg" href="${img}" x="-30" y="-30" width="60" height="60"/>` : "";
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/><text class="pc1" x="0" y="-11">${fmtS(h.skill)}</text><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>`;
 }
