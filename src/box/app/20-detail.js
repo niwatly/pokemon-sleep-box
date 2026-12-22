@@ -55,7 +55,7 @@ function statsStrip(id) {
     ["食材確率", pct(d.ing_rate), n && d.ing_rate > n.ing_rate + 1e-9], ["スキル確率", pct(d.skill_rate), n && d.skill_rate > n.skill_rate + 1e-9]];
   return `<div class="slim vals" role="group" aria-label="ステータス">${it.map(([k, v, b], i) => `<span class="val"><small>${k}</small><b data-v="st${i}">${v}${up(b)}</b></span>`).join("")}</div>`; // 値の並び（参考の値。src/ds.css の .vals）
 }
-// 産量の値の列：きのみ、食材、スキル（3 枠。きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さずに 2 枠。22-rating.js の skillShownOf）。
+// 産量の値の列：きのみ、食材、スキル（いつも 3 枠）。
 //  ゆめのかけらは、スキルの枠の内訳の行に入る
 function yieldCols(id) {
   const c = cond(id), H = helpBands(id, c.lv), ctx = skillCtx(id), [ind] = loadInd(id);
@@ -69,7 +69,7 @@ function yieldCols(id) {
   const cols = [
     { k: "b", label: "きのみのエナジー", img: bImg, multi: feed.b && sk16 ? 2 : 0, v: (h) => yieldVal(h, "b", ind), f: fmtE }, // きのみとスキルのエナジー（22-rating.js）
     { k: "i", label: "食材のエナジー", img: iImg, multi: iN, v: (h) => yieldVal(h, "i", ind), f: fmtE }, // 食材のエナジー
-    ...(skillShownOf(ind) ? [{ k: "s", label: "スキルの発動回数", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS }] : []),
+    { k: "s", label: "スキルの発動回数", img: skillImg(ctx.skillName, 28), v: (h) => h.skill, f: fmtS },
   ];
   return { H, cols, kinds, ind, ctx };
 }

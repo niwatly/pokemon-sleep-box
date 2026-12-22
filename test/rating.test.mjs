@@ -132,11 +132,6 @@ test("産量のエナジー：きのみの枠はきのみとスキル、食材�
 
 // スキルの効果の振り分け（calc/js/effects.js）
 import * as FX from "../calc/js/effects.js";
-test("きのみか食材の枠に入る効果だけのスキルは、スキルの枠を出さない", () => {
-  for (const en of ["Charge Strength S", "Ingredient Draw S"]) assert.equal(FX.skillShown(en, null), false, en);
-  for (const en of ["Ingredient Magnet S", "Ingredient Magnet S (Plus)", "Berry Burst", "Berry Burst (Draco Meteor)", "Berry Zone (Psystrike)", "Charge Energy S", "Dream Shard Magnet S (Aura Sphere)", "Charge Strength M (Bad Dreams)", "Metronome", "Ingredient Magnet S (Present)"]) assert.equal(FX.skillShown(en, null), true, en);
-  assert.equal(FX.skillShown("Versatile", "エナジーチャージS"), true); // オールマイティーはアメの行があるのでいつも出す
-});
 test("仲間のきのみ、きのみゾーン、スキルの内訳の行の量", () => {
   assert.equal(FX.teamBerry("Berry Burst", 6), 20); // 仲間 4 匹 × 5 個
   assert.equal(FX.teamBerry("Charge Strength S", 6), 0);

@@ -1,5 +1,4 @@
 // メインスキルの効果の振り分け（おてつだいの産量の 3 枠：きのみ、食材、スキル）と、スキルの枠の内訳の行。JS だけ。calc/py には無い。
-//  きのみか食材の枠に入る効果だけを持つスキル（エナジーチャージ、食材セレクト）は、スキルの枠を出さない（skillShown）。
 //  きのみゾーンで上がるエナジー（zoneRate）と、きのみバーストで仲間が得るきのみ（teamBerry）は、前提を増やさないようエナジーにせず、
 //  スキルの枠に割合と個数で出す。
 //  スキルの枠の内訳は、上の 2 枠に入らない効果を 1 回あたりの量で持つ（skillRows）。量はスキル Lv ごとの表（期待値）。
@@ -16,15 +15,6 @@ export const VERSATILE_EN = {
 export const effectiveSkill = (en, vt) => (en === "Versatile" && vt && VERSATILE_EN[vt] ? VERSATILE_EN[vt] : en);
 const at = (t, lv) => t[Math.max(1, Math.min(lv ?? 1, t.length)) - 1];
 
-// きのみの枠だけ、食材の枠だけ、または両方にだけ効くスキル（スキルの枠を出さない）。
-//  きのみゾーンは仲間のエスパータイプのきのみにも、きのみバーストは仲間のきのみにも効き、食材ゲットは並びにない食材も出すので、
-//  ここに入れずスキルの枠を出す（並びにない食材はエナジーにせず、スキルの内訳に個数で出す）
-const ONLY_TOP = new Set([
-  "Charge Strength S", "Charge Strength S (Random)", "Charge Strength S (Stockpile)", "Charge Strength M",
-  "Ingredient Draw S", "Ingredient Draw S (Hyper Cutter)",
-]);
-/** スキルの枠を出すか。en は種族のスキル（オールマイティーはアメの行があるのでいつも出す） */
-export const skillShown = (en, vt) => en === "Versatile" || !ONLY_TOP.has(effectiveSkill(en, vt));
 
 // きのみバーストなどで仲間 1 匹が得るきのみの数（スキル Lv 1 から）。仲間は 4 匹として数える。
 //  仲間のきのみはタイプによらずチームの 4 匹すべてに届く（nitoyon の calculateBerryBurstStrength も 4 匹に同じ数を配る）。

@@ -28,7 +28,6 @@ function yieldVal(h, k, ind) {
 // スキルの分がきのみの枠（スキルのエナジー、きのみバーストで自分が得るきのみ）や食材の枠（食材ゲット、食材セレクト）に入るか。
 //  おてつだいサポート・ブーストは、自分に当たったおてつだいの分が両方の枠に入る
 const skillFeeds = (ind) => { const f = fxOf(ind), x = extraHelpsOf(ind) > 0; return { b: x || EN.skillEnergy(f.eff, f.lv ?? 1) > 0 || /^Berry Burst/.test(f.eff), i: x || /^Ingredient (Magnet|Draw) S|^Cooking Assist S \(Bulk Up\)/.test(f.eff) }; };
-const skillShownOf = (ind) => { const f = fxOf(ind); return FX.skillShown(f.en, f.vt); };
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0, rankBusyKey = null; // rankBusyKey：いま計算している鍵（同じ鍵で描き直しても、走っている計算を捨てない）
