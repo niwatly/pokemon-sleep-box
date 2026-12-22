@@ -10,8 +10,9 @@
 .yld .ybw { display: flex; justify-content: center; align-items: center; gap: var(--space-3); } .yld .ybw .qb { margin-left: 0; }
 .sun, .moon { width: 14px; height: 14px; flex: none; }
 .sun { fill: var(--cat3); stroke: var(--cat3); stroke-width: 1.6; stroke-linecap: round; } .moon { fill: var(--cat4); }
-.yvals { --hue: var(--ink3); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; padding: var(--space-1) var(--space-2) 0; transition: grid-template-columns var(--duration) ease; }
-/* 円グラフは灰の濃淡。色は順位（輪と %ile）だけに使う */
+.yvals { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; padding: var(--space-1) var(--space-2) 0; transition: grid-template-columns var(--duration) ease; }
+.yv { --pc: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); --hue: color-mix(in srgb, var(--pc) 40%, var(--ink3)); } /* 円グラフの扇は順位の輪の色（--pc）を灰に寄せた色。外周の細い輪 .pout は --pc そのまま */
+.ypie .pout { fill: none; stroke: var(--pc); stroke-width: 3; }
 .yv { grid-row: 1; display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 button.yv { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-part); }
 button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
@@ -121,11 +122,9 @@ button.yv[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .ypie .pc1 { font-size: 18px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 9px; fill: var(--ink2); }
 .ylg { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); color: var(--ink2); } .ylg i { display: inline-block; width: 10px; height: 6px; border-radius: 2px; background: var(--hue); } .ylg i.l { margin-left: 6px; background: color-mix(in srgb, var(--hue) 38%, var(--surface)); }
 /* 評価：小さな順位の輪、%ile、○匹に 1 匹。色は輪と同じ濃さ。99 %ile 以上は輪の周りの星がきらめく */
-.yrate { display: none; grid-row: 2; align-self: start; justify-self: center; justify-items: start; gap: 2px; margin-top: var(--space-2); color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.yvals:has(> .yv[data-det="b"][aria-expanded="true"]) > .yrate[data-for="b"], .yvals:has(> .yv[data-det="i"][aria-expanded="true"]) > .yrate[data-for="i"], .yvals:has(> .yv[data-det="s"][aria-expanded="true"]) > .yrate[data-for="s"] { display: grid; }
-.yrate .yrr { position: relative; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); margin-bottom: 2px; }
-.yrate.hi .yrr::before, .yrate.hi .yrr::after { content: ""; position: absolute; background: var(--ok); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: ytw 2.4s ease-in-out infinite; }
-.yrate.hi .yrr::before { width: 9px; height: 9px; top: -4px; right: -5px; } .yrate.hi .yrr::after { width: 6px; height: 6px; bottom: -2px; left: -4px; animation-delay: 1.2s; }
-@media (prefers-reduced-motion: reduce) { .yrate.hi .yrr::before, .yrate.hi .yrr::after { animation: none; } }
-.yrate .yrp { font-size: var(--text-s); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: 20px; line-height: 1.1; }
-.yrate .yro { font-size: var(--text-s); font-weight: var(--weight-bold); } .yrate .yrs { font-size: var(--text-xs); color: var(--ink3); }
+.yrate { display: inline-flex; align-items: center; gap: 6px; color: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--ink3)); white-space: nowrap; font-variant-numeric: tabular-nums; } /* 開いた枠の円グラフの下の評価の 1 行 */
+.yrate:empty { display: none; } .yrate .yrp, .yrate .yro { font-size: var(--text-s); font-weight: var(--weight-bold); } .yrate .yrp b { font-size: var(--text-m); }
+.yrate .yrr { position: relative; flex: none; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); }
+.yv.hi .yrate .yrr::before, .yv.hi .yrate .yrr::after { content: ""; position: absolute; background: var(--ok); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: ytw 2.4s ease-in-out infinite; }
+.yv.hi .yrate .yrr::before { width: 9px; height: 9px; top: -4px; right: -5px; } .yv.hi .yrate .yrr::after { width: 6px; height: 6px; bottom: -2px; left: -4px; animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .yv.hi .yrate .yrr::before, .yv.hi .yrate .yrr::after { animation: none; } }

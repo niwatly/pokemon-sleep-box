@@ -95,8 +95,8 @@ function detBandPct(id) {
   return { aw: pa, sl: 100 - pa };
 }
 // ── 開いた枠の円グラフ ──
-//  枠を押すと、その枠がその場で大きくなり、丸と輪が円グラフに替わる（並びは変えない）。ほかの枠は小さくなり、空いた所に評価（yRate）を置く。
-//  色は灰（--hue。色は順位だけに使う）の濃淡：濃いのがおてつだい、薄いのがスキルで得た分。きのみと食材は個数の 1 重の環（食材ごとに隙間で分け、絵を外に置く）。
+//  枠を押すと、その枠がその場で大きくなり、丸と輪が円グラフに替わる（並びは変えない）。ほかの枠は小さくなり、円グラフの下に評価（yRate）を置く。
+//  色は順位の輪の色を灰に寄せた色（--hue）の濃淡で、外周に順位の色の細い輪：濃いのがおてつだい、薄いのがスキルで得た分。きのみと食材は個数の 1 重の環（食材ごとに隙間で分け、絵を外に置く）。
 //  スキルの枠は発動回数の分布（回数が多いほど濃い）。真ん中は合計（きのみはきのみのエナジーだけ）
 const PIE_VB = "-122 -100 244 200";
 const pieXY = (r, a) => [+(r * Math.cos((a - 90) * Math.PI / 180)).toFixed(2), +(r * Math.sin((a - 90) * Math.PI / 180)).toFixed(2)];
@@ -112,6 +112,8 @@ const PIE_ON = "var(--hue)", PIE_SK = "color-mix(in srgb, var(--hue) 38%, var(--
 //  環は 1 重（きのみも食材も同じ形）。扇の大きさはエナジーの割合、扇に書くのは具体の量（個数、スキルの回数）。
 //  量は環の中に書き、扇が狭くて入らないときは環の外（絵の下）に書く。絵は環の外
 const PIE_R = 58, PIE_W = 36, PIE_FIT = 42;
+// 環の外周の細い輪：閉じた枠の順位の輪と同じ色（順位の色）。扇は同じ色を灰に寄せた色（--hue。detail.css）で、開いても色がつながる
+const PIE_OUT = `<circle class="pout" r="${PIE_R + PIE_W / 2 + 4}"/>`;
 function pieSvg(items, center, label) {
   const one = items.length === 1, GAP = one ? 0 : 2.5;
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1;
@@ -140,7 +142,7 @@ function pieSvg(items, center, label) {
     }
     aq += dq;
   }
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></svg>`;
 }
 // スキルの枠：発動回数の分布の 1 重の円（d は回数 → 確率）
 function pieDist(d, mean) {
@@ -157,7 +159,7 @@ function pieDist(d, mean) {
     a += da;
   });
   const label = `発動回数の分布：${ks.filter((k) => d[k] / tot >= 0.08).map((k) => `${k}回 ${Math.round(d[k] / tot * 100)}%`).join("、")}`;
-  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></svg>`;
+  return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${PIE_OUT}${g}${t}<text class="pc1" x="0" y="-3">${fmtS(mean)}</text><text class="pc2" x="0" y="13">回（平均）</text></svg>`;
 }
 // 枠ごとの円グラフと、その下の小さな行（凡例、きのみの枠のスキルのエナジー）：[円グラフ, 下の行]
 function framePie(id, k, h, ind, ctx, kinds) {
@@ -195,21 +197,19 @@ function yvalsAnim(s) {
     const r = b.querySelector(".yring"), w0 = s.rings[b.dataset.det], w1 = r?.offsetWidth;
     if (r && w0 && w0 !== w1) r.animate({ width: [`${w0}px`, `${w1}px`] }, yAnimOpt);
   }
-  for (const el of g.querySelectorAll('.yv[aria-expanded="true"] .ypw, .yv[aria-expanded="true"] .yft, .yrate')) el.animate({ opacity: [0, 1] }, yAnimOpt);
+  for (const el of g.querySelectorAll('.yv[aria-expanded="true"] .ypw, .yv[aria-expanded="true"] .yft')) el.animate({ opacity: [0, 1] }, yAnimOpt);
 }
 // スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
 function skillDistOf(id) {
   const c = cond(id), a = sim(id, c.lv, "awake", c.awake), z = sim(id, c.lv, "sleep", c.sleep);
   return BAND === "aw" ? a.skill_dist || {} : BAND === "sl" ? z.skill_dist || {} : distSum(a.skill_dist || {}, z.skill_dist || {});
 }
-// 開いた枠の評価（ほかの枠の下の空いた所）：小さな順位の輪、%ile、「○匹に 1 匹」。並びは変えず、左を開けば右の 2 枠の下、右を開けば左の 2 枠の下、
-//  真ん中を開けば右の枠の下（円の右）。枠が 2 つなら、もう 1 つの枠の下
-const RATE_COL = { 3: ["2 / 4", "3", "1 / 3"], 2: ["2", "1"] };
+// 開いた枠の評価の 1 行（円グラフの下）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
   const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
-  return `<span class="yrr" aria-hidden="true"></span><span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span><span class="yrs">同じ種族・条件の中</span>`;
+  return `<span class="yrr" aria-hidden="true"></span><span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
 const CHEV = `<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
@@ -223,13 +223,12 @@ function resultCells(id) {
   const cell = (o, i) => {
     // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（CSS の transition。keepMotion が前の状態から動かす）
     const [pie, foot] = framePie(id, o.k, h, ind, ctx, kinds);
-    const inner = `${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}${foot ? `<span class="yft">${foot}</span>` : ""}`; // 同じ種族の中の順位（22-rating.js）
+    const inner = `${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}<span class="yft"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span>${foot}</span>`; // 開いた枠の円グラフの下に、評価の 1 行と凡例。 同じ種族の中の順位（22-rating.js）
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
     return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}" style="grid-column:${i + 1};${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
   };
-  const rate = (o, i) => { const lv = rankLv(id, o.k); return `<div class="yrate${rankHi(id, o.k) ? " hi" : ""}" data-for="${o.k}" data-rate="${o.k}" style="grid-column:${RATE_COL[n]?.[i] ?? "1 / -1"};${lv ? `--lv:${lv}` : ""}">${yRate(id, o.k)}</div>`; };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
-  return `<div class="yvals" data-band-on="${BAND}" data-n="${n}" style="--n:${n}">${cols.map(cell).join("")}${cols.map(rate).join("")}</div>`;
+  return `<div class="yvals" data-band-on="${BAND}" data-n="${n}" style="--n:${n}">${cols.map(cell).join("")}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
