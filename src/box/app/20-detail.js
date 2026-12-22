@@ -96,11 +96,11 @@ function detBandPct(id) {
   const pa = bandPct(col, H);
   return { aw: pa, sl: 100 - pa };
 }
-// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
+// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○体に 1 体」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
-  const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
+  const pct = rankPct(t), odds = pct < 50 ? "半分より下" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 体に 1 体`;
   return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
 const DET_NAME = { b: "きのみの内訳", i: "食材の内訳", s: "スキルの内訳" }; // 枠のボタンの読み上げだけに使う（内訳に見出しの文字は置かない）
