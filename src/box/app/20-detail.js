@@ -94,11 +94,11 @@ function detBandPct(id) {
   const pa = bandPct(col, H);
   return { aw: pa, sl: 100 - pa };
 }
-// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
+// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○体に 1 体」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
-  const pct = rankPct(t), odds = pct < 50 ? "下位 50%" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 匹に 1 匹`;
+  const pct = rankPct(t), odds = pct < 50 ? "下位 50%" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 体に 1 体`;
   return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
 const RANK_Q = `<button class="qb yrq" type="button" data-pre="rank" aria-haspopup="dialog" aria-expanded="false" aria-label="順位について"></button>`;
