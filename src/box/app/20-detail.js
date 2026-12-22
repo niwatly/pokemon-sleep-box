@@ -180,27 +180,81 @@ function framePie(id, k, h, ind, ctx, kinds) {
   }
   return [pieDist(skillDistOf(id), h.skill), ""];
 }
-// 枠を開け閉めする動き：描き直す前の形（列の幅、高さ、輪の幅）を取っておき、描き直した後に前の形から今の形へ動かす。
-//  面を丸ごと描き直すので CSS の transition は効かない。動きを減らす設定では動かさない
+// 枠を開け閉めする動き（回転木馬）：枠は上から見下ろした輪の上に等間隔に並び、開いた枠が手前に回ってきて大きくなる。
+//  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中（2 枠は 2 つの間）を手前に向けた輪とみる。
+//  2 枠の奥は真後ろだと開いた枠の上に重なるので、輪を斜めから見て（YPHI）、奥の枠を 3 枠と同じ右上（左の枠を開いたとき）か左上に置く。
+//  面を丸ごと描き直すので、描き直す前の形（輪の真ん中の位置と幅、薄さ、輪の向き）を取っておき、輪に沿って今の形まで動かす。動きを減らす設定では動かさない
+//  長さはデザインシステムの例外の 0.5 秒（YSPIN_MS。回る道筋を目で追えるように）
+const YSPIN_MS = 500;
+const YSPIN = { 2: { ax: 162, ay: 35 }, 3: { ax: 162, ay: 42 } }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±140, -63)
+const YPHI = 25.6; // 2 枠の輪を斜めから見る角度（度）
+let YROT = null; // 輪の向き（度）。前の向きから近い方へ回して持つ（回る向きを短い方にする）
+function yRotFor(n, open) {
+  const step = 360 / n;
+  let t = open < 0 ? -(n - 1) / 2 * step : -open * step;
+  if (YROT != null) { while (t - YROT > 180) t -= 360; while (t - YROT < -180) t += 360; }
+  return (YROT = t);
+}
+const yPhi = (n, open) => n === 2 && open >= 0 ? (open ? YPHI : -YPHI) : 0;
+// 輪の上の deg 度の点の、手前の点（0 度）から見た位置と手前らしさ（1 が手前、-1 が奥）
+function yRingPos(n, deg, phi) {
+  const c = YSPIN[n] ?? YSPIN[3], a = (deg + phi) * Math.PI / 180, f = phi * Math.PI / 180;
+  return [c.ax * (Math.sin(a) - Math.sin(f)), c.ay * (Math.cos(a) - Math.cos(f)), Math.cos(deg * Math.PI / 180)];
+}
 function yvalsSnap() {
   const g = $("detail").querySelector(".yvals");
-  return g ? { cols: getComputedStyle(g).gridTemplateColumns, h: g.offsetHeight, rings: Object.fromEntries([...g.querySelectorAll(".yv")].map((b) => [b.dataset.det, b.querySelector(".yring")?.offsetWidth])) } : null;
+  if (!g) return null;
+  const gr = g.getBoundingClientRect(), nodes = {};
+  for (const b of g.querySelectorAll(".yv")) {
+    const r = b.querySelector(".yring").getBoundingClientRect();
+    nodes[b.dataset.det] = { x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top, w: r.width, o: +getComputedStyle(b).opacity };
+  }
+  return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, phi: +g.dataset.phi, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
 }
 function yvalsAnim(s) {
   const g = $("detail").querySelector(".yvals");
   if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const yAnimOpt = { duration: durationMs(), easing: "ease-out" };
-  const cols = getComputedStyle(g).gridTemplateColumns, h = g.offsetHeight;
-  if (cols !== s.cols) g.animate({ gridTemplateColumns: [s.cols, cols] }, yAnimOpt);
-  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], overflow: ["clip", "clip"] }, yAnimOpt); // 中身が一瞬はみ出しても下の部品に重ねない
-  for (const b of g.querySelectorAll(".yv")) {
-    const r = b.querySelector(".yring"), w0 = s.rings[b.dataset.det], w1 = r?.offsetWidth;
-    if (r && w0 && w0 !== w1) r.animate({ width: [`${w0}px`, `${w1}px`] }, yAnimOpt);
+  const n = +g.dataset.n, rot = +g.dataset.rot, phi = +g.dataset.phi;
+  if (s.n !== n) return;
+  const ySpinOpt = { duration: YSPIN_MS, easing: "linear" }; // 道筋は下で間引いて置く（ease は ease(u) で掛ける）
+  const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.33, 1, .68, 1)" }; // 面の高さは ease(u) と同じ曲線
+  const ease = (u) => 1 - (1 - u) ** 3, N = 16, step = 360 / n, gr = g.getBoundingClientRect();
+  const h = g.offsetHeight;
+  if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], overflow: ["clip", "clip"] }, yHeightOpt); // 中身が一瞬はみ出しても下の部品に重ねない
+  const now = [...g.querySelectorAll(".yv")].map((b, i) => {
+    const r = b.querySelector(".yring"), rr = r.getBoundingClientRect();
+    return { b, i, x: rr.left + rr.width / 2 - gr.left, y: rr.top + rr.height / 2 - gr.top, w: rr.width, sc: rr.width / (r.offsetWidth || 1), o: +getComputedStyle(b).opacity, was: s.nodes[b.dataset.det] };
+  });
+  // 輪の上の位置（手前の点を面の真ん中に置く）。手前の点の高さは今の形の枠の位置の平均から決め、ずれは端で打ち消す
+  const fy = now.reduce((t, o) => t + o.y - yRingPos(n, o.i * step + rot, phi)[1], 0) / now.length;
+  const E = (deg, f) => { const [x, y, z] = yRingPos(n, deg, f); return [gr.width / 2 + x, fy + y, z]; };
+  for (const o of now) {
+    if (!o.was) continue;
+    const t0 = o.i * step + s.rot, t1 = o.i * step + rot, [ex0, ey0] = E(t0, s.phi), [ex1, ey1] = E(t1, phi);
+    const kf = [];
+    for (let k = 0; k <= N; k++) {
+      const u = k / N, e = ease(u), [ex, ey, z] = E(t0 + (t1 - t0) * e, s.phi + (phi - s.phi) * e);
+      const px = ex + (1 - e) * (o.was.x - ex0) + e * (o.x - ex1), py = ey + (1 - e) * (o.was.y - ey0) + e * (o.y - ey1);
+      const w = Math.exp(Math.log(o.was.w) + (Math.log(o.w) - Math.log(o.was.w)) * e);
+      kf.push({ offset: u, transform: `translate(${(px - o.x) / o.sc}px, ${(py - o.y) / o.sc}px) scale(${w / o.w})`, opacity: o.was.o + (o.o - o.was.o) * e, zIndex: Math.round(3 + 2 * z) });
+    }
+    o.b.animate(kf, ySpinOpt);
+    // 開いた形と閉じた形が入れ替わる枠：円グラフと、丸と輪・値・%ile を薄く入れ替える
+    const open = o.b.getAttribute("aria-expanded") === "true", wasOpen = s.open === o.b.dataset.det;
+    if (open === wasOpen) continue;
+    const fadeIn = [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], fadeOut = [{ opacity: 1, visibility: "visible" }, { opacity: 0, visibility: "visible", offset: 0.5 }, { opacity: 0, visibility: "visible" }];
+    if (open) {
+      o.b.querySelector(".ypw").animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
+      // 閉じた形の丸と輪は、大きくなった箱いっぱいに広げてから薄くする（小さく始まる円グラフと大きさをそろえる）
+      const r = o.b.querySelector(".yring"), k = r.offsetWidth / 50, out = { offset: 0.4, opacity: 0 };
+      r.querySelector(":scope > svg")?.animate([{ opacity: 1, width: "100%" }, { ...out, width: "100%" }, { opacity: 0, width: "100%" }], ySpinOpt);
+      r.querySelector(".yi")?.animate([{ opacity: 1, scale: k }, { ...out, scale: k }, { opacity: 0, scale: k }], ySpinOpt);
+      o.b.querySelector(".yft")?.animate(fadeIn, ySpinOpt);
+    } else {
+      o.b.querySelector(".ypw").animate(fadeOut, ySpinOpt);
+      for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk, .chev), .yring > svg, .yi")) el.animate(fadeIn, ySpinOpt);
+    }
   }
-  // 円グラフは薄く出し、下の行（評価と凡例）は高さ 0 から伸ばす（いきなり出ると、その分だけ中身が面の高さを越えてがたつく）
-  g.querySelector('.yv[aria-expanded="true"] .ypw')?.animate({ opacity: [0, 1] }, yAnimOpt);
-  const ft = g.querySelector('.yv[aria-expanded="true"] .yft');
-  if (ft) ft.animate({ height: ["0px", `${ft.offsetHeight}px`], opacity: [0, 1], overflow: ["hidden", "hidden"] }, yAnimOpt);
 }
 // スキルの発動回数の分布（今の時間帯。1 日は起床中と睡眠中を足し合わせる）
 function skillDistOf(id) {
@@ -222,16 +276,17 @@ function resultCells(id) {
   // 中身だけ置く。「?」はおてつだいの中で 1 つ（切り替えの右。resultView）。開いている内訳の前提（detailBody が PRE.ydet に置く）も後ろに足す
   const base = [...DETAIL_PRE, ...skillPre(id), ...yieldPre(id), rankLegend()];
   preQ("detail", () => [...base, ...(DET && PRE.ydet?.length ? [`<b>${DET_NAME[DET]}</b>`, ...PRE.ydet] : [])]);
-  const n = cols.length;
+  const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open), phi = yPhi(n, open);
   const cell = (o, i) => {
-    // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（CSS の transition。keepMotion が前の状態から動かす）
+    // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
     const [pie, foot] = framePie(id, o.k, h, ind, ctx, kinds);
     const inner = `${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}<span class="yft"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span>${foot}</span>`; // 開いた枠の円グラフの下に、評価の 1 行と凡例。 同じ種族の中の順位（22-rating.js）
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
-    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}" style="grid-column:${i + 1};${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
+    const [bx, by] = open >= 0 && i !== open ? yRingPos(n, i * 360 / n + rot, phi).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
+    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}${CHEV}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
-  return `<div class="yvals" data-band-on="${BAND}" data-n="${n}" style="--n:${n}">${cols.map(cell).join("")}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" data-phi="${phi}" style="--n:${n}">${cols.map(cell).join("")}</div>`;
 }
 // 2 つの分布（回数 → 確率）を足し合わせる（1 日の発動回数 = 起床中 + 睡眠中）
 const distSum = (x, y) => { const o = {}; for (const [i, p] of Object.entries(x)) for (const [j, q] of Object.entries(y)) o[+i + +j] = (o[+i + +j] ?? 0) + p * q; return o; };
