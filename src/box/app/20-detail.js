@@ -257,14 +257,21 @@ function yRingPos(n, deg, phi) {
   const c = YSPIN[n] ?? YSPIN[3], a = (deg + phi) * Math.PI / 180, f = phi * Math.PI / 180;
   return [c.ax * (Math.sin(a) - Math.sin(f)), c.ay * (Math.cos(a) - Math.cos(f)), Math.cos(deg * Math.PI / 180)];
 }
-// 枠の中の絵（閉じた形は丸の中の img、開いた形は円グラフの image）：絵の URL ごとに、輪の箱の真ん中から見た位置と大きさ（輪の箱の幅を 1 とする）、薄さ
-function yIcons(b, rr) {
+// 枠の輪（閉じた形は丸の周りの輪、開いた形は円グラフの環）の真ん中の位置と、輪の直径（画面の px）。
+//  開け閉めの動きは、前の輪が今の輪に重なるように枠を動かす（箱の大きさでなく輪の大きさで拡大・縮小する）
+function yRingOf(b) {
+  const open = b.getAttribute("aria-expanded") === "true", el = open ? b.querySelector(".ypie") : b.querySelector(".yring > svg");
+  const r = (el ?? b.querySelector(".yring")).getBoundingClientRect();
+  return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, d: el ? r.width * (open ? 2 * PIE_R / PIE_VW : 2 * RING_R / 50) : r.width };
+}
+// 枠の中の絵（閉じた形は丸の中の img、開いた形は円グラフの image）：絵の URL ごとに、輪の真ん中から見た位置と大きさ（輪の直径を 1 とする）、薄さ
+function yIcons(b, ring) {
   const els = b.getAttribute("aria-expanded") === "true" ? b.querySelectorAll(".ypie .pim") : b.querySelectorAll(".yi img"), out = {};
   for (const el of els) {
     const r = el.getBoundingClientRect(), k = el.getAttribute("href") ?? el.getAttribute("src");
     if (!k || out[k] || !r.width) continue;
-    const svg = el.ownerSVGElement; // 円グラフの中は、図の座標の 1 が輪の箱の幅の f 倍
-    out[k] = { x: (r.left + r.width / 2 - rr.left - rr.width / 2) / rr.width, y: (r.top + r.height / 2 - rr.top - rr.height / 2) / rr.width, w: r.width / rr.width, o: +getComputedStyle(el).opacity, f: svg ? svg.getBoundingClientRect().width / PIE_VW / rr.width : 0, el };
+    const svg = el.ownerSVGElement; // 円グラフの中は、図の座標の 1 が画面の u px
+    out[k] = { x: (r.left + r.width / 2 - ring.cx) / ring.d, y: (r.top + r.height / 2 - ring.cy) / ring.d, w: r.width / ring.d, o: +getComputedStyle(el).opacity, u: svg ? svg.getBoundingClientRect().width / PIE_VW : 0, el };
   }
   return out;
 }
@@ -273,11 +280,16 @@ function yvalsSnap() {
   if (!g) return null;
   const gr = g.getBoundingClientRect(), nodes = {};
   for (const b of g.querySelectorAll(".yv")) {
-    const r = b.querySelector(".yring").getBoundingClientRect();
-    nodes[b.dataset.det] = { x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top, w: r.width, o: +getComputedStyle(b).opacity, icons: yIcons(b, r) };
+    const ring = yRingOf(b);
+    nodes[b.dataset.det] = { x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring) };
   }
   return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, phi: +g.dataset.phi, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
 }
+// 開け閉めの動きの決まり：
+//  1. 拡大・縮小するのは枠（輪と絵）だけ。前の輪が今の輪にちょうど重なる倍率から始める
+//  2. 文字と飾り（値、%ile、評価、入口、星、丸の地）は、動きの終わりに見えているものだけを、終わりの濃さまで薄く出す。
+//     形が入れ替わる枠では、大きさの合わない飾り（星、丸の地）は動きの間は隠す
+//  3. 薄さは、ここの Web Animations だけが受け持つ（CSS の transition を重ねない）
 function yvalsAnim(s) {
   const g = $("detail").querySelector(".yvals");
   if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -289,12 +301,15 @@ function yvalsAnim(s) {
   const h = g.offsetHeight;
   if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], overflow: ["clip", "clip"] }, yHeightOpt); // 中身が一瞬はみ出しても下の部品に重ねない
   const now = [...g.querySelectorAll(".yv")].map((b, i) => {
-    const r = b.querySelector(".yring"), rr = r.getBoundingClientRect();
-    return { b, i, x: rr.left + rr.width / 2 - gr.left, y: rr.top + rr.height / 2 - gr.top, w: rr.width, sc: rr.width / (r.offsetWidth || 1), lw: r.offsetWidth, o: +getComputedStyle(b).opacity, icons: yIcons(b, rr), was: s.nodes[b.dataset.det] };
+    const r = b.querySelector(".yring"), ring = yRingOf(b), sc = r.getBoundingClientRect().width / (r.offsetWidth || 1);
+    return { b, i, x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, sc, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), was: s.nodes[b.dataset.det] };
   });
   // 輪の上の位置（手前の点を面の真ん中に置く）。手前の点の高さは今の形の枠の位置の平均から決め、ずれは端で打ち消す
   const fy = now.reduce((t, o) => t + o.y - yRingPos(n, o.i * step + rot, phi)[1], 0) / now.length;
   const E = (deg, f) => { const [x, y, z] = yRingPos(n, deg, f); return [gr.width / 2 + x, fy + y, z]; };
+  // 終わりの濃さまで、後半で薄く出す（終わりに見えないものは動かさない）
+  const fadeTo = (el, from = 0.4) => { if (!el) return; const cs = getComputedStyle(el), o = +cs.opacity; if (cs.display === "none" || !o) return; el.animate([{ opacity: 0 }, { opacity: 0, offset: from }, { opacity: o }], ySpinOpt); };
+  const hide = (el) => el?.animate([{ opacity: 0 }, { opacity: 0 }], ySpinOpt);
   for (const o of now) {
     if (!o.was) continue;
     const t0 = o.i * step + s.rot, t1 = o.i * step + rot, [ex0, ey0] = E(t0, s.phi), [ex1, ey1] = E(t1, phi);
@@ -306,37 +321,53 @@ function yvalsAnim(s) {
       kf.push({ offset: u, transform: `translate(${(px - o.x) / o.sc}px, ${(py - o.y) / o.sc}px) scale(${w / o.w})`, opacity: o.was.o + (o.o - o.was.o) * e, zIndex: Math.round(3 + 2 * z) });
     }
     o.b.animate(kf, ySpinOpt);
-    // 開いた形と閉じた形が入れ替わる枠：絵は消さずに前の位置から今の位置へ動かし、ほかは薄く入れ替える
+    // 開いた形と閉じた形が入れ替わる枠：絵は消さずに前の位置から今の位置へ動かし、輪は同じ大きさのまま薄く入れ替える
     const open = o.b.getAttribute("aria-expanded") === "true", wasOpen = s.open === o.b.dataset.det;
-    if (open === wasOpen) continue;
-    const fadeIn = [{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }];
+    // 奥の枠は値と %ile を出さない：奥から手前の並びに戻る枠は後半で薄く出し、並びから奥へ下がる枠は前半で薄く消す
+    const back = !open && g.classList.contains("yspin"), wasBack = !wasOpen && !!s.open;
+    if (open === wasOpen) {
+      const txt = o.b.querySelectorAll(":scope > :is(b, .yrk)");
+      if (wasBack && !back) for (const el of txt) fadeTo(el, 0.5);
+      if (!wasBack && back) for (const el of txt) el.animate([{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], ySpinOpt);
+      continue;
+    }
+    const dl = o.w / o.sc; // 輪の直径（枠の中の px）
     for (const [k, ic] of Object.entries(o.icons)) {
-      const w0 = o.was.icons[k], f = ic.f ? ic.f * o.lw : 1; // 円グラフの中は、図の座標の 1 が f px（輪の箱の中の px）
-      if (!w0) { ic.el.animate(fadeIn, ySpinOpt); continue; }
+      const w0 = o.was.icons[k], pu = ic.u ? ic.u / o.sc : 1; // 円グラフの中は、図の座標の 1 が pu px（枠の中の px）
+      if (!w0) { fadeTo(ic.el); continue; }
       const kf = [];
       for (let k2 = 0; k2 <= N; k2++) {
         const u = k2 / N, e = ease(u), L = (v0, v1) => v0 + (v1 - v0) * e;
-        kf.push({ offset: u, transform: `translate(${(L(w0.x, ic.x) - ic.x) * o.lw / f}px, ${(L(w0.y, ic.y) - ic.y) * o.lw / f}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
+        kf.push({ offset: u, transform: `translate(${(L(w0.x, ic.x) - ic.x) * dl / pu}px, ${(L(w0.y, ic.y) - ic.y) * dl / pu}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
       }
       ic.el.animate(kf, ySpinOpt);
     }
+    // 星（99 %ile 以上のきらめき）は形ごとに置き場が違うので、動きの間は隠し、終わりで出す
+    const ring = o.b.querySelector(".yring");
+    for (const pseudoElement of ["::before", "::after"]) ring.animate([{ opacity: 0 }, { opacity: 0, offset: 0.8 }, { opacity: 1 }], { duration: YSPIN_MS, easing: "linear", pseudoElement });
+    for (const el of o.b.querySelectorAll(".yst i")) hide(el);
+    const yi = o.b.querySelector(".yi"), rsvg = o.b.querySelector(".yring > svg");
     if (open) {
       o.b.querySelector(".ypie .pb")?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
-      o.b.querySelector(".yrt")?.animate(fadeIn, ySpinOpt);
-      o.b.querySelector(".yft")?.animate(fadeIn, ySpinOpt);
-      // 閉じた形の丸と輪は、大きくなった箱いっぱいに広げてから薄くする（小さく始まる円グラフと大きさをそろえる）
-      o.b.querySelector(".yring > svg")?.animate([{ opacity: 1, width: "100%" }, { opacity: 0, width: "100%", offset: 0.4 }, { opacity: 0, width: "100%" }], ySpinOpt);
+      fadeTo(o.b.querySelector(".yrt")); fadeTo(o.b.querySelector(".yft"));
+      // 閉じた形の輪は、円グラフの環と同じ直径に置いたまま薄くする（大きさは変えない）
+      const sw = `${dl * 50 / (2 * RING_R)}px`; // 動きを付けた後は箱の大きさを測り直さない（測ると動きの中の大きさになる）
+      rsvg?.animate([{ opacity: 1, width: sw }, { opacity: 0, width: sw, offset: 0.4 }, { opacity: 0, width: sw }], ySpinOpt);
+      yi?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.25 }, { opacity: 0 }], ySpinOpt); // 丸の白い地は早めに消す（円グラフの真ん中の値を隠さない）
     } else {
       // 閉じた枠の円グラフ（ふだんは隠れている）を出して薄くする。絵は丸の中の絵が受け持つ
-      const vis = { visibility: "visible" };
-      o.b.querySelector(".ypw")?.animate([{ ...vis, opacity: 1 }, { ...vis, opacity: 1 }], ySpinOpt);
+      //  円グラフは開いた形の大きさのまま、環が閉じた形の輪に重なるように置く（閉じた形の小さな箱に押し込まない）
+      const pw = dl * PIE_VW / (2 * PIE_R), at = { visibility: "visible", opacity: 1, inset: "auto", left: "50%", top: "50%", width: `${pw}px`, height: `${pw * 200 / PIE_VW}px`, translate: "-50% -50%" };
+      o.b.querySelector(".ypw")?.animate([at, at], ySpinOpt);
       o.b.querySelector(".ypie .pb")?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], ySpinOpt);
-      for (const el of o.b.querySelectorAll(".ypie .pim")) el.animate([{ opacity: 0 }, { opacity: 0 }], ySpinOpt);
-      for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk), .yring > svg")) el.animate(fadeIn, ySpinOpt);
+      for (const el of o.b.querySelectorAll(".ypie .pim")) hide(el);
+      rsvg?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
+      yi?.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], ySpinOpt); // 丸の白い地は小さくなってから出す
+      for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk)")) fadeTo(el, 0.5);
     }
   }
   const side = g.querySelector(".yside");
-  if (side && !s.open) side.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], ySpinOpt);
+  if (side && !s.open) fadeTo(side, 0.6);
 }
 // 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○匹に 1 匹」（比べる相手は「?」の前提に書く）
 function yRate(id, k) {
