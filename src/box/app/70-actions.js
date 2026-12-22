@@ -109,7 +109,7 @@ $("detail").addEventListener("click", (e) => {
   if (dt) { const snap = yvalsSnap(); setDet(DET === dt.dataset.det ? null : dt.dataset.det); renderDetail(); yvalsAnim(snap); $("detail").querySelector(`[data-det="${dt.dataset.det}"]`)?.focus({ preventScroll: true }); return; }
   const bd = e.target.closest("[data-band]");
   //  「起床中」「睡眠中」の 2 つのボタン。押すとその時間帯、もう一度押すと 1 日に戻る
-  if (bd) { const b2 = bd.dataset.band; setBand(BAND === b2 ? "day" : b2); renderDetail(); $("detail").querySelector(`[data-band="${b2}"]`)?.focus({ preventScroll: true }); return; }
+  if (bd) { const b2 = bd.dataset.band; setBand(BAND === b2 ? "day" : b2); renderDetail(); if (third === "skill") renderGrowth(); /* 確率分布の面も時間帯に合わせる */ $("detail").querySelector(`[data-band="${b2}"]`)?.focus({ preventScroll: true }); return; }
   // 銀種・金種（計算レベルによらず 1 つの値。育成計画の条件と同じ値）
   const sd = e.target.closest("[data-seed]");
   if (sd) { const c = cond(current), k = sd.dataset.seed; c[k] = !c[k]; renderDetail(); renderGrowth(); $("detail").querySelector(`[data-seed="${sd.dataset.seed}"]`)?.focus({ preventScroll: true }); return; }
@@ -174,7 +174,8 @@ $("detail").addEventListener("input", (e) => {
   cancelAnimationFrame(raf);
   raf = requestAnimationFrame(() => {
     patchResult(current);
-    if (k === "aw") { syncSkill3(); uc5Api()?.setAwake(c.awake); } // 3 枚目の確率分布・食材活用も一緒に動かす
+    if ((k === "sl") === (skMode() === "sleep")) syncSkill3(); // 3 枚目の確率分布（見ている時間帯の方）も一緒に動かす
+    if (k === "aw") uc5Api()?.setAwake(c.awake); // 食材活用は起床中
   });
 });
 // 指を離したら、育成計画の札の「1日のおてつだい」も今の稼働時間で計算し直す
