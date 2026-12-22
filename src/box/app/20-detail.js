@@ -4,12 +4,14 @@
 // simulate の結果は (個体, 計算レベル, キャンチケ, 起床中か睡眠中か, 分) で 1 つに決まるので、Map に覚えて
 // おてつだいの札（uc1Values）、1日のおてつだい（helpDay）、確率分布（distAt）で使い回す。条件が変われば鍵が変わるので
 // 消さなくてよく、個体のデータを読み直したとき（clearMemos）だけ消す
+// スキル回数の分布（dist）は確率分布の面だけが使うので、そこだけ dist で頼む（作ると重い）。大成功のあるスキル（skillGreat）は
+// 大成功の確率（greatProb）を分布から出すので、いつも作る
 const simMemo = new Map();
-function sim(id, lv, mode, min) {
-  const key = `${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
+function sim(id, lv, mode, min, dist = false) {
+  const key = `${dist ? "d|" : ""}${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
   if (!simMemo.has(key)) {
-    const [ind] = loadInd(id, lv);
-    simMemo.set(key, mode === "awake" ? U.simulate(ind, "awake", min * 60, null, undefined, { sneaky: SNEAKY }) : U.simulate(ind, "sleep", min * 60, null, U.DEFAULTS.sleep_energy, { sneaky: SNEAKY }));
+    const [ind] = loadInd(id, lv), vt = U.versatileTarget(ind.main_skill), o = { sneaky: SNEAKY, dist: dist || !!U.skillGreat(vt ? `オールマイティー（${vt}）` : ind.main_skill.name) };
+    simMemo.set(key, U.simulate(ind, mode, min * 60, null, mode === "awake" ? undefined : U.DEFAULTS.sleep_energy, o));
   }
   return simMemo.get(key);
 }
@@ -184,11 +186,9 @@ function skillPre(id) {
   return out;
 }
 // 稼働のスライダーや条件を変えたら、数の所（値と詳細）だけを差し替える（ボタンとスライダーは描き直さない）
-//  差し替えは時間帯の切り替えと同じ形で通す（60-render.js の swapKeep：絵を使い回し、繰り返す動きをページの時計にそろえる）
+//  差し替えは時間帯の切り替えと同じ morph（60-render.js）で通す。順位の計算が済んだときもここで描き直す
 function patchResult(id) {
-  swapKeep($("detail"), () => {
-    const v = $("detail").querySelector("[data-res]"); if (v) v.innerHTML = resultCells(id);
-  });
+  const v = $("detail").querySelector("[data-res]"); if (v) morph(v, resultCells(id));
   const c = cond(id), hc = { aw: sim(id, c.lv, "awake", c.awake).helps, sl: sim(id, c.lv, "sleep", c.sleep).helps }; // 切り替えのボタンの中のおてつだいの回数
   const sp = detBandPct(id); // 開いている枠の割合
   for (const b of ["aw", "sl"]) { const e = $("detail").querySelector(`[data-v="hp${b}"]`); if (e) e.textContent = `${hc[b]}回`; const m = $("detail").querySelector(`[data-v="hs${b}"]`); if (m && sp) m.textContent = `${sp[b]}%`; }

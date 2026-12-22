@@ -15,7 +15,7 @@ const skMin = (id) => (skMode() === "sleep" ? cond(id).sleep : cond(id).awake);
 const skDef = () => (skMode() === "sleep" ? U.DEFAULTS.sleep_min : U.DEFAULTS.awake_min);
 function distAt(id, min, mode = "awake") {
   const c = cond(id), key = `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
-  if (!distMemo.has(key)) distMemo.set(key, min <= 0 ? { 0: 1 } : sim(id, c.lv, mode, min).skill_dist);
+  if (!distMemo.has(key)) distMemo.set(key, min <= 0 ? { 0: 1 } : sim(id, c.lv, mode, min, true).skill_dist);
   return distMemo.get(key);
 }
 // 経過時間ごとの分布（1 時間ごと）。睡眠中は面を開いたときに作る

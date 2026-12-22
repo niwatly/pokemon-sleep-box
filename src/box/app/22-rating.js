@@ -40,10 +40,10 @@ const RANK_GOLD = { b: 1, i: 0, s: 0 };
 
 // 時間帯ごとの値（helpBand と同じ足し方）を、省いた式で出す。返り値は [aw の b, i, s, sl の b, i, s, day の b, i, s]
 //  条件（稼働時間、常時いつのまに育成）は引数で受け、計算の途中で画面の条件が変わっても混ぜない
-function rankVals(ind, awakeMin, sleepMin, sneaky) {
+function rankVals(ind, awakeMin, sleepMin, sneaky, k) {
   const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky }), z = RK.sleepMean(U, ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky });
-  const H = BX.helpBand(bxCtx(), a, z, drawCandsOf(ind), extraHelpsOf(ind));
-  return ["aw", "sl", "day"].flatMap((b) => RANK_KS.map((k) => yieldVal(H[b], k, ind)));
+  const H = BX.helpBand(bxCtx(), a, z, k.cands, k.per);
+  return ["aw", "sl", "day"].flatMap((b) => { const h = H[b]; return [h.berry * k.u.berry + h.skill * k.u.skill, EN.bandEnergy(h, k.u0, ING_E).ing, h.skill]; });
 }
 async function rankRun(id) {
   const key = rankKey(id);
@@ -57,10 +57,11 @@ async function rankRun(id) {
     // 母集団は確定枠なし（0 枠）で作り、値は 1 回だけ出す。確定枠を当てる枠（きのみ）は、同じ相手の重みだけを付け直す（RK.reweight）
     const lead = RK.leadingGold(rowP(id).subskills);
     const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: 0 }), W = 9, n = pop.length;
-    const mine = rankVals(ind, c.awake, c.sleep, sneaky), vals = Array.from({ length: W }, () => new Float64Array(n)), ws0 = pop.map((m) => m.w);
+    const k0 = { cands: drawCandsOf(ind), per: extraHelpsOf(ind), u: EN.unitEnergy(ind, fxOf(ind).eff), u0: EN.unitEnergy(ind) };
+    const mine = rankVals(ind, c.awake, c.sleep, sneaky, k0), vals = Array.from({ length: W }, () => new Float64Array(n)), ws0 = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < n; i++) {
-      const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep, sneaky));
+      const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep, sneaky, k0));
       for (let j = 0; j < W; j++) vals[j][i] = v[j];
       if (performance.now() - tick > 12) {
         await rankLater();
@@ -77,7 +78,7 @@ async function rankRun(id) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
     if (gen === rankGen) rankBusyKey = null;
-    if (gen === rankGen && current === id) rankPatch(id);
+    if (gen === rankGen && current === id) patchResult(id);
     busyOff(tag);
   }
 }
@@ -112,25 +113,6 @@ const rankTop9 = (id, k) => { const t = rankTop(id, k); return t != null && rank
 function yvName(id, k, label, val) {
   const t = rankTop(id, k);
   return `${label} ${val}${t != null ? `、${rankPct(t).toFixed(1)} パーセンタイル` : ""}`;
-}
-function rankPatch(id) {
-  for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) {
-    el.innerHTML = rankHtml(id, el.dataset.rank);
-    const yv = el.closest(".yv"), k = el.dataset.rank, lv = rankLv(id, k);
-    if (!yv) continue;
-    lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
-    yv.classList.toggle("hi", rankHi(id, k));
-    yv.classList.toggle("top", rankTop9(id, k));
-    yv.setAttribute("aria-label", yvName(id, k, yv.dataset.label, yv.querySelector(":scope > b")?.textContent ?? ""));
-  }
-  // 開いた枠の評価（20-detail.js の yRate）も、順位が出たら書き直す
-  for (const el of $("detail")?.querySelectorAll("[data-rate]") ?? []) {
-    const k = el.dataset.rate, lv = rankLv(id, k);
-    el.innerHTML = yRate(id, k);
-    lv ? el.style.setProperty("--lv", lv) : el.style.removeProperty("--lv");
-    el.classList.toggle("hi", rankHi(id, k));
-    el.classList.toggle("top", rankTop9(id, k));
-  }
 }
 // 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（区間は RANK_STEPS から作る）
 const RANK_BANDS = RANK_STEPS.map(([a], i) => { const b = i ? RANK_STEPS[i - 1][0] : 100; return [a, b, `${Math.round((b - a) * 10)} 匹`]; }).reverse();

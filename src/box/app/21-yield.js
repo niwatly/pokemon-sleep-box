@@ -196,6 +196,7 @@ function yvalsSnap() {
 //  3. 薄さは、ここの Web Animations だけが受け持つ（CSS の transition を重ねない）
 function yvalsAnim(s) {
   const g = $("detail").querySelector(".yvals");
+  for (const a of g?.getAnimations({ subtree: true }) ?? []) if (!a.animationName && !a.transitionProperty) a.cancel(); // 途中の動きは今の形（s）から引き継ぐ
   if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const n = +g.dataset.n, rot = +g.dataset.rot;
   if (s.n !== n) return;
