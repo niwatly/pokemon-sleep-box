@@ -10,13 +10,13 @@
 .yld .ybw { display: flex; justify-content: center; align-items: center; gap: var(--space-3); } .yld .ybw .qb { margin-left: 0; }
 .sun, .moon { width: 14px; height: 14px; flex: none; }
 .sun { fill: var(--cat3); stroke: var(--cat3); stroke-width: 1.6; stroke-linecap: round; } .moon { fill: var(--cat4); }
-.yvals { --hue: var(--cat3); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; padding: var(--space-1) var(--space-2) 0; transition: grid-template-columns .3s ease; }
+.yvals { --hue: var(--cat3); display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); column-gap: 2px; padding: var(--space-1) var(--space-2) 0; transition: grid-template-columns var(--duration) ease; }
 .yvals[data-band-on="sl"] { --hue: var(--cat4); } .yvals[data-band-on="day"] { --hue: var(--act); } /* 円グラフの色は時間帯の色（内訳の .ydet と同じ） */
 .yv { grid-row: 1; display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 button.yv { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-part); }
 button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 /* 枠の絵（20-detail.js の yRing）：丸の周りの一周の輪。同じ種族の中の順位が良いほど「良い」の色に濃い（枠の --lv。22-rating.js）。順位が無い間は線の色 */
-.yring { position: relative; display: grid; place-items: center; width: 50px; aspect-ratio: 1; transition: width .3s ease; }
+.yring { position: relative; display: grid; place-items: center; width: 50px; aspect-ratio: 1; transition: width var(--duration) ease; }
 .yring > svg { position: absolute; left: 50%; top: 50%; width: min(50px, 100%); height: auto; aspect-ratio: 1; translate: -50% -50%; transition: opacity .2s; } .yring > svg circle { fill: none; stroke-width: 5; transition: stroke var(--duration); }
 .yring .rk { stroke: color-mix(in srgb, var(--ok) var(--lv, 0%), var(--line)); }
 /* 99 %ile 以上（.yv.hi。22-rating.js）：輪の右上と左下に小さい 4 つ角の星を置き、ゆっくり瞬かせる。動きを減らす設定では瞬かない */
@@ -31,7 +31,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .pop .rkl th { font-weight: var(--weight-medium); color: var(--ink2); text-align: left; padding: 2px 4px 2px 0; }
 .pop .rkl td { padding: 2px 4px 2px 0; } .pop .rkl td:last-child, .pop .rkl th:last-child { text-align: right; padding-right: 0; }
 .pop .rkl i { display: block; width: 48px; height: 8px; border-radius: 4px; }
-.yi { position: relative; display: flex; transition: opacity .2s, scale .3s; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); }
+.yi { position: relative; display: flex; transition: opacity var(--duration), scale var(--duration); align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--surface); }
 .yi img, .yi .nimg { width: 28px; height: 28px; display: block; }
 /* 食材が 2〜4 種類：絵を 16px にして丸の中に寄せる（2 は斜め、3 は三角、4 は田の字） */
 .yi[class*=" m"] img { position: absolute; width: 16px; height: 16px; }
