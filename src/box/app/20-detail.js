@@ -111,12 +111,11 @@ function pieArc(r, w, a0, a1, fill) {
 const PIE_ON = "var(--pc)", PIE_SK = "color-mix(in srgb, var(--pc) 40%, var(--surface))";
 // items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）, u（単位。既定は「個」）}]。center：[大きい文字, 小さい文字]
 //  環は細い 1 重で、閉じた形の輪と同じ色。エナジーの割合の境目に、地の色の区切り線を上から引く。
-//  量は環の左右の決まった高さ（PIE_SLOTS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
+//  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
 //  下線の上に絵とおてつだいの量、下にスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（おてつだい／スキル）にする。
-//  扇の中心の角度が右半分なら右、左半分なら左の列（4 つのときは 2 つずつ）。高さは扇に近い所を、上下の並びを崩さずに選ぶ。
 //  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
 const PIE_R = 70, PIE_W = 9;
-const PIE_SLOTS = [-58, -14, 30, 74]; // 左右の列の下線の高さ。右の列の一番下は使わない（図の右下の入口「食材活用 ›」などと重なる）
+const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
 const PIE_LX0 = 80, PIE_LX1 = 142; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
 // 鍵線の扇の側の端：扇の真ん中から始め、まっすぐ結ぶと環を横切るときは扇の中で下線に近い方へずらす
@@ -125,38 +124,23 @@ function pieLead(a0, a1, bx, by) {
   for (let a = m; dir > 0 ? a <= a1 : a >= a0; a += dir * 2) { const [x, y] = pieXY(ro, a); if (!pieCross(x, y, bx, by, ro)) return [x, y]; }
   return pieXY(ro, dir > 0 ? a1 : a0);
 }
-// 上下の並びを崩さずに、扇に近い高さを選ぶ（n ≤ 4）
-function pieSlots(ys, right) {
-  const S = right ? PIE_SLOTS.slice(0, 3) : PIE_SLOTS;
-  let best = null, bc = Infinity;
-  const pick = (i, from, acc) => { if (i === ys.length) { const c = acc.reduce((t, k, j) => t + Math.abs(S[k] - ys[j]), 0); if (c < bc) { bc = c; best = acc.slice(); } return; } for (let k = from; k <= S.length - (ys.length - i); k++) pick(i + 1, k + 1, [...acc, k]); };
-  pick(0, 0, []);
-  return best.map((k) => S[k]);
-}
 function pieSvg(items, center, label) {
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1, n = items.length;
   let aq = 0, g = `<circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/>`, cut = "", t = "", im = "";
   const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 10).toFixed(2)}" y="${+(y - 10).toFixed(2)}" width="20" height="20"/>`;
-  const side = { l: [], r: [] };
-  for (const x of items) {
-    const dq = (x.e + x.se) / Q * 360, mid = n === 1 ? 90 : aq + dq / 2;
+  // 量の行の置き場は数によらず決まった 4 か所：1 つ目は左上、2 つ目は右上、3 つ目は左下、4 つ目は右下（右下は入口と重ならない高さ）。
+  //  扇は時計回りに 2 つ目、4 つ目、3 つ目、1 つ目の順に並べ、1 つ目と 2 つ目の境を真上に置く（どの扇も自分の行の側に来る）
+  const seq = [1, 3, ...items.keys()].filter((i, j, a) => i < n && (i < 4 ? a.indexOf(i) === j : true)).filter((i) => i !== 2 && i !== 0).concat([2, 0].filter((i) => i < n)), at = new Map();
+  for (const i of seq) {
+    const x = items[i], dq = (x.e + x.se) / Q * 360;
     if (n > 1) { const [x0, y0] = pieXY(PIE_R - PIE_W / 2 - 1, aq), [x1, y1] = pieXY(PIE_R + PIE_W / 2 + 1, aq); cut += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" style="stroke:var(--surface);stroke-width:2.5"/>`; }
-    (mid % 360 < 180 ? side.r : side.l).push({ x, mid, a0: n === 1 ? 0 : aq, a1: n === 1 ? 180 : aq + dq });
+    at.set(i, n === 1 ? { a0: 180, a1: 360 } : { a0: aq, a1: aq + dq });
     aq += dq;
   }
-  if (n === 4 && side.r.length !== 2) {
-    // 4 つのときは左右に 2 つずつ：角度の順で隣り合う 2 つのうち、右の真ん中（90 度）にいちばん近い組を右に
-    const all = [...side.r, ...side.l].sort((p, q) => p.mid - q.mid), d = (a) => Math.abs(((a - 90 + 540) % 360) - 180);
-    let bi = 0;
-    for (let i = 1; i < 4; i++) if (d(all[i].mid) + d(all[(i + 1) % 4].mid) < d(all[bi].mid) + d(all[(bi + 1) % 4].mid)) bi = i;
-    side.r = [all[bi], all[(bi + 1) % 4]]; side.l = all.filter((o) => !side.r.includes(o));
-  }
-  for (const [k, list] of Object.entries(side)) {
-    if (!list.length) continue;
-    list.sort((p, q) => pieXY(1, p.mid)[1] - pieXY(1, q.mid)[1]);
-    const ys = pieSlots(list.map((o) => pieXY(PIE_R, o.mid)[1]), k === "r"), sg = k === "r" ? 1 : -1;
-    list.forEach(({ x, a0, a1 }, i) => {
-      const y = ys[i], xi = sg * PIE_LX0, xl = k === "r" ? PIE_LX0 : -PIE_LX1, w = PIE_LX1 - PIE_LX0;
+  {
+    items.forEach((x, i) => {
+      const { a0, a1 } = at.get(i), k = i % 2 ? "r" : "l"; // 5 つ目からは 1〜4 つ目の場所に重なる（今のデータでは 4 つまで）
+      const y = PIE_POS[i % 4], sg = k === "r" ? 1 : -1, xi = sg * PIE_LX0, xl = k === "r" ? PIE_LX0 : -PIE_LX1, w = PIE_LX1 - PIE_LX0;
       const split = !x.u && x.q >= 0.05 && x.sq >= 0.05, fh = split ? x.q / (x.q + x.sq) : 1;
       const [ex, ey] = pieLead(a0, a1, xi, y + 1);
       t += `<line x1="${ex}" y1="${ey}" x2="${xi}" y2="${y + 1}" style="stroke:var(--ink3);stroke-width:1"/>`;
