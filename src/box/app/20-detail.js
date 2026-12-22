@@ -107,16 +107,16 @@ function pieArc(r, w, a0, a1, fill) {
   const [x0, y0] = pieXY(ro, a0), [x1, y1] = pieXY(ro, a1), [x2, y2] = pieXY(ri, a1), [x3, y3] = pieXY(ri, a0);
   return `<path d="M${x0} ${y0}A${ro} ${ro} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${big} 0 ${x3} ${y3}Z" style="fill:${fill}"/>`;
 }
-// 環の塗りは閉じた形の輪と同じ色（--pc）。量の棒のスキルの分は、その色を地に寄せた色
-const PIE_ON = "var(--pc)", PIE_SK = "color-mix(in srgb, var(--pc) 40%, var(--surface))";
+// 環の塗りは閉じた形の輪と同じ色（--pc）。量の棒のスキルの分はスキルの絵の色（--skill）
+const PIE_ON = "var(--pc)", PIE_SK = "var(--skill)";
 // items：[{ img（絵の URL。無くてよい）, name, e（おてつだいのエナジー）, q（おてつだいの個数）, se, sq（スキルで得た分）, u（単位。既定は「個」）}]。center：[大きい文字, 小さい文字]
 //  環は細い 1 重で、閉じた形の輪と同じ色。エナジーの割合の境目に、地の色の区切り線を上から引く。
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
-//  下線の上に絵とおてつだいの量、下にスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（おてつだい／スキル）にする。
+//  下線の上に絵とおてつだいの量、下にスキルの絵とスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（左がおてつだい、右がスキル）にする。
 //  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
 const PIE_R = 70, PIE_W = 9;
 const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
-const PIE_LX0 = 80, PIE_LX1 = 142; // 下線の横の範囲（環の側の端、外の端）
+const PIE_LX0 = 80, PIE_LX1 = 164, PIE_BH = 5; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
 // 鍵線の扇の側の端：扇の真ん中から始め、まっすぐ結ぶと環を横切るときは扇の中で下線に近い方へずらす
 function pieLead(a0, a1, bx, by) {
@@ -124,7 +124,7 @@ function pieLead(a0, a1, bx, by) {
   for (let a = m; dir > 0 ? a <= a1 : a >= a0; a += dir * 2) { const [x, y] = pieXY(ro, a); if (!pieCross(x, y, bx, by, ro)) return [x, y]; }
   return pieXY(ro, dir > 0 ? a1 : a0);
 }
-function pieSvg(items, center, label) {
+function pieSvg(items, center, label, skimg) {
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1, n = items.length;
   let aq = 0, g = `<circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/>`, cut = "", t = "", im = "";
   const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 10).toFixed(2)}" y="${+(y - 10).toFixed(2)}" width="20" height="20"/>`;
@@ -142,17 +142,17 @@ function pieSvg(items, center, label) {
       const { a0, a1 } = at.get(i), k = i % 2 ? "r" : "l"; // 5 つ目からは 1〜4 つ目の場所に重なる（今のデータでは 4 つまで）
       const y = PIE_POS[i % 4], sg = k === "r" ? 1 : -1, xi = sg * PIE_LX0, xl = k === "r" ? PIE_LX0 : -PIE_LX1, w = PIE_LX1 - PIE_LX0;
       const split = !x.u && x.q >= 0.05 && x.sq >= 0.05, fh = split ? x.q / (x.q + x.sq) : 1;
-      const [ex, ey] = pieLead(a0, a1, xi, y + 1);
-      t += `<line x1="${ex}" y1="${ey}" x2="${xi}" y2="${y + 1}" style="stroke:var(--ink3);stroke-width:1"/>`;
+      const [ex, ey] = pieLead(a0, a1, xi, y + PIE_BH / 2);
+      t += `<line x1="${ex}" y1="${ey}" x2="${xi}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       if (split) {
-        // 下線：量の棒（おてつだいの分は環の側から）
-        const wh = +(w * fh).toFixed(2), xa = k === "r" ? xl : xl + w - wh, xb = k === "r" ? xl + wh : xl;
-        t += `<rect x="${xa}" y="${y}" width="${wh}" height="3" style="fill:${PIE_ON}"/><rect x="${xb}" y="${y}" width="${+(w - wh).toFixed(2)}" height="3" style="fill:${PIE_SK}"/>`;
-      } else t += `<line x1="${xl}" y1="${y + 1}" x2="${xl + w}" y2="${y + 1}" style="stroke:var(--ink3);stroke-width:1"/>`;
+        // 下線：量の棒（左右の列とも、左がおてつだい、右がスキル）
+        const wh = +(w * fh).toFixed(2);
+        t += `<rect x="${xl}" y="${y}" width="${wh}" height="${PIE_BH}" style="fill:${PIE_ON}"/><rect x="${+(xl + wh).toFixed(2)}" y="${y}" width="${+(w - wh).toFixed(2)}" height="${PIE_BH}" style="fill:${PIE_SK}"/>`;
+      } else t += `<line x1="${xl}" y1="${y + PIE_BH / 2}" x2="${xl + w}" y2="${y + PIE_BH / 2}" style="stroke:var(--ink3);stroke-width:1"/>`;
       const up = x.u ? `${fmtS(x.sq)}<tspan class="pu">${x.u}</tspan>` : `${x.q >= 0.05 ? fmtQ(x.q) : 0}<tspan class="pu">個</tspan>`;
       if (x.img) im += pim(x.img, xl + 10, y - 12);
       t += `<text class="pq pl${!x.u && x.q < 0.05 ? " pz" : ""}" x="${xl + (x.img ? 24 : 2)}" y="${y - 11}">${up}</text>`;
-      if (!x.u && x.sq >= 0.05) t += `<text class="pq pl" x="${xl + 24}" y="${y + 14}">${fmtQ(x.sq)}<tspan class="pu">個</tspan></text>`;
+      if (!x.u && x.sq >= 0.05) { if (skimg) im += pim(skimg, xl + 10, y + 17); t += `<text class="pq pl" x="${xl + 24}" y="${y + 17}">${fmtQ(x.sq)}<tspan class="pu">個</tspan></text>`; }
     });
   }
   return `<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${g}${cut}${t}<text class="pc1" x="0" y="-3">${center[0]}</text><text class="pc2" x="0" y="13">${center[1]}</text></g>${im}</svg>`;
@@ -186,13 +186,13 @@ function framePie(id, k, h, ind, ctx, kinds) {
     const it = [{ img: src(ctx.berryIcon(16)), name: ctx.berryName, e: bq * p.per, q: bq, se: bs * p.per, sq: bs }];
     if (p.skill >= 0.5) it.push({ img: src(skillImg(ctx.skillName, 16)), name: skillLabel(ctx.skillName), e: 0, q: 0, se: p.skill, sq: h.skill, u: "回" });
     const lab = `${ctx.berryName} ${fmtQ(h.berry)} 個` + (it[1] ? `、${it[1].name} ${fmtS(h.skill)} 回 ${fmtE(p.skill)} エナジー` : "");
-    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab), ""];
+    return [pieSvg(it, [fmtE(p.own + p.skill), "エナジー"], lab, src(skillImg(ctx.skillName, 16))), ""];
   }
   if (k === "i") {
     const ks = kinds.length ? kinds : Object.keys(h.byKind), sk = h.skKind ?? {};
     const it = ks.map((x) => { const sq = sk[x] ?? 0, q = (h.byKind[x] ?? 0) - sq; return { img: imgUrl(`ing/${x}.webp`), name: U.INGREDIENT_JA[x] || x, e: q * ingE(x), q, se: sq * ingE(x), sq }; });
     const E = it.reduce((t, x) => t + x.e + x.se, 0);
-    return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、")), ""];
+    return [pieSvg(it, [fmtE(E), "エナジー"], it.map((x) => `${x.name} ${fmtQ(x.q + x.sq)} 個`).join("、"), src(skillImg(ctx.skillName, 16))), ""];
   }
   return [pieDist(skillDistOf(id), h.skill, src(skillImg(ctx.skillName, 28))), ""];
 }
