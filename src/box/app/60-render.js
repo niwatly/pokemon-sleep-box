@@ -67,16 +67,14 @@ let motionId = null;
 const MOTION_KEYS = ["data-det", "data-band", "data-seed", "data-mint", "data-act", "data-gs", "data-lv", "data-clv"];
 const motionKey = (el) => MOTION_KEYS.map((k) => el.hasAttribute(k) ? `${k}=${el.getAttribute(k)}` : "").join("|");
 function keepMotion(root, id, draw) {
-  const same = motionId === id && !matchMedia("(prefers-reduced-motion: reduce)").matches, ims = motionId === id ? imagesOf(root) : null;
+  const sameId = motionId === id, same = sameId && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   motionId = id;
-  if (!same) { draw(); if (ims) keepImages(root, ims); syncLoops(root); return; }
+  if (!same) { if (sameId) swapKeep(root, draw); else { draw(); syncLoops(root); } return; }
   const st = new Map(), vs = new Map();
   for (const el of root.querySelectorAll("[aria-checked], [aria-pressed], [aria-expanded]")) st.set(motionKey(el), [el.getAttribute("aria-checked"), el.getAttribute("aria-pressed"), el.getAttribute("aria-expanded")]);
   for (const el of root.querySelectorAll("[data-v]")) vs.set(el.dataset.v, el.textContent);
   const hs = new Map(); for (const el of root.querySelectorAll("[data-h]")) hs.set(el.dataset.h, [el.offsetHeight, el.innerHTML]);
-  draw();
-  keepImages(root, ims);
-  syncLoops(root);
+  swapKeep(root, draw);
   // 畳む・開く所（data-h）は、前の高さから今の高さへ動かす
   //  閉じて中身が空になるときは、前の中身を残したまま 0 まで畳み、畳み終えてから消す
   for (const el of root.querySelectorAll("[data-h]")) {
@@ -110,6 +108,8 @@ function imagesOf(root) {
   for (const el of root.querySelectorAll("img[src], image[href]")) { const u = el.getAttribute("src") ?? el.getAttribute("href"); if (!m.has(u)) m.set(u, []); m.get(u).push(el); }
   return m;
 }
+// 描き直し（draw）の前後で、同じ絵を使い回し、繰り返す動きをページの時計にそろえる。描き直す入口（keepMotion、patchResult）はここを通す
+function swapKeep(root, draw) { const ims = imagesOf(root); draw(); keepImages(root, ims); syncLoops(root); }
 function keepImages(root, ims) {
   for (const el of root.querySelectorAll("img[src], image[href]")) {
     const u = el.getAttribute("src") ?? el.getAttribute("href"), old = ims.get(u)?.shift();

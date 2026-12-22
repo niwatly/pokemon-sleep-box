@@ -392,7 +392,7 @@ function resultCells(id) {
     const inner = `<span class="yrt"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span></span>${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}${foot ? `<span class="yft">${foot}</span>` : ""}`;
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
     const [bx, by] = open >= 0 && i !== open ? yRingPos(n, i * 360 / n + rot, phi).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
-    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}${rankTop9(id, o.k) ? " top" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-controls="ydet" aria-label="${o.label}（${DET_NAME[o.k]}）">${inner}</button>`;
+    return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}${rankTop9(id, o.k) ? " top" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-label="${yvName(id, o.k, o.label, o.f(o.v(h)))}">${inner}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
@@ -471,9 +471,12 @@ function skillPre(id) {
   return out;
 }
 // 稼働のスライダーや条件を変えたら、数の所（値と詳細）だけを差し替える（ボタンとスライダーは描き直さない）
+//  差し替えは時間帯の切り替えと同じ形で通す（60-render.js の swapKeep：絵を使い回し、繰り返す動きをページの時計にそろえる）
 function patchResult(id) {
-  const v = $("detail").querySelector("[data-res]"); if (v) v.innerHTML = resultCells(id);
-  const s = $("detail").querySelector("[data-res2]"); if (s) s.innerHTML = detailBody(id);
+  swapKeep($("detail"), () => {
+    const v = $("detail").querySelector("[data-res]"); if (v) v.innerHTML = resultCells(id);
+    const s = $("detail").querySelector("[data-res2]"); if (s) s.innerHTML = detailBody(id);
+  });
   const c = cond(id), hc = { aw: sim(id, c.lv, "awake", c.awake).helps, sl: sim(id, c.lv, "sleep", c.sleep).helps }; // 切り替えのボタンの中のおてつだいの回数
   const sp = detBandPct(id); // 開いている枠の割合
   for (const b of ["aw", "sl"]) { const e = $("detail").querySelector(`[data-v="hp${b}"]`); if (e) e.textContent = `${hc[b]}回`; const m = $("detail").querySelector(`[data-v="hs${b}"]`); if (m && sp) m.textContent = `${sp[b]}%`; }
