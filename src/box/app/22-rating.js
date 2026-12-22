@@ -27,7 +27,9 @@ function yieldVal(h, k, ind) {
 // スキルの枠を出すか（きのみか食材の枠に入る効果だけのスキルは出さない。calc/js/effects.js）
 // スキルの分がきのみの枠（スキルのエナジー、きのみバーストで自分が得るきのみ）や食材の枠（食材ゲット、食材セレクト）に入るか。
 //  おてつだいサポート・ブーストは、自分に当たったおてつだいの分が両方の枠に入る
-const skillFeeds = (ind) => { const f = fxOf(ind), x = extraHelpsOf(ind) > 0; return { b: x || EN.skillEnergy(f.eff, f.lv ?? 1) > 0 || /^Berry Burst/.test(f.eff), i: x || /^Ingredient (Magnet|Draw) S|^Cooking Assist S \(Bulk Up\)/.test(f.eff) }; };
+//  スキルで得る物の種類（きのみ、食材）は、量を出す表（calc/js/uc1.js の skillItems）の種類で決める。名前で決めると、表と食い違う
+const skillKind = (ind) => { const ms = ind.main_skill ?? {}, vt = U.versatileTarget(ms); try { return U.skillItems(vt ? `オールマイティー（${vt}）` : ms.name, ms.level ?? 1)[0]; } catch { return null; } };
+const skillFeeds = (ind) => { const f = fxOf(ind), x = extraHelpsOf(ind) > 0, kind = skillKind(ind); return { b: x || EN.skillEnergy(f.eff, f.lv ?? 1) > 0 || kind === "berry", i: x || kind === "ing" }; };
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0, rankBusyKey = null; // rankBusyKey：いま計算している鍵（同じ鍵で描き直しても、走っている計算を捨てない）
@@ -40,8 +42,9 @@ const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 const RANK_GOLD = { b: 1, i: 0, s: 0 };
 
 // 時間帯ごとの値（helpBand と同じ足し方）を、省いた式で出す。返り値は [aw の b, i, s, sl の b, i, s, day の b, i, s]
-function rankVals(ind, awakeMin, sleepMin) {
-  const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky: SNEAKY }), z = RK.sleepMean(U, ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky: SNEAKY });
+//  条件（稼働時間、常時いつのまに育成）は引数で受け、計算の途中で画面の条件が変わっても混ぜない
+function rankVals(ind, awakeMin, sleepMin, sneaky) {
+  const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky }), z = RK.sleepMean(U, ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky });
   const H = BX.helpBand(bxCtx(), a, z, drawCandsOf(ind), extraHelpsOf(ind));
   return ["aw", "sl", "day"].flatMap((b) => RANK_KS.map((k) => yieldVal(H[b], k, ind)));
 }
@@ -51,14 +54,16 @@ async function rankRun(id) {
   const gen = ++rankGen, tag = busyTake("rank");
   rankBusyKey = key;
   try {
-    const t0 = performance.now(), c = cond(id), [ind] = loadInd(id);
+    // 条件は鍵を作った時点の値に写して使う。cond(id) は画面の操作で書き換わるので、手を離している間に変わると
+    //  相手の後半だけが新しい条件で計算され、古い鍵のまま残る
+    const t0 = performance.now(), c = { ...cond(id) }, sneaky = SNEAKY, [ind] = loadInd(id);
     // 母集団は確定枠なし（0 枠）で作り、値は 1 回だけ出す。確定枠を当てる枠（きのみ）は、同じ相手の重みだけを付け直す（RK.reweight）
     const lead = RK.leadingGold(rowP(id).subskills);
     const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: 0 }), W = 9, n = pop.length;
-    const mine = rankVals(ind, c.awake, c.sleep), vals = Array.from({ length: W }, () => new Float64Array(n)), ws0 = pop.map((m) => m.w);
+    const mine = rankVals(ind, c.awake, c.sleep, sneaky), vals = Array.from({ length: W }, () => new Float64Array(n)), ws0 = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < n; i++) {
-      const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep));
+      const v = RK.withMember(ind, pop[i], (x) => rankVals(x, c.awake, c.sleep, sneaky));
       for (let j = 0; j < W; j++) vals[j][i] = v[j];
       if (performance.now() - tick > 12) {
         await rankLater();
@@ -106,6 +111,11 @@ function rankTop(id, k) { const r = rankMemo.get(rankKey(id)); return RANK_KS.in
 const rankLv = (id, k) => { const t = rankTop(id, k); return t != null ? `${Math.round(rankLevel(t) * 100)}%` : ""; };
 const rankHi = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_HI; };
 const rankTop9 = (id, k) => { const t = rankTop(id, k); return t != null && rankPct(t) >= RANK_TOP; };
+// 産量の枠のボタンの読み上げの名前：枠の名前、値、順位（出ていれば）。中身の文字は絵と重なるので、名前は組み立てて渡す
+function yvName(id, k, label, val) {
+  const t = rankTop(id, k);
+  return `${label} ${val}${t != null ? `、${rankPct(t).toFixed(1)} パーセンタイル` : ""}`;
+}
 function rankPatch(id) {
   for (const el of $("detail")?.querySelectorAll("[data-rank]") ?? []) {
     el.innerHTML = rankHtml(id, el.dataset.rank);
@@ -114,6 +124,7 @@ function rankPatch(id) {
     lv ? yv.style.setProperty("--lv", lv) : yv.style.removeProperty("--lv");
     yv.classList.toggle("hi", rankHi(id, k));
     yv.classList.toggle("top", rankTop9(id, k));
+    yv.setAttribute("aria-label", yvName(id, k, yv.dataset.label, yv.querySelector(":scope > b")?.textContent ?? ""));
   }
   // 開いた枠の評価（20-detail.js の yRate）も、順位が出たら書き直す
   for (const el of $("detail")?.querySelectorAll("[data-rate]") ?? []) {
@@ -127,7 +138,9 @@ function rankPatch(id) {
 // 「?」の中の、輪の色の濃さと %ile の対応と、同じ種族の 1,000 匹のうち何匹がその範囲に入るか（区間は RANK_STEPS と同じ）
 const RANK_BANDS = [[0, 50, "500 匹"], [50, 80, "300 匹"], [80, 90, "100 匹"], [90, 95, "50 匹"], [95, 99, "40 匹"], [99, 99.9, "9 匹"], [99.9, 100, "1 匹"]];
 function rankLegend() {
-  const col = (pct) => `color-mix(in srgb, var(--ok) ${Math.round(rankLevel(100 - pct) * 100)}%, var(--line))`;
+  // 色は今の時間帯の輪の色（detail.css の .yvals の --rk と同じ対応：起床中 --cat3、睡眠中 --cat4、1 日 --ok）
+  const rk = { aw: "--cat3", sl: "--cat4" }[BAND] ?? "--ok";
+  const col = (pct) => `color-mix(in srgb, var(${rk}) ${Math.round(rankLevel(100 - pct) * 100)}%, var(--line))`;
   const rows = RANK_BANDS.map(([a, b, n]) => `<tr><td>${a === 0 ? "50 未満" : b === 100 ? `${a} 以上` : `${a}〜${b}`}</td><td><i style="background:${col(a)}"></i></td><td>${n}</td></tr>`).join("");
   return `輪の色と順位（%ile）の対応。99 以上は輪がきらめき、99.9 は輪が光る<table class="rkl"><tr><th>%ile</th><th>輪の色</th><th>1,000 匹のうち</th></tr>${rows}</table>`;
 }
