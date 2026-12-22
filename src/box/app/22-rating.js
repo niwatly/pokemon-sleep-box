@@ -85,8 +85,8 @@ async function rankRun(id) {
 //  選抜の並び替えにも同じ値を使える）。文字も輪と同じ濃さにする。表記は「99.8 %ile」。替えるときは rankText だけを直す
 // 濃さは %ile の区間ごとに決めた値（式で続けて変えると 90 台の差が見えにくい）。[区間の下の端の %ile, 濃さ]、上から順に当てる
 const RANK_STEPS = [[99, 1], [95, 0.82], [90, 0.65], [80, 0.5], [50, 0.25], [0, 0.05]];
-const rankLevel = (top) => { const pct = 100 - top; return RANK_STEPS.find(([a]) => pct >= a)?.[1] ?? 0.05; };
-const rankPct = (top) => Math.min(99.9, Math.max(0, 100 - top)); // 下から何 %（100 は出さない）
+const rankLevel = (top) => { const pct = rankPct(top); return RANK_STEPS.find(([a]) => pct >= a)?.[1] ?? 0.05; };
+const rankPct = (top) => Math.min(99.9, Math.max(0, Math.round((100 - top) * 10) / 10)); // 下から何 %（小数 1 桁、100 は出さない）。輪の濃さ、きらめき、光もこの出す値で決め、文字と食い違わせない
 const rankText = (pct) => `<b>${pct.toFixed(1)}</b> %ile`;
 // 枠の順位の所（data-rank="<k>"）。計算が済むまでは高さだけを取る（産量の高さを変えない）
 function rankHtml(id, k) {
