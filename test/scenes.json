@@ -8072,7 +8072,7 @@
  },
  {
   "id": "S207",
-  "title": "枠を開いたときだけ、%ile の行の右端に「順位について」の「?」が出る。きのみの枠で押すと、理想個体から数えた順位、輪の色の帯と今の区間の印、比較対象（1 枠目が金の個体なので銅メダルの行も）が出て、低い画面でも収まる",
+  "title": "枠を開いたときだけ、%ile の行の文字の末尾に「順位について」の「?」が出る。きのみの枠で押すと、理想個体から数えた順位、輪の色の帯と今の区間の印、比較対象（1 枠目が金の個体なので銅メダルの行も）が出て、低い画面でも収まる",
   "user": {
    "id": "u_owner",
    "isOwner": true,
@@ -8112,7 +8112,7 @@
  },
  {
   "id": "S208",
-  "title": "睡眠中にスキルの枠の「順位について」の「?」を押すと、「睡眠中の順位は概算」が足され、銅メダルの行は出ず、帯は睡眠中の色",
+  "title": "睡眠中にスキルの枠の「順位について」の「?」を押すと、銅メダルの行は出ず、帯は睡眠中の色",
   "user": {
    "id": "u_owner",
    "isOwner": true,
@@ -8135,7 +8135,7 @@
     "click": "#detail [data-pre=\"rank\"]"
    },
    {
-    "check": "(() => { const d = document.getElementById('pop'), r = d.getBoundingClientRect(), t = d.innerText; return r.top >= 0 && r.bottom <= innerHeight && t.includes('睡眠中の順位は概算') && !t.includes('銅メダル'); })()"
+    "check": "(() => { const d = document.getElementById('pop'), r = d.getBoundingClientRect(), t = d.innerText; return r.top >= 0 && r.bottom <= innerHeight && t.includes('比較対象') && !t.includes('概算') && !t.includes('銅メダル'); })()"
    }
   ],
   "raw": true

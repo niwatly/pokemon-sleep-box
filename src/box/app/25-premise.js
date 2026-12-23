@@ -74,6 +74,5 @@ function rankPre(id) {
   const pos = pct == null ? "" : `<b>理想個体から数えて、1,000 体中 ${Math.max(1, Math.round((100 - pct) * 10)).toLocaleString("ja-JP")} 番目</b>`;
   const vs = ["Lv とスキル Lv は同じ", `せいかくとサブスキルはランダム（サブスキルの出現率：金 ${gold}%、銀 ${silver}%、白 ${white}%）`];
   if (RANK_GOLD[DET] && RK.leadingGold(rowP(id).subskills)) vs.push("銅メダルの効果（1 枠目が金スキル確定）を適用");
-  if (BAND !== "aw") vs.push("睡眠中の順位は概算");
   return { title: "順位について", html: `<p>%ile（パーセンタイル）は、同じ種族、同じ食材配列の中での順位。${pos}</p>${rankBands(pct)}<b>比較対象</b><ul>${vs.map((x) => `<li>${x}</li>`).join("")}</ul>` };
 }

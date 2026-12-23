@@ -60,21 +60,23 @@ html.shoot .app-root { height: auto; overflow: visible; }
 .qb[aria-expanded="true"] { border-color: var(--act); color: var(--act); }
 .qb:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 /* section の見出し（.sh）と組の見出し（.gh）。
-   .sh：いつも card の外。--text-m の太字、高さ 44px（右に chip を置いても押せる大きさ）。右端に件数（small）や操作（.end）。
-     余白は .sh が持つ：上に --space-5（section の間。入れ物の最初の子では 0）、見出しと中身の間は 44px の中の余白だけ（入れ物は見出しの下に隙間を足さない）。
+   .sh：いつも card の外。--text-m の太字、高さは文字で決まる（右のボタンや chip は見出しを高くせず、押せる大きさを上下の余白へはみ出させる）。右端に件数（small）や操作（.end）。
+     余白は .sh が持つ：上に --space-5（section の間。入れ物の最初の子では 0）、見出しと中身の間は見出しの下の内側の --space-2 だけ（入れ物は見出しの下に隙間を足さない）。
      置き場の CSS で余白を上書きしない。
      section を見出しと中身の入れ物（<section><h2 class="sh">…</h2>…</section>）で包んだときも、2 つ目からの入れ物の見出しの上は --space-5（見出しが入れ物の最初の子でも 0 にしない）。
      入れ物を並べる入れ物が隙間（gap）を持つときは、隙間を --gap に書いて使う（gap: var(--gap)）。見出しの上の余白はその分を引き、前の中身との間を合わせて --space-5 にする。
      --gap は受け継がない（中の入れ物に漏れない）。見出しと、見出しを最初の子に持つ入れ物だけが、親の値を受け取る（そのため、その入れ物は自分の隙間を --gap で書かない）
    .gh：section の中の組の頭。--text-s の太字 --ink2、高さ 28px。左に組の絵（16px）、右端に件数（small）。注意の形は .gh.warn（文字を --warn） */
 @property --gap { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.sh { --gap: inherit; display: flex; align-items: center; gap: var(--space-2); min-height: var(--touch); margin: calc(var(--space-5) - var(--gap)) 0 0; font-size: var(--text-m); font-weight: var(--weight-bold); color: var(--ink); }
+.sh { --gap: inherit; display: flex; align-items: center; gap: var(--space-2); padding-bottom: var(--space-2); margin: calc(var(--space-5) - var(--gap)) 0 0; font-size: var(--text-m); font-weight: var(--weight-bold); color: var(--ink); }
+.sh > button, .sh > :is(h2, h3) button { position: relative; margin-block: calc((20px - var(--touch)) / 2); } /* --touch の高さのボタンも、文字の行（20px）より見出しを高くしない。はみ出した所が後ろの中身に隠れて押せなくならないよう、position で上に置く */
 .sh:first-child { margin-top: 0; }
 :not(:first-child):has(> .sh:first-child) { --gap: inherit; }
 :not(:first-child) > .sh:first-child { margin-top: calc(var(--space-5) - var(--gap)); }
 .sh > h2, .sh > h3 { margin: 0; font: inherit; display: inline-flex; align-items: center; gap: 2px; }
 .sh > h2 .qb, .sh > h3 .qb { margin-left: var(--space-2); }
 .sh > small, .sh > .end { margin-left: auto; }
+.sh > .end { position: relative; display: flex; align-items: center; height: 20px; } /* 右端の部品（ボタン、chip）は高さによらず、文字の行の真ん中から上下へ同じだけはみ出す */
 .sh > small { font-size: var(--text-s); font-weight: var(--weight-regular); color: var(--ink3); font-variant-numeric: tabular-nums; }
 .gh { display: flex; align-items: center; gap: var(--space-2); min-height: 28px; margin: 0; font-size: var(--text-s); font-weight: var(--weight-bold); color: var(--ink2); }
 .gh > :is(img, svg) { display: block; flex: none; width: 16px; height: 16px; } /* 組の絵はアイコンと同じ 16px */

@@ -101,10 +101,11 @@ function yRate(id, k) {
   const pct = rankPct(t), odds = pct < 50 ? "下位 50%" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 体に 1 体`;
   return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
-const RANK_Q = `<button class="qb yrq" type="button" data-pre="rank" aria-haspopup="dialog" aria-expanded="false" aria-label="順位について"></button>`;
+// 評価の 1 行の文字の末尾に付ける「?」。枠のボタンの中にはボタンを置けないので、見えない同じ文字を枠の外に重ねて末尾の位置を決める
+const rankQ = (id, k) => `<div class="yrq"><span class="yrate" aria-hidden="true">${yRate(id, k)}</span><button class="qb" type="button" data-pre="rank" aria-haspopup="dialog" aria-expanded="false" aria-label="順位について"></button></div>`;
 function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
-  // 「?」の中身（25-premise.js）。計算の前提は時間帯の切り替えの右、順位についてはこの枠の並びの中の、開いた枠の %ile の行の右端に置く
+  // 「?」の中身（25-premise.js）。計算の前提は時間帯の切り替えの右、順位についてはこの枠の並びの中の、開いた枠の %ile の行の文字の末尾に置く
   PRE.detail = () => detailPre(id); PRE.rank = () => rankPre(id);
   const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open);
   const cell = (o, i) => {
@@ -119,7 +120,7 @@ function resultCells(id) {
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
   const side = open >= 0 ? detSide(id) : "";
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${open >= 0 ? RANK_Q : ""}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${open >= 0 ? rankQ(id, DET) : ""}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };
