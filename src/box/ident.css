@@ -48,13 +48,14 @@ button.idpb .idreg { right: 1px; bottom: 2px; }
 .idhx .sub { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-s); color: var(--ink2); flex-wrap: wrap; margin-top: 2px; }
 .idhx .sub .sptag { margin-left: 0; }
 /* 頭の食材の絵も 16px */
-.idhs { grid-row: 1; grid-column: 3; display: flex; align-items: center; margin-block: -12px -12px; }
+.idhs { grid-row: 1; grid-column: 3; display: flex; align-items: center; margin-block: -4px -20px; } /* 44px の押せる範囲を 1 行目（20px）からはみ出させる。上は面の上の余白（4px）まで、残りは下へ */
+.idhs .kebab { padding-bottom: 16px; } /* 印は 1 行目の縦の真ん中に置く */
 /* 性別と色違い（1 行目の SP の右） */
 .idhx .sp .sxs { display: inline-flex; gap: 4px; flex: none; margin-left: 2px; }
 /* 見出し全体を押して進む：› は右端の列の縦の真ん中。押せる所は見出し全体（::after で広げる） */
 .idnav { grid-row: 1 / 4; grid-column: 3; display: grid; place-items: center; width: var(--touch); margin-right: -14px; height: var(--touch); padding: 0; border: 0; background: none; color: var(--ink3); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .idnav::after { content: ""; position: absolute; inset: -4px; border-radius: var(--radius-part); }
-.idnav:focus-visible { outline: none; } .idnav:focus-visible::after { outline: 2px solid var(--act); outline-offset: 0; }
+.idnav:focus-visible { outline: none; } .idnav:focus-visible::after { outline: 2px solid var(--act); outline-offset: -2px; }
 @media (hover: hover) { .idnav:hover::after { background: color-mix(in srgb, var(--ink) 4%, transparent); } }
 @media (hover: none) { .idnav:active::after { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
 .idnavc { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

@@ -86,7 +86,8 @@ function pieSvg(items, center, label, skimg) {
 //  真ん中は閉じた形の丸の中のスキルの絵を薄く大きく敷き、その上に平均の発動回数。回数の分布は「確率分布 ›」の先
 //  札は「短い言葉 ＋ 数」で、右の端はいつも数（届く相手は言葉の「チームの」「メンバーの」で言い分ける）。札は 2 枚まで
 //  ほかの枠に入る分（エナジー）は、奥に下がった枠（きのみは右上、食材は左上）の真下に、輪郭だけの札で出す（どの枠の分かは位置で分かる）
-const TAG_H = 20, TAG_GAP = 6, TAG_ROW = 230; // 札を横に並べる幅の上限（右下の「確率分布 ›」に掛からない幅）
+const TAG_H = 20, TAG_GAP = 2, TAG_ROW = 230; // 札どうしの間（横に並べても縦に 2 段でも同じ）と、札を横に並べる幅の上限
+const TAG_Y1 = PIE_R - 4, TAG_Y2 = 48; // 札の上の端。1 段は環に重ね、2 段の上の段は円の中の入口「確率分布 ›」（.yside.ymid）の押せる範囲より下から始める
 // 札の言葉（効果の名前と届く相手から）。「チームの」は自分を含む 1 匹ずつ、「メンバーの」は仲間に届く分（合計）
 const FX_SHORT = { "自分のげんきを回復": "自分のげんき", "仲間のげんきを回復": "メンバーのげんき", "げんきを回復|チーム全体で": "メンバーのげんき", "げんきを回復|1 匹あたり": "チームのげんき", "げんきが下がる": "チームのげんき", "仲間のきのみをゲット": "チームのきのみ", "きのみジュースをゲット": "きのみジュース", "おてつだいがすぐに完了|チーム全体で": "メンバーのおてつだい完了", "おてつだいがすぐに完了|ランダムな 1 匹に": "メンバーのおてつだい完了", "おてつだいがすぐに完了|1 匹あたり": "チームのおてつだい完了", "エスパータイプのきのみのエナジーを上げる": "きのみエナジー倍率", "なべの容量を増やす": "なべの容量", "料理の大成功の確率を上げる": "料理大成功の確率", "ゆめのかけらをゲット": "ゆめのかけら", "仲間のアメをゲット": "メンバーのアメ", "その他の食材をゲット": "その他の食材" };
 const TAG_BASE = TAG_H / 2 + 4.3; // 札の文字の下端（札の上の端から。言葉と数の縦の真ん中が札の真ん中に来る）
@@ -115,11 +116,11 @@ function sendTag(side, e) {
 }
 function pieSkill(id, h, ind, img) {
   const tags = skillTags(id, h, ind), snd = skillSends(h, ind), txt = (t) => `${t.w} ${t.v}`, ws = tags.map((t) => tagW(txt(t)));
-  // 2 枚が横に収まらなければ縦に 2 段（下の段が図の下の端に収まるよう、上の段を上げる）
-  const row = ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1) <= TAG_ROW, y0 = PIE_R - 4 - (row ? 0 : TAG_H + 4);
+  // 2 枚が横に収まらなければ縦に 2 段（上の段は入口の下から始め、下の段へ積む。図の下の端に収まる）
+  const row = ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1) <= TAG_ROW, y0 = row ? TAG_Y1 : TAG_Y2;
   let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = (snd.b ? sendTag(1, snd.b) : "") + (snd.i ? sendTag(-1, snd.i) : "");
   tags.forEach((t, i) => {
-    const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + 4);
+    const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + TAG_GAP);
     tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_BASE}">${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
     x += w + TAG_GAP;
   });
