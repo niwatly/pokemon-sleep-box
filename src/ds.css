@@ -69,7 +69,7 @@ html.shoot .app-root { height: auto; overflow: visible; }
    .gh：section の中の組の頭。--text-s の太字 --ink2、高さ 28px。左に組の絵（16px）、右端に件数（small）。注意の形は .gh.warn（文字を --warn） */
 @property --gap { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .sh { --gap: inherit; display: flex; align-items: center; gap: var(--space-2); padding-bottom: var(--space-2); margin: calc(var(--space-5) - var(--gap)) 0 0; font-size: var(--text-m); font-weight: var(--weight-bold); color: var(--ink); }
-.sh :is(button, .tchip) { margin-block: calc((20px - var(--touch)) / 2); } /* --touch の高さのボタンも、文字の行（20px）より見出しを高くしない */
+.sh :is(button, .tchip) { position: relative; margin-block: calc((20px - var(--touch)) / 2); } /* --touch の高さのボタンも、文字の行（20px）より見出しを高くしない。はみ出した所が後ろの中身に隠れて押せなくならないよう、position で上に置く */
 .sh:first-child { margin-top: 0; }
 :not(:first-child):has(> .sh:first-child) { --gap: inherit; }
 :not(:first-child) > .sh:first-child { margin-top: calc(var(--space-5) - var(--gap)); }
