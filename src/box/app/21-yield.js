@@ -87,6 +87,7 @@ function pieSvg(items, center, label, skimg) {
 const TAG_H = 20, TAG_GAP = 6, TAG_ROW = 230; // 札を横に並べる幅の上限（右下の「確率分布 ›」に掛からない幅）
 // 札の言葉（効果の名前と届く相手から）。「チームの」は自分を含む 1 匹ずつ、「メンバーの」は仲間に届く分（合計）
 const FX_SHORT = { "自分のげんきを回復": "自分のげんき", "仲間のげんきを回復": "メンバーのげんき", "げんきを回復|チーム全体で": "メンバーのげんき", "げんきを回復|1 匹あたり": "チームのげんき", "げんきが下がる": "チームのげんき", "仲間のきのみをゲット": "チームのきのみ", "きのみジュースをゲット": "きのみジュース", "おてつだいがすぐに完了|チーム全体で": "メンバーのおてつだい完了", "おてつだいがすぐに完了|ランダムな 1 匹に": "メンバーのおてつだい完了", "おてつだいがすぐに完了|1 匹あたり": "チームのおてつだい完了", "エスパータイプのきのみのエナジーを上げる": "きのみエナジー倍率", "なべの容量を増やす": "なべの容量", "料理の大成功の確率を上げる": "料理大成功の確率", "ゆめのかけらをゲット": "ゆめのかけら", "仲間のアメをゲット": "メンバーのアメ", "その他の食材をゲット": "その他の食材" };
+const TAG_BASE = TAG_H / 2 + 4.3; // 札の文字の下端（札の上の端から。言葉と数の縦の真ん中が札の真ん中に来る）
 const tagW = (t) => [...t].reduce((w, c) => w + (c.charCodeAt(0) > 0xff ? 12 : 7), 0) + 14; // 札の幅の見積もり（--text-xs の全角 12px、半角 7px と左右の内側）
 function skillTags(id, h, ind) {
   const f = fxOf(ind), out = [];
@@ -105,10 +106,10 @@ function skillSends(h, ind) {
   const ie = Object.entries(h.skKind ?? {}).reduce((t, [k, q]) => t + q * ingE(k), 0);
   return { b: feed.b && be >= 0.5 ? be : 0, i: feed.i && ie >= 0.5 ? ie : 0 };
 }
-const SEND_X = 168, SEND_Y = -50; // 奥の枠（開いた枠の輪の真ん中から (±160, -80)、YSPIN）の真下に札の端をそろえる
+const SEND_X = 168, SEND_Y = -50; // 奥の枠（開いた枠の輪の真ん中から (±144, -80)、YSPIN）の真下に置き、札の端を枠の端とほぼそろえる
 function sendTag(side, e) {
   const t = `エナジー +${fmtE(e)}`, w = tagW(t), x = side > 0 ? SEND_X - w : -SEND_X;
-  return `<g class="stag off"><rect x="${x}" y="${SEND_Y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${x + w / 2}" y="${SEND_Y + TAG_H / 2 + 1}">エナジー <tspan class="sv">+${fmtE(e)}</tspan></text></g>`;
+  return `<g class="stag off"><rect x="${x}" y="${SEND_Y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${x + w / 2}" y="${SEND_Y + TAG_BASE}">エナジー <tspan class="sv">+${fmtE(e)}</tspan></text></g>`;
 }
 function pieSkill(id, h, ind, img) {
   const tags = skillTags(id, h, ind), snd = skillSends(h, ind), txt = (t) => `${t.w} ${t.v}`, ws = tags.map((t) => tagW(txt(t)));
@@ -117,7 +118,7 @@ function pieSkill(id, h, ind, img) {
   let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = (snd.b ? sendTag(1, snd.b) : "") + (snd.i ? sendTag(-1, snd.i) : "");
   tags.forEach((t, i) => {
     const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + 4);
-    tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_H / 2 + 1}">${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
+    tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_BASE}">${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
     x += w + TAG_GAP;
   });
   const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
@@ -148,7 +149,7 @@ function framePie(id, k, h, ind, ctx, kinds) {
 //  面を丸ごと描き直すので、描き直す前の形（輪の真ん中の位置と幅、薄さ、輪の向き）を取っておき、輪に沿って今の形まで動かす。動きを減らす設定では動かさない
 //  長さはデザインシステムの例外の 0.35 秒（YSPIN_MS。回る道筋を目で追えるように）
 const YSPIN_MS = 350;
-const YSPIN = { ax: 185, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±160, -80)。円グラフの左右の量の列の上の隅に置く
+const YSPIN = { ax: 166, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±144, -80)。幅 360px の画面でも輪が端から 16px 空く。円グラフの左右の量の列の上の隅に置く
 let YROT = null; // 輪の向き（度）。前の向きから近い方へ回して持つ（回る向きを短い方にする）
 function yRotFor(n, open) {
   const step = 360 / n;

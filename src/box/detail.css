@@ -62,7 +62,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .ywork.slider { grid-template-columns: max-content minmax(0, 1fr) auto; border-top: 0; color: var(--ink2); } .ywork.slider input { height: var(--touch); }
 .ywork b { color: var(--ink); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; } .ywork b.chg { color: var(--act); } /* 1日の稼働時間の、中立と違う時間（仮定の印） */
 .ywork .wt { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); } .ywork .wt > span { display: inline-flex; align-items: center; gap: 4px; }
-.cnd { display: grid; } /* section の見出しと card の間は .sh の高さの中の余白だけ */
+.cnd { display: grid; } /* section の見出しと card の間は .sh の下の余白だけ */
 .lvrow { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-3); font-size: var(--text-s); }
 .lvrow .pl { color: var(--ink2); }
 .lvrow .seg2 { display: flex; } .lvrow .seg2 button { flex: 1 1 0; min-width: 0; } /* 計算レベルの segmented button は幅いっぱいに等分 */
@@ -72,7 +72,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 /* 条件の組（シミュレーション設定と育成計画の設定）：組の見出しの下に chip を折り返して並べる */
 .lvbody { display: grid; gap: var(--space-2); }
 .lvsw { display: grid; min-width: 0; min-height: 0; overflow: clip; margin-inline: calc(-1 * var(--space-3)); } .lvsw > .lvp { grid-area: 1 / 1; display: grid; gap: var(--space-2); align-content: start; min-width: 0; padding-inline: var(--space-3); } .lvsw > .lvp[inert] { visibility: hidden; height: 0; min-width: 0; min-height: 0; overflow: clip; } /* シミュレーション設定とレベリングの中身を重ねる。横に滑らせるときはカードの端で切る。隠れた方は高さを持たず、card は見えている方の高さ */
-.sech h3 { display: flex; align-items: center; gap: 2px; } .lvtg { display: grid; place-items: center; width: var(--touch); height: var(--touch); margin-block: -6px; padding: 4px; background-clip: content-box; border: 0; border-radius: 50%; background-color: transparent; color: var(--ink2); cursor: pointer; -webkit-tap-highlight-color: transparent; } /* シミュレーション設定とレベリングの切り替えのアイコンボタン（見出しのすぐ右） */
+.sech h3 { display: flex; align-items: center; gap: 2px; } .lvtg { display: grid; place-items: center; width: var(--touch); height: var(--touch); padding: 4px; background-clip: content-box; border: 0; border-radius: 50%; background-color: transparent; color: var(--ink2); cursor: pointer; -webkit-tap-highlight-color: transparent; } /* シミュレーション設定とレベリングの切り替えのアイコンボタン（見出しのすぐ右） */
 .lvtg svg { width: 22px; height: 22px; fill: currentColor; } /* swap_horiz */
 /* 押せる大きさは 44px、見える丸は 36px。選んでいる状態は持たない */
 .lvt { display: inline-grid; } .lvt > span { grid-area: 1 / 1; } .lvt > [aria-hidden="true"] { visibility: hidden; } /* 2 つの見出しを重ね、長い方の幅を取る。切り替えても切り替えのアイコンの位置が動かない */ .lvtg:focus-visible { outline: 2px solid var(--act); outline-offset: -2px; }
@@ -121,6 +121,7 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .ypie image { transform-box: fill-box; transform-origin: center; } .ypie .pbg { opacity: .12; } /* スキルの分布の真ん中に薄く敷くスキルの絵 */
 .ypie .stag rect { fill: var(--tint); } .ypie .stag text { font-size: var(--text-xs); font-weight: var(--weight-medium); fill: var(--ink2); } .ypie .stag .sv { font-weight: var(--weight-bold); fill: var(--ink); } .ypie .stag .ypie .stag.off rect { fill: var(--surface); stroke: var(--line); stroke-width: var(--hairline); } /* スキルの枠の得るものの札（tag の地・文字・角丸を写す）。輪郭だけの札は奥の枠（きのみ・食材）に入る分で、その枠の真下に置く */
 .ypie text { text-anchor: middle; dominant-baseline: middle; font-variant-numeric: tabular-nums; }
+.ypie .stag :is(text, tspan) { dominant-baseline: alphabetic; } /* 札の言葉と数は、同じ下端の y で縦の真ん中にそろえる（TAG_BASE）。Safari は text の dominant-baseline を tspan に受け継がず、数だけが上にずれる */
 .ypie .pq { font-size: 12px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pu { font-size: 9px; font-weight: var(--weight-medium); fill: var(--ink2); }
 .ypie .pq.pl { text-anchor: start; font-size: 16px; dominant-baseline: alphabetic; } .ypie .pq.pl .pu { font-size: 12px; dominant-baseline: alphabetic; } /* 単位は数の下端にそろえる */ .ypie .pq.pz { fill: var(--ink3); } .ypie .pq.pl.pr { text-anchor: end; } .yv.top .ypie .pring { animation: yglow 1.6s ease-in-out infinite; } .ypie .pc1 { font-size: 22px; font-weight: var(--weight-bold); fill: var(--ink); } .ypie .pc2 { font-size: 10px; fill: var(--ink2); }
 /* 評価：小さな順位の輪、%ile、○体に 1 体。色は輪と同じ濃さ。99 %ile 以上は輪の周りの星がきらめく */
