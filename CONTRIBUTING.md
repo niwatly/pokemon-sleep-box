@@ -44,7 +44,7 @@ upstream（このリポジトリ、niwatly/pokemon-sleep-box）の main で版�
 7. 版を上げる Pull Request は、開発者に頼まれたときだけ Claude が作る
 8. 版を上げる Pull Request は、`VERSION` だけを変える
 9. 開発者が「試したい」と言ったら PATCH を上げる
-10. 開発者が確かめて「出して」と言ったら MINOR を上げ、PATCH を 0 に戻す。**戻せない**：merge するとすべてのボックスのアップデートの取り先になり、取り下げられない
+10. 開発者が確かめて「出して」と言ったら MINOR を上げ、PATCH を 0 に戻す。**戻せない**：merge するとすべてのボックスのアップデートの取り先になり、取り下げられない。stable を進めるまでがひと続きの作業で、`git ls-remote origin refs/heads/stable 'refs/tags/v<版>'` の 2 行の commit が同じになったら完了とする。違えば規則 2 の最後のとおりに stable を進める
 11. 安定版でボックスが壊れていたら、その直しは次の MINOR で届ける
 12. 個体のデータの形（`user/` の JSON の項目の増減か意味の変化）が変わる変更は、ほかの利用者には安定版で届ける
 13. MINOR か MAJOR を上げる Pull Request と、`scripts/fetch-img.mjs` か `public/img/index.json` を変える Pull Request は、merge の前に開発者に配信の側を整えてもらう（[ゲームの絵の配信](#ゲームの絵の配信)）
