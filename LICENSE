@@ -32,7 +32,7 @@ SOFTWARE.
   - 種族と進化（species.json、evolution.json）と、きのみの名前とエナジーとスキルのエナジー（calc/js/energy.js）とスキルの効果の量（calc/js/effects.js）：nitoyon「Calc Tools for Pokémon Sleep」（https://github.com/nitoyon/pokesleep-tool）。
     MIT の条件に従い、著作権の表示と許諾の全文を下に置く
   - スキルの効果の量のうち、ナイトメアでげんきが下がる量とつきのひかりが仲間に届く確率（calc/js/effects.js）：ポケモンスリープ攻略・検証 Wiki（https://wikiwiki.jp/poke_sleep/）
-  - 料理と食材（meals.json、ingredients.json）とメインスキルの確率：RaenonX「ポケスリ攻略ツール」（https://pks.raenonx.cc/）
+  - 料理と食材（meals.json、ingredients.json）とメインスキルの確率と、せいかくの補正とばけのかわの大成功の確率（calc/js/uc1.js）と、サブスキルの色の出現率（calc/js/rating.js）：RaenonX「ポケスリ攻略ツール」（https://pks.raenonx.cc/）
 
 ---
 

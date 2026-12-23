@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180">
+<title>おてつだいの計算の流れ</title>
+<style>
+text{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;fill:#1b1d22}
+.b,.bg{font-size:31px;font-weight:700}.bg{fill:#6d7078}
+.s{font-size:25px;font-weight:500;fill:#50545c}.ls,.ln{font-size:25px;font-weight:700;fill:#c2185b}.ln{fill:#6d7078}.pt{font-size:25px;font-weight:700;fill:#fff}
+.bx{fill:#fff;stroke:#1b1d22;stroke-width:2.5}.bs{fill:#fde7ef;stroke:#c2185b;stroke-width:2.5}.bn{fill:#fff;stroke:#8b8e95;stroke-width:2.5;stroke-dasharray:9 7}.pill{fill:#3b4db5;stroke:#fff;stroke-width:3}
+.ar,.ax,.as,.no,.halo{fill:none}.ar{stroke:#6d7078;stroke-width:3}.ax{stroke:#a9abb0;stroke-width:3}.as{stroke:#c2185b;stroke-width:3.5}.no{stroke:#8b8e95;stroke-width:3;stroke-dasharray:9 7}.dv{stroke:#cfd0d3;stroke-width:2}.halo{stroke:#fff;stroke-width:10}
+</style>
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6d7078"/></marker><marker id="ms" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2185b"/></marker><marker id="mn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8b8e95"/></marker></defs>
+<rect x="4" y="4" width="1072" height="1172" rx="24" fill="#fff" stroke="#d0d7de" stroke-width="1.5"/>
+<g transform="translate(0 -150)">
+<path class="ax" d="M56 470 V1206" marker-end="url(#m)"/><rect x="38" y="688" width="36" height="296" fill="#fff"/>
+<text x="56" y="718" class="s" text-anchor="middle">下</text>
+<text x="56" y="743.5" class="s" text-anchor="middle">ほ</text>
+<text x="56" y="769" class="s" text-anchor="middle">ど</text>
+<text x="56" y="794.5" class="s" text-anchor="middle">計</text>
+<text x="56" y="820" class="s" text-anchor="middle">算</text>
+<text x="56" y="845.5" class="s" text-anchor="middle">の</text>
+<text x="56" y="871" class="s" text-anchor="middle">仮</text>
+<text x="56" y="896.5" class="s" text-anchor="middle">定</text>
+<text x="56" y="922" class="s" text-anchor="middle">が</text>
+<text x="56" y="947.5" class="s" text-anchor="middle">多</text>
+<text x="56" y="973" class="s" text-anchor="middle">い</text>
+<path class="ar" d="M400 300 V334" marker-end="url(#m)"/>
+<path class="ar" d="M400 430 V464" marker-end="url(#m)"/>
+<path class="ar" d="M700 500 H786" marker-end="url(#m)"/>
+<path class="ar" d="M250 556 V731" marker-end="url(#m)"/>
+<path class="ar" d="M550 556 V731" marker-end="url(#m)"/>
+<path class="ar" d="M250 815 V849" marker-end="url(#m)"/>
+<path class="ar" d="M550 815 V849" marker-end="url(#m)"/>
+<path class="ar" d="M250 943 V997" marker-end="url(#m)"/>
+<path class="no" d="M550 943 V997" marker-end="url(#mn)"/>
+<path class="no" d="M250 1095 V1129" marker-end="url(#mn)"/>
+<path class="no" d="M550 1095 V1129" marker-end="url(#mn)"/>
+<path class="ar" d="M862 566 V651" marker-end="url(#m)"/>
+<path class="as" d="M911 738 V1109" marker-end="url(#ms)"/>
+<path class="as" d="M911 782 H704" marker-end="url(#ms)"/>
+<text x="810" y="772" class="ls" text-anchor="middle">数に足す</text>
+<path class="no" d="M911 905 H704" marker-end="url(#mn)"/>
+<text x="810" y="895" class="ln" text-anchor="middle">きのみゾーン</text>
+<path class="no" d="M911 1050 H704" marker-end="url(#mn)"/>
+<text x="810" y="1040" class="ln" text-anchor="middle">鍋と大成功</text>
+<path class="halo" d="M640 970 H345"/>
+<path class="as" d="M911 970 H340 V997" marker-end="url(#ms)"/>
+<text x="896" y="960" class="ls" text-anchor="end">スキルのエナジー</text>
+<path class="no" d="M790 696 H745 V530 H704" marker-end="url(#mn)"/>
+<text x="757" y="617" class="ln" text-anchor="start">げんき</text>
+<path class="no" d="M938 655 V570" marker-end="url(#mn)"/>
+<text x="949" y="602" class="ln" text-anchor="start">発動を</text>
+<text x="949" y="632" class="ln" text-anchor="start">増やす</text>
+<rect class="bx" x="100" y="176" width="932" height="124" rx="16"/>
+<text x="566" y="214" class="b" text-anchor="middle">入力</text>
+<text x="566" y="250" class="s" text-anchor="middle">個体：種族、Lv、せいかく、サブスキル、食材配列、スキル Lv</text>
+<text x="566" y="284" class="s" text-anchor="middle">条件：稼働時間、おてつだいボーナスなど</text>
+<rect class="bx" x="100" y="338" width="932" height="92" rx="16"/>
+<text x="566" y="377" class="b" text-anchor="middle">個体の性能<tspan class="s">（おてつだいの間ずっと変わらない）</tspan></text>
+<text x="566" y="412" class="s" text-anchor="middle">おてつだい時間、食材確率、スキル確率、きのみの個数、所持数の上限</text>
+<rect class="bx" x="100" y="468" width="600" height="88" rx="16"/>
+<text x="400" y="506" class="b" text-anchor="middle">おてつだいの回数</text>
+<path class="dv" d="M400 518 V546"/>
+<text x="250" y="541" class="s" text-anchor="middle">きのみを持ってきた回</text>
+<text x="550" y="541" class="s" text-anchor="middle">食材を持ってきた回</text>
+<rect class="bs" x="790" y="468" width="242" height="98" rx="16"/>
+<text x="911" y="508" class="b" text-anchor="middle">スキルの</text>
+<text x="911" y="546" class="b" text-anchor="middle">発動回数</text>
+<rect x="956" y="443" width="72" height="38" rx="19" class="pill"/>
+<text x="992" y="471" class="pt" text-anchor="middle">順位</text>
+<rect class="bs" x="790" y="655" width="242" height="83" rx="16"/>
+<text x="911" y="692" class="b" text-anchor="middle">スキルの効果</text>
+<text x="911" y="725" class="s" text-anchor="middle">種類と Lv で決まる</text>
+<rect class="bx" x="100" y="735" width="600" height="80" rx="16"/>
+<path class="dv" d="M400 745 V805"/>
+<text x="250" y="786" class="b" text-anchor="middle">きのみの数</text>
+<text x="550" y="786" class="b" text-anchor="middle">食材の数</text>
+<rect class="bx" x="100" y="853" width="600" height="90" rx="16"/>
+<path class="dv" d="M400 863 V933"/>
+<text x="250" y="909" class="b" text-anchor="middle">きのみのエナジー</text>
+<text x="550" y="909" class="b" text-anchor="middle">食材のエナジー</text>
+<rect x="624" y="828" width="72" height="38" rx="19" class="pill"/>
+<text x="660" y="856" class="pt" text-anchor="middle">順位</text>
+<rect class="bx" x="100" y="1001" width="280" height="94" rx="16"/>
+<text x="240" y="1046" class="b" text-anchor="middle">きのみ＋スキル</text>
+<text x="240" y="1081" class="b" text-anchor="middle">のエナジー</text>
+<rect x="112" y="976" width="72" height="38" rx="19" class="pill"/>
+<text x="148" y="1004" class="pt" text-anchor="middle">順位</text>
+<rect class="bn" x="420" y="1001" width="280" height="94" rx="16"/>
+<text x="560" y="1059" class="bg" text-anchor="middle">料理のエナジー</text>
+<rect class="bn" x="100" y="1133" width="600" height="76" rx="16"/>
+<text x="400" y="1182" class="bg" text-anchor="middle">合計エナジー</text>
+<rect class="bs" x="790" y="1113" width="242" height="178" rx="16"/>
+<text x="911" y="1150" class="b" text-anchor="middle">エナジーに</text>
+<text x="911" y="1184" class="b" text-anchor="middle">ならないもの</text>
+<text x="911" y="1218" class="s" text-anchor="middle">ゆめのかけら</text>
+<text x="911" y="1247" class="s" text-anchor="middle">アメ</text>
+<text x="911" y="1276" class="s" text-anchor="middle">きのみジュースなど</text>
+<rect x="48" y="1225" width="72" height="38" rx="19" class="pill"/>
+<text x="84" y="1253" class="pt" text-anchor="middle">順位</text>
+<text x="136" y="1253" class="s" text-anchor="start">種族の中の順位を出す数</text>
+<path class="as" d="M50 1290 H114" marker-end="url(#ms)"/>
+<text x="136" y="1299" class="s" text-anchor="start">スキルの効果</text>
+<path class="no" d="M320 1290 H384" marker-end="url(#mn)"/>
+<text x="406" y="1299" class="s" text-anchor="start">この計算では数えないもの</text>
+</g>
+</svg>

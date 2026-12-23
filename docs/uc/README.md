@@ -20,13 +20,16 @@ UC6（ゲームのデータの更新）は開発側の作業で、利用者の�
 
 ## 計算の部品の置き場
 
-計算は `calc/js/` にあり、ページ（`src/box/app/`）とコマンド（`scripts/pokesleep.mjs`）の両方が同じファイルを読む。
+計算は `calc/js/` にあり、ページ（`src/box/app/`）とコマンド（`scripts/pokesleep.mjs`）の両方が同じファイルを読む。おてつだいの産量の計算の中身は[おてつだいの計算モデル](../calc-helping.md)、順位の計算の中身は[種族の中の順位の計算](../calc-rank.md)にある。
 
 表：計算の部品
 
 | ファイル | 中身 | 使う UC |
 |---|---|---|
 | `calc/js/uc1.js` | おてつだいの状態を追う計算、個体のステータス | UC1、UC5、UC7 |
+| `calc/js/energy.js` | きのみ、食材、スキルのエナジーへの換算 | UC1 |
+| `calc/js/effects.js` | エナジーにしないスキルの効果の量 | UC1 |
+| `calc/js/rating.js` | 種族の中の順位（%ile） | UC1 |
 | `calc/js/resolver.js` | 個体の指定から計算に使う個体を作る（解決層） | すべて |
 | `calc/js/box.js` | 画面の条件で個体を作る、時間帯の産量、ゆめのかけらの量、レベリングの結果、系統、反映待ちの束の重ね方 | UC1、UC3、UC7、UC2 |
 | `calc/js/growth.js` | EXP、アメ、ゆめのかけら、睡眠とおひるね島の日数 | UC3、UC4 |
