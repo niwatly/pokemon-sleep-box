@@ -1,8 +1,9 @@
 /* 個体情報の面。選び方はすべて .info の中。build が囲いの後に足す（src/box.html の <!-- @info-css -->）。
    ゲームの個体の画面の形と並びを写し、縦だけ詰める。色はデザインシステムのトークンだけ。
-   行は 44px で固定（鍵の札は行の中に重ね、中身で高さを変えない）。余白は 3 段：節の間 24px、見出しと中身 8px、行どうし 0 */
+   行は 44px で固定（鍵の札は行の中に重ね、中身で高さを変えない）。余白は 3 段：節の間 24px（頭の下の線のすぐ後だけ 12px）、見出しと中身 8px、行どうし 0 */
 .info { display: grid; --gap: var(--space-5); gap: var(--gap); grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .info .ihd { display: grid; gap: var(--space-2); }
+.info > .ihd + .isec { margin-top: calc(var(--space-3) - var(--gap)); } /* 頭の下の線がもう区切っているので、最初の節の上だけ 12px */
 /* アメと あと EXP（.ims）は値の並び。 アメと あと EXP は、おてつだいの面のステータスの帯（.slim）と同じ形 */
 .info .isec { display: grid; } .info .isec > .isubs { margin-top: var(--space-2); } /* 見出しと中身の間は .sh の下の余白だけ */
 .info .irows { display: grid; }
