@@ -115,7 +115,8 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv[aria-expanded="true"] .ypw { opacity: 1; visibility: visible; }
 .yv .yrt { display: none; }
 .yv[aria-expanded="true"] .yrt { display: flex; align-items: center; justify-content: center; height: 24px; margin-bottom: -18px; position: relative; z-index: 1; } /* 評価の 1 行は円グラフの上 */
-.yrq { position: absolute; top: var(--space-2); left: calc(50% + 92px); z-index: 4; } /* 「順位について」の「?」。評価の 1 行の右端（文字の長さで動かさない） */
+.yrq { position: absolute; top: var(--space-2); left: 50%; translate: -50% 0; z-index: 4; pointer-events: none; } /* 「順位について」の「?」。評価の 1 行と同じ文字を見えないまま重ね、その末尾に付ける */
+.yrq > .yrate { visibility: hidden; } .yrq > .qb { position: absolute; top: 0; left: calc(100% + var(--space-2)); pointer-events: auto; } .yrq > .yrate:empty + .qb { left: -8px; } /* 順位が出るまでは行の真ん中に置く */
 .yside { position: absolute; right: var(--space-2); bottom: 0; z-index: 4; } /* 開いた枠の右の入口（「食材活用 ›」など）は図の右下 */
 .yside.ymid { right: auto; bottom: auto; left: 50%; top: calc(var(--space-1) + 10px + 100px + 14px); translate: -50% 0; } /* 食材の枠の「食材活用 ›」とスキルの枠の「確率分布 ›」は円の真ん中の値の下 */
 .ypie image { transform-box: fill-box; transform-origin: center; } .ypie .pbg { opacity: .12; } /* スキルの分布の真ん中に薄く敷くスキルの絵 */
