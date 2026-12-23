@@ -8139,5 +8139,29 @@
    }
   ],
   "raw": true
+ },
+ {
+  "id": "S209",
+  "title": "スキルで得るものの札が 2 枚の個体（らちこ）でスキルの枠を開く：札は縦に 2 段で、「確率分布 ›」の押せる範囲に掛からない",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p002\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "check": "(() => { const b = document.querySelector('#detail .yside.ymid .drill').getBoundingClientRect(), t = [...document.querySelectorAll('#detail .yv[aria-expanded=\"true\"] .stag:not(.off) rect')].map((e) => e.getBoundingClientRect()), g = document.querySelector('#detail .yv[aria-expanded=\"true\"] .ypie').getBoundingClientRect(); return t.length === 2 && t[0].top >= b.bottom && t[1].top >= t[0].bottom && t[1].bottom <= g.bottom; })()"
+   }
+  ]
  }
 ]
