@@ -8,7 +8,7 @@
 /* 食材活用の入れ物。
    幅と高さは前の iframe と同じ：面の左右の余白の外まで広げ（中の #app が左右 16px の余白を持つ）、高さは面の高さ（帯の 44px を除く）から上下の余白を引いた分。
    中の一覧（#uc5list）だけが縦にスクロールし、面はスクロールしない。描き終える（data-ready）までは隠し、--duration で薄く現す */
-.uc5w > .uc5 { display: block; box-sizing: border-box; width: calc(100% + 2 * var(--space-4)); margin: 0 calc(-1 * var(--space-4)); height: calc(var(--app-h) - var(--touch) - 2 * var(--space-3)); min-width: 0; min-height: 0; overflow: clip; transition: opacity var(--duration) ease-out; }
+.uc5w > .uc5 { display: block; box-sizing: border-box; width: calc(100% + 2 * var(--space-4)); margin: 0 calc(-1 * var(--space-4)); height: calc(var(--app-h) - var(--touch) - var(--space-1) - var(--space-3)); min-width: 0; min-height: 0; overflow: clip; transition: opacity var(--duration) ease-out; }
 .uc5w > .uc5:not([data-ready]) { opacity: 0; pointer-events: none; }
 .uc5w:has(> .uc5[data-ready]) > .loading { display: none; }
 html.shoot .uc5w > .uc5 { height: calc(100vh - 56px); }
