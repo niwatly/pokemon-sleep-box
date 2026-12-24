@@ -1,4 +1,4 @@
-// 「画像で保存」（src/box/app/56-card.js）：個体情報の「⋮」から、個体とおてつだいを 1 枚の PNG にして能力 downloads に渡す。
+// 「画像で保存」（src/box/app/56-card.js）：おてつだいを開いて歯車のメニューから、個体とおてつだいを 1 枚の PNG にして能力 downloads に渡す。
 //   node --test test/box-card.test.mjs
 // 入力は固定したデータの控え（test/fixtures/db）。CARD_OUT=<フォルダ> を付けると、作った画像をそこに書く（見た目を目で確かめるとき）
 import { test } from "node:test";
@@ -26,8 +26,7 @@ async function withInfo({ downloads, id = "p001", before = async () => {} }, f) 
     await idle();
     await p.click(`.tile[data-id="${id}"]`); await idle();
     await before(p, idle);
-    await p.click('[data-act="info"]'); await idle();
-    await p.click("#growth .info [data-cmenu]");
+    await p.click("#gear");
     await f(p, idle);
     assert.deepEqual([...new Set(errors)], [], "コンソールとページのエラー");
   } finally { await browser.close(); }
@@ -40,6 +39,9 @@ const saved = (p) => p.evaluate(async () => {
   const b = new Uint8Array(await f.data.arrayBuffer()); let s = ""; for (const x of b) s += String.fromCharCode(x);
   return { name: f.filename, type: f.data.type, w: im.width, h: im.height, corner: [d[0], d[1], d[2]], colors: colors.size, b64: btoa(s) };
 });
+// 作った画像の中の文字を確かめるため、画像に渡す SVG を控える
+const spySvg = (p) => p.evaluate(() => { const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src"); Object.defineProperty(HTMLImageElement.prototype, "src", { ...d, set(v) { if (v.startsWith("data:image/svg+xml;charset")) window.__SVG__ = decodeURIComponent(v.slice(v.indexOf(",") + 1)); d.set.call(this, v); } }); });
+const svgText = (p) => p.evaluate(() => { const d = new DOMParser().parseFromString(window.__SVG__, "image/svg+xml"); return { text: d.querySelector("foreignObject").textContent, blob: /(src|href)="(blob:|img\/)/.test(window.__SVG__) }; });
 const out = (name, r) => { if (process.env.CARD_OUT) writeFileSync(join(process.env.CARD_OUT, `${name}.png`), Buffer.from(r.b64, "base64")); };
 
 test("build：固定したデータ", () => {
@@ -49,15 +51,15 @@ test("build：固定したデータ", () => {
 
 test("保存できない画面では、メニューに「画像で保存」を出さない", { timeout: 120000 }, async () => {
   await withInfo({ downloads: null }, async (p) => {
-    assert.equal(await p.locator('#cmenu [data-cm="img"]').count(), 0);
-    assert.ok(await p.locator('#cmenu [data-cm="reg"]').count());
+    assert.equal(await p.locator('#cmenu [data-act="img"]').count(), 0);
+    assert.ok(await p.locator('#cmenu [data-act="bulk"]').count());
   });
 });
 
 test("画像を見せてから保存し、幅 1200px のダークの PNG を渡す。おてつだいの面は変わらない", { timeout: 120000 }, async () => {
   await withInfo({ downloads: {} }, async (p, idle) => {
     const text = () => p.evaluate(() => document.getElementById("detail").textContent), before = await text();
-    await p.click('#cmenu [data-cm="img"]');
+    await p.click('#cmenu [data-act="img"]');
     assert.ok(await p.locator('#carddlg [data-card="ok"]').isDisabled(), "作り終えるまでは押せない");
     await idle();
     await p.waitForSelector("#carddlg img");
@@ -80,22 +82,33 @@ test("仮定の Lv と条件、1 日の時間帯でも作れ、違う条件を�
     await p.click("#detail [data-mint]"); await idle();
     await p.click('#detail [data-band="aw"]'); await idle();
     await p.locator('#detail [data-clv]:not([disabled])').last().click(); await idle();
-    // 作った画像の中の文字を確かめるため、canvas に渡す前の SVG を控える
-    await p.evaluate(() => { const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src"); Object.defineProperty(HTMLImageElement.prototype, "src", { ...d, set(v) { if (v.startsWith("data:image/svg+xml;charset")) window.__SVG__ = decodeURIComponent(v.slice(v.indexOf(",") + 1)); d.set.call(this, v); } }); });
+    await spySvg(p);
   } }, async (p, idle) => {
-    await p.click('#cmenu [data-cm="img"]'); await idle();
+    await p.click('#cmenu [data-act="img"]'); await idle();
     await p.click('#carddlg [data-card="ok"]');
     out("cond", await saved(p));
-    const t = await p.evaluate(() => { const d = new DOMParser().parseFromString(window.__SVG__, "image/svg+xml"); return { text: d.querySelector("foreignObject").textContent, blob: /(src|href)="(blob:|img\/)/.test(window.__SVG__) }; });
+    const t = await svgText(p);
     for (const x of ["Lv.51 → Lv.", "で計算", "起床中", "睡眠中", "いいキャンプチケット", "真っ白ミント"]) assert.ok(t.text.includes(x), `${x} が画像にある`);
     assert.ok(!/SP /.test(t.text), "仮定の Lv では SP を出さない"); assert.ok(!t.blob, "絵はどれも埋めてある");
   });
 });
 
+test("産量の枠を開いていれば、画像にも内訳の円グラフが入る", { timeout: 240000 }, async () => {
+  for (const [id, det, has] of [["p001", "i", "個"], ["p002", "b", "個"], ["p001", "s", "回（平均）"]]) {
+    await withInfo({ downloads: {}, id, before: async (p, idle) => { await p.click(`#detail [data-det="${det}"]`); await idle(); await spySvg(p); } }, async (p, idle) => {
+      await p.click('#cmenu [data-act="img"]'); await idle();
+      await p.click('#carddlg [data-card="ok"]');
+      out(`open-${id}-${det}`, await saved(p));
+      const { text } = await svgText(p);
+      assert.ok(text.includes(has), `${det} の内訳`); assert.ok(!/食材活用|確率分布/.test(text), "入口は載せない");
+    });
+  }
+});
+
 test("保存に失敗したら理由を出し、利用者がやめたときは何も言わない", { timeout: 120000 }, async () => {
   for (const [code, msg] of [["host_unavailable", "ブラウザでボックスを開く"], ["declined", null]]) {
     await withInfo({ downloads: { fail: code } }, async (p, idle) => {
-      await p.click('#cmenu [data-cm="img"]'); await idle();
+      await p.click('#cmenu [data-act="img"]'); await idle();
       await p.click('#carddlg [data-card="ok"]');
       await p.waitForSelector('#carddlg [data-card="ok"]:not([disabled])');
       const w = p.locator("#carddlg .warn");

@@ -1,5 +1,5 @@
 /* 「画像で保存」（src/box/app/56-card.js）。.shcard は画像の中身（画面には出さない）、.shdlg は画像を見せるダイアログ */
-.shcard { box-sizing: border-box; width: 400px; padding: 20px; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--text-m); line-height: 1.5; }
+.shcard { box-sizing: border-box; width: 400px; padding: 20px; background: var(--bg); color: var(--ink); --font: "Box Card", "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif; font-family: var(--font); font-size: var(--text-m); line-height: 1.5; } /* Box Card は 56-card.js が足す、使う字だけの書体 */
 .shcard, .shcard *, .shcard *::before, .shcard *::after { animation: none !important; transition: none !important; }
 .shcard .slim { margin-top: var(--space-3); }
 .shcard .slim + .yvals { margin-top: 28px; } /* 順位の 1 行は枠の高さの外（上の余白）に出る */
