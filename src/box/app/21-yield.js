@@ -184,7 +184,7 @@ function yIcons(b, ring) {
 }
 const yBox = (r, gr) => ({ x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top, w: r.width });
 // 枠の値と %ile（閉じた形は丸の下と上、開いた形は円グラフの真ん中と評価の 1 行）：真ん中の位置（面の左上から）と幅、薄さ。u は中の 1px が画面の何 px か
-//  「○体に 1 体」（odd）は %ile と同じ比で並べたまま動かす。閉じた形では隠れているので、%ile の右に並べたと見なした位置を持ち、実際の置き場は at に持つ
+//  「○体に 1 体」（odd）は %ile と同じ比で並べたまま動かす。閉じた形では隠れているので、%ile の右に並べたと見なした位置を持ち、実際の置き場は at に持つ。閉じる動きの途中は見えているので、見えている位置をそのまま使う
 function yTexts(b, gr) {
   const open = b.getAttribute("aria-expanded") === "true", out = {};
   for (const [k, sel] of [["val", open ? ".pc1" : ":scope > b"], ["pct", open ? ".yrt .yrp" : ".yrk"]]) {
@@ -195,7 +195,7 @@ function yTexts(b, gr) {
   const el = b.querySelector(".yrt .yro"), p = out.pct;
   if (el && p) {
     const at = yBox(el.getBoundingClientRect(), gr), q = yBox(b.querySelector(".yrt .yrp").getBoundingClientRect(), gr), k = p.w / q.w;
-    out.odd = { ...(open ? at : { x: p.x + (at.x - q.x) * k, y: p.y + (at.y - q.y) * k, w: at.w * k }), o: +getComputedStyle(el).opacity, u: 0, el, at };
+    out.odd = { ...(getComputedStyle(el).visibility === "visible" ? at : { x: p.x + (at.x - q.x) * k, y: p.y + (at.y - q.y) * k, w: at.w * k }), o: +getComputedStyle(el).opacity, u: 0, el, at };
   }
   return out;
 }
