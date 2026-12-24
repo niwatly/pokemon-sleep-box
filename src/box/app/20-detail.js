@@ -107,20 +107,20 @@ function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
   // 「?」の中身（25-premise.js）。計算の前提は時間帯の切り替えの右、順位についてはこの枠の並びの中の、開いた枠の %ile の行の文字の末尾に置く
   PRE.detail = () => detailPre(id); PRE.rank = () => rankPre(id);
-  const n = cols.length, open = cols.findIndex((o) => o.k === DET), rot = yRotFor(n, open);
+  const n = cols.length, open = cols.findIndex((o) => o.k === DET);
   const cell = (o, i) => {
     // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
     const pie = framePie(id, o.k, h, ind, ctx, kinds);
     // 開いた枠は、円グラフの上に評価の 1 行、下に凡例。同じ種族の中の順位（22-rating.js）
     const inner = `<span class="yrt"><span class="yrate" data-rate="${o.k}">${yRate(id, o.k)}</span></span>${yRing(o.img, o.multi, `<span class="ypw">${pie}</span>`)}<b data-v="y${o.k}">${o.f(o.v(h))}</b>${rankCell(id, o.k)}`;
     const lv = rankLv(id, o.k); // 順位の濃さときらめき（22-rating.js）
-    const [bx, by] = open >= 0 && i !== open ? yRingPos(i * 360 / n + rot).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
+    const [bx, by] = open >= 0 && i !== open ? yRingPos(yAngle(i, open)).map(Math.round) : [0, 0]; // 開いているときの奥の枠の置き場
     return `<button type="button" class="yv${rankHi(id, o.k) ? " hi" : ""}${rankTop9(id, o.k) ? " top" : ""}" style="--x:${bx}px;--y:${by}px;${lv ? `--lv:${lv}` : ""}" data-i="${i}" data-label="${o.label}" data-det="${o.k}" aria-expanded="${DET === o.k}" aria-label="${yvName(id, o.k, o.label, o.f(o.v(h)))}">${inner}</button>`;
   };
   // 見出しは置かない。おてつだいの回数は時間帯の切り替えのボタンの中、「?」は切り替えの右
   //  開いた枠の右の入口（「食材活用 ›」など）は、図の右下に置く（detSide）
   const side = open >= 0 ? detSide(id) : "";
-  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" data-rot="${rot}" style="--n:${n}">${cols.map(cell).join("")}${open >= 0 ? rankQ(id, DET) : ""}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
+  return `<div class="yvals${open >= 0 ? " yspin" : ""}" data-band-on="${BAND}" data-n="${n}" style="--n:${n}">${cols.map(cell).join("")}${open >= 0 ? rankQ(id, DET) : ""}${side ? `<div class="yside${(BAND === "aw" && DET === "i") || DET === "s" ? " ymid" : ""}">${side}</div>` : ""}</div>`;
 }
 // 睡眠中のいつのまに育成
 const sneakyNote = (z) => { const sat = sneakyAt(z); return `<span class="dnote">${MOON}<span class="dnt">${sat ? `<b>${sat}</b> から いつのまに育成` : "いつのまに育成にならない"}</span></span>`; };

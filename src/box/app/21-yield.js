@@ -150,20 +150,19 @@ function framePie(id, k, h, ind, ctx, kinds) {
 // 枠を開け閉めする動き（回転木馬）：枠は上から見下ろした輪の上に等間隔に並び、開いた枠が手前に回ってきて大きくなる。
 //  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中を手前に向けた輪とみる。枠はいつも 3 つ
 //  面を丸ごと描き直すので、描き直す前の形（輪の真ん中の位置と幅、薄さ、輪の向き）を取っておき、輪に沿って今の形まで動かす。動きを減らす設定では動かさない
-//  長さはデザインシステムの例外の 0.35 秒（YSPIN_MS。回る道筋を目で追えるように）
-const YSPIN_MS = 350;
-const YSPIN = { ax: 166, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±144, -80)。幅 360px の画面でも輪が端から 16px 空く。円グラフの左右の量の列の上の隅に置く
-let YROT = null; // 輪の向き（度）。前の向きから近い方へ回して持つ（回る向きを短い方にする）
-function yRotFor(n, open) {
-  const step = 360 / n;
-  let t = open < 0 ? -(n - 1) / 2 * step : -open * step;
-  if (YROT != null) { while (t - YROT > 180) t -= 360; while (t - YROT < -180) t += 360; }
-  return (YROT = t);
-}
+//  長さはデザインシステムの例外の 0.45 秒（YSPIN_MS。回る道筋を目で追えるように）
+const YSPIN_MS = 450;
+const YSPIN = { ax: 144, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±144, -80)。幅 360px の画面でも輪が端から 16px 空く。円グラフの左右の量の列の上の隅に置く
+const YSTEP = 120, YSIDE = 66; // 枠どうしの間の角度と、閉じた並びの端の枠を手前の弧の上とみるときの角度（横の位置が閉じた並びの端とほぼ合う）
+// 輪の上の i 番目の枠の角度（0 が手前）。open は開いている枠（無ければ -1）
+//  閉じた並びでは、これから開く枠と閉じたばかりの枠（turn）を手前の弧の上、ほかの端の枠を奥の置き場と同じ角度とみる。どの枠も行き先と逆へ動かない
+const yAngle = (i, open, turn) => (open >= 0 ? (i - open) * YSTEP : (i - 1) * (i === turn ? YSIDE : YSTEP));
 // 輪の上の deg 度の点の、手前の点（0 度）から見た位置と手前らしさ（1 が手前、-1 が奥）
+//  横は奥の置き場（±120 度）がいちばん外で、手前からそこまでと、そこから反対の置き場までを、どちらも一方向に進む（置き場より外へふくらんで画面の端に掛からない）
 function yRingPos(deg) {
-  const a = deg * Math.PI / 180;
-  return [YSPIN.ax * Math.sin(a), YSPIN.ay * (Math.cos(a) - 1), Math.cos(a)];
+  const d = ((deg % 360) + 540) % 360 - 180, a = Math.abs(d), rad = (v) => v * Math.PI / 180, z = Math.cos(rad(d));
+  const x = a <= YSTEP ? Math.sin(rad(a * 90 / YSTEP)) : Math.cos(rad((a - YSTEP) * 90 / (180 - YSTEP)));
+  return [YSPIN.ax * x * Math.sign(d), YSPIN.ay * (z - 1), z];
 }
 // 枠の輪（閉じた形は丸の周りの輪、開いた形は円グラフの環）の真ん中の位置と、輪の直径（画面の px）。
 //  開け閉めの動きは、前の輪が今の輪に重なるように枠を動かす（箱の大きさでなく輪の大きさで拡大・縮小する）
@@ -208,7 +207,7 @@ function yvalsSnap() {
     const ring = yRingOf(b);
     nodes[b.dataset.det] = { x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), texts: yTexts(b, gr) };
   }
-  return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
+  return { h: g.offsetHeight, n: +g.dataset.n, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
 }
 // 開け閉めの動きの決まり：
 //  1. 拡大・縮小するのは枠（輪と絵）だけ。前の輪が今の輪にちょうど重なる倍率から始める
@@ -221,11 +220,10 @@ function yvalsAnim(s) {
   const g = $("detail").querySelector(".yvals");
   for (const a of g?.getAnimations({ subtree: true }) ?? []) if (!a.animationName && !a.transitionProperty) a.cancel(); // 途中の動きは今の形（s）から引き継ぐ
   if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const n = +g.dataset.n, rot = +g.dataset.rot;
-  if (s.n !== n) return;
-  const ySpinOpt = { duration: YSPIN_MS, easing: "linear" }; // 道筋は下で間引いて置く（ease は ease(u) で掛ける）
-  const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.33, 1, .68, 1)" }; // 面の高さは ease(u) と同じ曲線
-  const ease = (u) => 1 - (1 - u) ** 3, N = 16, step = 360 / n, gr = g.getBoundingClientRect();
+  if (s.n !== +g.dataset.n) return;
+  const ySpinOpt = { duration: YSPIN_MS, easing: "linear" }; // 道筋は下で間引いて置く（ease は ease(u) で掛ける。ゆっくり動き出してゆっくり止まる）
+  const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.37, 0, .63, 1)" }; // 面の高さは ease(u) と同じ曲線
+  const ease = (u) => (1 - Math.cos(Math.PI * u)) / 2, N = 24, gr = g.getBoundingClientRect();
   const h = g.offsetHeight;
   // 中身が一瞬はみ出しても下の部品に重ねない。切るのは下の端だけ（上と左右は、輪の奥を通る枠がはみ出してよい）
   const yClip = "inset(-100vh -100vw 0 -100vw)";
@@ -235,14 +233,18 @@ function yvalsAnim(s) {
     return { b, i, x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, sc, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), texts: yTexts(b, gr), was: s.nodes[b.dataset.det] };
   });
   // 輪の上の位置（手前の点を面の真ん中に置く）。手前の点の高さは今の形の枠の位置の平均から決め、ずれは端で打ち消す
-  const fy = now.reduce((t, o) => t + o.y - yRingPos(o.i * step + rot)[1], 0) / now.length;
+  const openAt = now.findIndex((o) => o.b.getAttribute("aria-expanded") === "true"), wasAt = now.findIndex((o) => o.b.dataset.det === s.open);
+  const to = (i) => yAngle(i, openAt, wasAt);
+  // 開いた枠を替えるときは、輪を近い方へ回す
+  const from = (i) => { const d = to(i) - yAngle(i, wasAt, openAt); return to(i) - (openAt >= 0 && wasAt >= 0 && Math.abs(d) > 180 ? d - Math.sign(d) * 360 : d); };
+  const fy = now.reduce((t, o) => t + o.y - yRingPos(to(o.i))[1], 0) / now.length;
   const E = (deg) => { const [x, y, z] = yRingPos(deg); return [gr.width / 2 + x, fy + y, z]; };
   // 終わりの濃さまで、後半で薄く出す（終わりに見えないものは動かさない）
   const fadeTo = (el, from = 0.4) => { if (!el) return; const cs = getComputedStyle(el), o = +cs.opacity; if (cs.display === "none" || !o) return; el.animate([{ opacity: 0 }, { opacity: 0, offset: from }, { opacity: o }], ySpinOpt); };
   const hide = (el) => el?.animate([{ opacity: 0 }, { opacity: 0 }], ySpinOpt);
   for (const o of now) {
     if (!o.was) continue;
-    const t0 = o.i * step + s.rot, t1 = o.i * step + rot, [ex0, ey0] = E(t0), [ex1, ey1] = E(t1);
+    const t0 = from(o.i), t1 = to(o.i), [ex0, ey0] = E(t0), [ex1, ey1] = E(t1);
     const kf = [], path = []; // path：枠の輪の真ん中と、今の形からの倍率
     for (let k = 0; k <= N; k++) {
       const u = k / N, e = ease(u), [ex, ey, z] = E(t0 + (t1 - t0) * e);
@@ -275,7 +277,9 @@ function yvalsAnim(s) {
       const kf = [];
       for (let k2 = 0; k2 <= N; k2++) {
         const u = k2 / N, e = ease(u), L = (v0, v1) => v0 + (v1 - v0) * e;
-        kf.push({ offset: u, transform: `translate(${(L(w0.x, ic.x) - ic.x) * dl / pu}px, ${(L(w0.y, ic.y) - ic.y) * dl / pu}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
+        // 輪の真ん中からの離れ方を、画面の px でまっすぐつなぐ（輪の直径の比でつなぐと、いったん外へ飛び出す）
+        const at = (a) => L(w0[a] * o.was.w, ic[a] * o.w) / (path[k2].s * o.w);
+        kf.push({ offset: u, transform: `translate(${(at("x") - ic.x) * dl / pu}px, ${(at("y") - ic.y) * dl / pu}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
       }
       ic.el.animate(kf, ySpinOpt);
     }
