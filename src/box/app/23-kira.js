@@ -1,7 +1,8 @@
 // ボックス 23-kira.js：99.9 %ile が出たときに、枠の輪から光と星が枠の外まであふれる演出（絵は src/box/detail.css の .kira）。
 //  出すのは、閉じた形の枠に 99.9 %ile（.yv.top。22-rating.js）が新しく出たとき：個体を開いて順位が出た、条件や時間帯を替えて届いた。
 //  初めての枠では画面いっぱい（KIRA_BIG）、この端末で 1 度見た枠では輪の周りだけ（KIRA_SMALL）。動きを減らす設定では出さない
-//  動かすのは transform と opacity だけ（Web Animations）。1 回ごとに重ねる面を作り、終わったら外す。面は押す操作を受けない。送るか枠を押すとすぐ消える
+//  動かすのは transform と opacity だけ（Web Animations）。1 回ごとに重ねる面を作り、終わったら外す。面は押す操作を受けない。送るか、枠を押すか、作業の画面を開くか、出ている枠が 99.9 でなくなると、すぐ消える
+//  1 度に出すのは 1 枠で、まだ見ていない枠を先にする
 //  長さ（1〜2 秒）は操作に応える動きでなく飾りの動きなので、--duration の決まりの外（test/motion.test.mjs と test/app.spec.mjs は、このファイルを見ない）
 const KIRA_BIG = { ms: 1900, wait: 350, stars: 54, glow: 3.6, waves: [[0, 0.85], [140, 0.45]], waveMs: 800 };
 const KIRA_SMALL = { ms: 1000, wait: 350, stars: 14, glow: 1.9, waves: [[0, 0.5]], waveMs: 500 };
@@ -20,14 +21,16 @@ function kiraStop(fade = 150) {
 // 描き直しと順位の計算が済むたびに呼ぶ（renderDetail と patchResult）
 function kiraCheck() {
   if (kiraWas.id !== current) { kiraStop(); kiraWas = { id: current, on: new Set() }; }
-  const ks = [...$("detail").querySelectorAll(".yv.top")].map((b) => b.dataset.det), k = ks.find((x) => !kiraWas.on.has(`${BAND}|${x}`));
+  const ks = [...$("detail").querySelectorAll(".yv.top")].map((b) => b.dataset.det);
+  if (kiraEl && (kiraEl.dataset.bandOn !== BAND || !ks.includes(kiraEl.dataset.k))) kiraStop();
+  const fresh = ks.filter((x) => !kiraWas.on.has(`${BAND}|${x}`)), k = fresh.find((x) => !kiraSeen.has(`${current}|${x}`)) ?? fresh[0];
   kiraWas.on = new Set(ks.map((x) => `${BAND}|${x}`));
   if (k && !DET && !matchMedia("(prefers-reduced-motion: reduce)").matches) kiraWatch(k, current, null, 20);
 }
 // 面が横に滑り終えて、輪が画面の中で止まったら始める（2 秒待っても見えなければ出さない）
 function kiraWatch(k, id, was, left) {
   clearTimeout(kiraLook);
-  const b = current === id && !DET && kiraBtn(k);
+  const b = current === id && !DET && !document.documentElement.dataset.work && kiraBtn(k);
   if (!b || !left) return;
   const { cx, cy } = yRingOf(b), still = was && Math.abs(was[0] - cx) < 1 && Math.abs(was[1] - cy) < 1;
   if (still && cx > 0 && cx < innerWidth && cy > 0 && cy < innerHeight) return kiraPlay(k, id);
@@ -37,7 +40,7 @@ function kiraPlay(k, id) {
   kiraStop(0);
   const key = `${id}|${k}`, big = !kiraSeen.has(key), o = big ? KIRA_BIG : KIRA_SMALL;
   const el = kiraEl = document.createElement("div");
-  el.className = "kira"; el.dataset.bandOn = BAND; el.setAttribute("aria-hidden", "true");
+  el.className = "kira"; el.dataset.bandOn = BAND; el.dataset.k = k; el.setAttribute("aria-hidden", "true");
   appRoot().append(el);
   // 輪の真ん中を中心に、w の幅の部品を置く
   const mk = (cls, { cx, cy }, w, css = "") => { const e = document.createElement("i"); e.className = cls; e.style.cssText = `left:${cx - w / 2}px;top:${cy - w / 2}px;width:${w}px;height:${w}px;${css}`; el.append(e); return e; };
@@ -75,4 +78,4 @@ function kiraPlay(k, id) {
     kiraTimer = setTimeout(() => kiraStop(0), o.ms * 1.12);
   }, o.wait);
 }
-addEventListener("scroll", () => kiraStop(), { capture: true, passive: true }); // 送ったら消す（輪からずれない）
+addEventListener("scroll", () => { if (kiraEl) kiraStop(); }, { capture: true, passive: true }); // 送ったら消す（輪からずれない）。始まる前なら、止まるのを待ち続ける

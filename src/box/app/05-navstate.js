@@ -178,7 +178,7 @@ function openWork(name, { instant = false } = {}) {
   workEl.dataset.w = name;
   $("wtitle").textContent = WORKS[name];
   $(`${name}-pane`).scrollTop = 0;
-  h.dataset.work = name;
+  h.dataset.work = name; kiraStop(0);
   panes.inert = true; workEl.inert = false; $("whead").inert = false; $("crumbs").inert = true; $("gear").inert = true;
   // 履歴：作業の画面の項目を 1 つだけ積む（同じタブの読み込み直しで、もう積んであればそのまま）
   if (navReady && !(history.state && history.state[NAV_WORK])) { try { history.pushState({ [NAV_HIST]: navDepth, [NAV_WORK]: name }, ""); } catch (e) { /* 積めなければ「戻る」で閉じるだけ */ } }

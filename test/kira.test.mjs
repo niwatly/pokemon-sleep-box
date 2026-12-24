@@ -42,6 +42,20 @@ test("99.9 %ile が出たときだけ光と星が出て、2 回目からは小�
     await p.evaluate(() => document.querySelector('#detail .yv[data-det="b"]').click()); await p.waitForTimeout(400);
     assert.deepEqual(await p.evaluate(() => [document.querySelectorAll(".kira").length, document.querySelector('#detail .yv[data-det="b"]').getAttribute("aria-expanded")]), [0, "true"]);
     await p.evaluate(() => document.querySelector('#detail .yv[data-det="b"]').click());
+    // 時間帯を替えると前の時間帯の光は消え、作業の画面を開いても消える
+    const play = async () => { await open("p001"); await waitIdle(p, 30000); await open("p004"); await p.waitForSelector(".kira", { state: "attached", timeout: 10000 }); };
+    await play(); assert.equal(await p.evaluate(() => [".cmenu", ".kira"].map((c) => { const e = document.createElement("i"); e.className = c.slice(1); document.getElementById("app-root").append(e); const z = +getComputedStyle(e).zIndex; e.remove(); return z; }).reduce((m, k) => m > k)), true, "メニューより下に重ねる");
+    await p.evaluate(() => document.querySelector("[data-act='license']") ? 0 : document.querySelector(".topbar .gear").click());
+    await p.evaluate(() => document.querySelector("[data-act='license']").click());
+    assert.equal(await p.evaluate(() => document.querySelectorAll(".kira").length), 0, "作業の画面を開くと消える");
+    await p.evaluate(() => document.querySelector(".whead button").click()); await p.waitForFunction(() => !document.documentElement.dataset.work);
+    await play(); await p.evaluate(() => document.querySelector('#detail [data-band="sl"]').click()); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => document.querySelectorAll('.kira[data-band-on="aw"]').length), 0, "時間帯を替えると消える");
+    await p.evaluate(() => document.querySelector('#detail [data-band="aw"]').click()); await gone();
+    // 始まる前に送っても、止まってから出る
+    await open("p001"); await waitIdle(p, 30000); await watch(); await open("p004");
+    await p.waitForFunction(() => document.querySelector("#detail .yv.top")); await p.evaluate(() => dispatchEvent(new Event("scroll")));
+    await p.waitForFunction(() => window.__kira.length === 14, null, { timeout: 5000 }); await gone();
     // 動きを減らす設定
     await p.emulateMedia({ reducedMotion: "reduce" }); await stars("p001");
     assert.equal(await stars("p004"), 0, "動きを減らす設定では出ない");
