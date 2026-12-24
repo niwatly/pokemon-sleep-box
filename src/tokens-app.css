@@ -25,6 +25,9 @@
   --skill: #F5A623;
   /* 起床中の色（テンプレートの分類色 --cat3 を上書き）。順位の色にも使うので、スキルのだいだいと紛れないよう茶を抜いた黄にした */
   --cat3: #7F7400;
+  /* 99.9 %ile の光と星（.kira）の起床中の色と、星に混ぜる白。ライトの --cat3 は文字のために暗く、光にすると濁るので、明るい金にする（文字には使わない） */
+  --kira: #EBC21A;
+  --kira-lift: 0%;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -38,6 +41,8 @@
     --nat-up: #F86030;
     --nat-down: #2098F8;
     --cat3: #D8C53C;
+    --kira: #D8C53C;
+    --kira-lift: 22%;
   }
 }
 :root[data-theme="dark"] {
@@ -51,4 +56,6 @@
   --nat-up: #F86030;
   --nat-down: #2098F8;
   --cat3: #D8C53C;
+  --kira: #D8C53C;
+  --kira-lift: 22%;
 }

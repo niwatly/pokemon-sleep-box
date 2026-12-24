@@ -43,6 +43,13 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
   .yv.top .yrk .odds, .yv.top .yrate .yrp { text-shadow: 0 0 8px color-mix(in srgb, var(--rk) calc(70% * var(--gl)), transparent); }
 }
 @media (prefers-reduced-motion: reduce) { .yv.top .yprg, .yv.top .yring > svg, .yv.top .yst i, .yv.top .yrk .odds, .yv.top .yrate .yrp { animation: none; } }
+/* 99.9 %ile が出たとき、輪から光と星が枠の外まであふれる（23-kira.js）。重ねる面 .kira の中に、ほかを薄める地 .kv、光 .kg、波 .kw、星 .ks を置く。メニューや吹き出しより下、押す操作は受けない */
+.kira { position: fixed; inset: 0; z-index: 100; overflow: clip; contain: strict; pointer-events: none; --kc: var(--ok); } .kira[data-band-on="aw"] { --kc: var(--kira); } .kira[data-band-on="sl"] { --kc: var(--cat4); }
+.kira i { position: absolute; display: block; box-sizing: border-box; opacity: 0; }
+.kira .kv { inset: 0; background: radial-gradient(circle at var(--cx) var(--cy), transparent 60px, color-mix(in srgb, var(--bg) 76%, transparent) 132px); }
+.kira .kg { border-radius: 50%; background: radial-gradient(closest-side, transparent calc(var(--r) * .97), color-mix(in srgb, var(--kc) 60%, transparent) var(--r), color-mix(in srgb, var(--kc) 20%, transparent) calc(var(--r) + (100% - var(--r)) * .35), transparent); }
+.kira .kw { border-radius: 50%; border: 0 solid var(--kc); }
+.kira .ks { background: color-mix(in srgb, var(--kc), white var(--kira-lift)); clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%); }
 /* 「順位について」の中：輪の色と %ile の対応の帯（▼ は今の枠の %ile が入る区間）と、比べる相手の見出し */
 .pop p { margin: var(--space-1) 0 var(--space-2); } .pop p b { color: var(--ink); } .pop > .rkb + b { margin-top: var(--space-3); }
 .rkb { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; padding-top: 10px; font-variant-numeric: tabular-nums; }
