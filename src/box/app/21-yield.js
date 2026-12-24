@@ -20,7 +20,7 @@ const PIE_ON = "var(--pc)", PIE_SK = "var(--psk)"; // スキルの量の棒も�
 //  環は細い 1 重で、閉じた形の輪と同じ色。エナジーの割合の境目に、地の色の区切り線を上から引く。
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
 //  下線の上に絵とおてつだいの量、下にスキルの絵とスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（左がおてつだい、右がスキル）にする。
-//  絵は扇や文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の丸の中の同じ絵から動かす（yvalsAnim）
+//  絵と真ん中の値は扇やほかの文字と分けて置く（.pb の外）。開け閉めのとき、閉じた形の同じ絵と値から動かす（yvalsAnim）
 const PIE_R = 67, PIE_W = 9;
 // 環は文字や絵と別の svg に分けて下に敷く。99.9 %ile の光（CSS の filter）は、svg の中の要素に掛けると Safari が描かないので、svg ごと光らせる
 const PIE_RING = `<svg class="yprg" viewBox="${PIE_VB}" aria-hidden="true"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/></svg>`;
@@ -80,7 +80,7 @@ function pieSvg(items, center, label, skimg) {
       }
     });
   }
-  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${cut}${t}<text class="pc1" x="0" y="-11">${center[0]}</text><text class="pc2" x="0" y="8">${center[1]}</text></g>${im}</svg>`;
+  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${cut}${t}<text class="pc2" x="0" y="8">${center[1]}</text></g>${im}<text class="pc1" x="0" y="-11">${center[0]}</text></svg>`;
 }
 // スキルの枠：グラフにせず、環の下の縁に得るものの札を留める（1 重の環は閉じた形の輪と同じ色）
 //  真ん中は閉じた形の丸の中のスキルの絵を薄く大きく敷き、その上に平均の発動回数。回数の分布は「確率分布 ›」の先
@@ -126,7 +126,7 @@ function pieSkill(id, h, ind, img) {
   });
   const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
   const bg = img ? `<image class="pim pbg" href="${img}" x="-48" y="-48" width="96" height="96"/>` : ""; // 環の内側いっぱいに近い大きさ
-  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><text class="pc1" x="0" y="-11">${fmtS(h.skill)}</text><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>`;
+  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g><text class="pc1" x="0" y="-11">${fmtS(h.skill)}</text></svg>`;
 }
 // 枠ごとの円グラフ（SVG の文字列）
 function framePie(id, k, h, ind, ctx, kinds) {
@@ -150,20 +150,19 @@ function framePie(id, k, h, ind, ctx, kinds) {
 // 枠を開け閉めする動き（回転木馬）：枠は上から見下ろした輪の上に等間隔に並び、開いた枠が手前に回ってきて大きくなる。
 //  ほかの枠は輪の奥（左上と右上）に小さく下がる。閉じた形の並び（左から順）は、真ん中を手前に向けた輪とみる。枠はいつも 3 つ
 //  面を丸ごと描き直すので、描き直す前の形（輪の真ん中の位置と幅、薄さ、輪の向き）を取っておき、輪に沿って今の形まで動かす。動きを減らす設定では動かさない
-//  長さはデザインシステムの例外の 0.35 秒（YSPIN_MS。回る道筋を目で追えるように）
-const YSPIN_MS = 350;
-const YSPIN = { ax: 166, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±144, -80)。幅 360px の画面でも輪が端から 16px 空く。円グラフの左右の量の列の上の隅に置く
-let YROT = null; // 輪の向き（度）。前の向きから近い方へ回して持つ（回る向きを短い方にする）
-function yRotFor(n, open) {
-  const step = 360 / n;
-  let t = open < 0 ? -(n - 1) / 2 * step : -open * step;
-  if (YROT != null) { while (t - YROT > 180) t -= 360; while (t - YROT < -180) t += 360; }
-  return (YROT = t);
-}
+//  長さはデザインシステムの例外の 0.45 秒（YSPIN_MS。回る道筋を目で追えるように）
+const YSPIN_MS = 450;
+const YSPIN = { ax: 144, ay: 53 }; // 輪の横と縦の半径（px）。奥の枠は開いた枠の輪の真ん中から (±144, -80)。幅 360px の画面でも輪が端から 16px 空く。円グラフの左右の量の列の上の隅に置く
+const YSTEP = 120, YSIDE = 66; // 枠どうしの間の角度と、閉じた並びの端の枠を手前の弧の上とみるときの角度（横の位置が閉じた並びの端とほぼ合う）
+// 輪の上の i 番目の枠の角度（0 が手前）。open は開いている枠（無ければ -1）
+//  閉じた並びでは、これから開く枠と閉じたばかりの枠（turn）を手前の弧の上、ほかの端の枠を奥の置き場と同じ角度とみる。どの枠も行き先と逆へ動かない
+const yAngle = (i, open, turn) => (open >= 0 ? (i - open) * YSTEP : (i - 1) * (i === turn ? YSIDE : YSTEP));
 // 輪の上の deg 度の点の、手前の点（0 度）から見た位置と手前らしさ（1 が手前、-1 が奥）
+//  横は奥の置き場（±120 度）がいちばん外で、手前からそこまでと、そこから反対の置き場までを、どちらも一方向に進む（置き場より外へふくらんで画面の端に掛からない）
 function yRingPos(deg) {
-  const a = deg * Math.PI / 180;
-  return [YSPIN.ax * Math.sin(a), YSPIN.ay * (Math.cos(a) - 1), Math.cos(a)];
+  const d = ((deg % 360) + 540) % 360 - 180, a = Math.abs(d), rad = (v) => v * Math.PI / 180, z = Math.cos(rad(d));
+  const x = a <= YSTEP ? Math.sin(rad(a * 90 / YSTEP)) : Math.cos(rad((a - YSTEP) * 90 / (180 - YSTEP)));
+  return [YSPIN.ax * x * Math.sign(d), YSPIN.ay * (z - 1), z];
 }
 // 枠の輪（閉じた形は丸の周りの輪、開いた形は円グラフの環）の真ん中の位置と、輪の直径（画面の px）。
 //  開け閉めの動きは、前の輪が今の輪に重なるように枠を動かす（箱の大きさでなく輪の大きさで拡大・縮小する）
@@ -183,65 +182,94 @@ function yIcons(b, ring) {
   }
   return out;
 }
+const yBox = (r, gr) => ({ x: r.left + r.width / 2 - gr.left, y: r.top + r.height / 2 - gr.top, w: r.width });
+// 枠の値と %ile（閉じた形は丸の下と上、開いた形は円グラフの真ん中と評価の 1 行）：真ん中の位置（面の左上から）と幅、薄さ。u は中の 1px が画面の何 px か
+//  「○体に 1 体」（odd）は %ile と同じ比で並べたまま動かす。閉じた形では隠れているので、%ile の右に並べたと見なした位置を持ち、実際の置き場は at に持つ。閉じる動きの途中は見えているので、見えている位置をそのまま使う
+function yTexts(b, gr) {
+  const open = b.getAttribute("aria-expanded") === "true", out = {};
+  for (const [k, sel] of [["val", open ? ".pc1" : ":scope > b"], ["pct", open ? ".yrt .yrp" : ".yrk"]]) {
+    const el = b.querySelector(sel), r = el?.getBoundingClientRect();
+    if (!r?.width) continue; // 順位が出る前の %ile は空
+    out[k] = { ...yBox(r, gr), o: +getComputedStyle(el).opacity, u: el.ownerSVGElement ? el.ownerSVGElement.getBoundingClientRect().width / PIE_VW : 0, el };
+  }
+  const el = b.querySelector(".yrt .yro"), p = out.pct;
+  if (el && p) {
+    const at = yBox(el.getBoundingClientRect(), gr), q = yBox(b.querySelector(".yrt .yrp").getBoundingClientRect(), gr), k = p.w / q.w;
+    out.odd = { ...(getComputedStyle(el).visibility === "visible" ? at : { x: p.x + (at.x - q.x) * k, y: p.y + (at.y - q.y) * k, w: at.w * k }), o: +getComputedStyle(el).opacity, u: 0, el, at };
+  }
+  return out;
+}
 function yvalsSnap() {
   const g = $("detail").querySelector(".yvals");
   if (!g) return null;
   const gr = g.getBoundingClientRect(), nodes = {};
   for (const b of g.querySelectorAll(".yv")) {
     const ring = yRingOf(b);
-    nodes[b.dataset.det] = { x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring) };
+    nodes[b.dataset.det] = { x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), texts: yTexts(b, gr) };
   }
-  return { h: g.offsetHeight, n: +g.dataset.n, rot: +g.dataset.rot, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
+  return { h: g.offsetHeight, n: +g.dataset.n, open: g.querySelector('.yv[aria-expanded="true"]')?.dataset.det, nodes };
 }
 // 開け閉めの動きの決まり：
 //  1. 拡大・縮小するのは枠（輪と絵）だけ。前の輪が今の輪にちょうど重なる倍率から始める
-//  2. 文字と飾り（値、%ile、評価、入口、星、丸の地）は、動きの終わりに見えているものだけを、終わりの濃さまで薄く出す。
+//  2. 値と %ile は消さずに、前の位置と大きさから今の位置と大きさへ動かす。値は枠と一緒に輪に沿って回り、%ile は枠の動きを打ち消してまっすぐ動く。
+//     「○体に 1 体」は %ile と並んでまっすぐ動く。閉じた形と奥の枠では出さないので、動きながら薄く出し、薄く消す（奥の枠の値と %ile も同じ）
+//  3. ほかの文字と飾り（入口、星、丸の地）は、動きの終わりに見えているものだけを、終わりの濃さまで薄く出す。
 //     形が入れ替わる枠では、大きさの合わない飾り（星、丸の地）は動きの間は隠す
-//  3. 薄さは、ここの Web Animations だけが受け持つ（CSS の transition を重ねない）
+//  4. 薄さは、ここの Web Animations だけが受け持つ（CSS の transition を重ねない）
 function yvalsAnim(s) {
   const g = $("detail").querySelector(".yvals");
   for (const a of g?.getAnimations({ subtree: true }) ?? []) if (!a.animationName && !a.transitionProperty) a.cancel(); // 途中の動きは今の形（s）から引き継ぐ
   if (!s || !g || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const n = +g.dataset.n, rot = +g.dataset.rot;
-  if (s.n !== n) return;
-  const ySpinOpt = { duration: YSPIN_MS, easing: "linear" }; // 道筋は下で間引いて置く（ease は ease(u) で掛ける）
-  const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.33, 1, .68, 1)" }; // 面の高さは ease(u) と同じ曲線
-  const ease = (u) => 1 - (1 - u) ** 3, N = 16, step = 360 / n, gr = g.getBoundingClientRect();
+  if (s.n !== +g.dataset.n) return;
+  const ySpinOpt = { duration: YSPIN_MS, easing: "linear" }; // 道筋は下で間引いて置く（ease は ease(u) で掛ける。ゆっくり動き出してゆっくり止まる）
+  const yHeightOpt = { duration: YSPIN_MS, easing: "cubic-bezier(.37, 0, .63, 1)" }; // 面の高さは ease(u) と同じ曲線
+  const ease = (u) => (1 - Math.cos(Math.PI * u)) / 2, N = 24, gr = g.getBoundingClientRect();
   const h = g.offsetHeight;
   // 中身が一瞬はみ出しても下の部品に重ねない。切るのは下の端だけ（上と左右は、輪の奥を通る枠がはみ出してよい）
   const yClip = "inset(-100vh -100vw 0 -100vw)";
   if (h !== s.h) g.animate({ height: [`${s.h}px`, `${h}px`], boxSizing: ["border-box", "border-box"], clipPath: [yClip, yClip] }, yHeightOpt);
   const now = [...g.querySelectorAll(".yv")].map((b, i) => {
     const r = b.querySelector(".yring"), ring = yRingOf(b), sc = r.getBoundingClientRect().width / (r.offsetWidth || 1);
-    return { b, i, x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, sc, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), was: s.nodes[b.dataset.det] };
+    return { b, i, x: ring.cx - gr.left, y: ring.cy - gr.top, w: ring.d, sc, o: +getComputedStyle(b).opacity, icons: yIcons(b, ring), texts: yTexts(b, gr), was: s.nodes[b.dataset.det] };
   });
   // 輪の上の位置（手前の点を面の真ん中に置く）。手前の点の高さは今の形の枠の位置の平均から決め、ずれは端で打ち消す
-  const fy = now.reduce((t, o) => t + o.y - yRingPos(o.i * step + rot)[1], 0) / now.length;
+  const openAt = now.findIndex((o) => o.b.getAttribute("aria-expanded") === "true"), wasAt = now.findIndex((o) => o.b.dataset.det === s.open);
+  const to = (i) => yAngle(i, openAt, wasAt);
+  // 開いた枠を替えるときは、輪を近い方へ回す
+  const from = (i) => { const d = to(i) - yAngle(i, wasAt, openAt); return to(i) - (openAt >= 0 && wasAt >= 0 && Math.abs(d) > 180 ? d - Math.sign(d) * 360 : d); };
+  const fy = now.reduce((t, o) => t + o.y - yRingPos(to(o.i))[1], 0) / now.length;
   const E = (deg) => { const [x, y, z] = yRingPos(deg); return [gr.width / 2 + x, fy + y, z]; };
   // 終わりの濃さまで、後半で薄く出す（終わりに見えないものは動かさない）
   const fadeTo = (el, from = 0.4) => { if (!el) return; const cs = getComputedStyle(el), o = +cs.opacity; if (cs.display === "none" || !o) return; el.animate([{ opacity: 0 }, { opacity: 0, offset: from }, { opacity: o }], ySpinOpt); };
   const hide = (el) => el?.animate([{ opacity: 0 }, { opacity: 0 }], ySpinOpt);
   for (const o of now) {
     if (!o.was) continue;
-    const t0 = o.i * step + s.rot, t1 = o.i * step + rot, [ex0, ey0] = E(t0), [ex1, ey1] = E(t1);
-    const kf = [];
+    const t0 = from(o.i), t1 = to(o.i), [ex0, ey0] = E(t0), [ex1, ey1] = E(t1);
+    const kf = [], path = []; // path：枠の輪の真ん中と、今の形からの倍率
     for (let k = 0; k <= N; k++) {
       const u = k / N, e = ease(u), [ex, ey, z] = E(t0 + (t1 - t0) * e);
       const px = ex + (1 - e) * (o.was.x - ex0) + e * (o.x - ex1), py = ey + (1 - e) * (o.was.y - ey0) + e * (o.y - ey1);
       const w = Math.exp(Math.log(o.was.w) + (Math.log(o.w) - Math.log(o.was.w)) * e);
+      path.push({ u, e, px, py, s: w / o.w });
       kf.push({ offset: u, transform: `translate(${(px - o.x) / o.sc}px, ${(py - o.y) / o.sc}px) scale(${w / o.w})`, opacity: o.was.o + (o.o - o.was.o) * e, zIndex: Math.round(3 + 2 * z) });
     }
     o.b.animate(kf, ySpinOpt);
+    for (const [k, t] of Object.entries(o.texts)) {
+      const t0 = o.was.texts[k];
+      if (!t0) { fadeTo(t.el); continue; }
+      if (!t0.o && !t.o) continue;
+      const pu = t.u || o.sc, at = t.at ?? t;
+      t.el.animate(path.map(({ u, e, px, py, s: q }) => {
+        const L = (v0, v1) => v0 + (v1 - v0) * e;
+        // 値は輪の真ん中からの離れ方を、%ile と「○体に 1 体」は面の上の位置をまっすぐつなぐ
+        const x = k === "val" ? px + L(t0.x - o.was.x, t.x - o.x) : L(t0.x, t.x), y = k === "val" ? py + L(t0.y - o.was.y, t.y - o.y) : L(t0.y, t.y);
+        return { offset: u, transform: `translate(${((x - px) / q - (at.x - o.x)) / pu}px, ${((y - py) / q - (at.y - o.y)) / pu}px) scale(${L(t0.w, t.w) / at.w / q})`, opacity: L(t0.o, t.o), ...(k === "odd" && { visibility: "visible" }) };
+      }), ySpinOpt);
+      if (k === "odd") t.el.closest(".yrt").animate({ overflow: ["visible", "visible"] }, ySpinOpt); // 閉じた形では枠の幅で切っている
+    }
     // 開いた形と閉じた形が入れ替わる枠：絵は消さずに前の位置から今の位置へ動かし、輪は同じ大きさのまま薄く入れ替える
     const open = o.b.getAttribute("aria-expanded") === "true", wasOpen = s.open === o.b.dataset.det;
-    // 奥の枠は値と %ile を出さない：奥から手前の並びに戻る枠は後半で薄く出し、並びから奥へ下がる枠は前半で薄く消す
-    const back = !open && g.classList.contains("yspin"), wasBack = !wasOpen && !!s.open;
-    if (open === wasOpen) {
-      const txt = o.b.querySelectorAll(":scope > :is(b, .yrk)");
-      if (wasBack && !back) for (const el of txt) fadeTo(el, 0.5);
-      if (!wasBack && back) for (const el of txt) el.animate([{ opacity: 1 }, { opacity: 0, offset: 0.3 }, { opacity: 0 }], ySpinOpt);
-      continue;
-    }
+    if (open === wasOpen) continue;
     const dl = o.w / o.sc; // 輪の直径（枠の中の px）
     for (const [k, ic] of Object.entries(o.icons)) {
       const w0 = o.was.icons[k], pu = ic.u ? ic.u / o.sc : 1; // 円グラフの中は、図の座標の 1 が pu px（枠の中の px）
@@ -249,7 +277,9 @@ function yvalsAnim(s) {
       const kf = [];
       for (let k2 = 0; k2 <= N; k2++) {
         const u = k2 / N, e = ease(u), L = (v0, v1) => v0 + (v1 - v0) * e;
-        kf.push({ offset: u, transform: `translate(${(L(w0.x, ic.x) - ic.x) * dl / pu}px, ${(L(w0.y, ic.y) - ic.y) * dl / pu}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
+        // 輪の真ん中からの離れ方を、画面の px でまっすぐつなぐ（輪の直径の比でつなぐと、いったん外へ飛び出す）
+        const at = (a) => L(w0[a] * o.was.w, ic[a] * o.w) / (path[k2].s * o.w);
+        kf.push({ offset: u, transform: `translate(${(at("x") - ic.x) * dl / pu}px, ${(at("y") - ic.y) * dl / pu}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
       }
       ic.el.animate(kf, ySpinOpt);
     }
@@ -260,22 +290,20 @@ function yvalsAnim(s) {
     const yi = o.b.querySelector(".yi"), rsvg = o.b.querySelector(".yring > svg");
     if (open) {
       for (const el of o.b.querySelectorAll(".yprg, .ypie .pb")) el.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
-      fadeTo(o.b.querySelector(".yrt"));
       // 閉じた形の輪は、円グラフの環と同じ直径に置いたまま薄くする（大きさは変えない）
       const sw = `${dl * 50 / (2 * RING_R)}px`; // 動きを付けた後は箱の大きさを測り直さない（測ると動きの中の大きさになる）
       rsvg?.animate([{ opacity: 1, width: sw }, { opacity: 0, width: sw, offset: 0.4 }, { opacity: 0, width: sw }], ySpinOpt);
       yi?.animate([{ opacity: 1 }, { opacity: 0, offset: 0.25 }, { opacity: 0 }], ySpinOpt); // 丸の白い地は早めに消す（円グラフの真ん中の値を隠さない）
     } else {
-      // 閉じた枠の円グラフ（ふだんは隠れている）を出して薄くする。絵は丸の中の絵が受け持つ
+      // 閉じた枠の円グラフ（ふだんは隠れている）を出して薄くする。絵と真ん中の値は、閉じた形の絵と値が受け持つ
       //  円グラフは開いた形の大きさのまま、環が閉じた形の輪に重なるように置く（閉じた形の小さな箱に押し込まない）
       const pw = dl * PIE_VW / (2 * PIE_R), at = { visibility: "visible", opacity: 1, inset: "auto", left: "50%", top: "50%", width: `${pw}px`, height: `${pw * 200 / PIE_VW}px`, translate: "-50% -50%" };
       o.b.querySelector(".ypw")?.animate([at, at], ySpinOpt);
       for (const el of o.b.querySelectorAll(".yprg, .ypie .pb")) el.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], ySpinOpt);
-      for (const el of o.b.querySelectorAll(".ypie .pim")) hide(el);
+      for (const el of o.b.querySelectorAll(".ypie :is(.pim, .pc1)")) hide(el);
       rsvg?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
       // 丸の白い地は小さくなってから出す。中の絵は上で動かすので、丸ごとは薄くしない
       if (yi) { const bg = getComputedStyle(yi).backgroundColor; yi.animate([{ backgroundColor: "transparent" }, { backgroundColor: "transparent", offset: 0.6 }, { backgroundColor: bg }], ySpinOpt); }
-      for (const el of o.b.querySelectorAll(":scope > :is(b, .yrk)")) fadeTo(el, 0.5);
     }
   }
   // 開いた枠の入口（「食材活用 ›」「確率分布 ›」）と順位の「?」は、円グラフが手前に回りきってから薄く現す（開くときも、開いた枠を替えるときも）
