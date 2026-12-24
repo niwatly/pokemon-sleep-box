@@ -20,12 +20,14 @@ const PIE_ON = "var(--pc)", PIE_SK = "var(--psk)"; // スキルの量の棒も�
 //  環は細い 1 重で、閉じた形の輪と同じ色。エナジーの割合の境目に、地の色の区切り線を上から引く。
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
 //  下線の上に絵とおてつだいの量、下にスキルの絵とスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（左がおてつだい、右がスキル）にする。
-//  絵と真ん中の値は扇やほかの文字と分けて置く（絵は .pb の外、値は別の svg の .ypv）。開け閉めのとき、閉じた形の同じ絵と値から動かす（yvalsAnim）
+//  絵と真ん中の値は扇やほかの文字と分けて置く（絵は img、値は別の svg の .ypv）。開け閉めのとき、閉じた形の同じ絵と値から動かす（yvalsAnim）
 const PIE_R = 67, PIE_W = 9;
 // 環は文字や絵と別の svg に分けて下に敷く。99.9 %ile の光（CSS の filter）は、svg の中の要素に掛けると Safari が描かないので、svg ごと光らせる
 const PIE_RING = `<svg class="yprg" viewBox="${PIE_VB}" aria-hidden="true"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/></svg>`;
 // 真ん中の値も別の svg に分けて上に敷く。svg の中の文字を動かすと、1 コマごとに置き直しの計算が走ってコマ落ちするので、svg ごと動かす
-const pieVal = (t) => `<svg class="ypv" viewBox="${PIE_VB}" aria-hidden="true"><text class="pc1" x="0" y="-11">${t}</text></svg>`;
+const pieVal = (t) => `<svg class="ypv" viewBox="${PIE_VB}"><text class="pc1" x="0" y="-11">${t}</text></svg>`;
+// 絵も svg の外に置く（Safari は svg の中の絵の動きを描画の専用の処理に任せず、画面が重いと枠とずれて揺れる）。x、y は図の座標の左上、w は大きさ
+const piePim = (src, x, y, w, cls = "") => `<img class="pim${cls}" src="${src}" alt="" style="left:${+((x + 170) / 3.4).toFixed(3)}%;top:${+((y + 100) / 2).toFixed(3)}%;width:${+(w / 3.4).toFixed(3)}%">`;
 const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
 const PIE_LX0 = 77, PIE_LX1 = 169, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
@@ -40,7 +42,7 @@ function pieLead(a0, a1, bx, by) {
 function pieSvg(items, center, label, skimg) {
   const Q = items.reduce((t, x) => t + x.e + x.se, 0) || 1, n = items.length;
   let aq = 0, cut = "", t = "", im = "";
-  const pim = (src, x, y) => `<image class="pim" href="${src}" x="${+(x - 8).toFixed(2)}" y="${+(y - 8).toFixed(2)}" width="16" height="16"/>`;
+  const pim = (src, x, y) => piePim(src, x - 8, y - 8, 16);
   // 量の行の置き場は数によらず決まった 4 か所：1 つ目は左上、2 つ目は右上、3 つ目は左下、4 つ目は右下（右下は入口と重ならない高さ）。
   //  扇は時計回りに 2 つ目、4 つ目、3 つ目、1 つ目の順に並べ（どの扇も自分の行の側に来る）、扇の真ん中が行の向きに近づくよう全体を回す
   const seq = [1, 3, ...items.keys()].filter((i, j, a) => i < n && (i < 4 ? a.indexOf(i) === j : true)).filter((i) => i !== 2 && i !== 0).concat([2, 0].filter((i) => i < n)), at = new Map();
@@ -82,7 +84,7 @@ function pieSvg(items, center, label, skimg) {
       }
     });
   }
-  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${cut}${t}<text class="pc2" x="0" y="8">${center[1]}</text></g>${im}</svg>${pieVal(center[0])}`;
+  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb">${cut}${t}<text class="pc2" x="0" y="8">${center[1]}</text></g></svg>${im}${pieVal(center[0])}`;
 }
 // スキルの枠：グラフにせず、環の下の縁に得るものの札を留める（1 重の環は閉じた形の輪と同じ色）
 //  真ん中は閉じた形の丸の中のスキルの絵を薄く大きく敷き、その上に平均の発動回数。回数の分布は「確率分布 ›」の先
@@ -127,8 +129,8 @@ function pieSkill(id, h, ind, img) {
     x += w + TAG_GAP;
   });
   const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
-  const bg = img ? `<image class="pim pbg" href="${img}" x="-48" y="-48" width="96" height="96"/>` : ""; // 環の内側いっぱいに近い大きさ
-  return `${PIE_RING}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}">${bg}<g class="pb"><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>${pieVal(fmtS(h.skill))}`;
+  const bg = img ? piePim(img, -48, -48, 96, " pbg") : ""; // 環の内側いっぱいに近い大きさ
+  return `${PIE_RING}${bg}<svg class="ypie" viewBox="${PIE_VB}" role="img" aria-label="${label}"><g class="pb"><text class="pc2" x="0" y="8">回（平均）</text>${tg}</g></svg>${pieVal(fmtS(h.skill))}`;
 }
 // 枠ごとの円グラフ（SVG の文字列）
 function framePie(id, k, h, ind, ctx, kinds) {
@@ -173,14 +175,13 @@ function yRingOf(b) {
   const r = (el ?? b.querySelector(".yring")).getBoundingClientRect();
   return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, d: el ? r.width * (open ? 2 * PIE_R / PIE_VW : 2 * RING_R / 50) : r.width };
 }
-// 枠の中の絵（閉じた形は丸の中の img、開いた形は円グラフの image）：絵の URL ごとに、輪の真ん中から見た位置と大きさ（輪の直径を 1 とする）、薄さ
+// 枠の中の絵（閉じた形は丸の中の img、開いた形は円グラフの絵）：絵の URL ごとに、輪の真ん中から見た位置と大きさ（輪の直径を 1 とする）、薄さ
 function yIcons(b, ring) {
-  const els = b.getAttribute("aria-expanded") === "true" ? b.querySelectorAll(".ypie .pim") : b.querySelectorAll(".yi img"), out = {};
+  const els = b.getAttribute("aria-expanded") === "true" ? b.querySelectorAll(".ypw .pim") : b.querySelectorAll(".yi img"), out = {};
   for (const el of els) {
-    const r = el.getBoundingClientRect(), k = el.getAttribute("href") ?? el.getAttribute("src");
+    const r = el.getBoundingClientRect(), k = el.getAttribute("src");
     if (!k || out[k] || !r.width) continue;
-    const svg = el.ownerSVGElement; // 円グラフの中は、図の座標の 1 が画面の u px
-    out[k] = { x: (r.left + r.width / 2 - ring.cx) / ring.d, y: (r.top + r.height / 2 - ring.cy) / ring.d, w: r.width / ring.d, o: +getComputedStyle(el).opacity, u: svg ? svg.getBoundingClientRect().width / PIE_VW : 0, el };
+    out[k] = { x: (r.left + r.width / 2 - ring.cx) / ring.d, y: (r.top + r.height / 2 - ring.cy) / ring.d, w: r.width / ring.d, o: +getComputedStyle(el).opacity, el };
   }
   return out;
 }
@@ -296,14 +297,14 @@ function yvalsAnim(s) {
     if (open === wasOpen) continue;
     const dl = o.w / o.sc; // 輪の直径（枠の中の px）
     for (const [k, ic] of Object.entries(o.icons)) {
-      const w0 = o.was.icons[k], pu = ic.u ? ic.u / o.sc : 1; // 円グラフの中は、図の座標の 1 が pu px（枠の中の px）
+      const w0 = o.was.icons[k];
       if (!w0) { fadeTo(ic.el); continue; }
       const kf = [];
       for (let k2 = 0; k2 <= N; k2++) {
         const u = k2 / N, e = ease(u), L = (v0, v1) => v0 + (v1 - v0) * e;
         // 輪の真ん中からの離れ方を、画面の px でまっすぐつなぐ（輪の直径の比でつなぐと、いったん外へ飛び出す）
         const at = (a) => L(w0[a] * o.was.w, ic[a] * o.w) / (path[k2].s * o.w);
-        kf.push({ offset: u, transform: `translate(${(at("x") - ic.x) * dl / pu}px, ${(at("y") - ic.y) * dl / pu}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
+        kf.push({ offset: u, transform: `translate(${(at("x") - ic.x) * dl}px, ${(at("y") - ic.y) * dl}px) scale(${L(w0.w, ic.w) / ic.w})`, opacity: L(w0.o, ic.o) });
       }
       ic.el.animate(kf, ySpinOpt);
     }
@@ -324,7 +325,7 @@ function yvalsAnim(s) {
       const pw = dl * PIE_VW / (2 * PIE_R), at = { visibility: "visible", opacity: 1, inset: "auto", left: "50%", top: "50%", width: `${pw}px`, height: `${pw * 200 / PIE_VW}px`, translate: "-50% -50%" };
       o.b.querySelector(".ypw")?.animate([at, at], ySpinOpt);
       for (const el of o.b.querySelectorAll(".yprg, .ypie .pb")) el.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], ySpinOpt);
-      for (const el of o.b.querySelectorAll(".ypie .pim, .ypv")) hide(el);
+      for (const el of o.b.querySelectorAll(".ypw .pim, .ypv")) hide(el);
       rsvg?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], ySpinOpt);
       // 丸の白い地は小さくなってから出す。中の絵は上で動かすので、丸ごとは薄くしない
       if (yi) { const bg = getComputedStyle(yi).backgroundColor; yi.animate([{ backgroundColor: "transparent" }, { backgroundColor: "transparent", offset: 0.6 }, { backgroundColor: bg }], ySpinOpt); }

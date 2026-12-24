@@ -58,6 +58,13 @@ test("チャットで相談：開いている個体の面を DB に書き、知�
     const doc = (await p.evaluate(() => window.__MOCK_DB__()))[`consult/${m[1]}`];
     assert.equal(doc.v, 1);
     assert.equal(doc.subject.kind, "individual");
+    // 産量の枠を開いた形でも、円グラフの真ん中の値を入れる（1.5 秒以内の 2 度目は送らないので、待ってから押す）
+    await p.waitForTimeout(1600);
+    await p.locator('#detail .yv[data-det="b"]').click(); await waitIdle(p, 30000);
+    const val = await p.locator('#detail .yv[aria-expanded="true"] .pc1').textContent();
+    await p.locator("#gear").click(); await item(p).click();
+    await p.waitForFunction(() => window.__SENT__.length === 2, null, { timeout: 5000 });
+    assert.ok((await p.evaluate(() => window.__SENT__))[1].text.includes(val), `枠の値 ${val} が相談の文に無い`);
     assert.equal(doc.subject.id, "p001");
     assert.equal(doc.view.pane, "detail");
     assert.ok(doc.shown.text.length > 0);
