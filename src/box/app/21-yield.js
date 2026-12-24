@@ -21,15 +21,15 @@ const PIE_ON = "var(--pc)", PIE_SK = "var(--psk)"; // スキルの量の棒も�
 //  量は数によらず決まった 4 か所（PIE_POS）に置き、下線から扇へまっすぐの鍵線で結ぶ（曲がるのは下線の端の 1 度だけ）。
 //  下線の上に絵とおてつだいの量、下にスキルの絵とスキルの量。同じ物がおてつだいとスキルに分かれるときだけ、下線を量の棒（左がおてつだい、右がスキル）にする。
 //  絵と真ん中の値は扇やほかの文字と分けて置く（絵は img、値は別の svg の .ypv）。開け閉めのとき、閉じた形の同じ絵と値から動かす（yvalsAnim）
-const PIE_R = 67, PIE_W = 9;
+const PIE_R = 57, PIE_W = 8;
 // 環は文字や絵と別の svg に分けて下に敷く。99.9 %ile の光（CSS の filter）は、svg の中の要素に掛けると Safari が描かないので、svg ごと光らせる
 const PIE_RING = `<svg class="yprg" viewBox="${PIE_VB}" aria-hidden="true"><circle class="pring" r="${PIE_R}" fill="none" stroke-width="${PIE_W}" style="stroke:${PIE_ON}"/></svg>`;
 // 真ん中の値も別の svg に分けて上に敷く。svg の中の文字を動かすと、1 コマごとに置き直しの計算が走ってコマ落ちするので、svg ごと動かす
 const pieVal = (t) => `<svg class="ypv" viewBox="${PIE_VB}"><text class="pc1" x="0" y="-11">${t}</text></svg>`;
 // 絵も svg の外に置く（Safari は svg の中の絵の動きを描画の専用の処理に任せず、画面が重いと枠とずれて揺れる）。x、y は図の座標の左上、w は大きさ
 const piePim = (src, x, y, w, cls = "") => `<img class="pim${cls}" src="${src}" alt="" style="left:${+((x + 170) / 3.4).toFixed(3)}%;top:${+((y + 100) / 2).toFixed(3)}%;width:${+(w / 3.4).toFixed(3)}%">`;
-const PIE_POS = [-28, -28, 46, 46]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
-const PIE_LX0 = 77, PIE_LX1 = 169, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
+const PIE_POS = [-26, -26, 36, 36]; // 1〜4 つ目の量の行の下線の高さ（左上、右上、左下、右下）。下は図の右下の入口「食材活用 ›」などと重ならない高さ
+const PIE_LX0 = 70, PIE_LX1 = 169, PIE_BH = 6; // 下線の横の範囲（環の側の端、外の端）
 const pieCross = (x0, y0, bx, by, ro) => { const dx = bx - x0, dy = by - y0, u = Math.max(0, Math.min(1, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy))); return Math.hypot(x0 + u * dx, y0 + u * dy) < ro - 0.5; };
 // 鍵線の扇の側の端：扇の真ん中を指す。まっすぐ結ぶと環を横切るときだけ、下線に近い方へずらす。
 //  区切り線を指して隣の扇と紛れないよう、ずらすのは扇の両端から 3 割（狭い扇でも 6 度）を残した所まで
@@ -125,7 +125,7 @@ function pieSkill(id, h, ind, img) {
   let x = row ? -(ws.reduce((a, w) => a + w, 0) + TAG_GAP * (ws.length - 1)) / 2 : 0, tg = (snd.b ? sendTag(1, snd.b) : "") + (snd.i ? sendTag(-1, snd.i) : "");
   tags.forEach((t, i) => {
     const w = ws[i], tx = row ? x : -w / 2, y = row ? y0 : y0 + i * (TAG_H + TAG_GAP);
-    tg += `<g class="stag"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_BASE}">${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
+    tg += `<g class="stag${row ? "" : " two"}"><rect x="${tx}" y="${y}" width="${w}" height="${TAG_H}" rx="${TAG_H / 2}"/><text x="${tx + w / 2}" y="${y + TAG_BASE}">${esc(t.w)} <tspan class="sv">${t.v}</tspan></text></g>`;
     x += w + TAG_GAP;
   });
   const label = `平均 ${fmtS(h.skill)} 回` + tags.map((t) => `、${txt(t)}`).join("") + (snd.b ? `、きのみの枠へエナジー ${fmtE(snd.b)}` : "") + (snd.i ? `、食材の枠へエナジー ${fmtE(snd.i)}` : "");
