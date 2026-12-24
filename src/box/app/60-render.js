@@ -52,6 +52,7 @@ function renderDetail() {
   catch (e) { body = `<p class="note">計算できません：${esc(e?.message || e)}</p>`; }
   // 一番下の「この個体を削除」はやめた。外すのは個体情報の「⋮」から
   morph($("detail"), `<div class="stack">${head}${body}</div>`, { id: p.id, fade: true });
+  kiraCheck(); // 99.9 %ile が出たら光と星（23-kira.js）
 }
 // 描き直しても、切り替えの動きを残す（renderDetail と patchResult が通る）
 //  別の個体を開いたときだけ丸ごと描き直す。同じ個体なら、描いてある木を新しい HTML に合わせ、違う属性と文字だけを替える：
