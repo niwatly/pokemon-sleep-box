@@ -50,8 +50,9 @@ function cardEl(p) {
   const el = document.createElement("div");
   el.className = "shcard";
   el.innerHTML = `${identHead(q, { L: lv })}${statsStrip(id)}${resultCells(id)}${cardBand(id)}${conds.length ? `<p class="shcond">${conds.map((x) => `<span>${esc(x)}</span>`).join(" / ")}</p>` : ""}
-    <div class="info"><div class="irows">${infoRow("きのみ", infoBall(t ? imgUrl(`berry/${t}.webp`) : null, loadInd(id)[0].derived().berry_count, "きのみ", 0))}${infoRow("食材", `<span class="iings">${infoIngs(p.ingredients, lv)}</span>`)}${infoRow("せいかく", infoNature(p))}</div>
-    <section class="isec">${infoSkill(p.main_skill?.name, p.main_skill?.level)}<div class="isubs">${infoSubs(p.subskills, lv)}</div></section></div>`;
+    <div class="info"><div class="irows">${infoRow("きのみ", infoBall(t ? imgUrl(`berry/${t}.webp`) : null, loadInd(id)[0].derived().berry_count, "きのみ", 0))}${infoRow("食材", `<span class="iings">${infoIngs(p.ingredients, lv)}</span>`)}</div>
+    <section class="isec">${infoSkill(p.main_skill?.name, p.main_skill?.level)}<div class="isubs">${infoSubs(p.subskills, lv)}</div></section>
+    <div class="irows">${infoRow("せいかく", infoNature(p))}</div></div>`; // 並びは個体情報の画面と同じ（せいかくは最後）
   // SP は今の Lv と姿の値なので、仮定の Lv か進化のときは出さない。Lv は「今 → 仮定」で書く
   if (lv !== p.level || q.species_ja !== p.species_ja) {
     const sx = el.querySelector(".sxs")?.outerHTML ?? "";
