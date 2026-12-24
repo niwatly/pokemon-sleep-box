@@ -113,8 +113,8 @@ button.yv:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; }
 .yv.top[aria-expanded="true"] .yst i:nth-child(3) { bottom: auto; right: auto; top: calc(50% + -63.5px); left: calc(50% + 54.5px); } .yv.top[aria-expanded="true"] .yst i:nth-child(4) { bottom: auto; right: auto; top: calc(50% + 53px); left: calc(50% + -66px); }
 .ypw { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; } /* 閉じている間は読み上げと相談の写しにも入れない */ .ypw svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .yv[aria-expanded="true"] .ypw { opacity: 1; visibility: visible; }
-.yv .yrt { display: none; }
-.yv[aria-expanded="true"] .yrt { display: flex; align-items: center; justify-content: center; height: 24px; margin-bottom: -18px; position: relative; z-index: 1; } /* 評価の 1 行は円グラフの上 */
+.yv .yrt { position: absolute; top: -20px; left: 0; right: 0; display: flex; align-items: center; justify-content: center; height: 24px; overflow: clip; visibility: hidden; } .yv .yrt .yro { opacity: 0; } /* 閉じた形では見せず、場所も取らない。閉じる動きの間だけ「○体に 1 体」を出す */
+.yv[aria-expanded="true"] .yrt { position: relative; inset: auto; margin-bottom: -18px; overflow: visible; visibility: visible; z-index: 1; } .yv[aria-expanded="true"] .yrt .yro { opacity: 1; } /* 評価の 1 行は円グラフの上 */
 .yrq { position: absolute; top: var(--space-2); left: 50%; translate: -50% 0; z-index: 4; pointer-events: none; } /* 「順位について」の「?」。評価の 1 行と同じ文字を見えないまま重ね、その末尾に付ける */
 .yrq > .yrate { visibility: hidden; } .yrq > .qb { position: absolute; top: 0; left: calc(100% + var(--space-2)); pointer-events: auto; } .yrq > .yrate:empty + .qb { left: -8px; } /* 順位が出るまでは行の真ん中に置く */
 .yside { position: absolute; right: var(--space-2); bottom: 0; z-index: 4; } /* 開いた枠の右の入口（「食材活用 ›」など）は図の右下 */
