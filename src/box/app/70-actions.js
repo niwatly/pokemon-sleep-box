@@ -382,6 +382,7 @@ async function start() {
   bootMark("絵");
   setState("ready");
   consultInit(); // 送れるかを確かめる（歯車のメニューの「チャットで相談」。38-consult.js）
+  cardInit(); // 画像を保存できるか（個体情報の「⋮」の「画像で保存」。56-card.js）
   uc5DataLoad(); // 一覧を描き終えた後で読む
   bootSave();
   foldOld();

@@ -1,0 +1,14 @@
+/* 「画像で保存」（src/box/app/56-card.js）。.shcard は画像の中身（画面には出さない）、.shdlg は画像を見せるダイアログ */
+.shcard { box-sizing: border-box; width: 400px; padding: 20px; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--text-m); line-height: 1.5; }
+.shcard, .shcard *, .shcard *::before, .shcard *::after { animation: none !important; transition: none !important; }
+.shcard .slim { margin-top: var(--space-3); }
+.shcard .slim + .yvals { margin-top: 28px; } /* 順位の 1 行は枠の高さの外（上の余白）に出る */
+.shband, .shcond { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-4); margin: var(--space-3) 0 0; font-size: var(--text-s); color: var(--ink2); }
+.shband span { display: inline-flex; align-items: center; gap: 6px; }
+.shband svg { width: 16px; height: 16px; }
+.shband b { color: var(--ink); }
+.shcond { display: block; margin-top: var(--space-1); text-align: center; }
+.shcond span { white-space: nowrap; }
+.shcard .info { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.shcard .info > * { margin: 0; }
+.shdlg img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 200px); margin: 0 auto; border: var(--hairline) solid var(--line); border-radius: var(--radius-part); }

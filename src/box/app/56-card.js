@@ -1,0 +1,168 @@
+// ボックス 56-card.js：個体情報の「⋮」の「画像で保存」。個体とおてつだいを縦 1 列の 1 枚の PNG にして、端末に保存する。
+// build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
+//  中身は画面の部品（identHead、statsStrip、resultCells、infoRow など）をそのまま使い、計算の条件と時間帯もおてつだいの面の今のもの。
+//   条件が中立と違うときは、違う条件を 1 行で添える（数だけが独り歩きしないように）。画像はいつもダークで、名前は種族名（ニックネームは載せない）
+//  作り方：部品の HTML と、ページの <style>、絵（束の base64）、使う字だけの書体を 1 つの SVG（foreignObject）に入れ、canvas に描く。
+//   SVG の中からは外のファイルを読めないので、絵と書体は data: で埋める
+//  保存は能力 downloads。使えない基盤（null）では、メニューに項目を出さない。作るのに待ちが入るので、ダイアログで画像を見せてから「保存」を押してもらう
+//   （押した処理の中で save を呼ぶ）
+let cardDl = null; // 能力 downloads（使えなければ null）
+let cardDlg = null; // 開いているダイアログ { id, blob, url, err, busy, back, ov }
+const CARD_W = 400, CARD_SCALE = 3; // 画像の幅（CSS の px）と、1px を何画素で描くか。幅は src/box/card.css の .shcard と同じ
+// 起動の後に 1 回だけ、保存できるかを確かめる（返事まで長いことがあるので待たない）
+async function cardInit() {
+  try { cardDl = await window.claude.use("downloads"); } catch { cardDl = null; }
+}
+// メニューに出すか：保存できて、計算できる個体
+const cardShown = (id) => !!cardDl && rows.some((r) => r.p.id === id && !r.block);
+
+// ── 中身 ──
+// 中立と違う条件（稼働時間は時間帯の行に出す）
+function cardConds(p) {
+  const c = cond(p.id), sp = calcP(p).species_ja, [ind] = loadInd(p.id), room = (k) => seedOn(p.id, k) && seedRoom(p.id, k);
+  return [
+    sp !== p.species_ja ? `${p.species_ja}から進化` : "", room("silver") ? "銀種" : "", room("gold") ? "金種" : "",
+    c.mint && !p.mint_used ? "真っ白ミント" : "", c.slept !== "now" ? `眠った時間 ${pmSleepL(c.slept)}` : "",
+    CAMP ? "いいキャンプチケット" : "", SNEAKY ? "常時いつのまに育成" : "", SPD !== 1 ? `おてつだいスピードダウン ${spdL(SPD)}` : "",
+    ind.help_bonus !== ownHelpBonus(ind) ? `おてつだいボーナス ${ind.help_bonus}人` : "",
+  ].filter(Boolean);
+}
+// 時間帯の行：昼夜のアイコン、回数、稼働時間。1 日なら 2 つとも
+function cardBand(id) {
+  const c = cond(id), one = (b) => {
+    const min = b === "aw" ? c.awake : c.sleep, n = sim(id, c.lv, b === "aw" ? "awake" : "sleep", min).helps;
+    return `<span>${b === "aw" ? SUN : MOON}<b>${b === "aw" ? "起床中" : "睡眠中"}</b> ${n}回 / ${hm(min)}</span>`;
+  };
+  return `<p class="shband">${(BAND === "day" ? ["aw", "sl"] : [BAND]).map(one).join("")}</p>`;
+}
+// 産量の枠は、開いている内訳によらず閉じた形で載せる
+function cardYield(id) {
+  const keep = DET;
+  try { setDet(null); return resultCells(id); } finally { setDet(keep); }
+}
+function cardEl(p) {
+  const id = p.id, q = { ...calcP(p), nickname: null }, lv = q.level, conds = cardConds(p), t = typeOf(q);
+  const el = document.createElement("div");
+  el.className = "shcard";
+  el.innerHTML = `${identHead(q, { L: lv })}${statsStrip(id)}${cardYield(id)}${cardBand(id)}${conds.length ? `<p class="shcond">${conds.map((x) => `<span>${esc(x)}</span>`).join(" / ")}</p>` : ""}
+    <div class="info"><div class="irows">${infoRow("きのみ", infoBall(t ? imgUrl(`berry/${t}.webp`) : null, loadInd(id)[0].derived().berry_count, "きのみ", 0))}${infoRow("食材", `<span class="iings">${infoIngs(p.ingredients, lv)}</span>`)}${infoRow("せいかく", infoNature(p))}</div>
+    <section class="isec">${infoSkill(p.main_skill?.name, p.main_skill?.level)}<div class="isubs">${infoSubs(p.subskills, lv)}</div></section></div>`;
+  // SP は今の Lv と姿の値なので、仮定の Lv か進化のときは出さない。Lv は「今 → 仮定」で書く
+  if (lv !== p.level || q.species_ja !== p.species_ja) {
+    const sx = el.querySelector(".sxs")?.outerHTML ?? "";
+    el.querySelector(".idhx .sp").innerHTML = `<span class="lv">Lv.${esc(p.level)}${lv !== p.level ? ` → <b>Lv.${esc(lv)}</b>` : ""}</span>${lv !== p.level ? "<span>で計算</span>" : ""}${sx}`;
+  }
+  // 画像では使わない部品：押す所、閉じた枠の中の円グラフ、下に同じ中身が並ぶ見出しの食材とせいかく、レギュラーの印、上がった印
+  el.querySelectorAll(".ypw, .yrt, .idig, .idhx .na, .idhr, .slim .up").forEach((x) => x.remove());
+  return el;
+}
+
+// ── 描く ──
+const cardImgSrc = new Map(); // img/ のパス → data: の URL
+const blobData = (b) => new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ng(r.error); r.readAsDataURL(b); });
+// 絵の URL（束から作った blob:、束の無い build ではファイル）を data: にする。読めない絵は空にし、画像は止めない
+async function cardSrc(u) {
+  if (!u || u.startsWith("data:")) return u || "";
+  if (!cardImgSrc.has(u)) {
+    const rel = [...PACK_URL].find(([, v]) => v === u)?.[0];
+    let d = "";
+    try { d = rel ? `data:image/webp;base64,${PACK[rel]}` : await blobData(await (await fetch(u)).blob()); } catch { /* 空のまま */ }
+    cardImgSrc.set(u, d);
+  }
+  return cardImgSrc.get(u);
+}
+// 使う字だけの書体（Google Fonts の text=）。取れなければ端末の書体で描く
+async function cardFont(text) {
+  try {
+    const chars = [...new Set(text.replace(/\s/g, ""))].sort().join("");
+    const res = await within(fetch(`https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&text=${encodeURIComponent(chars)}`), 8000);
+    if (!res.ok) return "";
+    let css = await res.text();
+    const urls = [...new Set([...css.matchAll(/url\(["']?(https:[^)"']+)["']?\)/g)].map((m) => m[1]))];
+    if (urls.length > 6) return ""; // 字を絞らない書体の一覧が返った（全部を埋めると重い）
+    for (const u of urls) css = css.replaceAll(u, await within(fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(blobData), 8000));
+    return css;
+  } catch { return ""; }
+}
+const cardCss = () => [...document.styleSheets].filter((s) => s.ownerNode?.tagName === "STYLE").map((s) => [...s.cssRules].map((r) => r.cssText).join("\n")).join("\n");
+// 高さは、ページの中の見えない所に置いて測る（面の CSS が #detail の中だけに効くので、同じ所に置く）。測り終えるまで手を離さない
+function cardHeight(el) {
+  const box = document.createElement("div");
+  box.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden";
+  box.append(el); $("detail").append(box);
+  const h = Math.ceil(el.getBoundingClientRect().height);
+  box.remove();
+  return h;
+}
+async function cardPng(id) {
+  const p = rows.find((r) => r.p.id === id).p;
+  // 順位は裏で計算している。今の条件の順位が出るのを待つ
+  while (!rankMemo.has(rankKey(id))) { await rankRun(id); if (!rankMemo.has(rankKey(id))) await new Promise((r) => setTimeout(r, 50)); }
+  const el = cardEl(p), text = el.textContent;
+  await Promise.all(["400", "500", "700"].map((w) => document.fonts.load(`${w} 14px "Noto Sans JP"`, text).catch(() => null))); // 行の幅を画像と同じ書体で測る
+  const h = cardHeight(el);
+  const [font] = await Promise.all([cardFont(text), ...[...el.querySelectorAll("img")].map(async (i) => i.setAttribute("src", await cardSrc(i.getAttribute("src")))),
+    ...[...el.querySelectorAll("image")].map(async (i) => i.setAttribute("href", await cardSrc(i.getAttribute("href"))))]);
+  const wrap = document.createElement("div"); wrap.id = "detail"; wrap.style.cssText = `height:${h}px;background:var(--bg)`; wrap.append(el); // 高さの端数の行が透けないよう、地は包みにも塗る
+  const W = CARD_W * CARD_SCALE, H = h * CARD_SCALE;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-theme="dark" width="${W}" height="${H}" viewBox="0 0 ${CARD_W} ${h}"><style><![CDATA[${font}\n${cardCss()}]]></style><foreignObject x="0" y="0" width="${CARD_W}" height="${h}">${new window.XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+  const src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d");
+  // WebKit は、SVG を読み終えたと知らせた後に中の絵と書体を読むことがあり、初めの 1 回は欠けて描ける。続けて 2 回同じ絵になるまで描き直す
+  let prev = "";
+  for (let i = 0; i < 8; i++) {
+    const im = new Image(); im.src = src; await im.decode();
+    cx.clearRect(0, 0, W, H); cx.drawImage(im, 0, 0, W, H);
+    const now = cv.toDataURL("image/png");
+    if (now === prev) break;
+    prev = now;
+    await new Promise((r) => setTimeout(r, 120));
+  }
+  const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
+  if (!blob) throw new Error("画像を書き出せない");
+  return { blob, w: W, h: H, name: `${calcP(p).species_ja.replace(/[\\/:*?"<>|]/g, "")}_Lv${calcP(p).level}.png` };
+}
+
+// ── ダイアログ（確かめのダイアログの形） ──
+const CARD_ERR = { host_unavailable: "このアプリでは保存できません。ブラウザでボックスを開くと保存できます。", rate_limited: "続けて保存しようとしました。少し待ってから、もう一度押してください。" };
+function cardOpen(id) {
+  if (cardDlg || !cardShown(id)) return;
+  const me = cardDlg = { id, back: document.activeElement, png: null, url: null, err: null, saving: false };
+  me.ov = overlayOpen(() => cardClose(true));
+  cardDraw();
+  $("carddlg").querySelector('[data-card="no"]').focus({ preventScroll: true });
+  const tag = busyTake("card");
+  cardPng(id).then((png) => { if (cardDlg === me) { me.png = png; me.url = URL.createObjectURL(png.blob); } }, (e) => { console.warn("画像を作れなかった", e); me.err = "画像を作れませんでした。"; })
+    .then(async () => { if (cardDlg !== me) return; cardDraw(); await $("carddlg").querySelector("img")?.decode().catch(() => null); if (cardDlg === me) $("carddlg").querySelector('[data-card="ok"]')?.focus({ preventScroll: true }); })
+    .finally(() => busyOff(tag));
+}
+function cardDraw() {
+  let el = $("carddlg");
+  if (!el) { el = document.createElement("div"); el.id = "carddlg"; appRoot().append(el); }
+  const d = cardDlg;
+  el.innerHTML = `<div class="cdlg shdlg" role="dialog" aria-modal="true" aria-labelledby="card-h"><div><h2 id="card-h">画像で保存</h2>
+    ${d.url ? `<img src="${d.url}" width="${d.png.w}" height="${d.png.h}" alt="保存する画像">` : d.err ? "" : `<p role="status">画像を作っています…</p>`}
+    ${d.err ? `<p class="warn" role="alert">${esc(d.err)}</p>` : ""}
+    <div class="row"><button type="button" class="btn2" data-card="no">閉じる</button><button type="button" class="btn1" data-card="ok"${d.url && !d.saving ? "" : " disabled"}>保存</button></div></div></div>`;
+}
+function cardClose(byBack = false) {
+  const d = cardDlg; if (!d) return;
+  cardDlg = null; $("carddlg")?.remove();
+  if (!byBack) overlayClosed(d.ov);
+  if (d.url) setTimeout(() => URL.revokeObjectURL(d.url), 1000);
+  if (d.back?.isConnected) d.back.focus({ preventScroll: true });
+}
+function cardSave() {
+  const d = cardDlg; if (!d?.png || d.saving) return;
+  const job = cardDl.save({ filename: d.png.name, data: d.png.blob }); // 押した処理の中で呼ぶ
+  d.saving = true; d.err = null; cardDraw();
+  job.then(() => { if (cardDlg === d) cardClose(); toast("画像を保存しました"); }, (e) => {
+    if (cardDlg !== d) return;
+    d.saving = false;
+    if (e?.code !== "declined") d.err = CARD_ERR[e?.code] ?? "画像を保存できませんでした。"; // 利用者がやめたときは、何も言わずに元の形へ
+    cardDraw();
+  });
+}
+document.addEventListener("click", (e) => { const b = e.target.closest?.("#carddlg [data-card]"); if (b) { if (b.dataset.card === "ok") cardSave(); else cardClose(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cardDlg) cardClose(); });

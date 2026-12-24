@@ -597,7 +597,7 @@ html.shoot .cat-pane { overflow: visible; }
     <article class="cat-item" data-ds="確かめのダイアログ">
       <h3>dialog <small>確かめのダイアログ</small></h3>
       <p class="cat-when">操作が済んだ直後に 1 回だけ出す画面の中央の面。後ろはページ全体を黒の 50% で暗くし、中のボタンでだけ閉じる。ボタンは 2 つまで（主な方を右）。</p>
-      <p class="cat-impl"><code>.cdlg</code>（<code>.cdlg .row</code>）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js。更新のダイアログは <code>.cdlg.bu-pv</code> — src/box/bulk.css</p>
+      <p class="cat-impl"><code>.cdlg</code>（<code>.cdlg .row</code>）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js。更新のダイアログは <code>.cdlg.bu-pv</code> — src/box/bulk.css。画像で保存は <code>.cdlg.shdlg</code> — src/box/card.css（src/box/app/56-card.js）</p>
       <div class="cat-demo">
         <div class="cat-sts cat-wide">
           <div class="cat-st"><span class="cat-cap">操作の後</span><div data-scroller class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="更新しました"><div><h2>更新しました</h2><p>新規 <b>5</b> 体と更新 <b>13</b> 体をボックスに反映しました。</p><div class="row"><button type="button" class="btn1">閉じる</button></div></div></div></div></div>
