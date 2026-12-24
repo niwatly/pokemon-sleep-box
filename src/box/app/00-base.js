@@ -333,11 +333,11 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
 // 絵が差し替わるときは、新しい絵を --duration で薄く現す。
 //  同じ所（1 回の描き直し）で消えた絵と違う絵が入ったときと、まだ届いていない絵。届いている同じ絵の描き直しは動かさない。
-//  絵が届いていなければ、届いてから現す。動きを減らす設定では動かさない
+//  薄く敷く絵（円グラフの真ん中のスキルの絵）は、その薄さまで現す。絵が届いていなければ、届いてから現す。動きを減らす設定では動かさない
 {
   const reduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const imgsOf = (nodes) => { const out = []; for (const n of nodes) { if (n.nodeType !== 1) continue; if (n.tagName === "IMG") out.push(n); else out.push(...n.querySelectorAll("img")); } return out; };
-  const show = (img) => { const go = () => img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--duration")) || 200, easing: "ease-out" }); if (img.complete) go(); else { img.style.opacity = "0"; img.addEventListener("load", () => { img.style.opacity = ""; go(); }, { once: true }); img.addEventListener("error", () => { img.style.opacity = ""; }, { once: true }); } };
+  const show = (img) => { const go = () => img.animate([{ opacity: 0 }, { opacity: +getComputedStyle(img).opacity }], { duration: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--duration")) || 200, easing: "ease-out" }); if (img.complete) go(); else { img.style.opacity = "0"; img.addEventListener("load", () => { img.style.opacity = ""; go(); }, { once: true }); img.addEventListener("error", () => { img.style.opacity = ""; }, { once: true }); } };
   new MutationObserver((ms) => {
     if (reduce()) return;
     const byTarget = new Map();
