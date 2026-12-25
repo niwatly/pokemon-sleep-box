@@ -8,7 +8,7 @@
 .shband .on { border-color: var(--act); background: var(--act-soft); }
 .shband svg { width: 16px; height: 16px; }
 .shband b { color: var(--ink); }
-.shcond { display: block; margin-top: var(--space-1); text-align: center; }
+.shcond { display: block; margin-top: var(--space-2); text-align: center; }
 .shcond span { white-space: nowrap; }
 .shcard .info { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
 .shcard .info > * { margin: 0; }
