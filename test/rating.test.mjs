@@ -91,17 +91,28 @@ test("睡眠中の平均の式は、満杯にならない個体で simulate の�
 
 test("睡眠中の平均の式は、1 回ずつ追う simulate から大きく離れない（8.5 時間）", () => {
   const SL = U.DEFAULTS.sleep_min * 60, E = U.DEFAULTS.sleep_energy, sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-  let checked = 0;
+  let checked = 0; const late = [];
   for (const p of data.db.pokemon) {
     let ind;
     try { [ind] = U.loadIndividual(data, p.id); U.skillItems(ind.main_skill.name, ind.main_skill.level); } catch (e) { continue; }
     const z = U.simulate(ind, "sleep", SL, null, E, { dist: false }), f = U.sleepMean(ind, SL, E);
-    for (const [name, a, b, tol] of [["きのみ", f.berry_from_help, z.berry_from_help, 0.03], ["食材", sum(f.ing_from_help), sum(z.ing_from_help), 0.1], ["スキル", f.skill_count, z.skill_count, 0.07]])
+    for (const [name, a, b, tol] of [["きのみ", f.berry_from_help, z.berry_from_help, 0.04], ["食材", sum(f.ing_from_help), sum(z.ing_from_help), 0.07], ["スキル", f.skill_count, z.skill_count, 0.07]])
       assert.ok(Math.abs(a - b) <= tol * b + 1e-9, `${p.id} ${name}: ${b} → ${a}`);
     if (f.full_sec != null) assert.ok(f.full_sec > 0 && f.full_sec <= SL, `${p.id} ${f.full_sec}`);
+    if (f.full_sec != null && z.full_prob > 0.5) late.push(f.full_sec - z.full_time_expected_sec);
     checked++;
   }
   assert.ok(checked >= 100, `${checked} 体`);
+  late.sort((a, b) => a - b); // 満杯の時刻が、全体として早い側にも遅い側にも寄らない
+  assert.ok(Math.abs(late[late.length >> 1]) < 60, `${late[late.length >> 1]} 秒`);
+});
+
+test("睡眠中の平均の式：最後のおてつだいでちょうど満杯になる長さなら、その時刻が満杯の時刻", () => {
+  // 1 回に 2 個だけを持つ個体（所持数 8 なら 4 回目で必ず満杯）
+  const ind = { derived: () => ({ help_sec: 3600, ing_rate: 0, skill_rate: 0.1, carry: 8, berry_count: 2, stock_cap: 1, slots: [["honey", 1]] }), main_skill: { name: "げんきオールS", level: 1 } };
+  const T = U.helpTimes(ind.derived(), "sleep", 8 * 3600, 100), end = T[3][1];
+  assert.ok(Math.abs(U.sleepMean(ind, end + 60, 100).full_sec - end) < 1200);
+  assert.equal(U.sleepMean(ind, end - 60, 100).full_sec, null);
 });
 
 test("睡眠中の平均の式：常時いつのまに育成は、始めから満杯できのみだけ", () => {

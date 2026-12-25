@@ -495,11 +495,14 @@ export function sleepMean(ind, durationSec, startEnergy = 100.0, { sneaky = fals
   // おてつだい 1 回で増える所持数の平均（m1）と 2 乗の平均（m2）
   let m1 = (1 - pI) * bc, m2 = (1 - pI) * bc * bc;
   for (const [, c] of d.slots) { const x = Math.min(c, FULL); m1 += pI / ns * x; m2 += pI / ns * x * x; }
-  const k = sneaky ? 0 : m1 > 0 ? Math.min(n, FULL / m1) : n; // 満杯までのおてつだいの回数（端数も持つ）
+  // 満杯までのおてつだいの回数（端数も持つ）。所持数は 1 回の個数の公約数 g の倍数にしかならないので、上限 FULL 以上の最小の倍数 lim に届くまでを数える。
+  //  最後の 1 回は lim からはみ出すので、はみ出しの平均（(m2/m1 − g)/2 個）を足して割る
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const g = (pI > 0 ? d.slots : []).reduce((a, [, c]) => gcd(a, Math.min(c, FULL)), bc) || 1, lim = Math.ceil(FULL / g) * g;
+  const top = lim + (m1 > 0 ? (m2 / m1 - g) / 2 : 0), need = sneaky ? 0 : m1 > 0 ? top / m1 : Infinity, k = Math.min(n, need);
+  // 食材は、上限からはみ出した分を持てないので、その平均を 1 回ごとに均して引く
   const ing = {}; for (const [key] of d.slots) ing[key] = 0;
-  for (const [key, c] of d.slots) ing[key] += k * pI / ns * Math.min(c, FULL);
-  // 満杯にしたおてつだいにもスキルの抽選があるので、抽選の回数には、最後の 1 回が上限からはみ出す分（平均 (m2/m1 − 1)/2 個）を足す
-  const draws = sneaky ? 0 : m1 > 0 ? Math.min(n, (FULL + (m2 / m1 - 1) / 2) / m1) : n;
+  for (const [key, c] of d.slots) { const x = Math.min(c, FULL); ing[key] += k * pI / ns * x * (1 - (lim - FULL + (x - g) / 2) / top); }
   // h 回の抽選で当たった回数が j 回以上の確率（二項分布）を、待機の上限まで足す。端数の回数は前後の整数の間を比例で取る
   const hits = (h) => {
     if (pS >= 1) return Math.min(h, d.stock_cap);
@@ -507,9 +510,9 @@ export function sleepMean(ind, durationSec, startEnergy = 100.0, { sneaky = fals
     for (let j = 1; j <= d.stock_cap; j++) { below += t; sum += 1 - below; t *= (h - j + 1) / j * pS / (1 - pS); }
     return sum;
   };
-  const f = Math.floor(draws), skill = f === draws ? hits(f) : hits(f) * (1 - draws + f) + hits(f + 1) * (draws - f);
-  const kf = Math.floor(k), at = (i) => (i === 0 ? 0 : times[i - 1][1]); // at(i)：i 回目のおてつだいが終わる時刻
-  const fullSec = sneaky ? 0 : k >= n ? null : at(kf) + (k - kf) * (at(kf + 1) - at(kf));
+  const kf = Math.floor(k), skill = kf === k ? hits(kf) : hits(kf) * (1 - k + kf) + hits(kf + 1) * (k - kf);
+  const at = (i) => (i === 0 ? 0 : times[i - 1][1]); // at(i)：i 回目のおてつだいが終わる時刻
+  const fullSec = sneaky ? 0 : need > n + 1e-9 ? null : k === kf ? at(kf) : at(kf) + (k - kf) * (at(kf + 1) - at(kf));
   const sneakyTime = fullSec == null ? 0 : durationSec - fullSec;
   const great = kind === "berry" ? skillGreat(name) : null;
   return {
