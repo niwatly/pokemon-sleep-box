@@ -37,7 +37,7 @@ function cardConds(p) {
     ind.help_bonus !== ownHelpBonus(ind) ? `おてつだいボーナス ${ind.help_bonus}人` : "",
   ].filter(Boolean);
 }
-// 時間帯の行：画面の切り替えと同じく 2 つとも並べ（昼夜のアイコン、回数、稼働時間と睡眠時間）、産量の時間帯を枠で囲む。1 日なら 2 つとも囲む
+// 時間帯の行：2 つとも並べ（昼夜のアイコン、回数、稼働時間と睡眠時間）、産量の時間帯でない方を薄くする。1 日なら 2 つとも濃い
 function cardBand(id) {
   const c = cond(id), one = (b) => {
     const min = b === "aw" ? c.awake : c.sleep, n = sim(id, c.lv, b === "aw" ? "awake" : "sleep", min).helps;
