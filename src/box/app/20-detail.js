@@ -164,7 +164,7 @@ function lvPick(p, lvs, ok) {
 // 条件の組：組の名前を左の列（「育成ブースト」「環境」「稼働時間」）に置き、組の見出しの行と「既定に戻す」の文字のボタンをやめた。
 //  値の基準は中立（オフ、なし、今の値、計算の既定の時間）の 1 つ。開いたときの値は面が決める（一覧から開けば中立、選抜から開けば選抜から引き継いだ値）。
 //  仮定の印（.chg）は中立と違う値に付け、戻すアイコン（.creset）は中立に戻す（中立のままなら押せない）。開いたときから仮定を置く面（選抜）は開いたときから印が付き、戻すアイコンも押せる
-const simIsDef = (id) => { const c = cond(id), d = simNeutral(); return !CAMP && !SNEAKY && SPD === 1 && Object.keys(d).every((k) => k === "evo" ? !c.fevo || c[k] === d[k] : c[k] === d[k]); }; // 進化の行き先は進化させるときだけ見る
+const simIsDef = (id) => { const c = cond(id), d = simNeutral(); return !CAMP && !SNEAKY && !FAV && SPD === 1 && Object.keys(d).every((k) => k === "evo" ? !c.fevo || c[k] === d[k] : c[k] === d[k]); }; // 進化の行き先は進化させるときだけ見る
 // おてつだいの戻すアイコンが押せないか：見えている方（シミュレーションかレベリング）の条件が中立か
 const detIsDef = (id) => (LVSEC === "lv" ? lvIsDef(id) : simIsDef(id));
 // 条件の部品
@@ -199,14 +199,14 @@ const simWork = (band, aw, sl, key) => {
   const s = band === "sl", v = s ? sl : aw, on = v !== (s ? U.DEFAULTS.sleep_min : U.DEFAULTS.awake_min);
   return `<span class="cl row${on ? " chg" : ""}">稼働</span><label class="ywork slider"><input type="range" min="60" max="${s ? 720 : 1080}" step="30" value="${v}" ${key}="${s ? "sl" : "aw"}" aria-label="${s ? "睡眠中" : "起床中"}の稼働時間"><output${on ? ' class="chg"' : ""}>${hm(v)}</output></label>`;
 };
-//  simCond：条件の組。grow は「育成ブースト」の chip、env は「環境」の chip（いいキャンプチケット、常時いつのまに育成、おてつだいスピードダウンの受け口の属性）、
+//  simCond：条件の組。grow は「育成ブースト」の chip、camp、sneaky、fav、spd は「環境」の chip（いいキャンプチケット、常時いつのまに育成、好きなきのみ、おてつだいスピードダウン）の受け口の属性（fav は選抜では渡さず、chip を出さない）、
 //   hb は「環境」の行の最後に足す chip（おてつだいのおてつだいボーナスの数。選抜には無い）、
 //   work は稼働時間の行、reset は戻すアイコンの受け口、def は開いたときのままか（戻すアイコンを押せない形に）
 // 戻すアイコン（仮定をすべて外す）。おてつだいは section の見出しの右端、選抜は環境の行の右端
 const resetBtn = (attr, def) => `<button type="button" class="creset" ${attr} aria-label="仮定をすべて外す"${def ? " disabled" : ""}></button>`;
-const simCond = ({ grow, camp, sneaky, spd, hb = "", work, reset, def }) => `<div class="cgrid">
+const simCond = ({ grow, camp, sneaky, fav, spd, hb = "", work, reset, def }) => `<div class="cgrid">
     <span class="cl">育成<br>ﾌﾞｰｽﾄ</span><div class="tchips" role="group" aria-label="育成ブースト">${grow}</div>
-    <span class="cl">環境</span><div class="tchips" role="group" aria-label="環境"><button type="button" class="tchip${CAMP ? " chg" : ""}" ${camp} aria-pressed="${CAMP}">いいキャンプチケット</button><button type="button" class="tchip${SNEAKY ? " chg" : ""}" ${sneaky} aria-pressed="${SNEAKY}">常時いつのまに育成</button>${simSpd(spd)}${hb}${reset ? resetBtn(reset, def) : ""}</div>
+    <span class="cl">環境</span><div class="tchips" role="group" aria-label="環境"><button type="button" class="tchip${CAMP ? " chg" : ""}" ${camp} aria-pressed="${CAMP}">いいキャンプチケット</button><button type="button" class="tchip${SNEAKY ? " chg" : ""}" ${sneaky} aria-pressed="${SNEAKY}">常時いつのまに育成</button>${fav ? `<button type="button" class="tchip${FAV ? " chg" : ""}" ${fav} aria-pressed="${FAV}">好きなきのみ</button>` : ""}${simSpd(spd)}${hb}${reset ? resetBtn(reset, def) : ""}</div>
     ${work}</div>`;
 //  simHelpBonus：おてつだいボーナスの数の increment chip（個体を読めなければ出さない）
 const simHelpBonus = (id) => {
@@ -238,7 +238,7 @@ function condView(p) {
   const evo = ge.opts ? simEvo("data-gevo", ge.opts, evNow, evNow === p.species_ja ? "なし" : evNow, evNow !== p.species_ja) : simEvoNone("この先の進化が無く、進化を戻す計算はしない"); // 押せない形で薄く
   // おてつだいボーナス：チームの数の increment chip。中立（初めの値）は個体自身の開放分で、それより減らせない
   const hb = simHelpBonus(id);
-  const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', spd: "data-spd", hb, work });
+  const simBody = simCond({ grow: `${evo}${seed("silver", "銀種")}${seed("gold", "金種")}${mint}${slept}`, camp: 'data-act="camp"', sneaky: 'data-act="sneaky"', fav: 'data-act="fav"', spd: "data-spd", hb, work });
   const pane = (k, html) => `<div class="lvp" data-lvp="${k}"${(k === "lv") === lv ? "" : " inert"}>${html}</div>`;
   return `<section class="cnd" aria-label="${lv ? "レベリング" : "シミュレーション"}">${sech(`<span class="lvt"><span${lv ? ' aria-hidden="true"' : ""}>シミュレーション</span><span${lv ? "" : ' aria-hidden="true"'}>レベリング</span></span>${tg}${lv ? preQ("growth", PRE.growth || []) : ""}`, resetBtn('data-act="sim-reset"', detIsDef(id)))}<div class="ccard">${lvPick(p, lvs, ok)}<div class="lvsw">${pane("sim", simBody)}${pane("lv", lvBody)}</div></div></section>`;
 }

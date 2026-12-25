@@ -1,5 +1,6 @@
 // きのみとスキルのエナジー（おてつだいの産量の枠をエナジーで出すため。JS だけ。calc/py には無い）。
-// 食材 1 個のエナジーは data/game/ingredients.json の energy。料理、フィールドのボーナス、好きなきのみの倍率は掛けない。
+// 食材 1 個のエナジーは data/game/ingredients.json の energy。料理とフィールドのボーナスの倍率は掛けない。
+// 好きなきのみは、条件がオンのときだけ、きのみのエナジーに掛ける（FAV_BERRY。スキルのエナジーには掛けない。EX フィールドの倍率は扱わない）。
 //
 // きのみ 1 個のエナジー：タイプごとの基準 b0 と Lv から max(b0 + Lv − 1, round(1.025^(Lv − 1) × b0))
 // スキル 1 回のエナジー：エナジーを出すスキルの、スキル Lv ごとの量（ランダムとたくわえるは期待値）。
@@ -39,8 +40,10 @@ export function skillEnergy(en, level) {
   return t[Math.min(level, t.length) - 1];
 }
 
-/** 個体の 1 個・1 回あたりのエナジー（ind は loadIndividual の結果。en はスキルの英名で、オールマイティーはセットしたスキル。calc/js/effects.js の effectiveSkill） */
-export const unitEnergy = (ind, en = ind.base.skill) => ({ berry: berryEnergy(ind.base.type, ind.level), skill: skillEnergy(en, ind.main_skill?.level) });
+// カビゴンの好きなきのみのエナジーの倍率（通常のフィールド）
+export const FAV_BERRY = 2;
+/** 個体の 1 個・1 回あたりのエナジー（ind は loadIndividual の結果。en はスキルの英名で、オールマイティーはセットしたスキル。calc/js/effects.js の effectiveSkill。fav：この個体のきのみが好きなきのみか） */
+export const unitEnergy = (ind, en = ind.base.skill, fav = false) => ({ berry: berryEnergy(ind.base.type, ind.level) * (fav ? FAV_BERRY : 1), skill: skillEnergy(en, ind.main_skill?.level) });
 
 /** 産量（calc/js/box.js の helpSum の結果）をエナジーにする。u：unitEnergy、ingE：食材の key → 1 個のエナジー（すべての食材）。
  *  きのみの枠はきのみ（スキルで得た分を含む）とスキルのエナジー、食材の枠は食材（スキルで得た分を含む）のエナジー。

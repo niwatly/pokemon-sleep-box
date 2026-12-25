@@ -14,7 +14,8 @@ function setIngE(j) { ING_E = Object.fromEntries((j?.ingredients ?? []).map((x) 
 // 個体のスキル（英名。オールマイティーはセットしたスキルも）と Lv
 const fxOf = (ind) => { const vt = U.versatileTarget(ind.main_skill); return { en: ind.base.skill, vt, eff: FX.effectiveSkill(ind.base.skill, vt), lv: ind.main_skill?.level }; };
 // きのみの枠の内訳（エナジー）：きのみ（スキルで得た分を含む）とスキルのエナジー。きのみゾーンの上乗せは数えない（スキルの内訳に割合で出す）
-const berryParts = (h, ind) => EN.berryParts(h, EN.unitEnergy(ind, fxOf(ind).eff)); // 式は calc/js/energy.js（bandEnergy と同じ）
+const unitE = (ind) => EN.unitEnergy(ind, fxOf(ind).eff, FAV); // 個体の 1 個・1 回のエナジー（好きなきのみの条件を当てる）
+const berryParts = (h, ind) => EN.berryParts(h, unitE(ind)); // 式は calc/js/energy.js（bandEnergy と同じ）
 // 産量の枠の値（yieldCols と順位が同じものを使う）。h：helpBand の 1 つの時間帯、ind：個体（1 個・1 回のエナジーを決める）
 function yieldVal(h, k, ind) {
   if (k === "s") return h.skill;
@@ -39,7 +40,7 @@ function rankGet(id) {
   queueMicrotask(() => rankRun(id));
   return rankLast?.id === id ? rankLast.r : null;
 }
-const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${c.awake}|${c.sleep}|${c.hb ?? ""}`; };
+const rankKey = (id) => { const c = cond(id); return `${id}|${c.lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${FAV}|${SPD}|${c.awake}|${c.sleep}|${c.hb ?? ""}`; };
 const rankLater = () => new Promise((r) => setTimeout(r, 0));
 const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 // 比べる相手のサブスキルで、早い枠から金が確定する枠の数（フレンドメダルの金の確定枠）。枠ごとに決めて固定する：
@@ -66,7 +67,7 @@ async function rankRun(id) {
     // 母集団は確定枠なし（0 枠）で作り、値は 1 回だけ出す。確定枠を当てる枠（きのみ）は、同じ相手の重みだけを付け直す（RK.reweight）
     const lead = RK.leadingGold(rowP(id).subskills);
     const pop = RK.population(U, ind, { hb: c.hb ?? 0, gold: 0 }), W = 9, n = pop.length;
-    const k0 = { cands: drawCandsOf(ind), per: extraHelpsOf(ind), u: EN.unitEnergy(ind, fxOf(ind).eff), u0: EN.unitEnergy(ind) };
+    const k0 = { cands: drawCandsOf(ind), per: extraHelpsOf(ind), u: unitE(ind), u0: EN.unitEnergy(ind) };
     const mine = rankVals(ind, c.awake, c.sleep, sneaky, k0), vals = Array.from({ length: W }, () => new Float64Array(n)), ws0 = pop.map((m) => m.w);
     let tick = performance.now();
     for (let i = 0; i < n; i++) {

@@ -79,6 +79,7 @@ test("画像を見せてから保存し、幅 1200px のダークの PNG を渡�
 test("仮定の Lv と条件、1 日の時間帯でも作れ、違う条件を画像に書く", { timeout: 120000 }, async () => {
   await withInfo({ downloads: {}, id: "p002", before: async (p, idle) => {
     await p.click('#detail [data-act="camp"]'); await idle();
+    await p.click('#detail [data-act="fav"]'); await idle();
     await p.click("#detail [data-mint]"); await idle();
     await p.click('#detail [data-band="aw"]'); await idle();
     await p.locator('#detail [data-clv]:not([disabled])').last().click(); await idle();
@@ -88,7 +89,7 @@ test("仮定の Lv と条件、1 日の時間帯でも作れ、違う条件を�
     await p.click('#carddlg [data-card="ok"]');
     out("cond", await saved(p));
     const t = await svgText(p);
-    for (const x of ["Lv.51 → Lv.", "で計算", "起床中", "睡眠中", "いいキャンプチケット", "真っ白ミント"]) assert.ok(t.text.includes(x), `${x} が画像にある`);
+    for (const x of ["Lv.51 → Lv.", "で計算", "起床中", "睡眠中", "いいキャンプチケット", "好きなきのみ", "真っ白ミント"]) assert.ok(t.text.includes(x), `${x} が画像にある`);
     assert.ok(!/SP /.test(t.text), "仮定の Lv では SP を出さない"); assert.ok(!t.blob, "絵はどれも埋めてある");
   });
 });

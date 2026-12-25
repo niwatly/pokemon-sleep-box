@@ -12,7 +12,7 @@
 //   node scripts/pokesleep.mjs uc5 --camp 1 --team p081,p046 --meal とびはねるカレーうどん   # 料理は data/game/meals.json（ページと同じ 84 品）
 // チームの条件（ラティオスとラティアスを一緒に編成する）はボックスのページと同じ（calc/js/uc1.js の TEAM_BOX）
 //   node scripts/pokesleep.mjs uc1-box ふるた [--lv 70] [--evolve final|サーナイト] [--silver] [--gold] [--mint] [--slept 500|1000|2000]
-//                                    [--camp] [--sneaky] [--spd 15|35] [--hb 2] [--awake 930] [--sleep 510]   # ボックスのおてつだいの面と同じ数
+//                                    [--camp] [--sneaky] [--fav] [--spd 15|35] [--hb 2] [--awake 930] [--sleep 510]   # ボックスのおてつだいの面と同じ数
 //   node scripts/pokesleep.mjs uc3 ふるた [--to 70] [--sleep-weeks 2] [--nap-weeks 1] [--sb 1] [--tickets 3] [--pickup] [--mint]   # レベリング
 //   node scripts/pokesleep.mjs uc7 コリンク [--lv 70] [--evolve final|now|レントラー] [--no-silver] [--gold] [--slept 2000] [--camp] [--sneaky]
 //                                    [--spd 15|35] [--hb 2] [--awake 930] [--sleep 510] [--band aw|sl|day] [--lens b|s|i|<食材名>]   # レギュラー選抜
@@ -31,6 +31,8 @@ import * as B from "../calc/js/boost.js";
 import * as D from "../calc/js/uc5data.js";
 import { pyFixed, pyG, pyIntComma } from "../calc/js/py.js";
 import * as X from "../calc/js/box.js";
+import * as EN from "../calc/js/energy.js";
+import * as FX from "../calc/js/effects.js";
 import * as WBL from "../src/lib/writeback.js";
 import { runCli } from "./lib/uc5team.mjs";
 
@@ -95,6 +97,7 @@ function condArgs(c, cmd) {
   if (c.helpBonus != null) a.hb = String(c.helpBonus);
   if (c.camp) a.camp = true;
   if (c.sneaky) a.sneaky = true;
+  if (c.favBerry && cmd !== "uc7") a.fav = true; // 選抜のきのみは個数なので効かない
   if (c.speedDown && c.speedDown !== 1) a.spd = String(Math.round((c.speedDown - 1) * 100));
   if (c.work?.awakeMin != null) a.awake = String(c.work.awakeMin);
   if (c.work?.sleepMin != null) a.sleep = String(c.work.sleepMin);
@@ -221,6 +224,8 @@ const hmOf = (min) => `${Math.floor(min / 60)}時間${min % 60 ? `${Math.round(m
 const spdOf = () => (o.spd ? 1 + +o.spd / 100 : 1);
 const sleptOf = () => (o.slept ? +o.slept : "now");
 const env = () => ({ camp: !!o.camp, sneaky: !!o.sneaky, spd: spdOf() });
+// きのみの枠のエナジー（きのみとスキル。画面のきのみの枠と同じ数。--fav は好きなきのみ）
+const berryE = (ind, h) => { const p = EN.berryParts(h, EN.unitEnergy(ind, FX.effectiveSkill(ind.base.skill, U.versatileTarget(ind.main_skill)), !!o.fav)); return p.own + p.skill; };
 const record = (ref) => R.findRecord(data.db, ref);
 
 function uc1Box() {
@@ -234,7 +239,7 @@ function uc1Box() {
   const out = [];
   out.push(`**${p.nickname || p.species_ja}（${x.ind.base.name_ja ?? p.species_ja} Lv${x.ind.level}）のおてつだい**`, "");
   const conds = [lv ? `計算レベル Lv${lv}` : `計算レベル 今（Lv${p.level}）`, c.fevo && `進化 ${c.evo ?? "最終進化"}`, c.silver && "銀種", c.gold && "金種", c.mint && "真っ白ミント",
-    c.slept !== "now" && `眠った時間 ${c.slept}h`, o.camp && "いいキャンプチケット", o.sneaky && "常時いつのまに育成", o.spd && `おてつだいスピードダウン ${o.spd}%`,
+    c.slept !== "now" && `眠った時間 ${c.slept}h`, o.camp && "いいキャンプチケット", o.sneaky && "常時いつのまに育成", o.fav && "好きなきのみ", o.spd && `おてつだいスピードダウン ${o.spd}%`,
     `おてつだいボーナス ${x.ind.help_bonus}人`, `起床中 ${hmOf(awakeMin)}`, `睡眠中 ${hmOf(sleepMin)}`].filter(Boolean);
   out.push(`条件：${conds.join(" / ")}`);
   if (x.r.assumptions?.length) out.push(`仮定：${x.r.assumptions.join("、")}`);
@@ -243,6 +248,7 @@ function uc1Box() {
   out.push("| 産量 | 起床中 | 睡眠中 | 1日 |", "|---|---|---|---|");
   const row = (name, f, dd = 1) => out.push(`| ${name} | ${num(f(H.aw), dd)} | ${num(f(H.sl), dd)} | ${num(f(H.day), dd)} |`);
   row("きのみ", (h) => h.berry);
+  row("きのみのエナジー", (h) => berryE(x.ind, h), 0);
   row("食材（合計）", (h) => h.ing);
   for (const k of kinds) row(`　${ja(k)}`, (h) => h.byKind[k] ?? 0);
   row(`スキル（${x.skillName}）の回数`, (h) => h.skill, 2);
@@ -250,7 +256,7 @@ function uc1Box() {
   out.push(`| おてつだいの回数 | ${num(x.a.helps)} | ${num(x.z.helps)} | ${num(x.a.helps + x.z.helps)} |`);
   const sat = (x.z.full_prob ?? 0) >= 0.01 && x.z.full_time_expected_sec != null ? hmOf(Math.round(x.z.full_time_expected_sec / 60)) : null;
   out.push("", sat ? `睡眠中は ${sat} から いつのまに育成` : "睡眠中に いつのまに育成にならない");
-  out.push("", "※起床中はおてつだいの度に回収し、げんきは常に 81 以上。睡眠中はげんき 100 から減る。スキルで得るきのみと食材を含む。値は期待値");
+  out.push("", "※起床中はおてつだいの度に回収し、げんきは常に 81 以上。睡眠中はげんき 100 から減る。スキルで得るきのみと食材を含む。きのみのエナジーは、きのみとスキルのエナジーの和。値は期待値");
   process.stdout.write(out.join("\n") + "\n");
 }
 

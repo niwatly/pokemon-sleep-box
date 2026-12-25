@@ -8163,5 +8163,28 @@
     "check": "(() => { const b = document.querySelector('#detail .yside.ymid .drill').getBoundingClientRect(), t = [...document.querySelectorAll('#detail .yv[aria-expanded=\"true\"] .stag:not(.off) rect')].map((e) => e.getBoundingClientRect()), g = document.querySelector('#detail .yv[aria-expanded=\"true\"] .ypie').getBoundingClientRect(); return t.length === 2 && t[0].top >= b.bottom && t[1].top >= t[0].bottom && t[1].bottom <= g.bottom; })()"
    }
   ]
+ },
+ {
+  "id": "S210",
+  "title": "おてつだいの面の「環境」の行の「好きなきのみ」を押す：chip が藍になり、きのみのエナジーだけが増え（スキルがエナジーを出さない個体では 2 倍）、食材とスキルの枠は変わらない",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p005\"]"
+   },
+   {
+    "click": "#detail [data-act=\"fav\"]"
+   },
+   {
+    "check": "document.querySelector('#detail [data-act=\"fav\"]').matches('.chg[aria-pressed=\"true\"]') && !document.querySelector('#detail .creset').disabled"
+   }
+  ]
  }
 ]

@@ -33,7 +33,7 @@ function cardConds(p) {
   return [
     sp !== p.species_ja ? `${p.species_ja}から進化` : "", room("silver") ? "銀種" : "", room("gold") ? "金種" : "",
     c.mint && !p.mint_used ? "真っ白ミント" : "", c.slept !== "now" ? `眠った時間 ${pmSleepL(c.slept)}` : "",
-    CAMP ? "いいキャンプチケット" : "", SNEAKY ? "常時いつのまに育成" : "", SPD !== 1 ? `おてつだいスピードダウン ${spdL(SPD)}` : "",
+    CAMP ? "いいキャンプチケット" : "", SNEAKY ? "常時いつのまに育成" : "", FAV ? "好きなきのみ" : "", SPD !== 1 ? `おてつだいスピードダウン ${spdL(SPD)}` : "",
     ind.help_bonus !== ownHelpBonus(ind) ? `おてつだいボーナス ${ind.help_bonus}人` : "",
   ].filter(Boolean);
 }

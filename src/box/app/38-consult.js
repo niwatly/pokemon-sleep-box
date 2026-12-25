@@ -51,7 +51,7 @@ const csConditions = () => {
   }
   if (current == null) return null;
   const c = cond(current);
-  return { calcLevel: c.lv, evolve: c.evo, silverSeed: c.silver, goldSeed: c.gold, evoBoost: c.fevo, mint: c.mint, slept: c.slept, helpBonus: c.hb ?? null, camp: CAMP, sneaky: SNEAKY, speedDown: SPD, work: { awakeMin: c.awake, sleepMin: c.sleep }, band: BAND, cumulative: cumul };
+  return { calcLevel: c.lv, evolve: c.evo, silverSeed: c.silver, goldSeed: c.gold, evoBoost: c.fevo, mint: c.mint, slept: c.slept, helpBonus: c.hb ?? null, camp: CAMP, sneaky: SNEAKY, favBerry: FAV, speedDown: SPD, work: { awakeMin: c.awake, sleepMin: c.sleep }, band: BAND, cumulative: cumul };
 };
 // 画面の値：見えている一番右の面の文字（計算し直さず、画面に出ている数をそのまま渡す）。
 //  innerText のままだと項目名と値が 1 行ずつに割れて読めない（2026-12-10 iPhone で送った知らせ）ので、

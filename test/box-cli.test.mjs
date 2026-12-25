@@ -18,7 +18,7 @@ const row = (out, name) => out.split("\n").find((l) => l.startsWith(`| ${name} |
 
 test("uc1-box は起床中、睡眠中、1日 の産量の表を出す", () => {
   const out = run("uc1-box", "p005");
-  for (const name of ["きのみ", "食材（合計）", "おてつだいの回数"]) {
+  for (const name of ["きのみ", "きのみのエナジー", "食材（合計）", "おてつだいの回数"]) {
     const r = row(out, name);
     assert.equal(r?.length, 3, name);
     assert.ok(r.every((v) => Number.isFinite(+v.replace(/,/g, ""))), `${name}：${r}`);
@@ -36,6 +36,13 @@ test("uc3 は box.js の levelingResult と同じ到達レベルとアメの残�
 test("uc3 は今の Lv 以下の目標を断る", () => {
   const r = spawnSync("node", ["scripts/pokesleep.mjs", "uc3", "p005", "--to", String(p005.level), "--data", DATA], { cwd: root, encoding: "utf8" });
   assert.equal(r.status, 2);
+});
+
+test("--fav（好きなきのみ）は、きのみのエナジーだけを 2 倍にする", () => {
+  const n = (out, k) => row(out, k).map((v) => +v.replace(/,/g, "")), a = run("uc1-box", "p005"), b = run("uc1-box", "p005", "--fav"); // p005 のスキルはエナジーを出さない
+  n(b, "きのみのエナジー").forEach((v, i) => assert.ok(Math.abs(v - 2 * n(a, "きのみのエナジー")[i]) <= 1, `${v}`));
+  for (const k of ["きのみ", "食材（合計）", "おてつだいの回数"]) assert.deepEqual(n(b, k), n(a, k));
+  assert.match(b, /条件：.*好きなきのみ/);
 });
 
 test("uc7 は系統の個体を順位の表に並べる", () => {
@@ -56,8 +63,8 @@ test("--pending は反映待ちの束を重ねてから計算する", () => {
 
 test("--cond は相談の文書の conditions を引数に読み替え、書いた引数が勝つ", () => {
   const dir = mkdtempSync(join(tmpdir(), "cond-")), f = join(dir, "c.json");
-  writeFileSync(f, JSON.stringify({ calcLevel: 70, evoBoost: true, evolve: null, silverSeed: true, goldSeed: false, mint: false, slept: 2000, helpBonus: 2, camp: true, sneaky: false, speedDown: 1.15, work: { awakeMin: 900, sleepMin: 480 }, band: "aw" }));
-  assert.equal(run("uc1-box", "p005", "--cond", f), run("uc1-box", "p005", "--lv", "70", "--evolve", "final", "--silver", "--slept", "2000", "--hb", "2", "--camp", "--spd", "15", "--awake", "900", "--sleep", "480"));
+  writeFileSync(f, JSON.stringify({ calcLevel: 70, evoBoost: true, evolve: null, silverSeed: true, goldSeed: false, mint: false, slept: 2000, helpBonus: 2, camp: true, sneaky: false, favBerry: true, speedDown: 1.15, work: { awakeMin: 900, sleepMin: 480 }, band: "aw" }));
+  assert.equal(run("uc1-box", "p005", "--cond", f), run("uc1-box", "p005", "--lv", "70", "--evolve", "final", "--silver", "--slept", "2000", "--hb", "2", "--camp", "--fav", "--spd", "15", "--awake", "900", "--sleep", "480"));
   assert.match(run("uc1-box", "p005", "--cond", f, "--hb", "1"), /おてつだいボーナス 1人/);
   assert.match(run("uc7", "p005", "--cond", f), /眠った時間 2000h \/ いいキャンプチケット \/ おてつだいスピードダウン 15%/);
 });
