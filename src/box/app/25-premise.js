@@ -23,7 +23,7 @@ function growthEvo(p) {
 const ingFactor = (ctx) => U.SKILL_ING_FACTOR[ctx.skillName] ?? 1; // 1 回の量に掛けた期待値の係数（表は calc/js/uc1.js の SKILL_ING_FACTOR）
 function detailPre(id) {
   // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。真っ白ミントなど、画面の chip に出ている条件は書かない
-  return [`起床中：げんき 81 以上を維持${SNEAKY ? "" : "、おてつだいごとに回収"}`, "睡眠中：げんき 100 で就寝", "スキル天井を考慮", "フィールドボーナス、料理の補正は含まない", ...(DET ? framePre(id, DET) : [])];
+  return [`起床中：げんき 81 以上を維持${SNEAKY ? "" : "、おてつだいごとに回収、スキル天井を考慮"}`, `睡眠中：げんき 100 で就寝${SNEAKY ? "" : "、所持数は平均のペースで増える"}`, "フィールドボーナス、料理の補正は含まない", ...(DET ? framePre(id, DET) : [])];
 }
 // 開いている枠の行（k：b きのみ、i 食材、s スキル）
 function framePre(id, k) {

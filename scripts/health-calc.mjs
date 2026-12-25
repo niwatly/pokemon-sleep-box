@@ -88,7 +88,7 @@ for (const p of data.db.pokemon) {
       const [ci] = U.loadIndividual(data, p.id, { assumedLevel: Math.max(70, p.level), evolveTo: to, seeds: { silver: true, gold: false, always: true } });
       const ms = ci.main_skill, vt = U.versatileTarget(ms);
       U.skillItems(vt ? `オールマイティー（${vt}）` : ms.name, ms.level);
-      return [U.simulate(ci, "awake", U.DEFAULTS.awake_min * 60, null, undefined, { dist: false }), U.simulate(ci, "sleep", U.DEFAULTS.sleep_min * 60, null, U.DEFAULTS.sleep_energy, { dist: false })];
+      return [U.simulate(ci, "awake", U.DEFAULTS.awake_min * 60, null, undefined, { dist: false }), U.sleepMean(ci, U.DEFAULTS.sleep_min * 60, U.DEFAULTS.sleep_energy)];
     });
   }
   const b = box.find((x) => x.id === p.id);

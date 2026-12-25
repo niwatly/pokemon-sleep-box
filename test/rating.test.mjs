@@ -76,17 +76,39 @@ test("天井の平均：届かない回数なら n × p、K = 0 なら毎回当�
   assert.ok(RK.pityMean(100, 0.02, 30) > 100 * 0.02);
 });
 
-test("睡眠中の式は、満杯にならない個体で simulate のおてつだいの回数ときのみの数と合う", () => {
+test("睡眠中の平均の式は、満杯にならない個体で simulate のおてつだいの回数ときのみの数と合う", () => {
   const SL = 90 * 60, E = U.DEFAULTS.sleep_energy; // 満杯にならない短い睡眠
   let checked = 0;
   for (const p of data.db.pokemon.slice(0, 20)) {
     let ind;
     try { [ind] = U.loadIndividual(data, p.id); U.skillItems(ind.main_skill.name, ind.main_skill.level); } catch (e) { continue; }
-    const z = U.simulate(ind, "sleep", SL, null, E, { dist: false }), f = RK.sleepMean(U, ind, SL, E);
+    const z = U.simulate(ind, "sleep", SL, null, E, { dist: false }), f = U.sleepMean(ind, SL, E);
     assert.equal(f.helps, z.helps);
-    if (z.sneaky_helps < 1e-9) { close(f.berry_from_help, z.berry_from_help, 1e-6); checked++; }
+    if (z.sneaky_helps < 1e-9) { close(f.berry_from_help, z.berry_from_help, 1e-6); assert.equal(f.full_sec, null); checked++; }
   }
   assert.ok(checked >= 1, `${checked} 体`);
+});
+
+test("睡眠中の平均の式は、1 回ずつ追う simulate から大きく離れない（8.5 時間）", () => {
+  const SL = U.DEFAULTS.sleep_min * 60, E = U.DEFAULTS.sleep_energy, sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  let checked = 0;
+  for (const p of data.db.pokemon) {
+    let ind;
+    try { [ind] = U.loadIndividual(data, p.id); U.skillItems(ind.main_skill.name, ind.main_skill.level); } catch (e) { continue; }
+    const z = U.simulate(ind, "sleep", SL, null, E, { dist: false }), f = U.sleepMean(ind, SL, E);
+    for (const [name, a, b, tol] of [["きのみ", f.berry_from_help, z.berry_from_help, 0.03], ["食材", sum(f.ing_from_help), sum(z.ing_from_help), 0.1], ["スキル", f.skill_count, z.skill_count, 0.07]])
+      assert.ok(Math.abs(a - b) <= tol * b + 1e-9, `${p.id} ${name}: ${b} → ${a}`);
+    if (f.full_sec != null) assert.ok(f.full_sec > 0 && f.full_sec <= SL, `${p.id} ${f.full_sec}`);
+    checked++;
+  }
+  assert.ok(checked >= 100, `${checked} 体`);
+});
+
+test("睡眠中の平均の式：常時いつのまに育成は、始めから満杯できのみだけ", () => {
+  const p = data.db.pokemon.find((x) => { try { U.loadIndividual(data, x.id); return true; } catch (e) { return false; } });
+  const [ind] = U.loadIndividual(data, p.id), f = U.sleepMean(ind, 8 * 3600, 100, { sneaky: true });
+  assert.equal(f.full_sec, 0); assert.equal(f.skill_count, 0); assert.equal(f.sneaky_time_sec, 8 * 3600);
+  close(f.berry_from_help, f.helps * ind.derived().berry_count);
 });
 
 test("睡眠中も数える母集団は、所持数のサブスキルの分だけ組が増える", () => {

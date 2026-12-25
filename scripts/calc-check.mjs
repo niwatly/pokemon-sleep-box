@@ -2,7 +2,7 @@
 //
 //   node scripts/calc-check.mjs              # 全部（uc1、uc3、uc4、uc5、uc5ds）を基準値と比べる。違えば場面と値を出して終了コード 1
 //   node scripts/calc-check.mjs uc1 uc3      # 絞る
-//   node scripts/calc-check.mjs --update     # 計算を意図して変えたときだけ、基準値を撮り直す（変えた点は calc/py/CHANGES.md に書く）
+//   node scripts/calc-check.mjs --update     # 計算を意図して変えたときだけ、基準値を撮り直す（変えた場面と理由は Pull Request の本文に書く）
 //
 // 場面は scripts/calc-gen.mjs。入力は凍結した写し（test/calc/fixture）に固定する。基準値は test/calc/<uc>.json。
 // 数値は 1e-9 の差まで同じとみなし、文字列は一字一句比べる（長い文は行ごとに違いを出す）。

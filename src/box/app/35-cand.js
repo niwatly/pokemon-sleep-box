@@ -58,7 +58,7 @@ function candEvo(fi, list) {
   return { ...e, opts: e.sp.length <= 1 ? null : [[EVO_NOW, EVO_NOW_L], ...e.sp.map((n) => [n, n])] };
 }
 
-// 1 体の産量。比較の条件（Lv、進化先、銀種・金種、眠った時間）で個体を作り、起床中と睡眠中を simulate して、育成計画と同じ helpBand で足す（中身は calc/js/box.js の candDay。チャットの選抜のコマンドも同じものを使う）。
+// 1 体の産量。比較の条件（Lv、進化先、銀種・金種、眠った時間）で個体を作り、起床中は simulate、睡眠中は sleepMean で出して、育成計画と同じ helpBand で足す（中身は calc/js/box.js の candDay。チャットの選抜のコマンドも同じものを使う）。
 //  今の Lv の方が高い子は今の Lv のまま（下げない）。計算が止まるときは { why }（行に出す短い理由）を返す（長い計算の文はおてつだいの面の注意書きに出る）
 const candKey = (p, evolveTo, c = candCond) => `${p.id}|${Math.max(c.lv, p.level)}|${evolveTo}|${c.silver}|${c.gold}|${c.sleep}|${CAMP}|${c.aw}|${c.sl}|${SNEAKY}|${SPD}|${c.hb ?? 0}`;
 // 眠った時間の仮定の下限：個体の今の値（sleep_together_minutes）より少ない時間は「今」にする（calc/js/box.js の sleptFloor）。
