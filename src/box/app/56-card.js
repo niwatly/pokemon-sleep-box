@@ -23,7 +23,7 @@ const cardShown = (id) => !!cardDl && rows.some((r) => r.p.id === id && !r.block
 function cardItem() {
   if (current == null || document.documentElement.dataset.pane === "list" || !$("detail").querySelector(".yvals") || !cardShown(current)) return "";
   cardPrep(current).catch(() => {}); // 失敗は、項目を押したときに知らせる
-  return `<button type="button" role="menuitem" data-act="img">画像で保存</button>`;
+  return `<button type="button" role="menuitem" data-act="img">${MI_IMG}画像で保存</button>`;
 }
 
 // ── 中身 ──

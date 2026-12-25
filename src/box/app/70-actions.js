@@ -64,7 +64,7 @@ $("trialb").hidden = !TRIAL;
 $("gear").addEventListener("click", (e) => {
   const bad = !!WB?.failed?.length;
   const st = bu.view === "busy" ? "読み取り中" : bu.view === "done" && !bu.saved && bu.items.length ? "確かめ待ち" : "";
-  openCMenu(e.currentTarget, `${consultItem()}${cardItem()}<button type="button" role="menuitem" data-act="bulk">ボックス更新${st ? `<small>${st}</small>` : ""}</button><button type="button" role="menuitem" data-act="backup">${TRIAL ? "お試しモード" : "バックアップ設定"}${bad ? `<i class="dot" aria-hidden="true"></i>` : ""}</button><button type="button" role="menuitem" data-act="license">ライセンス</button>`);
+  openCMenu(e.currentTarget, `${consultItem()}${cardItem()}<button type="button" role="menuitem" data-act="bulk">${MI_BULK}ボックス更新${st ? `<small>${st}</small>` : ""}</button><button type="button" role="menuitem" data-act="backup">${MI_BACKUP}${TRIAL ? "お試しモード" : "バックアップ設定"}${bad ? `<i class="dot" aria-hidden="true"></i>` : ""}</button><button type="button" role="menuitem" data-act="license">${MI_LICENSE}ライセンス</button>`);
 });
 new MutationObserver(renderTopbar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-pane", "data-flow"] });
 addEventListener("resize", renderTopbar);
