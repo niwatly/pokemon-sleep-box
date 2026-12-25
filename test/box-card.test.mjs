@@ -100,7 +100,7 @@ test("産量の枠を開いていれば、画像にも内訳の円グラフが�
       await p.click('#carddlg [data-card="ok"]');
       out(`open-${id}-${det}`, await saved(p));
       const { text } = await svgText(p);
-      assert.ok(text.includes(has), `${det} の内訳`); assert.ok(!/食材活用|確率分布/.test(text), "入口は載せない");
+      assert.ok(text.includes(has), `${det} の内訳`); for (const x of ["起床中", "睡眠中", "一緒に眠った時間"]) assert.ok(text.includes(x), `${x} が画像にある`); assert.ok(!/食材活用|確率分布/.test(text), "入口は載せない");
     });
   }
 });

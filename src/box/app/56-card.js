@@ -37,13 +37,13 @@ function cardConds(p) {
     ind.help_bonus !== ownHelpBonus(ind) ? `おてつだいボーナス ${ind.help_bonus}人` : "",
   ].filter(Boolean);
 }
-// 時間帯の行：昼夜のアイコン、回数、稼働時間。1 日なら 2 つとも
+// 時間帯の行：画面の切り替えと同じく 2 つとも並べ（昼夜のアイコン、回数、稼働時間と睡眠時間）、産量の時間帯を枠で囲む。1 日なら 2 つとも囲む
 function cardBand(id) {
   const c = cond(id), one = (b) => {
     const min = b === "aw" ? c.awake : c.sleep, n = sim(id, c.lv, b === "aw" ? "awake" : "sleep", min).helps;
-    return `<span>${b === "aw" ? SUN : MOON}<b>${b === "aw" ? "起床中" : "睡眠中"}</b> ${n}回 / ${hm(min)}</span>`;
+    return `<span${BAND === b || BAND === "day" ? ' class="on"' : ""}>${b === "aw" ? SUN : MOON}<b>${b === "aw" ? "起床中" : "睡眠中"}</b> ${n}回 / ${hm(min)}</span>`;
   };
-  return `<p class="shband">${(BAND === "day" ? ["aw", "sl"] : [BAND]).map(one).join("")}</p>`;
+  return `<p class="shband">${["aw", "sl"].map(one).join("")}</p>`;
 }
 function cardEl(p) {
   const id = p.id, q = { ...calcP(p), nickname: null }, lv = q.level, conds = cardConds(p), t = typeOf(q);
@@ -52,7 +52,7 @@ function cardEl(p) {
   el.innerHTML = `${identHead(q, { L: lv })}${statsStrip(id)}${resultCells(id)}${cardBand(id)}${conds.length ? `<p class="shcond">${conds.map((x) => `<span>${esc(x)}</span>`).join(" / ")}</p>` : ""}
     <div class="info"><div class="irows">${infoRow("きのみ", infoBall(t ? imgUrl(`berry/${t}.webp`) : null, loadInd(id)[0].derived().berry_count, "きのみ", 0))}${infoRow("食材", `<span class="iings">${infoIngs(p.ingredients, lv)}</span>`)}</div>
     <section class="isec">${infoSkill(p.main_skill?.name, p.main_skill?.level)}<div class="isubs">${infoSubs(p.subskills, lv)}</div></section>
-    <div class="irows">${infoRow("せいかく", infoNature(p))}</div></div>`; // 並びは個体情報の画面と同じ（せいかくは最後）
+    <div class="irows">${infoRow("せいかく", infoNature(p))}${infoRow("一緒に眠った時間", infoSleep(p.sleep_together_minutes))}</div></div>`; // 並びは個体情報の画面と同じ
   // SP は今の Lv と姿の値なので、仮定の Lv か進化のときは出さない。Lv は「今 → 仮定」で書く
   if (lv !== p.level || q.species_ja !== p.species_ja) {
     const sx = el.querySelector(".sxs")?.outerHTML ?? "";
@@ -81,7 +81,7 @@ async function cardSrc(u) {
 //  初めの 1 回に、手持ちの個体の画像に出る字をまとめて取り、足りない字があるときだけ取り直す。
 //  ページにも同じ書体を CARD_FONT の名前で足し、行の幅と高さを画像と同じ書体で測る
 const CARD_FONT = "Box Card";
-const CARD_WORDS = `${String.fromCharCode(...Array.from({ length: 94 }, (_, i) => 33 + i))}→×個回人体時分秒下位で計算平均エナジー起床中睡眠中からに進化いつのまに育成にならないおてつだい時間最大所持数食材確率スキル確率きのみせいかく銀種金種真っ白ミント眠った時間常時いいキャンプチケットスピードダウンボーナスなし今その他の`; // 画像に決まって出る字
+const CARD_WORDS = `${String.fromCharCode(...Array.from({ length: 94 }, (_, i) => 33 + i))}→×個回人体時分秒下位で計算平均エナジー起床中睡眠中からに進化いつのまに育成にならないおてつだい時間最大所持数食材確率スキル確率きのみせいかく銀種金種真っ白ミント一緒に眠った時間常時いいキャンプチケットスピードダウンボーナスなし今その他の`; // 画像に決まって出る字
 const cardChars = new Set(); // 取った（取ろうとしている）字
 let cardFontJob = null;
 function cardFont(text) {

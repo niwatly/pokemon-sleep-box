@@ -3,8 +3,9 @@
 .shcard, .shcard *, .shcard *::before, .shcard *::after { animation: none !important; transition: none !important; }
 .shcard .slim { margin-top: var(--space-3); }
 .shcard .slim + .yvals { margin-top: 28px; } /* 順位の 1 行は枠の高さの外（上の余白）に出る */
-.shband, .shcond { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-4); margin: var(--space-3) 0 0; font-size: var(--text-s); color: var(--ink2); }
-.shband span { display: inline-flex; align-items: center; gap: 6px; }
+.shband, .shcond { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0; font-size: var(--text-s); color: var(--ink2); }
+.shband span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: var(--hairline) solid var(--line); border-radius: var(--radius-round); }
+.shband .on { border-color: var(--act); background: var(--act-soft); }
 .shband svg { width: 16px; height: 16px; }
 .shband b { color: var(--ink); }
 .shcond { display: block; margin-top: var(--space-1); text-align: center; }
