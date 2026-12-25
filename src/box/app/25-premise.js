@@ -23,11 +23,11 @@ function growthEvo(p) {
 const ingFactor = (ctx) => U.SKILL_ING_FACTOR[ctx.skillName] ?? 1; // 1 回の量に掛けた期待値の係数（表は calc/js/uc1.js の SKILL_ING_FACTOR）
 function detailPre(id) {
   // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。真っ白ミントなど、画面の chip に出ている条件は書かない
-  return [`起床中：げんき 81 以上を維持${SNEAKY ? "" : "、おてつだいごとに回収"}`, "睡眠中：げんき 100 で就寝", "スキル天井を考慮", "フィールドボーナス、好きなきのみ、料理の補正は含まない", ...(DET ? framePre(id, DET) : [])];
+  return [`起床中：げんき 81 以上を維持${SNEAKY ? "" : "、おてつだいごとに回収"}`, "睡眠中：げんき 100 で就寝", "スキル天井を考慮", "フィールドボーナス、料理の補正は含まない", ...(DET ? framePre(id, DET) : [])];
 }
 // 開いている枠の行（k：b きのみ、i 食材、s スキル）
 function framePre(id, k) {
-  const { H, ind, ctx } = yieldCols(id), h = H[BAND], f = fxOf(ind), u = EN.unitEnergy(ind, f.eff), lb = skillLabel(ctx.skillName), out = [];
+  const { H, ind, ctx } = yieldCols(id), h = H[BAND], f = fxOf(ind), u = unitE(ind), lb = skillLabel(ctx.skillName), out = [];
   const num = (x) => Math.round(x).toLocaleString("ja-JP"), other = (h.other ?? 0) > 0; // other：食材ゲットで出る、食材配列にない食材
   if (k === "s") {
     if (FX.teamBerry(f.eff, f.lv) > 0) out.push("仲間が獲得するきのみは、エナジーに含まない");
@@ -36,7 +36,7 @@ function framePre(id, k) {
     return out;
   }
   if (k === "b") {
-    out.push(`${ctx.berryName}：${num(u.berry)} エナジー（Lv${ind.level}）`);
+    out.push(`${ctx.berryName}：${num(u.berry)} エナジー（Lv${ind.level}${FAV ? `、好きなきのみで ${EN.FAV_BERRY} 倍` : ""}）`);
     // 未登録の Lv は効果の表が Lv1 として引く（calc/js/effects.js の at）
     if (u.skill > 0) out.push(`${lb}：${num(u.skill)} エナジー（${f.lv != null ? `スキル Lv${f.lv}` : "スキル Lv は未登録のため Lv1"}）`);
     if (FX.zoneRate(f.eff, f.lv, 1) > 0) out.push("きのみゾーンのエナジー上昇は含まない");

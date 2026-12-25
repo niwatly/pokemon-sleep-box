@@ -11,7 +11,8 @@
 //  third（00）：setThird。05、35 の openDetailFromCand、70 の data-act の skill・uc5・info
 //  CAMP（00）：setCampAll（食材活用にも渡す。05 の復元は uc5: false）。05、35 の candEvent、50 の campChanged、70 の data-act（camp、sim-reset、camp3）
 //  SNEAKY（00）：setSneaky。05、35 の candEvent、70 の data-act（sneaky、sim-reset）
-//  SPD（00）：setSpd。05、35 の candEvent、70 の data-act（sim-reset）と change（data-spd）。3 つを一度に外すのは envReset（00。35 の openCand と戻す、70 の一覧から個体を開くときと戻す）
+//  FAV（00）：setFav。05、70 の data-act（fav、sim-reset）。選抜はきのみを個数で出すので置かない
+//  SPD（00）：setSpd。05、35 の candEvent、70 の data-act（sim-reset）と change（data-spd）。4 つを一度に外すのは envReset（00。35 の openCand と戻す、70 の一覧から個体を開くときと戻す）
 //  BAND LVSEC DET（00）：setBand（35 の openDetailFromCand、70 の data-band）、setLvsec・setDet（70）
 //  tickets napCandy cumul（00）：setTickets・setNapCandy（05、30 の growthSet）、setCumul（05、70 の data-act="cumul"）
 //  slide（00）：slideTo、stopSlide（05 の navApply が滑りを止める）
@@ -105,6 +106,7 @@ let CAMP = false;
 // いいキャンプチケット（アプリ全体で 1 つ）を変えるのはこれだけ。隠している食材活用にも渡す（uc5: false は食材活用から来た知らせ）
 const setCampAll = (v, { uc5 = true } = {}) => { CAMP = v; if (uc5) uc5Api()?.setCamp(v); };
 let SNEAKY = false; // 常時いつのまに育成
+let FAV = false; // 好きなきのみ（個体のきのみがカビゴンの好きなきのみか。きのみのエナジーだけに効き、おてつだいの回数と個数は変えない）
 const cond = (id) => (st[id] ??= { awake: U.DEFAULTS.awake_min, sleep: U.DEFAULTS.sleep_min, lv: null, ...GROW_DEF });
 // 育成の条件の既定：たねも進化ブーストもなし、進化は既定（evo: null。最終進化が 1 つならそれ、複数なら進化させない）、眠った時間は今の値。
 //  一覧から個体を開き直すと既定に戻す（70-actions.js）
@@ -144,13 +146,14 @@ function setNapCandy(v) { napCandy = v; }
 // レベリングの設定が中立か（戻すアイコンを押せない形に）
 const lvIsDef = (id) => { const c = cond(id); return c.lv == null && !c.ws && !c.wn && c.sb == null && tickets === 0 && !napCandy; };
 function setSneaky(v) { SNEAKY = v; }
+function setFav(v) { FAV = v; }
 // おてつだいスピードダウン
 let SPD = 1;
 const SPDS = [1, 1.15, 1.35];
 const spdL = (v) => v === 1 ? "なし" : `${Math.round((v - 1) * 100)}%`;
 function setSpd(v) { SPD = SPDS.includes(v) ? v : 1; }
-// アプリ全体で 1 つの条件（キャンチケ、常時いつのまに育成、スピードダウン）を外す：戻すアイコンと、一覧から個体や系統を開いたとき
-const envReset = () => { setCampAll(false); setSneaky(false); setSpd(1); };
+// アプリ全体で 1 つの条件（キャンチケ、常時いつのまに育成、好きなきのみ、スピードダウン）を外す：戻すアイコンと、一覧から個体や系統を開いたとき
+const envReset = () => { setCampAll(false); setSneaky(false); setFav(false); setSpd(1); };
 // レベリングの設定を中立へ（週数 0、睡眠EXPボーナスは個体の値、チケット 0、ものひろいのアメなし）。戻すアイコン（レベリングを見ているとき）と、個体や系統を開いたとき
 const lvReset = (id) => { const c = cond(id); c.lv = null; delete c.ws; delete c.wn; delete c.sb; setTickets(0); setNapCandy(false); };
 function setLvsec(v) { LVSEC = v; }

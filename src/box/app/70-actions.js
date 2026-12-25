@@ -139,6 +139,7 @@ $("detail").addEventListener("click", (e) => {
   if (["camp", "sneaky", "sim-reset"].includes(b.dataset.act)) envOthers("detail"); // アプリ全体で 1 つの条件は、並んで見えるレギュラー選抜にもそろえる
   if (b.dataset.act === "camp") setCampAll(!CAMP); // 隠している食材活用にも渡す
   if (b.dataset.act === "sneaky") setSneaky(!SNEAKY);
+  if (b.dataset.act === "fav") setFav(!FAV);
   if (b.dataset.act === "sim-reset") { if (LVSEC === "lv") lvReset(current); else { Object.assign(cond(current), simNeutral()); envReset(); } uc5Sync(); } // 見えている方（シミュレーションかレベリング）の仮定をすべて外す
   renderDetail();
   if (!(b.dataset.act === "camp" && third === "uc5")) renderGrowth(); // 食材活用はキャンチケを setCamp で受け取るので、作り直さない

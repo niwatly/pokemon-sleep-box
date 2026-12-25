@@ -191,3 +191,11 @@ test("確定枠の重みの付け直し（reweight）は、確定枠つきの母
     close(w.reduce((a, x) => a + x, 0), 1);
   }
 });
+
+test("好きなきのみは、きのみのエナジーだけを 2 倍にし、スキルのエナジーは変えない", () => {
+  const ind = { base: { type: "electric", skill: "Charge Strength S" }, level: 1, main_skill: { level: 1 } }, h = { berry: 10, skill: 2 };
+  assert.deepEqual(EN.unitEnergy(ind, undefined, true), { berry: 50, skill: 400 });
+  const sum = (fav) => { const p = EN.berryParts(h, EN.unitEnergy(ind, undefined, fav)); return p.own + p.skill; };
+  assert.equal(sum(false), 10 * 25 + 800);
+  assert.equal(sum(true), 10 * 50 + 800);
+});
