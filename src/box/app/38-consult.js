@@ -122,10 +122,10 @@ function consultBuild() {
 // メニューの項目。送れるなら相談の会話へのリンク（無ければ送るだけのボタン）、送れないなら要約を入れた新しい会話へのリンク
 function consultItem() {
   if (!consultShown()) return "";
-  if (csAsk()) { csDoc = null; return `<button type="button" role="menuitem" data-act="consult">チャットで相談</button>`; }
-  if (!csOk) { csDoc = consultBuild(); return `<a role="menuitem" data-act="consult" href="${esc(fallbackUrl(csDoc.text))}" target="_blank" rel="noopener">チャットで相談</a>`; }
+  if (csAsk()) { csDoc = null; return `<button type="button" role="menuitem" data-act="consult">${MI_CONSULT}チャットで相談</button>`; }
+  if (!csOk) { csDoc = consultBuild(); return `<a role="menuitem" data-act="consult" href="${esc(fallbackUrl(csDoc.text))}" target="_blank" rel="noopener">${MI_CONSULT}チャットで相談</a>`; }
   csDoc = null;
-  return CS_CHAT && csGranted() ? `<a role="menuitem" data-act="consult" href="${esc(CS_CHAT)}" target="_blank" rel="noopener">チャットで相談</a>` : `<button type="button" role="menuitem" data-act="consult">チャットで相談</button>`;
+  return CS_CHAT && csGranted() ? `<a role="menuitem" data-act="consult" href="${esc(CS_CHAT)}" target="_blank" rel="noopener">${MI_CONSULT}チャットで相談</a>` : `<button type="button" role="menuitem" data-act="consult">${MI_CONSULT}チャットで相談</button>`;
 }
 // 押し下げ：文書を組んで DB に書き、コメントの位置を用意する
 document.addEventListener("pointerdown", (e) => {

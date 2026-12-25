@@ -6,7 +6,7 @@
 // 帯は、スライダーの時点で 5% 以上ある回数ごとに分け、5% 未満は前後の帯にまとめる（0 回はいつも 1 本）
 const skillMemo = new Map(), distMemo = new Map();
 // 覚えた計算を消す（個体のデータを読み直したとき）
-const clearMemos = () => { simMemo.clear(); bandMemo.clear(); skillMemo.clear(); distMemo.clear(); candMemo.clear(); clearRank(); };
+const clearMemos = () => { simMemo.clear(); bandMemo.clear(); skillMemo.clear(); distMemo.clear(); candMemo.clear(); clearRank(); clearCard(); };
 const AWAKE_MAX = 1080, SLEEP_MAX = 720; // 起床中・睡眠中のスライダーの上限（分。おてつだいの面の稼働の slider と同じ）。グラフの横軸もここまで
 // 確率分布の面は、開いたときのおてつだいの時間帯に合わせる（睡眠中なら睡眠中の分布。起床中と 1 日は起床中）
 const skMode = () => (BAND === "sl" ? "sleep" : "awake");

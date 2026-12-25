@@ -36,13 +36,17 @@ build は、`user/owner.json` の `repository` が空なら（利用者のリポ
 
 お試しモードでは DB の `changes` に束（画面で変えた分のまとまり）が消えずにたまる。ページは開いたときに束が 300 件以上あれば、7 日より前の束を中身の結果が同じになる少ない束に畳む（一括登録の束は取り消せるように畳まない）。ページは畳んだ束を書き終えてから元の束を 1 回に 300 件まで消し、残りを次に開いたときに消す。ページは束を重ねるとき、畳んだ束の `folded` にある元の束が残っていてもそれを重ねない。`scripts/apply-changes.mjs` は畳んだ束を当てたとき、元の束の id も控え `user/applied-changes.json` に足す。
 
+## 画像で保存
+
+歯車のメニューの「画像で保存」（おてつだいを開いているとき）は、個体とおてつだいを 1 枚の PNG にし、能力 `downloads` で端末に渡す。ページは画面の部品、使う字だけの書体（Google Fonts）、絵を 1 つの SVG に埋めて canvas に描く。書体を取れないときは端末の書体で描く。iPhone の Claude アプリでは共有の画面が開き、保存できないアプリ（Android の Claude アプリの一部）ではブラウザで開くよう伝える。
+
 ## 画面の履歴
 
 ページは面の行き来、作業の画面、重なりの開閉で履歴を積み、利用者は端末の「戻る」で 1 つ前に戻る。Artifact での履歴の振る舞いは [Artifact の挙動の台帳](../.claude/rules/artifact-runtime.md) の「履歴と戻る操作」が定める。
 
 ## 作り方
 
-`npm run build` が `dist/box/` を作り、開発者は Claude Code の Artifact の道具でそれを公開する。開発者はページが使う能力（`db`、`user`、`comments`、`sample`、`assets`、`mcp`）を `apps.json` の `capabilities` に宣言する。利用者が Artifact を作る手順と公開し直す手順は [作業手順書 Claude 版](user-runbook.md) の「セットアップ」と「同じ Artifact を更新する」が定める。
+`npm run build` が `dist/box/` を作り、開発者は Claude Code の Artifact の道具でそれを公開する。開発者はページが使う能力（`db`、`user`、`comments`、`sample`、`assets`、`mcp`、`downloads`）を `apps.json` の `capabilities` に宣言する。利用者が Artifact を作る手順と公開し直す手順は [作業手順書 Claude 版](user-runbook.md) の「セットアップ」と「同じ Artifact を更新する」が定める。
 
 ## 確かめ方
 

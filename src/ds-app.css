@@ -19,3 +19,7 @@ html[data-state="signed-out"] .topbar .gear, html[data-state="error"] .topbar .g
 
 /* 性別と色違いのアイコン：ゲームの絵（色はテーマで変わらない）。置き場は個体の見出しの名前の行の右（src/box/ident.css）と一覧のタイルの右上（色違いだけ。src/box/list.css） */
 .sx { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: -3px; }
+
+/* メニューの項目の左のアイコン（歯車のメニュー。絵は src/box/app/36-menu.js の MI_*） */
+.cmenu [role=menuitem]:has(> .cmi) { display: flex; align-items: center; }
+.cmenu .cmi { flex: none; width: 16px; height: 16px; margin-right: var(--space-3); fill: none; stroke: var(--ink2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

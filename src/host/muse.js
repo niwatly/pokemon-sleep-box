@@ -7,7 +7,7 @@
 //  user：いつも持ち主（Muse のスペースは公開リンクを持たず、自分だけのボックスではサインアウトが起きない）
 //  sample：読み取りの依頼を put_job で置き、チャットの Muse が put_answer で書いた答えを get_answer で拾う。同じ指示と絵には同じ id を付ける
 //  assets：絵を put_frame / get_frame / del_frame で置く。/_blob/<id> の fetch をそこから返す
-//  comments、mcp：無い（画面は「この画面では使えない」の形で出す）
+//  comments、mcp、downloads：無い（画面は「この画面では使えない」の形で出す。downloads を使う「画像で保存」は項目ごと出さない）
 //  hints：ページが基盤に合わせる値（readParallel：読み取りを一度に並べる数、jpeg：canvas を JPEG にする関数、forgetReads：取っておいた読み取りの答えを捨てる関数、
 //   ask：スペースからチャットへ知らせる道が無いので、人がチャットに送る文。consult は相談の写しを読む文、backup はバックアップを頼む文。チャットの側の手順は docs/muse-runbook.md）
 //  infra：基盤の名前（進みの面の「基盤の状態」に出す）

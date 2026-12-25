@@ -575,9 +575,9 @@ html.shoot .cat-pane { overflow: visible; }
     <article class="cat-item" data-ds="メニュー">
       <h3>menu <small>メニュー</small></h3>
       <p class="cat-when">目立たせなくてよい操作（4 つまで）。「⋮」か歯車のそばに出す。重なる面の影（--shadow）。後ろは暗くしない。危険な操作は --err。項目に知らせの点（--warn）と状態の文を添えられる。</p>
-      <p class="cat-impl"><code>.cmenu</code>（<code>button.danger</code>、<code>.dot</code>、<code>small</code>）— src/ds.css。開く処理は src/box/app/36-menu.js の openCMenu</p>
+      <p class="cat-impl"><code>.cmenu</code>（<code>button.danger</code>、<code>.dot</code>、<code>small</code>）— src/ds.css。歯車のメニューのアイコンは <code>.cmenu .cmi</code> — src/ds-app.css。開く処理は src/box/app/36-menu.js の openCMenu</p>
       <div class="cat-demo">
-        <div data-scroller class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem">バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
+        <div data-scroller class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem"><svg class="cmi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 12.5H4A3 3 0 0 1 3.7 6.5 4.4 4.4 0 0 1 12.2 6.6 3 3 0 0 1 12 12.5h-.6M8 14V8.4M5.8 10.4L8 8.2l2.2 2.2"/></svg>バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
         <p class="cat-cap">2 つ目の項目がフォーカス</p>
       </div>
     </article>
@@ -597,7 +597,7 @@ html.shoot .cat-pane { overflow: visible; }
     <article class="cat-item" data-ds="確かめのダイアログ">
       <h3>dialog <small>確かめのダイアログ</small></h3>
       <p class="cat-when">操作が済んだ直後に 1 回だけ出す画面の中央の面。後ろはページ全体を黒の 50% で暗くし、中のボタンでだけ閉じる。ボタンは 2 つまで（主な方を右）。</p>
-      <p class="cat-impl"><code>.cdlg</code>（<code>.cdlg .row</code>）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js。更新のダイアログは <code>.cdlg.bu-pv</code> — src/box/bulk.css</p>
+      <p class="cat-impl"><code>.cdlg</code>（<code>.cdlg .row</code>）— src/ds.css。HTML は src/box/app/05-navstate.js、47-bulk.js、48-remove.js。更新のダイアログは <code>.cdlg.bu-pv</code> — src/box/bulk.css。画像で保存は <code>.cdlg.shdlg</code> — src/box/card.css（src/box/app/56-card.js）</p>
       <div class="cat-demo">
         <div class="cat-sts cat-wide">
           <div class="cat-st"><span class="cat-cap">操作の後</span><div data-scroller class="cat-stage"><div class="cdlg" role="dialog" aria-modal="true" aria-label="更新しました"><div><h2>更新しました</h2><p>新規 <b>5</b> 体と更新 <b>13</b> 体をボックスに反映しました。</p><div class="row"><button type="button" class="btn1">閉じる</button></div></div></div></div></div>

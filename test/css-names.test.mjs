@@ -28,7 +28,7 @@ export function classNames(css) {
 
 const boxStyle = BOX_CSS.map(read).join("\n"); // ボックスの面ごとの CSS
 const systems = {
-  box: new Set([...classNames(boxStyle ?? ""), ...classNames(read("src/box/info.css"))]),
+  box: new Set([...classNames(boxStyle ?? ""), ...classNames(read("src/box/info.css")), ...classNames(read("src/box/card.css"))]),
   uc5: classNames(read("src/uc5/style.css")),
   bu: classNames(read("src/box/bulk.css")),
 };
@@ -76,7 +76,7 @@ test("食材活用と更新の JS が付ける class の名前は、ボックス
   assert.deepEqual(bad, [], bad.join("\n"));
 });
 
-test("apps.json の box の css の並びは、ボックスの面ごとの CSS（BOX_CSS）の後に一括更新、個体情報、個体の識別", () => {
+test("apps.json の box の css の並びは、ボックスの面ごとの CSS（BOX_CSS）の後に一括更新、個体情報、個体の識別、画像", () => {
   const apps = JSON.parse(read("apps.json"));
-  assert.deepEqual(apps.box.css.map((f) => `src/box/${f}.css`), [...BOX_CSS, "src/box/bulk.css", "src/box/info.css", "src/box/ident.css"]);
+  assert.deepEqual(apps.box.css.map((f) => `src/box/${f}.css`), [...BOX_CSS, "src/box/bulk.css", "src/box/info.css", "src/box/ident.css", "src/box/card.css"]);
 });
