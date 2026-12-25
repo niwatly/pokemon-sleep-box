@@ -1,5 +1,5 @@
 // ボックスの画面と同じ数を出す計算（ページとチャットの両方が使う。純粋な関数で、DOM に触らない）。
-// 個体 1 体の計算は calc/js/uc1.js の simulate で、ここはその上に画面が足す分（スキルで得る食材の割り方、おてつだいサポート・ブーストの自分の分、
+// 個体 1 体の計算は calc/js/uc1.js の simulate（起床中）と sleepMean（睡眠中）で、ここはその上に画面が足す分（スキルで得る食材の割り方、おてつだいサポート・ブーストの自分の分、
 // 大成功の上乗せ、ゆめのかけらの量）と、比較の条件で個体を作る決まりを持つ。
 // 計算の部品は引数の ctx で受け取る：{ U（uc1.js に withTeam(TEAM_BOX) を重ねたもの）, D5（uc5data.js に withTeam(TEAM_BOX) を重ねたもの。無ければ null）, data（{ db, species, evolution }）}。
 // ページは 70-actions.js の start が読み、チャットは scripts/pokesleep.mjs が読む（boxCtx）
@@ -50,7 +50,7 @@ export function extraHelpsOf({ U, D5 }, ind) {
   } catch (e) { return 0; }
 }
 
-/** 1 日のおてつだいの足し合わせ（起床中 a と睡眠中 z の simulate の結果から）。
+/** 1 日のおてつだいの足し合わせ（起床中 a と睡眠中 z の結果から）。
  *  gb：スキルの大成功の上乗せのきのみ（ばけのかわ。1 日に 1 回まで。calc/js/uc1.js の greatBerry）。既定は a と z の 1 日の分。時間帯ごとの分は helpBand が渡す */
 export function helpSum({ U }, a, z, cands, per, gb = U.greatBerry(a, z).day) {
   const sum = (o) => Object.values(o).reduce((x, y) => x + y, 0);
@@ -105,7 +105,7 @@ export function shortWhy(e) {
 }
 
 /** レギュラー選抜の 1 体の産量。比較の条件 c（lv、silver、gold、sleep（"now" か時間）、aw、sl（分。null は既定）、hb）と、
- *  アプリ全体の条件 env（camp、sneaky、spd）で個体を作り、起床中と睡眠中を simulate して helpBand で足す。
+ *  アプリ全体の条件 env（camp、sneaky、spd）で個体を作り、起床中は simulate、睡眠中は sleepMean で出して helpBand で足す。
  *  今の Lv の方が高い子は今の Lv のまま（下げない）。計算が止まるときは { why }（行に出す短い理由）と { error }（元の文）を返す */
 export function candDay(ctx, p, evolveTo, c, env) {
   const { U, D5, data } = ctx;
@@ -119,9 +119,8 @@ export function candDay(ctx, p, evolveTo, c, env) {
     U.skillItems(vt ? `オールマイティー（${vt}）` : ms.name, ms.level); // スキル Lv が分からなければ止める（一覧の欠けの判定 blocker と同じ）
     // おてつだいサポート・ブースト（サンダース、エルレイドなど）は自分の産出に入らないが、1 日の数に自分に当たる分を足す（extraHelpsOf）。その量は Lv で決まるので、Lv が分からなければ止める
     if (ms.level == null && D5 && ["support", "boost"].includes(D5.skillKind(ind.base.skill))) throw new Error(`メインスキル（${ms.name}）のLvが未登録。おてつだいの回数に効くので、Lvを確認してから計算する`);
-    const MEAN = { dist: false }; // 比較の面は回数の平均しか使わないので、simulate を平均だけの形で呼ぶ
-    const a = U.simulate(ind, "awake", (c.aw ?? U.DEFAULTS.awake_min) * 60, null, undefined, { ...MEAN, sneaky: env.sneaky });
-    const z = U.simulate(ind, "sleep", (c.sl ?? U.DEFAULTS.sleep_min) * 60, null, U.DEFAULTS.sleep_energy, { ...MEAN, sneaky: env.sneaky });
+    const a = U.simulate(ind, "awake", (c.aw ?? U.DEFAULTS.awake_min) * 60, null, undefined, { dist: false, sneaky: env.sneaky }); // 回数の平均しか使わないので、平均だけの形で呼ぶ
+    const z = U.sleepMean(ind, (c.sl ?? U.DEFAULTS.sleep_min) * 60, U.DEFAULTS.sleep_energy, { sneaky: env.sneaky });
     return { h: helpBand(ctx, a, z, drawCandsOf(ctx, ind), extraHelpsOf(ctx, ind)), ind, lv };
   } catch (e) {
     return { why: shortWhy(e), error: String(e?.message || e) };
@@ -169,13 +168,13 @@ export function detailIndividualBase({ U, data }, p, lv, c = DETAIL_NEUTRAL, env
   }
 }
 
-/** おてつだいの面の数：個体を作り、起床中（awakeMin 分）と睡眠中（sleepMin 分）を simulate して、産量（helpBand）とゆめのかけらを出す。
- *  返り値：{ ind, r（解決層の結果）, d（ステータスの値 derived）, a, z（simulate の結果）, H（{ day, aw, sl }）, ds（1 回のかけら。持ってこないスキルは null）, skillName } */
+/** おてつだいの面の数：個体を作り、起床中（awakeMin 分）は simulate、睡眠中（sleepMin 分）は sleepMean で出して、産量（helpBand）とゆめのかけらを出す。
+ *  返り値：{ ind, r（解決層の結果）, d（ステータスの値 derived）, a, z（起床中と睡眠中の結果）, H（{ day, aw, sl }）, ds（1 回のかけら。持ってこないスキルは null）, skillName } */
 export function detailDay(ctx, p, lv, c, env, { awakeMin, sleepMin }) {
   const { U } = ctx;
   const [ind, r] = detailIndividual(ctx, p, lv, c, env);
   const a = U.simulate(ind, "awake", awakeMin * 60, null, undefined, { sneaky: !!env.sneaky });
-  const z = U.simulate(ind, "sleep", sleepMin * 60, null, U.DEFAULTS.sleep_energy, { sneaky: !!env.sneaky });
+  const z = U.sleepMean(ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky: !!env.sneaky });
   const ms = ind.main_skill, vt = U.versatileTarget(ms);
   const skillName = vt ? `オールマイティー（${vt}）` : ms.name;
   return { ind, r, d: ind.derived(), a, z, H: helpBand(ctx, a, z, drawCandsOf(ctx, ind), extraHelpsOf(ctx, ind)), ds: dsPer(ind.base.skill, ms.level), skillName };

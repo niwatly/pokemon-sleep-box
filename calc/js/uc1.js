@@ -482,6 +482,48 @@ export function simulate(ind, mode, durationSec, tapIntervalSec = null, sleepSta
   return out;
 }
 
+/** 睡眠中（durationSec 秒、げんき startEnergy から。1 度も回収しない）のおてつだいの期待値。simulate（dist: false）と同じ名前の項目で返す。
+ *  前提：所持数は、おてつだい 1 回の平均の個数ずつ、一定のペースで増える（夜ごとのばらつきは追わない）。満杯の後はきのみだけを持ち、スキルの抽選は無い。
+ *   スキルの発動は、満杯までのおてつだいで当たった回数を待機の上限で打ち切った平均。天井は数えない
+ *  おてつだいの面、レギュラー選抜、順位（calc/js/rating.js）、チャットの回答が使う。回数ごとの確率が要る確率分布の面だけは simulate を使う
+ *  full_sec：満杯になる（いつのまに育成になる）時刻（秒、眠ってから。区間の中で満杯にならなければ null） */
+export function sleepMean(ind, durationSec, startEnergy = 100.0, { sneaky = false } = {}) {
+  const d = ind.derived(), times = helpTimes(d, "sleep", durationSec, startEnergy), n = times.length;
+  const vt = versatileTarget(ind.main_skill), name = vt ? `オールマイティー（${vt}）` : ind.main_skill.name;
+  const [kind, count] = skillItems(name, item(ind.main_skill, "level"), { pair: !!ind.pair });
+  const pI = d.ing_rate, pS = d.skill_rate, FULL = d.carry, bc = d.berry_count, ns = d.slots.length;
+  // おてつだい 1 回で増える所持数の平均（m1）と 2 乗の平均（m2）
+  let m1 = (1 - pI) * bc, m2 = (1 - pI) * bc * bc;
+  for (const [, c] of d.slots) { const x = Math.min(c, FULL); m1 += pI / ns * x; m2 += pI / ns * x * x; }
+  // 満杯までのおてつだいの回数（端数も持つ）。所持数は 1 回の個数の公約数 g の倍数にしかならないので、上限 FULL 以上の最小の倍数 lim に届くまでを数える。
+  //  最後の 1 回は lim からはみ出すので、はみ出しの平均（(m2/m1 − g)/2 個）を足して割る
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  const g = (pI > 0 ? d.slots : []).reduce((a, [, c]) => gcd(a, Math.min(c, FULL)), bc) || 1, lim = Math.ceil(FULL / g) * g;
+  const top = lim + (m1 > 0 ? (m2 / m1 - g) / 2 : 0), need = sneaky ? 0 : m1 > 0 ? top / m1 : Infinity, k = Math.min(n, need);
+  // 食材は、上限からはみ出した分を持てないので、その平均を 1 回ごとに均して引く
+  const ing = {}; for (const [key] of d.slots) ing[key] = 0;
+  for (const [key, c] of d.slots) { const x = Math.min(c, FULL); ing[key] += k * pI / ns * x * (1 - (lim - FULL + (x - g) / 2) / top); }
+  // h 回の抽選で当たった回数が j 回以上の確率（二項分布）を、待機の上限まで足す。端数の回数は前後の整数の間を比例で取る
+  const hits = (h) => {
+    if (pS >= 1) return Math.min(h, d.stock_cap);
+    let sum = 0, below = 0, t = (1 - pS) ** h;
+    for (let j = 1; j <= d.stock_cap; j++) { below += t; sum += 1 - below; t *= (h - j + 1) / j * pS / (1 - pS); }
+    return sum;
+  };
+  const kf = Math.floor(k), skill = kf === k ? hits(kf) : hits(kf) * (1 - k + kf) + hits(kf + 1) * (k - kf);
+  const at = (i) => (i === 0 ? 0 : times[i - 1][1]); // at(i)：i 回目のおてつだいが終わる時刻
+  const fullSec = sneaky ? 0 : need > n + 1e-9 ? null : k === kf ? at(kf) : at(kf) + (k - kf) * (at(kf + 1) - at(kf));
+  const sneakyTime = fullSec == null ? 0 : durationSec - fullSec;
+  const great = kind === "berry" ? skillGreat(name) : null;
+  return {
+    mode: "sleep", helps: n, normal_helps: k, sneaky_helps: n - k,
+    berry_from_help: k * (1 - pI) * bc + (n - k) * bc, berry_from_skill: kind === "berry" ? skill * count : 0,
+    ing_from_help: ing, ing_from_skill_total: kind === "ing" ? skill * count : 0, skill_count: skill,
+    skill_great: great ? { rate: great.rate, mult: great.mult, extra: (great.mult - 1) * count, p: greatProb(skill, great.rate), approx: true } : null,
+    full_sec: fullSec, sneaky_time_sec: sneakyTime, normal_time_sec: durationSec - sneakyTime,
+  };
+}
+
 /** [Individual, Resolved] を返す（load_individual）。個体は解決層を通して受け取る。
  *  欠けている項目のうち、UC1が止めるのはせいかくだけ（メインスキルLvは効果量が要るときに skillItems で止める） */
 // sleepMinutes: 一緒に眠った時間を仮定する（分）。null なら個体の今の値（未登録なら区分で代用した値）
@@ -611,7 +653,7 @@ export function uc1Report(data, ref, {
   const b = ind.base;
   const tapSec = tapMin == null ? null : tapMin * 60;
   const aw = simulate(ind, "awake", awakeMin * 60, tapSec);
-  const sl = simulate(ind, "sleep", sleepMin * 60, null, sleepEnergy);
+  const sl = sleepMean(ind, sleepMin * 60, sleepEnergy);
   const vt = versatileTarget(ind.main_skill);
   const skillLabel = vt ? `オールマイティー：${vt}`
     : ind.main_skill.name.replaceAll(" (", "（").replaceAll("(", "（").replaceAll(")", "）");
@@ -668,7 +710,7 @@ export function uc1Report(data, ref, {
   const isIngType = b.specialty === "Ingredients";
   lines.push("| 項目 | 非睡眠 | 睡眠 |");
   lines.push("|---|---|---|");
-  const fullNote = sl.full_prob > 0.9995 ? "（＝満杯になるまで）" : `（区間内に満杯になる確率 ${_pct(sl.full_prob)}）`;
+  const fullNote = sl.full_sec == null ? "（満杯にならない）" : "（＝満杯になるまで）";
   lines.push(`| 通常のおてつだいをする時間 | ${_hm(aw.normal_time_sec)} | ${_hm(sl.normal_time_sec)}${fullNote} |`);
   lines.push(`| いつのまに育成の時間 | ${showAwakeSneaky ? _hm(aw.sneaky_time_sec) : "—"} | ${_hm(sl.sneaky_time_sec)} |`);
   lines.push(`| きのみ | ${_n(aw.berry_from_help)}個 | ${_n(sl.berry_from_help)}個 |`);
@@ -679,13 +721,12 @@ export function uc1Report(data, ref, {
   }
   if (isIngType) {
     const loss = (o, key) => kinds.map((k) => `${ja(k)}${_n(o[key][k], o[key][k] < 1 ? 2 : 1)}個`).join("／");
-    lines.push(`| いつのまに育成突入時の食材ロス | ${showAwakeSneaky ? loss(aw, "ing_overflow") : "—"} | ${loss(sl, "ing_overflow")} |`);
-    lines.push(`| いつのまに育成による食材ロス | ${showAwakeSneaky ? loss(aw, "ing_sneaky_loss") : "—"} | ${loss(sl, "ing_sneaky_loss")} |`);
+    // 睡眠は所持数を平均のペースで数えるので、満杯をはみ出した分は出さない。いつのまに育成の分は、回数 × 1 回あたりの食材の平均
+    const slLoss = kinds.map((k) => { const v = sl.sneaky_helps * pySum(d.slots.filter(([kk]) => kk === k).map(([, c]) => d.ing_rate / d.slots.length * c)); return `${ja(k)}${_n(v, v < 1 ? 2 : 1)}個`; }).join("／");
+    lines.push(`| いつのまに育成突入時の食材ロス | ${showAwakeSneaky ? loss(aw, "ing_overflow") : "—"} | — |`);
+    lines.push(`| いつのまに育成による食材ロス | ${showAwakeSneaky ? loss(aw, "ing_sneaky_loss") : "—"} | ${slLoss} |`);
   }
-  const dist = sl.skill_dist;
-  const dg = (k) => get(dist, k, 0);
-  const skParen = d.stock_cap >= 2 ? `（1回 ${_pct(dg(1))}／2回 ${_pct(dg(2))}）` : `（1回 ${_pct(dg(1))}）`;
-  lines.push(`| スキル発動回数（${skillLabel}） | ${pyFixed(aw.skill_count, 2)}回 | ${pyFixed(sl.skill_count, 2)}回${skParen} |`);
+  lines.push(`| スキル発動回数（${skillLabel}） | ${pyFixed(aw.skill_count, 2)}回 | ${pyFixed(sl.skill_count, 2)}回 |`);
   if (aw.ing_from_skill_total || sl.ing_from_skill_total) {
     const kindLabel = ind.main_skill.name.includes("食材セレクトS") ? "種類は候補から選ぶ" : "種類はランダム";
     lines.push(`| スキルで得る食材（${kindLabel}） | ${_n(aw.ing_from_skill_total)}個 | ${_n(sl.ing_from_skill_total)}個 |`);
@@ -697,7 +738,7 @@ export function uc1Report(data, ref, {
   lines.push("");
 
   // 4. 注記
-  const notes = ["非睡眠はげんき常に最大", "スキルは天井までの不発カウント0から始めた値（天井の効果は少なめ）"];
+  const notes = ["非睡眠はげんき常に最大", "睡眠の所持数は平均のペースで増えるとした値", "非睡眠のスキルは天井までの不発カウント0から始めた値（天井の効果は少なめ）。睡眠は天井を数えない"];
   if (campTicket) {
     notes.push("いいキャンプチケットはおてつだいスピード1.2倍（間隔は表示値÷1.2）・最大所持数1.2倍（切り上げ）として計算。端数処理はN1に合わせた未確認の扱い");
   }

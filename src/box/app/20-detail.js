@@ -1,27 +1,29 @@
-// ボックス 20-detail.js：2 枚目のおてつだい（simulate の覚え、起床中と睡眠中の札、おてつだい能力）。
+// ボックス 20-detail.js：2 枚目のおてつだい（計算の覚え、起床中と睡眠中の札、おてつだい能力）。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
 // 同じ module の top-level の名前として、ファイルをまたいで見える
-// simulate の結果は (個体, 計算レベル, キャンチケ, 起床中か睡眠中か, 分) で 1 つに決まるので、Map に覚えて
+// 起床中は simulate、睡眠中は sleepMean（所持数は平均のペースで増える）で出す。結果は (個体, 計算レベル, キャンチケ, 起床中か睡眠中か, 分) で 1 つに決まるので、Map に覚えて
 // おてつだいの札（uc1Values）、1日のおてつだい（helpDay）、確率分布（distAt）で使い回す。条件が変われば鍵が変わるので
 // 消さなくてよく、個体のデータを読み直したとき（clearMemos）だけ消す
-// スキル回数の分布（dist）は確率分布の面だけが使うので、そこだけ dist で頼む（作ると重い）。大成功のあるスキル（skillGreat）は
+// スキル回数の分布（dist）は確率分布の面だけが使うので、そこだけ dist で頼む（作ると重い）。大成功のあるスキル（skillGreat）の起床中は
 // 大成功の確率（greatProb）を分布から出すので、いつも作る
 const simMemo = new Map();
 function sim(id, lv, mode, min, dist = false) {
   const key = `${dist ? "d|" : ""}${id}|${lv}|${seedKey(id)}|${CAMP}|${SNEAKY}|${SPD}|${mode}|${min}`;
   if (!simMemo.has(key)) {
-    const [ind] = loadInd(id, lv), vt = U.versatileTarget(ind.main_skill), o = { sneaky: SNEAKY, dist: dist || !!U.skillGreat(vt ? `オールマイティー（${vt}）` : ind.main_skill.name) };
+    const [ind] = loadInd(id, lv);
+    if (mode === "sleep" && !dist) { simMemo.set(key, U.sleepMean(ind, min * 60, U.DEFAULTS.sleep_energy, { sneaky: SNEAKY })); return simMemo.get(key); }
+    const vt = U.versatileTarget(ind.main_skill), o = { sneaky: SNEAKY, dist: dist || !!U.skillGreat(vt ? `オールマイティー（${vt}）` : ind.main_skill.name) };
     simMemo.set(key, U.simulate(ind, mode, min * 60, null, mode === "awake" ? undefined : U.DEFAULTS.sleep_energy, o));
   }
   return simMemo.get(key);
 }
 
 // 睡眠中の食材の札の下の注記：満杯になる時刻から、いつのまに育成になる。
-// 時刻は simulate の full_time_expected_sec（満杯になる時刻の期待値。区間内に満杯になる場合に限った値）。満杯になる確率が（整数の % で）100% に届かなければ確率を添え、1% 未満なら書かない。
+// 時刻は sleepMean の full_sec（所持数が平均のペースで増えて満杯になる時刻）。
 // 起床中には出さない（起床中はすぐ回収する前提で、満杯にならない）。
 // 稼働のスライダーを動かしても睡眠中のカードの高さが変わらないよう、いちばん長い睡眠（12h）で満杯になる個体は、満杯にならない間も 1 行分を取っておく（中は見せない）
-// いつのまに育成になる時刻（睡眠の結果 a から。満杯になる確率が 1% 未満なら null）。確率は書かない
-const sneakyAt = (a) => ((a.full_prob ?? 0) >= 0.01 && a.full_time_expected_sec != null ? hm(a.full_time_expected_sec / 60) : null);
+// いつのまに育成になる時刻（睡眠の結果 a から。区間の中で満杯にならなければ null）
+const sneakyAt = (a) => (a.full_sec != null ? hm(a.full_sec / 60) : null);
 // 睡眠の印（三日月）。睡眠の結果から出す値に付け、時間帯の選び方によらず睡眠のことだと分かるようにする
 const MOON = `<svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.2A7 7 0 1 0 14.8 11 5.6 5.6 0 0 1 10.6 1.2z"/></svg>`;
 

@@ -1,7 +1,7 @@
 // ボックス 22-rating.js：おてつだいの産量の 3 枠（きのみ、食材、スキル）の値と、同じ種族の中の順位（枠の輪の色の濃さとパーセンタイル）。
 // 値は、きのみの枠がきのみとスキルのエナジー、食材の枠が食材のエナジー、スキルの枠が発動回数（calc/js/energy.js）。
 // 順位は起床中、睡眠中、1 日の 3 つの時間帯で出す。
-// 母集団と省いた式は calc/js/rating.js。画面の数は今の計算（simulate）のまま、順位だけを省いた式で出す（自分の値も同じ式で比べる）。
+// 母集団と起床中の速い式は calc/js/rating.js。産量の数と同じ前提で、睡眠中は同じ式（U.sleepMean）を使う（自分の値も同じ式で出し直して比べる）。
 // 計算は母集団の組（Lv70 で 1 万 4 千通りほど）を回すので、12ms ごとに手を離して画面を止めない。条件を変えたら前の計算を捨てる。
 // 計算の間は html[data-busy]（"rank:<連番>"）を付ける。撮影は印が外れて順位が描けるのを待つ
 import * as RK from "./calc/rating.js";
@@ -48,10 +48,10 @@ const RANK_KS = ["b", "i", "s"]; // 順位を出す枠（yieldCols の k）
 //  （calc/js/rating.js の reweight と leadingGold。確定枠の計算は 0〜3 を受けられるまま残す）
 const RANK_GOLD = { b: 1, i: 0, s: 0 };
 
-// 時間帯ごとの値（helpBand と同じ足し方）を、省いた式で出す。返り値は [aw の b, i, s, sl の b, i, s, day の b, i, s]
+// 時間帯ごとの値（helpBand と同じ足し方）を、相手の数だけ回せる速い式で出す。返り値は [aw の b, i, s, sl の b, i, s, day の b, i, s]
 //  条件（稼働時間、常時いつのまに育成）は引数で受け、計算の途中で画面の条件が変わっても混ぜない
 function rankVals(ind, awakeMin, sleepMin, sneaky, k) {
-  const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky }), z = RK.sleepMean(U, ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky });
+  const a = RK.awakeMean(U, ind, awakeMin * 60, { sneaky }), z = U.sleepMean(ind, sleepMin * 60, U.DEFAULTS.sleep_energy, { sneaky });
   const H = BX.helpBand(bxCtx(), a, z, k.cands, k.per);
   return ["aw", "sl", "day"].flatMap((b) => { const h = H[b]; return [h.berry * k.u.berry + h.skill * k.u.skill, EN.bandEnergy(h, k.u0, ING_E).ing, h.skill]; });
 }

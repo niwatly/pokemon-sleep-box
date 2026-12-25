@@ -254,9 +254,9 @@ function uc1Box() {
   row(`スキル（${x.skillName}）の回数`, (h) => h.skill, 2);
   if (x.ds != null) row("ゆめのかけら", (h) => h.skill * x.ds, 0);
   out.push(`| おてつだいの回数 | ${num(x.a.helps)} | ${num(x.z.helps)} | ${num(x.a.helps + x.z.helps)} |`);
-  const sat = (x.z.full_prob ?? 0) >= 0.01 && x.z.full_time_expected_sec != null ? hmOf(Math.round(x.z.full_time_expected_sec / 60)) : null;
+  const sat = x.z.full_sec != null ? hmOf(Math.round(x.z.full_sec / 60)) : null;
   out.push("", sat ? `睡眠中は ${sat} から いつのまに育成` : "睡眠中に いつのまに育成にならない");
-  out.push("", "※起床中はおてつだいの度に回収し、げんきは常に 81 以上。睡眠中はげんき 100 から減る。スキルで得るきのみと食材を含む。きのみのエナジーは、きのみとスキルのエナジーの和。値は期待値");
+  out.push("", "※起床中はおてつだいの度に回収し、げんきは常に 81 以上。睡眠中はげんき 100 から減り、所持数は平均のペースで増える。スキルで得るきのみと食材を含む。きのみのエナジーは、きのみとスキルのエナジーの和。値は期待値");
   process.stdout.write(out.join("\n") + "\n");
 }
 

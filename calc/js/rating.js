@@ -7,13 +7,11 @@
 //  フレンドメダルの金の確定枠（早い枠から金が確定する枠の数）は population の gold か reweight で受ける。画面は枠ごとに固定し、
 //  きのみの順位は 1 枠、食材とスキルの順位は 0 枠で母集団を作る（src/box/app/22-rating.js の RANK_GOLD）。個体の早い枠から続く金の数より多くは当てない
 //
-// 計算を省く前提（順位だけに使う。画面の数は simulate のまま）：
-//  1. 起床中の数に効かないサブスキル（睡眠EXPボーナスなど）とせいかくの違いはまとめ、出る確率を足して 1 回だけ計算する
-//  2. 起床中はおてつだいの度に回収するので所持数は満杯にならない。おてつだいの回数 × 確率の式で出す。
+// 値の出し方：産量の数と同じ前提で出す（対象の個体も相手も同じ式）。相手が数千組あるので、起床中は同じ答えになる速い式にする
+//  1. 産量の数に効かないサブスキル（睡眠EXPボーナスなど）とせいかくの違いはまとめ、出る確率を足して 1 回だけ計算する
+//  2. 起床中はおてつだいの度に回収するので所持数は満杯にならない。おてつだいの回数 × 確率の式で出す（awakeMean）。
 //     スキルの発動回数だけは天井（不発が続くと必ず発動）を数える（スキル型は天井が近く、数えないと上位の端で「○体に 1 体」が 2 倍ずれた）
-//  3. 睡眠中は、1 回あたりの平均の個数で所持数が埋まる前提（ばらつきは無視）。満杯の後はきのみだけを持ち、スキルの抽選は無い。
-//     スキルの発動は、満杯までのおてつだいで当たった回数を待機の上限で打ち切った平均。天井は数えない
-//  simulate で出した順位とのずれの幅は docs/calc-rank.md の「短い式に置いた前提」
+//  3. 睡眠中は、産量の数と同じ U.sleepMean（calc/js/uc1.js）で出す
 import { SUBSKILL_UNLOCKS } from "./resolver.js";
 
 // サブスキルと等級（1 金、2 青、3 白）
@@ -115,26 +113,6 @@ export function awakeMean(U, ind, durationSec, { sneaky = false } = {}) {
   for (const [k, c] of d.slots) ing[k] += n * pI / d.slots.length * Math.min(c, d.carry);
   const g = kind === "berry" ? U.skillGreat(name) : null;
   return { helps: n, berry_from_help: n * (1 - pI) * d.berry_count, berry_from_skill: kind === "berry" ? skill * count : 0,
-    ing_from_help: ing, ing_from_skill_total: kind === "ing" ? skill * count : 0, skill_count: skill,
-    skill_great: g ? { rate: g.rate, mult: g.mult, extra: (g.mult - 1) * count, p: U.greatProb(skill, g.rate), approx: true } : null };
-}
-
-// 睡眠中（durationSec 秒、げんき startEnergy から）のおてつだいの、simulate（dist: false）と同じ形の結果を、前提 3 の式で出す
-export function sleepMean(U, ind, durationSec, startEnergy, { sneaky = false } = {}) {
-  const d = ind.derived(), n = U.helpTimes(d, "sleep", durationSec, startEnergy).length;
-  const vt = U.versatileTarget(ind.main_skill), name = vt ? `オールマイティー（${vt}）` : ind.main_skill.name;
-  const ing = {}; for (const [k] of d.slots) ing[k] = 0;
-  if (sneaky) return { helps: n, berry_from_help: n * d.berry_count, berry_from_skill: 0, ing_from_help: ing, ing_from_skill_total: 0, skill_count: 0, skill_great: null };
-  const [kind, count] = U.skillItems(name, ind.main_skill.level, { pair: !!ind.pair });
-  const pI = d.ing_rate, pS = d.skill_rate, FULL = d.carry, bc = d.berry_count;
-  const avgI = d.slots.reduce((a, [, c]) => a + Math.min(c, FULL), 0) / d.slots.length, m1 = (1 - pI) * bc + pI * avgI;
-  const k = m1 > 0 ? Math.min(n, FULL / m1) : n, kf = Math.floor(k); // 満杯までのおてつだいの回数
-  for (const [kk, c] of d.slots) ing[kk] += k * pI / d.slots.length * Math.min(c, FULL);
-  // 当たった回数が j 回以上の確率（二項分布）を、待機の上限まで足す
-  const atLeast = (j) => { let s = 0, t = (1 - pS) ** kf; for (let i = 0; i < j; i++) { s += t; t *= (kf - i) / (i + 1) * pS / (1 - pS); } return 1 - s; };
-  let skill = 0; for (let j = 1; j <= d.stock_cap; j++) skill += atLeast(j);
-  const g = kind === "berry" ? U.skillGreat(name) : null;
-  return { helps: n, berry_from_help: k * (1 - pI) * bc + (n - k) * bc, berry_from_skill: kind === "berry" ? skill * count : 0,
     ing_from_help: ing, ing_from_skill_total: kind === "ing" ? skill * count : 0, skill_count: skill,
     skill_great: g ? { rate: g.rate, mult: g.mult, extra: (g.mult - 1) * count, p: U.greatProb(skill, g.rate), approx: true } : null };
 }
