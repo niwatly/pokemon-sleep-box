@@ -87,7 +87,8 @@ Pokémon Sleep の手持ちを丸ごと登録し、育成や編成を数字で�
 | 動くしくみ、Claude と Muse の違い、データの扱いを知る | [ボックスのしくみ](docs/how-it-works.md) |
 | ボックスでできること、画面とチャットの計算条件を知る | [ボックスのユースケース](docs/uc/README.md) |
 | おてつだいの産量の数の出し方を知る | [おてつだいの計算モデル](docs/calc-helping.md) |
-| 順位（%ile）が何と比べた位置かを知る | [種族の中の順位の計算](docs/calc-rank.md) |
+| %ile が何と比べた位置かを知る | [%ile の計算モデル](docs/calc-rank.md) |
+| サブスキルとせいかくの組み合わせの出やすさを知る | [おてつだい能力の抽選確率計算モデル](docs/calc-draw.md) |
 | Claude と Muse での動きの違いを知る | [プラットフォーム対応表](docs/platform-features.md) |
 | 開発に関わる（変更の出し方、版の上げ方） | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 権利とライセンス、ゲームのデータの出典を知る | [LICENSE](LICENSE) |

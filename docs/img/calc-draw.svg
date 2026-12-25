@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1656" viewBox="0 0 1080 1656" role="img" aria-label="おてつだい能力の抽選確率計算モデル。枠の色の確率を、その色でまだ引いていないサブスキルの種類の数で割り、枠ごとの確率を掛けてサブスキルの抽選確率を出す。せいかくの抽選確率 25 分の 1 を掛けて、おてつだい能力の抽選確率にする">
+<title>おてつだい能力の抽選確率計算モデル</title>
+<style>
+  svg {
+    --bg: #ffffff;
+    --ink: #1b1d22;
+    --sub: #50545c;
+    --acc: #c2185b;
+    --act: #3b4db5;
+    --line: #6d7078;
+    --border: #d8dade;
+    --panel: #f5f5f2;
+    font-family: "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    background: var(--bg);
+  }
+  text { fill: var(--ink); }
+
+  /* 外枠・箱 */
+  .frame { fill: #ffffff; stroke: var(--border); stroke-width: 2; }
+  .bx  { fill: #ffffff; stroke: var(--ink); stroke-width: 2.5; }
+  .bs  { fill: #fde7ef; stroke: var(--acc); stroke-width: 2.5; }
+  .fn  { fill: #eef1fb; stroke: var(--act); stroke-width: 2.5; }
+  .tot { fill: var(--ink); }
+  .nt  { fill: var(--panel); stroke: #e2e2dc; stroke-width: 1.5; }
+
+  /* 線・矢印 */
+  .ar { stroke: var(--line); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .as { stroke: var(--acc);  stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .ac { stroke: var(--act);  stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .dv { stroke: #d5d7dc; stroke-width: 1.5; fill: none; }
+  .dv-strong { stroke: #c5c8cf; stroke-width: 2; fill: none; }
+
+  /* タイポグラフィ段階 */
+  .h3  { font-size: 44px; font-weight: 900; letter-spacing: -0.01em; }
+  .sub { font-size: 27px; font-weight: 500; fill: var(--sub); }
+
+  .b   { font-size: 32px; font-weight: 700; }
+  .ba  { font-size: 32px; font-weight: 700; fill: var(--act); }
+  .bt2 { font-size: 36px; font-weight: 900; fill: #ffffff; letter-spacing: 0.01em; }
+  .b3  { font-size: 29px; font-weight: 700; }
+
+  .s   { font-size: 26px; font-weight: 500; fill: var(--sub); }
+  .f   { font-size: 24px; font-weight: 500; fill: var(--sub); }
+
+  .g-title { font-size: 25px; font-weight: 700; fill: var(--acc); }
+  .g       { font-size: 24px; font-weight: 700; fill: var(--acc); }
+  .ns      { font-size: 18px; font-weight: 600; fill: var(--sub); }
+  .gon     { fill: var(--acc); }
+  .gof     { fill: #ffffff; stroke: #e3a9bf; stroke-width: 2; }
+  .gw      { font-size: 24px; font-weight: 700; fill: #ffffff; }
+
+  .th  { font-size: 26px; font-weight: 700; fill: var(--sub); }
+  .td  { font-size: 28px; font-weight: 500; }
+  .tdn { font-size: 28px; font-weight: 700; }
+  .tb  { font-size: 28px; font-weight: 700; fill: var(--acc); }
+
+  .op  { font-size: 32px; font-weight: 700; fill: var(--act); }
+  .op-sub { font-size: 26px; font-weight: 700; fill: var(--sub); }
+
+  .nh  { font-size: 24px; font-weight: 700; fill: var(--sub); }
+  .lt  { font-size: 25px; font-weight: 700; }
+</style>
+
+<defs>
+  <marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#6d7078"/>
+  </marker>
+  <marker id="ms" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#c2185b"/>
+  </marker>
+  <marker id="ma" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#3b4db5"/>
+  </marker>
+</defs>
+
+<!-- 不透明な背景＋手本と揃えた外枠カード -->
+<rect width="1080" height="1656" fill="#ffffff"/>
+<rect class="frame" x="16" y="16" width="1048" height="1624" rx="28"/>
+
+<!-- タイトル群 -->
+<text x="64" y="88" class="h3" text-anchor="start">おてつだい能力の抽選確率計算モデル</text>
+<text x="64" y="136" class="sub" text-anchor="start">新しく 1 体引いたとき、そのおてつだい能力になる確率</text>
+
+<!-- 1段目左：おてつだい能力（対象＝青） -->
+<rect class="fn" x="72" y="180" width="504" height="276" rx="16"/>
+<text x="324" y="290" class="ba" text-anchor="middle">おてつだい能力</text>
+<text x="324" y="340" class="s" text-anchor="middle">サブスキル（枠の順番どおり）と</text>
+<text x="324" y="380" class="s" text-anchor="middle">せいかくの組み合わせ</text>
+
+<!-- 1段目右：金色のサブスキルボーナスの設定（桃色） -->
+<rect class="bs" x="608" y="180" width="408" height="276" rx="16"/>
+<text x="812" y="224" class="g-title" text-anchor="middle">金色のサブスキルボーナスの設定</text>
+
+<text x="780" y="264" class="ns" text-anchor="middle">1 枠目</text>
+<text x="840" y="264" class="ns" text-anchor="middle">2 枠目</text>
+<text x="900" y="264" class="ns" text-anchor="middle">3 枠目</text>
+<text x="960" y="264" class="ns" text-anchor="middle">4 枠目</text>
+
+<text x="636" y="311" class="g" text-anchor="start">銅メダル</text>
+<rect x="753" y="280" width="54" height="44" rx="8" class="gon"/>
+<text x="780" y="311" class="gw" text-anchor="middle">金</text>
+<rect x="813" y="280" width="54" height="44" rx="8" class="gof"/>
+<rect x="873" y="280" width="54" height="44" rx="8" class="gof"/>
+<rect x="933" y="280" width="54" height="44" rx="8" class="gof"/>
+
+<text x="636" y="369" class="g" text-anchor="start">銀メダル</text>
+<rect x="753" y="338" width="54" height="44" rx="8" class="gon"/>
+<text x="780" y="369" class="gw" text-anchor="middle">金</text>
+<rect x="813" y="338" width="54" height="44" rx="8" class="gon"/>
+<text x="840" y="369" class="gw" text-anchor="middle">金</text>
+<rect x="873" y="338" width="54" height="44" rx="8" class="gof"/>
+<rect x="933" y="338" width="54" height="44" rx="8" class="gof"/>
+
+<text x="636" y="427" class="g" text-anchor="start">金メダル</text>
+<rect x="753" y="396" width="54" height="44" rx="8" class="gon"/>
+<text x="780" y="427" class="gw" text-anchor="middle">金</text>
+<rect x="813" y="396" width="54" height="44" rx="8" class="gon"/>
+<text x="840" y="427" class="gw" text-anchor="middle">金</text>
+<rect x="873" y="396" width="54" height="44" rx="8" class="gon"/>
+<text x="900" y="427" class="gw" text-anchor="middle">金</text>
+<rect x="933" y="396" width="54" height="44" rx="8" class="gof"/>
+
+<!-- 2段目：枠の色の確率と、サブスキルの種類の数 -->
+<rect class="bx" x="72" y="508" width="944" height="278" rx="16"/>
+<text x="544" y="558" class="b" text-anchor="middle">枠の色の確率と、サブスキルの種類の数</text>
+
+<text x="250" y="604" class="th" text-anchor="middle"></text>
+<text x="516" y="604" class="th" text-anchor="middle">金</text>
+<text x="704" y="604" class="th" text-anchor="middle">青</text>
+<text x="892" y="604" class="th" text-anchor="middle">白</text>
+<path class="dv-strong" d="M 104 620 H 984"/>
+
+<!-- ボーナスの行に薄い桃色帯を敷いて視線誘導 -->
+<rect x="96" y="675" width="896" height="46" rx="8" fill="#fde7ef"/>
+
+<text x="112" y="658" class="td" text-anchor="start">ふつうの枠の確率</text>
+<text x="516" y="658" class="tdn" text-anchor="middle">14%</text>
+<text x="704" y="658" class="tdn" text-anchor="middle">33%</text>
+<text x="892" y="658" class="tdn" text-anchor="middle">53%</text>
+
+<text x="112" y="708" class="tb" text-anchor="start">ボーナスの枠の確率</text>
+<text x="516" y="708" class="tb" text-anchor="middle">100%</text>
+<text x="704" y="708" class="tb" text-anchor="middle">0%</text>
+<text x="892" y="708" class="tb" text-anchor="middle">0%</text>
+
+<text x="112" y="758" class="td" text-anchor="start">種類の数</text>
+<text x="516" y="758" class="td" text-anchor="middle">7 種類</text>
+<text x="704" y="758" class="td" text-anchor="middle">6 種類</text>
+<text x="892" y="758" class="td" text-anchor="middle">4 種類</text>
+
+<!-- 矢印群（上〜中段） -->
+<!-- ボーナス設定 → 表 -->
+<path class="as" d="M 812 456 V 501" marker-end="url(#ms)"/>
+<!-- 表 → サブスキルの抽選確率 -->
+<path class="ar" d="M 336 786 V 831" marker-end="url(#m)"/>
+<!-- おてつだい能力 → サブスキルの抽選確率（左側をすっきり迂回） -->
+<path class="ac" d="M 72 318 H 40 V 938 H 65" marker-end="url(#ma)"/>
+
+<!-- 3段目左：サブスキルの抽選確率 -->
+<rect class="bx" x="72" y="838" width="528" height="200" rx="16"/>
+<text x="336" y="890" class="b" text-anchor="middle">サブスキルの抽選確率</text>
+<text x="336" y="936" class="s" text-anchor="middle">枠ごとに、色の確率 ÷ その色で</text>
+<text x="336" y="974" class="s" text-anchor="middle">まだ引いていない種類の数を出し、</text>
+<text x="336" y="1012" class="s" text-anchor="middle">全部の枠を掛ける</text>
+
+<!-- 掛け算記号（集約＝青丸バッジ） -->
+<circle cx="632" cy="938" r="22" fill="#eef1fb" stroke="#3b4db5" stroke-width="2"/>
+<text x="632" y="949" class="op" text-anchor="middle">×</text>
+
+<!-- 3段目右：せいかくの抽選確率 -->
+<rect class="bx" x="664" y="838" width="352" height="200" rx="16"/>
+<text x="840" y="890" class="b" text-anchor="middle">せいかくの抽選確率</text>
+<text x="840" y="942" class="s" text-anchor="middle">25 種類が同じ確率</text>
+<text x="840" y="992" class="tdn" text-anchor="middle">1 ÷ 25 ＝ 4%</text>
+
+<!-- 矢印群（集約 → 答え） -->
+<path class="ac" d="M 336 1038 V 1085" marker-end="url(#ma)"/>
+<path class="ac" d="M 840 1038 V 1085" marker-end="url(#ma)"/>
+
+<!-- 4段目：おてつだい能力の抽選確率（答え＝黒） -->
+<rect class="tot" x="72" y="1092" width="944" height="96" rx="16"/>
+<text x="544" y="1153" class="bt2" text-anchor="middle">おてつだい能力の抽選確率</text>
+
+<!-- 5段目：計算例 -->
+<rect class="nt" x="72" y="1236" width="944" height="364" rx="16"/>
+<text x="104" y="1290" class="b" text-anchor="start">計算例</text>
+<text x="224" y="1289" class="s" text-anchor="start">Lv70（4 枠）、メダルなし</text>
+<path class="dv" d="M 104 1314 H 984"/>
+
+<!-- 1枠目 -->
+<text x="193" y="1356" class="nh" text-anchor="middle">1 枠目</text>
+<text x="193" y="1396" class="lt" text-anchor="middle">きのみの数S</text>
+<text x="193" y="1434" class="f" text-anchor="middle">金 14% ÷ 7 種類</text>
+<text x="193" y="1478" class="tdn" text-anchor="middle">2.0%</text>
+
+<text x="310" y="1477" class="op-sub" text-anchor="middle">×</text>
+
+<!-- 2枠目 -->
+<text x="427" y="1356" class="nh" text-anchor="middle">2 枠目</text>
+<text x="427" y="1396" class="lt" text-anchor="middle">おてスピM</text>
+<text x="427" y="1434" class="f" text-anchor="middle">青 33% ÷ 6 種類</text>
+<text x="427" y="1478" class="tdn" text-anchor="middle">5.5%</text>
+
+<text x="544" y="1477" class="op-sub" text-anchor="middle">×</text>
+
+<!-- 3枠目 -->
+<text x="661" y="1356" class="nh" text-anchor="middle">3 枠目</text>
+<text x="661" y="1396" class="lt" text-anchor="middle">おてスピS</text>
+<text x="661" y="1434" class="f" text-anchor="middle">白 53% ÷ 4 種類</text>
+<text x="661" y="1478" class="tdn" text-anchor="middle">13.3%</text>
+
+<text x="778" y="1477" class="op-sub" text-anchor="middle">×</text>
+
+<!-- 4枠目 -->
+<text x="895" y="1356" class="nh" text-anchor="middle">4 枠目</text>
+<text x="895" y="1396" class="lt" text-anchor="middle">食材確率アップS</text>
+<text x="895" y="1434" class="f" text-anchor="middle">白 53% ÷ 3 種類</text>
+<text x="895" y="1478" class="tdn" text-anchor="middle">17.7%</text>
+
+<path class="dv-strong" d="M 104 1508 H 984"/>
+<rect x="136" y="1526" width="816" height="52" rx="10" fill="#ffffff" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="544" y="1563" class="b3" text-anchor="middle">サブスキル 約 0.0026% × せいかく 4% ＝ 約 0.0001%</text>
+</svg>

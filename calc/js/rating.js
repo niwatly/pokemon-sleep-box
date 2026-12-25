@@ -2,7 +2,7 @@
 //
 // 比べる相手（母集団）：開いた個体と、種族、Lv、食材の並び、計算の条件（進化、たね、キャンチケなど）が同じで、
 //  せいかくとサブスキルだけが違う個体の全部。せいかくは 25 通りを等分、サブスキルは開いた枠（SUBSKILL_UNLOCKS のうち Lv 以下）ごとに
-//  等級を 金 14%・青 33%・白 53% で引き（残りの無い等級は外して割り直す）、その等級の中のまだ持っていないものから等分に 1 つ引く。
+//  等級を 金 14%・青 33%・白 53% で引き（白が 4 種類とも出た後の白は金にする）、その等級の中のまだ持っていないものから等分に 1 つ引く。
 //  スキル Lv は相手も個体の今の Lv にそろえ、スキルレベルアップのサブスキルは順位に数えない（金種を節約するためのもので、個体の強さとは見ない）。
 //  フレンドメダルの金の確定枠（早い枠から金が確定する枠の数）は population の gold か reweight で受ける。画面は枠ごとに固定し、
 //  きのみの順位は 1 枠、食材とスキルの順位は 0 枠で母集団を作る（src/box/app/22-rating.js の RANK_GOLD）。個体の早い枠から続く金の数より多くは当てない
@@ -37,6 +37,9 @@ export const AWAKE_SUBS = ["きのみの数S", "おてつだいボーナス", "�
 
 // 睡眠中の数にも効くサブスキル（所持数の上限）。母集団はこれで組を分け、起床中も同じ組で数える
 export const SLEEP_SUBS = [...AWAKE_SUBS, "最大所持数アップS", "最大所持数アップM", "最大所持数アップL"];
+
+// 組を分けるサブスキル：チームのおてつだいボーナスが 1 つ以上なら、相手が自分で持っていても数が変わらない（population の helpBonus）ので、分けない
+const subsFor = (hb) => (hb >= 1 ? SLEEP_SUBS.filter((n) => n !== "おてつだいボーナス") : SLEEP_SUBS);
 
 // k 枠を引いたときの、効くサブスキルの組（名前の配列）と出る確率。引いた組（17 個の bit）ごとの確率を 1 枠ずつ足し進め、最後に効くものだけでまとめる
 //  gold：早い枠から金が確定する枠の数（フレンドメダルの確定枠。0〜3）。その枠は金の中から 1 つ
@@ -132,8 +135,8 @@ export function topPercent(vals, ws, mine) {
  *  opts.hb：チームのおてつだいボーナスの数（画面の条件。相手は自分の開放分との大きい方）、
  *  銀種や真っ白ミントは個体 1 匹に使うものなので、相手には当てない（相手のサブスキルとせいかくは抽選のまま）。
  *  opts.gold：早い枠から金が確定する枠の数（画面の条件。subskillGroups）、
- *  opts.relevant：組を分けるサブスキル（既定は睡眠中も数える SLEEP_SUBS。起床中だけなら AWAKE_SUBS で組が減る） */
-export function population(U, ind, { hb = 0, relevant = SLEEP_SUBS, gold = 0 } = {}) {
+ *  opts.relevant：組を分けるサブスキル（既定は睡眠中も数える SLEEP_SUBS のうち、opts.hb で効くもの。起床中だけなら AWAKE_SUBS で組が減る） */
+export function population(U, ind, { hb = 0, relevant = subsFor(hb), gold = 0 } = {}) {
   const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
   const subs = subskillGroups(k, relevant, Math.min(gold, k)), nats = natureGroups(U);
   // スキル Lv は相手も個体の今の Lv（スキルレベルアップの分を含む画面の Lv）にそろえる。引き算をしないので、最大で打ち切った Lv でもずれない
@@ -146,9 +149,9 @@ export function population(U, ind, { hb = 0, relevant = SLEEP_SUBS, gold = 0 } =
   return out;
 }
 
-/** 同じ母集団の相手に、別の確定枠の数（gold）での重みを付け直す（population の w と同じ並び）。
+/** 同じ母集団の相手に、別の確定枠の数（gold）での重みを付け直す（population の w と同じ並び。hb と relevant は population に渡したものと同じにする）。
  *  確定枠が多い母集団の組は、少ない母集団の組の一部なので、値は 1 回だけ計算して重みだけを替えれば足りる（無い組の重みは 0） */
-export function reweight(U, ind, pop, { relevant = SLEEP_SUBS, gold = 0 } = {}) {
+export function reweight(U, ind, pop, { hb = 0, relevant = subsFor(hb), gold = 0 } = {}) {
   const k = SUBSKILL_UNLOCKS.filter((l) => l <= ind.level).length;
   const sw = new Map(subskillGroups(k, relevant, Math.min(gold, k)).map((s) => [s.names.join("|"), s.w]));
   const nw = new Map(natureGroups(U).map((n) => [n.nature, n.w]));
