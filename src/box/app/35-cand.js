@@ -344,6 +344,7 @@ function openDetailFromCand(id, { info = false } = {}) {
   //  計算レベル（今の Lv 以下なら「今」）、たね、進化（この子の行き先）、眠った時間、稼働時間、時間帯。キャンチケと常時いつのまに育成はもともとアプリ全体で 1 つ
   const p = rows.find((r) => r.p.id === id).p, C = candCond;
   delete st[current]; lvReset(current); Object.assign(cond(current), candInherit(p)); // 前に開いたときの値（週数など）は残さない
+  setFav(false); // 好きなきのみは選抜に無い条件なので、前に開いた個体の値を持ち越さない
   setBand(C.band); setDet(null); // 産量の詳細は閉じる（一覧から開くときと同じ）
   if (cond(current).lv != null) { try { loadInd(current); } catch (err) { cond(current).lv = null; } }
   // 選抜のおてつだいボーナスの数が自分の開放分以下なら、おてつだいの面では中立（自分の開放分）と同じなので持たない

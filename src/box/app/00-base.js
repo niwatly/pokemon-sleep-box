@@ -11,7 +11,7 @@
 //  third（00）：setThird。05、35 の openDetailFromCand、70 の data-act の skill・uc5・info
 //  CAMP（00）：setCampAll（食材活用にも渡す。05 の復元は uc5: false）。05、35 の candEvent、50 の campChanged、70 の data-act（camp、sim-reset、camp3）
 //  SNEAKY（00）：setSneaky。05、35 の candEvent、70 の data-act（sneaky、sim-reset）
-//  FAV（00）：setFav。05、70 の data-act（fav、sim-reset）。選抜はきのみを個数で出すので置かない
+//  FAV（00）：setFav。05、35 の openDetailFromCand、70 の data-act（fav、sim-reset）。選抜はきのみを個数で出すので置かない
 //  SPD（00）：setSpd。05、35 の candEvent、70 の data-act（sim-reset）と change（data-spd）。4 つを一度に外すのは envReset（00。35 の openCand と戻す、70 の一覧から個体を開くときと戻す）
 //  BAND LVSEC DET（00）：setBand（35 の openDetailFromCand、70 の data-band）、setLvsec・setDet（70）
 //  tickets napCandy cumul（00）：setTickets・setNapCandy（05、30 の growthSet）、setCumul（05、70 の data-act="cumul"）
