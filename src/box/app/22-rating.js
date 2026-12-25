@@ -2,7 +2,7 @@
 // 値は、きのみの枠がきのみとスキルのエナジー、食材の枠が食材のエナジー、スキルの枠が発動回数（calc/js/energy.js）。
 // 順位は起床中、睡眠中、1 日の 3 つの時間帯で出す。
 // 母集団と起床中の速い式は calc/js/rating.js。産量の数と同じ前提で、睡眠中は同じ式（U.sleepMean）を使う（自分の値も同じ式で出し直して比べる）。
-// 計算は母集団の組（Lv70 で 1 万 4 千通りほど）を回すので、12ms ごとに手を離して画面を止めない。条件を変えたら前の計算を捨てる。
+// 計算は母集団の組（Lv70 で 7,306 通り。おてつだいボーナスを足した条件では 5,018 通り）を回すので、12ms ごとに手を離して画面を止めない。条件を変えたら前の計算を捨てる。
 // 計算の間は html[data-busy]（"rank:<連番>"）を付ける。撮影は印が外れて順位が描けるのを待つ
 import * as RK from "./calc/rating.js";
 import * as EN from "./calc/energy.js";
@@ -79,7 +79,7 @@ async function rankRun(id) {
         tick = performance.now();
       }
     }
-    const wsOf = RANK_KS.map((k) => { const g = Math.min(RANK_GOLD[k], lead); return g ? RK.reweight(U, ind, pop, { gold: g }) : ws0; });
+    const wsOf = RANK_KS.map((k) => { const g = Math.min(RANK_GOLD[k], lead); return g ? RK.reweight(U, ind, pop, { hb: c.hb ?? 0, gold: g }) : ws0; });
     const top = {};
     ["aw", "sl", "day"].forEach((b, bi) => { top[b] = {}; RANK_KS.forEach((k, ki) => { top[b][k] = RK.topPercent(vals[bi * 3 + ki], wsOf[ki], mine[bi * 3 + ki]); }); });
     const ms = performance.now() - t0;

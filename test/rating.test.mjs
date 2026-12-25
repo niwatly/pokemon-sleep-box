@@ -225,6 +225,22 @@ test("確定枠の重みの付け直し（reweight）は、確定枠つきの母
   }
 });
 
+test("チームのおてつだいボーナスが 1 つ以上なら、自分のおてつだいボーナスで組を分けず、分けたときと同じ順位になる", () => {
+  const all = data.db.pokemon.filter((x) => { try { return U.loadIndividual(data, x.id)[0].level >= 50; } catch (e) { return false; } }).slice(0, 5);
+  assert.ok(all.length >= 3);
+  for (const p of all) for (const hb of [1, 3]) {
+    const [ind] = U.loadIndividual(data, p.id), few = RK.population(U, ind, { hb }), many = RK.population(U, ind, { hb, relevant: RK.SLEEP_SUBS });
+    assert.ok(few.length < many.length);
+    const val = (x) => [RK.awakeMean(U, x, AW).berry_from_help, U.sleepMean(x, 8.5 * 3600, U.DEFAULTS.sleep_energy).skill_count];
+    const own = { nature: ind.nature, subs: ind.subskills.map((s) => s.name), skillLv: ind.main_skill.level, helpBonus: hb };
+    const mine = RK.withMember(ind, own, val), run = (pop) => pop.map((m) => RK.withMember(ind, m, val)), a = run(few), b = run(many);
+    for (const gold of [0, 1]) {
+      const wa = RK.reweight(U, ind, few, { hb, gold }), wb = RK.reweight(U, ind, many, { relevant: RK.SLEEP_SUBS, gold });
+      for (const j of [0, 1]) close(RK.topPercent(a.map((v) => v[j]), wa, mine[j]), RK.topPercent(b.map((v) => v[j]), wb, mine[j]), 1e-7);
+    }
+  }
+});
+
 test("好きなきのみは、きのみのエナジーだけを 2 倍にし、スキルのエナジーは変えない", () => {
   const ind = { base: { type: "electric", skill: "Charge Strength S" }, level: 1, main_skill: { level: 1 } }, h = { berry: 10, skill: 2 };
   assert.deepEqual(EN.unitEnergy(ind, undefined, true), { berry: 50, skill: 400 });
