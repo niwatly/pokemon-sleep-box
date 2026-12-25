@@ -118,3 +118,25 @@ test("保存に失敗したら理由を出し、利用者がやめたときは�
     });
   }
 });
+
+test("レギュラー選抜の面では、前に開いた個体の「画像で保存」を出さない", { timeout: 120000 }, async () => {
+  await withInfo({ downloads: {} }, async (p, idle) => {
+    assert.equal(await p.locator('#cmenu [data-act="img"]').count(), 1);
+    await p.keyboard.press("Escape");
+    await p.click("#crumbs button >> nth=0"); await idle();
+    await p.locator(".ftile[data-fam]").first().click(); await idle();
+    await p.click("#gear");
+    assert.equal(await p.locator('#cmenu [data-act="img"]').count(), 0);
+  });
+});
+
+test("金種を選んだ画像には、産量と同じ、上げた後のスキル Lv を載せる", { timeout: 120000 }, async () => {
+  const lv = (t) => +t.match(/Lv\.(\d+)/)[1];
+  await withInfo({ downloads: {}, id: "p010", before: async (p, idle) => {
+    await p.click('#detail [data-seed="gold"]'); await idle(); await spySvg(p);
+  } }, async (p, idle) => {
+    await p.click('#cmenu [data-act="img"]'); await idle();
+    const now = lv(await p.evaluate(() => new DOMParser().parseFromString(window.__SVG__, "image/svg+xml").querySelector(".iskc").textContent));
+    assert.ok(now > 2, `控えは Lv.2、画像は Lv.${now}`);
+  });
+});

@@ -21,5 +21,5 @@ html[data-state="signed-out"] .topbar .gear, html[data-state="error"] .topbar .g
 .sx { display: inline-block; flex: none; width: 16px; height: 16px; vertical-align: -3px; }
 
 /* メニューの項目の左のアイコン（歯車のメニュー。絵は src/box/app/36-menu.js の MI_*） */
-.cmenu [role=menuitem]:has(> .mi) { display: flex; align-items: center; }
-.cmenu .mi { flex: none; width: 16px; height: 16px; margin-right: var(--space-3); fill: none; stroke: var(--ink2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cmenu [role=menuitem]:has(> .cmi) { display: flex; align-items: center; }
+.cmenu .cmi { flex: none; width: 16px; height: 16px; margin-right: var(--space-3); fill: none; stroke: var(--ink2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

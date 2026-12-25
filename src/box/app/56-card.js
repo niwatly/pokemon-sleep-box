@@ -19,9 +19,9 @@ async function cardInit() {
 }
 // 出せるか：保存できて、計算できる個体
 const cardShown = (id) => !!cardDl && rows.some((r) => r.p.id === id && !r.block);
-// 歯車のメニューの項目（70-actions.js）。おてつだいを開いているときだけ出し、出した時点で SVG を組み始める
+// 歯車のメニューの項目（70-actions.js）。おてつだいを開いているときだけ出し（レギュラー選抜の面では、前に開いた個体のおてつだいが隠れて残っている）、出した時点で SVG を組み始める
 function cardItem() {
-  if (current == null || document.documentElement.dataset.pane === "list" || !$("detail").querySelector(".yvals") || !cardShown(current)) return "";
+  if (current == null || document.documentElement.dataset.pane === "list" || !$("detail").getClientRects().length || !$("detail").querySelector(".yvals") || !cardShown(current)) return "";
   cardPrep(current).catch(() => {}); // 失敗は、項目を押したときに知らせる
   return `<button type="button" role="menuitem" data-act="img">${MI_IMG}画像で保存</button>`;
 }
@@ -46,13 +46,14 @@ function cardBand(id) {
   return `<p class="shband">${["aw", "sl"].map(one).join("")}</p>`;
 }
 function cardEl(p) {
-  const id = p.id, q = { ...calcP(p), nickname: null }, lv = q.level, conds = cardConds(p), t = typeOf(q);
+  const id = p.id, q = { ...calcP(p), nickname: null }, lv = q.level, conds = cardConds(p), t = typeOf(q), [ind] = loadInd(id), pre = { ...PRE };
   const el = document.createElement("div");
   el.className = "shcard";
   el.innerHTML = `${identHead(q, { L: lv })}${statsStrip(id)}${resultCells(id)}${cardBand(id)}${conds.length ? `<p class="shcond">${conds.map((x) => `<span>${esc(x)}</span>`).join(" / ")}</p>` : ""}
-    <div class="info"><div class="irows">${infoRow("きのみ", infoBall(t ? imgUrl(`berry/${t}.webp`) : null, loadInd(id)[0].derived().berry_count, "きのみ", 0))}${infoRow("食材", `<span class="iings">${infoIngs(p.ingredients, lv)}</span>`)}</div>
-    <section class="isec">${infoSkill(p.main_skill?.name, p.main_skill?.level)}<div class="isubs">${infoSubs(p.subskills, lv)}</div></section>
-    <div class="irows">${infoRow("せいかく", infoNature(p))}${infoRow("一緒に眠った時間", infoSleep(p.sleep_together_minutes))}</div></div>`; // 並びは個体情報の画面と同じ
+    <div class="info"><div class="irows">${infoRow("きのみ", infoBall(t ? imgUrl(`berry/${t}.webp`) : null, ind.derived().berry_count, "きのみ", 0))}${infoRow("食材", `<span class="iings">${infoIngs(p.ingredients, lv)}</span>`)}</div>
+    <section class="isec">${infoSkill(ind.main_skill?.name, ind.main_skill?.level)}<div class="isubs">${infoSubs(ind.subskills, lv)}</div></section>
+    <div class="irows">${infoRow("せいかく", infoNature(p))}${infoRow("一緒に眠った時間", infoSleep(p.sleep_together_minutes))}</div></div>`; // 並びは個体情報の画面と同じ。スキルとサブスキルは、産量と同じ仮定（進化、たね）を当てた後のもの
+  Object.assign(PRE, pre); // resultCells は画面の「?」の中身も替えるので戻す
   // SP は今の Lv と姿の値なので、仮定の Lv か進化のときは出さない。Lv は「今 → 仮定」で書く
   if (lv !== p.level || q.species_ja !== p.species_ja) {
     const sx = el.querySelector(".sxs")?.outerHTML ?? "";
@@ -66,14 +67,12 @@ function cardEl(p) {
 // ── 描く ──
 const cardImgSrc = new Map(); // img/ のパス → data: の URL
 const blobData = (b) => new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ng(r.error); r.readAsDataURL(b); });
-// 絵の URL（束から作った blob:、束の無い build ではファイル）を data: にする。読めない絵は空にし、画像は止めない
+// 絵の URL（束から作った blob:、束の無い build ではファイル）を data: にする。読めない絵は空にし、画像は止めない（覚えずに、次に作るときに読み直す）
 async function cardSrc(u) {
   if (!u || u.startsWith("data:")) return u || "";
   if (!cardImgSrc.has(u)) {
     const rel = [...PACK_URL].find(([, v]) => v === u)?.[0];
-    let d = "";
-    try { d = rel ? `data:image/webp;base64,${PACK[rel]}` : await blobData(await (await fetch(u)).blob()); } catch { /* 空のまま */ }
-    cardImgSrc.set(u, d);
+    try { cardImgSrc.set(u, rel ? `data:image/webp;base64,${PACK[rel]}` : await blobData(await (await fetch(u)).blob())); } catch { return ""; }
   }
   return cardImgSrc.get(u);
 }
@@ -115,23 +114,30 @@ function cardHeight(el) {
   return h;
 }
 // 画像の SVG（data: の URL）と大きさ。同じ個体、条件、時間帯、開いた枠なら、組んだものを使い回す
+//  待つ間に個体か条件が変わったら捨てる（古い鍵に新しい条件の画像を残さない。画面の順位の計算も取り消さない）。書体か絵が欠けたものも、使い回さない
 let cardJob = null; // { key, job }
+const clearCard = () => { cardJob = null; }; // 個体のデータを読み直したとき（clearMemos）
+const cardKey = (id) => `${rankKey(id)}|${BAND}|${DET}`;
 function cardPrep(id) {
-  const key = `${rankKey(id)}|${BAND}|${DET}`;
-  if (cardJob?.key !== key) { const me = cardJob = { key, job: cardSvg(id) }; me.job.catch(() => { if (cardJob === me) cardJob = null; }); }
+  const key = cardKey(id);
+  if (cardJob?.key !== key) {
+    const me = cardJob = { key, job: cardSvg(id, key) }, drop = () => { if (cardJob === me) cardJob = null; };
+    me.job.then((r) => { if (r.lack) drop(); }, drop);
+  }
   return cardJob.job;
 }
-async function cardSvg(id) {
-  const p = rows.find((r) => r.p.id === id).p;
+async function cardSvg(id, key) {
+  const same = () => { if (current !== id || cardKey(id) !== key) throw new Error("待つ間に個体か条件が変わった"); };
   // 順位は裏で計算している。今の条件の順位が出るのを待つ
-  while (!rankMemo.has(rankKey(id))) { await rankRun(id); if (!rankMemo.has(rankKey(id))) await new Promise((r) => setTimeout(r, 50)); }
-  const el = cardEl(p), q = calcP(p), font = await cardFont(el.textContent);
+  while (!rankMemo.has(rankKey(id))) { await rankRun(id); if (!rankMemo.has(rankKey(id))) await new Promise((r) => setTimeout(r, 50)); same(); }
+  const p = rows.find((r) => r.p.id === id).p, el = cardEl(p), q = calcP(p), font = await cardFont(el.textContent);
+  let lack = !font;
   const h = cardHeight(el);
-  await Promise.all([["img", "src"], ["image", "href"]].flatMap(([t, a]) => [...el.querySelectorAll(t)].map(async (i) => i.setAttribute(a, await cardSrc(i.getAttribute(a))))));
+  await Promise.all([["img", "src"], ["image", "href"]].flatMap(([t, a]) => [...el.querySelectorAll(t)].map(async (i) => { const u = i.getAttribute(a), d = await cardSrc(u); if (u && !d) lack = true; i.setAttribute(a, d); })));
   const wrap = document.createElement("div"); wrap.id = "detail"; wrap.style.cssText = `height:${h}px;background:var(--bg)`; wrap.append(el); // 高さの端数の行が透けないよう、地は包みにも塗る
   const w = CARD_W * CARD_SCALE, H = h * CARD_SCALE;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-theme="dark" width="${w}" height="${H}" viewBox="0 0 ${CARD_W} ${h}"><style><![CDATA[${font}\n${cardCss()}]]></style><foreignObject x="0" y="0" width="${CARD_W}" height="${h}">${new window.XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
-  return { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, w, h: H, name: `${q.species_ja.replace(/[\\/:*?"<>|]/g, "")}_Lv${q.level}.png` };
+  return { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, w, h: H, lack, name: `${q.species_ja.replace(/[\\/:*?"<>|]/g, "")}_Lv${q.level}.png` };
 }
 // WebKit は、SVG を読み終えたと知らせた後に中の絵と書体を読むことがあり、初めの 1 回は欠けて描ける。
 //  小さく描いて比べ、続けて 2 回同じ絵になるまで読み直す。Blink と Gecko は読み終えてから知らせるので 1 回で済む

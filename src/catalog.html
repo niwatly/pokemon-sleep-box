@@ -575,9 +575,9 @@ html.shoot .cat-pane { overflow: visible; }
     <article class="cat-item" data-ds="メニュー">
       <h3>menu <small>メニュー</small></h3>
       <p class="cat-when">目立たせなくてよい操作（4 つまで）。「⋮」か歯車のそばに出す。重なる面の影（--shadow）。後ろは暗くしない。危険な操作は --err。項目に知らせの点（--warn）と状態の文を添えられる。</p>
-      <p class="cat-impl"><code>.cmenu</code>（<code>button.danger</code>、<code>.dot</code>、<code>small</code>）— src/ds.css。歯車のメニューのアイコンは <code>.cmenu .mi</code> — src/ds-app.css。開く処理は src/box/app/36-menu.js の openCMenu</p>
+      <p class="cat-impl"><code>.cmenu</code>（<code>button.danger</code>、<code>.dot</code>、<code>small</code>）— src/ds.css。歯車のメニューのアイコンは <code>.cmenu .cmi</code> — src/ds-app.css。開く処理は src/box/app/36-menu.js の openCMenu</p>
       <div class="cat-demo">
-        <div data-scroller class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem"><svg class="mi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 12.5H4A3 3 0 0 1 3.7 6.5 4.4 4.4 0 0 1 12.2 6.6 3 3 0 0 1 12 12.5h-.6M8 14V8.4M5.8 10.4L8 8.2l2.2 2.2"/></svg>バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
+        <div data-scroller class="cat-stage menu"><div class="cat-under">「⋮」を押した後</div><div class="cmenu" role="menu" style="top: 40px; right: 16px"><button type="button" role="menuitem">個体情報を見る</button><button type="button" role="menuitem" class="cat-fv">レギュラーにする</button><button type="button" role="menuitem">動画・画像で更新<small>読み取り中</small></button><button type="button" role="menuitem"><svg class="cmi" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.6 12.5H4A3 3 0 0 1 3.7 6.5 4.4 4.4 0 0 1 12.2 6.6 3 3 0 0 1 12 12.5h-.6M8 14V8.4M5.8 10.4L8 8.2l2.2 2.2"/></svg>バックアップ<i class="dot"></i></button><button type="button" role="menuitem" class="danger">ボックスから外す</button></div></div>
         <p class="cat-cap">2 つ目の項目がフォーカス</p>
       </div>
     </article>
