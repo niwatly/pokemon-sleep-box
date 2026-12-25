@@ -1,0 +1,15 @@
+/* 「画像で保存」（src/box/app/56-card.js）。.shcard は画像の中身（画面には出さない）、.shdlg は画像を見せるダイアログ */
+.shcard { box-sizing: border-box; width: 400px; padding: 20px 20px 36px; background: var(--bg); color: var(--ink); --font: "Box Card", "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif; font-family: var(--font); font-size: var(--text-m); line-height: 1.5; } /* Box Card は 56-card.js が足す、使う字だけの書体 */
+.shcard, .shcard *, .shcard *::before, .shcard *::after { animation: none !important; transition: none !important; }
+.shcard .slim { margin-top: var(--space-3); }
+.shcard .slim + .yvals { margin-top: 28px; } /* 順位の 1 行は枠の高さの外（上の余白）に出る */
+.shband, .shcond { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-5); margin: var(--space-3) 0 0; font-size: var(--text-s); color: var(--ink2); }
+.shband span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink3); } /* 押せないので、画面の切り替えのボタンの形にしない */
+.shband svg { width: 16px; height: 16px; opacity: var(--dim); }
+.shband b { font-weight: var(--weight-regular); }
+.shband .on { color: var(--ink2); } .shband .on svg { opacity: 1; } .shband .on b { color: var(--ink); font-weight: var(--weight-bold); }
+.shcond { display: block; margin-top: var(--space-2); text-align: center; }
+.shcond span { white-space: nowrap; }
+.shcard .info { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
+.shcard .info > * { margin: 0; }
+.shdlg img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 200px); margin: 0 auto; border: var(--hairline) solid var(--line); border-radius: var(--radius-part); }
