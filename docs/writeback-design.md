@@ -41,9 +41,9 @@ flowchart LR
 
 | 構成要素 | 実行主体 | 役割 | 動くきっかけ |
 |---|---|---|---|
-| 束を書く | コード（ページ） | 保存のたびに束を DB に書き、反映待ちの束を正本に重ねて見せる | 利用者の保存 |
+| 束を書く | コード（ページ） | 保存のたびに束を DB に書き、反映待ちの束を正本に重ねて見せる | 利用者の保存（束を書く）。ページを開いたとき（重ねる） |
 | 束を当てる | コード（node） | 束を古い順に正本へ当て、束ごとの結果を出す。当てた束の id と落とした op を正本の側に記録する | 毎朝の書き戻しが実行する |
-| 毎朝の書き戻し | エージェント（claude.ai の予定のタスクが毎朝起こす、repository を clone したセッション。急ぐときはチャットのセッションも同じ手順を実行する） | 束を読み、当て、確かめ、commit と push、公開し直し、束を消す | 毎朝の予定のタスク。急ぐときは人がチャットで頼む |
+| 毎朝の書き戻し | エージェント（claude.ai の予定のタスクが毎朝起こす、repository を clone したセッション。急ぐときはチャットのセッションも同じ手順を実行する） | 束を読み、当て、確かめ、commit と push、公開し直し、束を消す | 毎朝の予定のタスク。利用者の手順書のアップデートか個体を戻す手順の途中。利用者に頼まれたとき |
 
 ## 処理フロー
 
@@ -88,5 +88,5 @@ flowchart LR
 
 - 現物の場所
   - 束を書く：`src/lib/writeback.js`（`queue`、`overlay`）
-  - 束を当てる：`scripts/apply-changes.mjs`、`data/db/applied-changes.json`、`data/db/dropped-changes.json`
+  - 束を当てる：`scripts/apply-changes.mjs`、`user/applied-changes.json`、`user/dropped-changes.json`
   - 毎朝の書き戻し：[書き戻しの手順書](writeback-runbook.md)、`writeback.json`、`scripts/publish-files.mjs`
