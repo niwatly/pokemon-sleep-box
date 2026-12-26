@@ -44,7 +44,7 @@ upstream では、利用者のボックスに届く main を壊さず、個体�
 
 規則は、main をいつでも利用者に届けられる状態に保ち、個体のデータとゲームの絵を外に出さないためにある。規則 10、15、16 は CI の `scripts/lint-upstream.mjs` も見るが、見るのは決まった形だけなので、書く側でも守る。
 
-6. ブランチ、Pull Request、版の上げ方は [CONTRIBUTING.md](CONTRIBUTING.md) に従う（main に直に push しない、`VERSION` は開発者に頼まれたときだけ変える、はそこの規則 1、6、7）
+6. ブランチ、Pull Request、版の上げ方は [CONTRIBUTING.md](CONTRIBUTING.md) に従う（main に直に push しない、`VERSION` は開発者に頼まれたときだけ変える、はそこの規則 1、6、7）。Pull Request は必ず main 宛てに作る（既定のブランチは stable なので、宛先を指定しないと stable 宛てになる）。作業のブランチも `origin/main` から切る
 7. `user/` を git に入れない
 8. 試験と撮影は、架空の固定データ（`test/fixtures/`）で行う
 9. 実在の個体とニックネームを、コード、文書、commit、Pull Request に書かない。試験の固定データに紛れたものは、見つけたときに直せばよく、CI では止めない

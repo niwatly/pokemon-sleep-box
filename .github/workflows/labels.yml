@@ -1,17 +1,26 @@
 # Pull Request に、変更履歴の仕分けのラベル（「利用者向け」か「内部」のどちらか 1 つ）が付いているかを見る（CONTRIBUTING.md の「変更履歴の規則」）。
 # 「データの形」は個体のデータの形を変える Pull Request に足すラベルで、「利用者向け」と一緒に付ける。
+# 宛先が main かも見る。既定のブランチは stable なので、宛先を指定しない Pull Request は stable 宛てになる（CONTRIBUTING.md の規則 2）。
+# 宛先を直すと edited で回り直す。利用者のリポジトリでは、宛先もラベルも決まりが違うので回さない。
 name: labels
 on:
   pull_request:
-    types: [opened, reopened, labeled, unlabeled, synchronize]
+    types: [opened, reopened, labeled, unlabeled, synchronize, edited]
 permissions:
   contents: read
 jobs:
   changelog:
     name: 変更履歴の仕分け
+    if: github.repository == 'niwatly/pokemon-sleep-box'
     runs-on: ubuntu-24.04
     steps:
-      - env:
+      - name: 宛先が main か
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          [ "$BASE" = main ] || { echo "::error::宛先を main に変えて（今は $BASE）。Pull Request の題の横の Edit で変えられる。stable は安定版を出したときだけ進む"; exit 1; }
+      - name: 仕分けのラベルが付いているか
+        env:
           LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
         run: |
           n=$(echo "$LABELS" | jq '[.[] | select(. == "利用者向け" or . == "内部")] | length')
