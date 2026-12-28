@@ -99,7 +99,7 @@ if (process.argv.includes("--dist") || USER_MODE) {
 
 if (errs.length) {
   console.error([...new Set(errs)].join("\n"));
-  console.error(`\n${new Set(errs).size} 件。upstream の決まり（設計書 12.2）に当たった`);
+  console.error(`\n${new Set(errs).size} 件。upstream の決まり（CLAUDE.md の「upstream の規則」）に当たった`);
   process.exit(1);
 }
 console.log(`lint:upstream 通った（${files.length} ファイル）`);

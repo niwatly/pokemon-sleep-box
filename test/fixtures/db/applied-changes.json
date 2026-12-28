@@ -1,5 +1,5 @@
 {
- "notes": "書き戻しで正本に当てた変更の束の id（scripts/apply-changes.mjs が書く。ページはこの控えにある束を重ねない。docs/notes/sync-design.md）",
+ "notes": "書き戻しで正本に当てた変更の束の id（scripts/apply-changes.mjs が書く。ページはこの控えにある束を重ねない。docs/writeback-runbook.md）",
  "ids": [
   "20261108T003829-9ec5",
   "20261108T103735-daaw",
