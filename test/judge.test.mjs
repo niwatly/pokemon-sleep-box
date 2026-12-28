@@ -208,3 +208,12 @@ test("真っ白ミントを使っていない個体のおてつだい時間が�
   assert.equal(speciesFlags([B({ mint: true }), B({ id: "b2" })], MINT_NAT, "まじめ").length, 1, "同じ名前にミントを使っていない個体が混ざる");
   assert.deepEqual(speciesFlags([B()], MINT_NAT, MINT_NAT), []);
 });
+
+test("真っ白ミントを使った個体と同じ名前の、使っていない個体も、せいかくどおりのおてつだい時間で種族が決まる", () => {
+  assert.deepEqual(speciesFlags([B({ mint: true })], MINT_NAT, MINT_NAT), []);
+});
+
+test("真っ白ミントを使った個体のせいかくは、違う名前に読んでもボックスの値のまま", () => {
+  const rec = R({ nature: "のんき" }), r = judge(rec, [B({ mint: true })]);
+  assert.equal(r.status, "既存"); assert.deepEqual(r.changes, []); assert.equal(rec.nature, "ゆうかん");
+});
