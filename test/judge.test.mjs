@@ -186,3 +186,34 @@ test("姿違い：大きさだけが違う姿（バケッチャ）は今まで�
   assert.notEqual(sp("Clodsire").line, undefined);
   assert.equal(sp("Clodsire").line, sp("Wooper (Paldea)").line);
 });
+
+// 真っ白ミントを使った個体は、画面のせいかくの名前は元のままで、おてつだい時間だけが補正なしになる
+const MINT_NAT = "ゆうかん"; // 名前のとおりなら、おてつだい時間が補正なしより短い
+const screensOf = (nature, helpNature) => {
+  const sp = DEX.species.find((s) => s.n === "レントラー");
+  const { help } = E.predict(DEX, sp, { level: 60, nature: helpNature, subs: [SUBS[0], SUBS[1], SUBS[2]], sleepMin: 60000 });
+  return [
+    { t: 0, nickname: "へもた", level: 60, sp: 4000, candy_of: "コリンク", candy: 100, help_text: `${Math.floor(help / 60)}分${help % 60}秒ごと`, ingredients: INGS.map(([name, count]) => ({ name, count })) },
+    { t: 1, nickname: "へもた", level: 60, sp: 4000, main_skill: sp.skill, skill_level: 3, subskills: SUBS.map((name) => ({ name })), nature, sleep_text: "1000時間0分" },
+  ];
+};
+const speciesFlags = (box, nature, helpNature) => { const [r] = E.toRecords(DEX, screensOf(nature, helpNature), E.hintFrom(box)); return r.flags.filter((f) => f.field === "species"); };
+
+test("真っ白ミントを使った個体は、補正なしのおてつだい時間で確かめ、確認に回さない", () => {
+  assert.deepEqual(speciesFlags([B({ mint: true })], MINT_NAT, "まじめ"), []);
+});
+
+test("真っ白ミントを使っていない個体のおてつだい時間がせいかくと合わなければ、確認に回す", () => {
+  assert.equal(speciesFlags([B()], MINT_NAT, "まじめ").length, 1);
+  assert.equal(speciesFlags([B({ mint: true }), B({ id: "b2" })], MINT_NAT, "まじめ").length, 1, "同じ名前にミントを使っていない個体が混ざる");
+  assert.deepEqual(speciesFlags([B()], MINT_NAT, MINT_NAT), []);
+});
+
+test("真っ白ミントを使った個体と同じ名前の、使っていない個体も、せいかくどおりのおてつだい時間で種族が決まる", () => {
+  assert.deepEqual(speciesFlags([B({ mint: true })], MINT_NAT, MINT_NAT), []);
+});
+
+test("真っ白ミントを使った個体のせいかくは、違う名前に読んでもボックスの値のまま", () => {
+  const rec = R({ nature: "のんき" }), r = judge(rec, [B({ mint: true })]);
+  assert.equal(r.status, "既存"); assert.deepEqual(r.changes, []); assert.equal(rec.nature, "ゆうかん");
+});

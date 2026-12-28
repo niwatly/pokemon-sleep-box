@@ -58,6 +58,7 @@ const ENGINE = (() => {
 
   // 段 2：画面を個体に束ね、図鑑で正しいデータにする
   // hint(ニックネーム) は、ボックスにいる個体ならその種族を返す（無ければ null）。読みと矛盾しなければ、その種族を採る
+  //  hint.minted(ニックネーム) は、その名前の個体が真っ白ミントを使っていれば true（hintFrom が付ける。無くてもよい）
   // 束ね方は撮影の順による：利用者は全個体の上の画面を順に撮り、続けて下の画面を逆の順に撮る。
   //  上の画面の列と、逆にした下の列を、両方に出る値（Lv、SP、ニックネーム）で整列させて組む。前はニックネームで束ねていて、同じ名前の別の個体の画面を 1 体にした
   //  画像（スクリーンショット）のときは、利用者が選んだ順に 2 枚ずつ（上・下）を 1 体の組とし、画面に組の番号 pair を付けて渡す。
@@ -181,9 +182,12 @@ const ENGINE = (() => {
     const skill = skillKey(rec.main_skill_read);
     const NAT_T = [...new Set(Object.values(dex.natures).map((v) => v[0]))];
     const speedOpts = bot.length ? null : [0, 0.07, 0.14, 0.21, 0.28, 0.35];
+    // 真っ白ミントを使った個体は、画面のせいかくの名前は元のままで、おてつだい時間は補正なしになる。
+    //  同じ名前の別の個体かもしれないので、名前のとおりの補正も試し、どちらかで合えば合うとする
+    const minted = !!(hint.minted?.(g.nick) || (g.alias && hint.minted?.(g.alias)));
     const helpFits = (sp) => {
       if (rec.help_sec == null || !rec.level) return null;
-      const nats = rec.nature ? [dex.natures[rec.nature][0]] : NAT_T;
+      const nats = rec.nature ? [dex.natures[rec.nature][0], ...(minted ? [1] : [])] : NAT_T;
       const cuts = speedOpts || [Math.min(0.35, active.reduce((a, x) => a + (dex.speed[x] || 0), 0))];
       const ribs = rec.sleep_min != null ? [ribbon(rec.sleep_min)] : [0, 1, 2, 3, 4];
       let bestD = Infinity, exact = false;
@@ -191,7 +195,7 @@ const ENGINE = (() => {
         const d = Math.abs(helpOf(sp, rec.level, nt, cut, rb) - rec.help_sec) / rec.help_sec;
         if (d < bestD) bestD = d; if (d === 0) exact = true;
       }
-      return { ok: bestD <= 0.01, d: bestD, exact, unsure: nats.length > 1 || cuts.length > 1 || ribs.length > 1 };
+      return { ok: bestD <= 0.01, d: bestD, exact, unsure: !rec.nature || cuts.length > 1 || ribs.length > 1 };
     };
     const hardChecks = (s) => {
       const why = [];
@@ -389,6 +393,8 @@ const ENGINE = (() => {
     if (rec.main_skill && p.main_skill && !skillMatch(rec.main_skill, p.main_skill) && !skillMatch(p.main_skill, rec.main_skill)) check("メインスキル", p.main_skill, rec.main_skill, `メインスキルが違う（${p.main_skill} → ${rec.main_skill}）`);
     // 変わる所：ボックスの値が確かめたものなら、ミント（性格）と銀種（サブスキル）で起こりうる変化として出す。未確認の値なら、画面の値で直す更新
     const tag = p.verified ? null : "（ボックスは未確認の値）";
+    // 真っ白ミントを使った個体は、せいかくの読み違いをおてつだい時間で見つけられず、名前は変わらないので、ボックスの値のままにする
+    if (p.mint && p.nature && rec.nature) rec.nature = p.nature;
     if (rec.nature && p.nature !== rec.nature) changes.push([p.nature && p.nature !== "無補正" ? `性格${tag || "（ミントで変わった）"}` : "性格", p.nature, rec.nature]);
     readSubs.forEach((nm, i) => { if (!nm) return; const o = p.subskills?.[i]; if (o === nm) return; if (!o) { changes.push([`サブスキル ${i + 1}`, null, nm]); return; } if (!p.verified) changes.push([`サブスキル ${i + 1} ${tag}`, o, nm]); else if (UP1[o] === nm) changes.push([`サブスキル ${i + 1}（サブスキルのたねで上がった）`, o, nm]); else check(`サブスキル ${i + 1} `, o, nm, `サブスキル ${i + 1} が違う（${o} → ${nm}）`); });
     // 段 2 で決まらなかった食材（数が同じ候補が 2 つ）は、ボックスの値が候補にあればそれを採る（食材は捕まえた後に変わらない）
@@ -403,7 +409,14 @@ const ENGINE = (() => {
   const candOut = (e) => ({ id: e.p.id, nickname: e.p.nickname ?? null, species: e.p.species, level: e.p.level, bad: e.bad });
 
   // ボックスから hint を作る：表示名（番号を外したニックネーム、無ければ種族名）→ 種族。同じ名前が複数いて種族が違えば使わない
-  const hintFrom = (box) => { const m = new Map(); for (const p of box) { const k = canon((p.nickname ?? p.species).replace(/\s+\d+$/, "")); m.set(k, m.has(k) && m.get(k) !== p.species ? null : p.species); } return (nick) => nick ? m.get(canon(nick)) ?? null : null; };
+  //  同じ名前の個体がみな真っ白ミントを使っているときだけ、minted が true を返す
+  const hintFrom = (box) => {
+    const m = new Map(), mint = new Map();
+    for (const p of box) { const k = canon((p.nickname ?? p.species).replace(/\s+\d+$/, "")); m.set(k, m.has(k) && m.get(k) !== p.species ? null : p.species); mint.set(k, !!p.mint && mint.get(k) !== false); }
+    const hint = (nick) => nick ? m.get(canon(nick)) ?? null : null;
+    hint.minted = (nick) => !!nick && mint.get(canon(nick)) === true;
+    return hint;
+  };
   return { toRecords, judge, hintFrom, shinyScore, shinyOf, SHINY, predict, helpSec, minutes, ymd, skillKey, skillMatch, canon, ribbon };
 })();
 if (typeof module !== "undefined") module.exports = ENGINE;
