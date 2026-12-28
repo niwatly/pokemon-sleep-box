@@ -73,7 +73,7 @@ function openBulk() {
 }
 
 // ボックスの個体を、読み取りと同じ形の写しにする（照合の相手）
-const buBox = () => data.db.pokemon.map((p) => ({ id: p.id, verified: !!p.verified, nickname: p.nickname, species: p.species_ja, level: p.level, candy: p.candy ?? null, nature: p.nature,
+const buBox = () => data.db.pokemon.map((p) => ({ id: p.id, verified: !!p.verified, nickname: p.nickname, species: p.species_ja, level: p.level, candy: p.candy ?? null, nature: p.nature, mint: !!p.mint_used,
   main_skill: p.main_skill?.name ?? null, skill_level: p.main_skill?.level ?? null, subskills: (p.subskills || []).map((s) => s.name ?? null),
   ingredients: (p.ingredients || []).map((i) => i.key ? [U.INGREDIENT_JA[i.key] || i.key, i.count] : null), exp: p.exp_to_next ?? null, sleep: p.sleep_together_minutes ?? null, sp: p.screen?.sp ?? null, caught: p.caught_at ?? null, field: p.caught_field ?? null, gender: p.gender ?? null, shiny: p.shiny ?? null }));
 const BU_KEY_OF = () => Object.fromEntries(Object.entries(U.INGREDIENT_JA).map(([k, v]) => [v, k]));
@@ -751,7 +751,7 @@ const buHours = (m) => m == null ? "—" : `${Math.floor(m / 60)}時間`; // 眠
 function buAsP(it) {
   const KEY = BU_KEY_OF(), cur = (k) => { const f = BF(it, k); return f ? buCur(f, it) : null; };
   const box = it.match ? data.db.pokemon.find((x) => x.id === it.match.id) : null;
-  return { id: it.newId, nickname: cur("nick") ?? it.nickname ?? box?.nickname ?? null, species_ja: cur("species") ?? it.species ?? "", level: cur("level"), nature: cur("nature"),
+  return { id: it.newId, nickname: cur("nick") ?? it.nickname ?? box?.nickname ?? null, species_ja: cur("species") ?? it.species ?? "", level: cur("level"), nature: cur("nature"), mint_used: !!box?.mint_used, // 真っ白ミントは画面から読まないので、ボックスの個体の印を引き継ぐ
     ingredients: [0, 1, 2].map((k) => { const x = cur(`ing${k}`); return { slot_level: [1, 30, 60][k], key: x ? KEY[x.name] ?? null : null, count: x?.n ?? null }; }),
     subskills: [0, 1, 2, 3, 4].map((k) => ({ unlock_level: BU_LOCK[k], name: cur(`sub${k}`) })),
     caught_at: cur("caught") ?? box?.caught_at ?? null, gender: cur("gender") ?? box?.gender ?? null, shiny: cur("shiny") ?? box?.shiny ?? null, verified: true,
