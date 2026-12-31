@@ -38,7 +38,7 @@ async function withBulk(bulkScreens, f) {
 
 test("build：固定したデータ", () => {
   assert.equal(box.mint_used, true);
-  const r = spawnSync(process.execPath, ["scripts/build.mjs"], { cwd: REPO, encoding: "utf8", env: { ...process.env, SLEEPBOX_IMG: "fake", DATA_DIR: join(REPO, "test/fixtures/db"), DIST_DIR: dist } });
+  const r = spawnSync(process.execPath, ["scripts/build.mjs"], { cwd: REPO, encoding: "utf8", env: { ...process.env, SLEEPBOX_IMG: process.env.SLEEPBOX_IMG || "fake", DATA_DIR: join(REPO, "test/fixtures/db"), DIST_DIR: dist } });
   assert.equal(r.status, 0, r.stderr);
 });
 
