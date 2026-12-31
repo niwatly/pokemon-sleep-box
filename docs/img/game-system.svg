@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1480" viewBox="0 0 1080 1480" role="img" aria-label="ポケモンスリープの循環。睡眠スコアとカビゴンのエナジーを掛けたねむけパワーで睡眠リサーチが決まり、手持ちのポケモン、アメとゆめのかけら、寝顔図鑑とリサーチランクが増える。手持ちから選んだ 5 匹が、きのみ、食材、スキルでカビゴンのエナジーを増やす。エナジーは週の終わりに 0 へ戻り、手持ちや図鑑、フィールドボーナス、料理レベルは残る">
+<title>ポケモンスリープの循環</title>
+<style>svg{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;background:#fff}
+text{fill:#1b1d22}.frame{fill:#fff;stroke:#d8dade;stroke-width:2}.week{fill:#f5f5f2;stroke:#90949c;stroke-width:2;stroke-dasharray:8 6}.keep{fill:#eef1fb;stroke:#3b4db5;stroke-width:2}
+.bx{fill:#fff;stroke:#1b1d22;stroke-width:2.5}.fn{fill:#fde7ef;stroke:#c2185b;stroke-width:2.5}.tot{fill:#1b1d22}
+.ar{stroke:#6d7078;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.h3{font-size:42px;font-weight:900}.sub{font-size:26px;font-weight:500;fill:#50545c}.fh{font-size:26px;font-weight:700;fill:#50545c}
+.b{font-size:31px;font-weight:700}.bt{font-size:31px;font-weight:700;fill:#fff}.s{font-size:24px;font-weight:500;fill:#50545c}.sw{font-size:24px;font-weight:500;fill:#e6e9f8}.g{font-size:24px;font-weight:700;fill:#50545c}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="#6d7078"/></marker></defs>
+<rect width="1080" height="1480" fill="#fff"/><rect class="frame" x="16" y="16" width="1048" height="1448" rx="28"/>
+<text x="68" y="88" class="h3">ポケモンスリープの循環</text><text x="68" y="132" class="sub">眠りと育てたカビゴンが、次の出会いを増やす</text>
+<rect class="week" x="48" y="172" width="984" height="664" rx="22"/><text x="76" y="216" class="fh">1 週間で終わる循環</text>
+<rect class="keep" x="48" y="1060" width="984" height="372" rx="22"/><text x="304" y="1110" class="fh">週をまたいで残るもの</text>
+<rect class="bx" x="80" y="244" width="320" height="112" rx="14"/>
+<text x="240.0" y="294.0" class="b" text-anchor="middle">睡眠計測</text><text x="240.0" y="330.0" class="s" text-anchor="middle">毎日の入力</text>
+<rect class="fn" x="620" y="244" width="350" height="112" rx="14"/>
+<text x="795.0" y="294.0" class="b" text-anchor="middle">ねむけパワー</text><text x="795.0" y="330.0" class="s" text-anchor="middle">ポケモンを呼ぶ力</text>
+<rect class="bx" x="80" y="480" width="320" height="112" rx="14"/>
+<text x="240.0" y="530.0" class="b" text-anchor="middle">おてつだいチーム</text><text x="240.0" y="566.0" class="s" text-anchor="middle">選んだ 5 匹</text>
+<rect class="tot" x="620" y="480" width="350" height="112" rx="14"/>
+<text x="795.0" y="530.0" class="bt" text-anchor="middle">カビゴンのエナジー</text><text x="795.0" y="566.0" class="sw" text-anchor="middle">週の終わりに 0 へ戻る</text>
+<rect class="bx" x="360" y="690" width="280" height="104" rx="14"/>
+<text x="500.0" y="736.0" class="b" text-anchor="middle">料理</text><text x="500.0" y="772.0" class="s" text-anchor="middle">1 日 3 回</text>
+<rect class="bx" x="500" y="900" width="470" height="104" rx="14"/>
+<text x="735.0" y="946.0" class="b" text-anchor="middle">睡眠リサーチ</text><text x="735.0" y="982.0" class="s" text-anchor="middle">出会う、寝顔を見る、仲間にする</text>
+<rect class="bx" x="80" y="1140" width="320" height="112" rx="14"/>
+<text x="240.0" y="1190.0" class="b" text-anchor="middle">手持ちのポケモン</text><text x="240.0" y="1226.0" class="s" text-anchor="middle">能力とレベル</text>
+<rect class="bx" x="500" y="1140" width="220" height="112" rx="14"/>
+<text x="610.0" y="1190.0" class="b" text-anchor="middle">アメ</text><text x="610.0" y="1226.0" class="s" text-anchor="middle">ゆめのかけら</text>
+<rect class="bx" x="770" y="1140" width="232" height="112" rx="14"/>
+<text x="886.0" y="1190.0" class="b" text-anchor="middle">寝顔図鑑</text><text x="886.0" y="1226.0" class="s" text-anchor="middle">リサーチランク</text>
+<rect class="bx" x="80" y="1300" width="922" height="100" rx="14"/>
+<text x="541.0" y="1344.0" class="b" text-anchor="middle">フィールドボーナス、料理レベル</text><text x="541.0" y="1380.0" class="s" text-anchor="middle">続けるほど上がり、次の週のエナジーを増やす</text>
+<path class="ar" d="M400 300 H614" marker-end="url(#m)"/>
+<text x="507" y="284" class="g" text-anchor="middle">睡眠スコア</text>
+<path class="ar" d="M795 480 V362" marker-end="url(#m)"/>
+<text x="812" y="428" class="g" text-anchor="start">掛け合わせる</text>
+<path class="ar" d="M240 356 V474" marker-end="url(#m)"/>
+<text x="258" y="424" class="g" text-anchor="start">EXP、げんき</text>
+<path class="ar" d="M400 536 H614" marker-end="url(#m)"/>
+<text x="507" y="520" class="g" text-anchor="middle">きのみ、スキル</text>
+<path class="ar" d="M320 592 V742 H354" marker-end="url(#m)"/>
+<text x="338" y="650" class="g" text-anchor="start">食材</text>
+<path class="ar" d="M640 742 H795 V598" marker-end="url(#m)"/>
+<text x="812" y="690" class="g" text-anchor="start">大きく増える</text>
+<path class="ar" d="M970 300 H1006 V952 H976" marker-end="url(#m)"/>
+<path class="ar" d="M560 1004 V1032 H280 V1134" marker-end="url(#m)"/>
+<text x="420" y="1020" class="g" text-anchor="middle">仲間になる</text>
+<path class="ar" d="M610 1004 V1134" marker-end="url(#m)"/>
+<path class="ar" d="M886 1004 V1134" marker-end="url(#m)"/>
+<path class="ar" d="M500 1196 H406" marker-end="url(#m)"/>
+<text x="453" y="1180" class="g" text-anchor="middle">育てる</text>
+<path class="ar" d="M160 1140 V598" marker-end="url(#m)"/>
+<text x="178" y="900" class="g" text-anchor="start">5 匹を選ぶ</text>
+</svg>

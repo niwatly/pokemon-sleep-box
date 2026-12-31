@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1106" viewBox="0 0 1300 1106" role="img" aria-label="奥行きの続き：おてつだいで、カビゴンを育てる。エナジーを増やす行動を 5 つの組に分けた。段の見方は前の図と同じ">
+<title>奥行きの続き：おてつだいで、カビゴンを育てる</title>
+<style>svg{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}text{fill:#1b1d22;font-weight:600}.b{fill:#fff;stroke:#5a6072;stroke-width:1.5}.r{fill:#1b1d22}.rt{fill:#fff;font-weight:700}.bt,.rt,.ntt,.l1,.l2{text-anchor:middle}.nt{fill:none;stroke:#6d7078;stroke-width:1.5;stroke-dasharray:5 4}.ntt{fill:#50545c}.l1{font-size:22px;font-weight:800}.l2{font-size:16px;fill:#50545c}.h{font-size:32px;font-weight:900}.sub{font-size:19px;font-weight:500;fill:#50545c}.ln{stroke:#c2185b;stroke-width:2.5;fill:none;stroke-linejoin:round}</style>
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2185b"/></marker></defs>
+<rect width="1300" height="1106" fill="#fff"/>
+<text x="28" y="58" class="h">奥行きの続き：おてつだいで、カビゴンを育てる</text><text x="28" y="94" class="sub">エナジーを増やす行動を 5 つの組に分けた。段の見方は前の図と同じ</text>
+<rect x="16" y="202" width="1268" height="102" fill="#ffffff"/><text x="72" y="249" class="l1">入口</text><text x="72" y="275" class="l2">知識 0 個</text>
+<rect x="16" y="305" width="1268" height="186" fill="#eef1fb"/><text x="72" y="394" class="l1">浅い</text><text x="72" y="420" class="l2">1〜2 個</text>
+<rect x="16" y="491" width="1268" height="270" fill="#dbe1f7"/><text x="72" y="622" class="l1">中くらい</text><text x="72" y="648" class="l2">3〜4 個</text>
+<rect x="16" y="761" width="1268" height="321" fill="#c3cdf1"/><text x="72" y="918" class="l1">深い</text><text x="72" y="944" class="l2">5 個以上</text>
+<rect class="r" x="138" y="128" width="176" height="48" rx="9"/>
+<text x="226" y="159" class="rt" font-size="20">5 匹の枠</text>
+<rect class="r" x="330" y="128" width="176" height="48" rx="9"/>
+<text x="419" y="159" class="rt" font-size="20">おてつだいの回数</text>
+<rect class="r" x="523" y="128" width="176" height="48" rx="9"/>
+<text x="611" y="159" class="rt" font-size="20">きのみ</text>
+<rect class="r" x="715" y="128" width="176" height="48" rx="9"/>
+<text x="803" y="159" class="rt" font-size="20">メインスキル</text>
+<rect class="r" x="907" y="128" width="369" height="48" rx="9"/>
+<text x="1092" y="159" class="rt" font-size="20">料理</text>
+<rect class="b" x="138" y="216" width="176" height="72" rx="9"/><text x="226" y="247" class="bt" font-size="19">好きなポケモンで</text><text x="226" y="272" class="bt" font-size="19">編成する</text>
+<rect class="b" x="523" y="216" width="176" height="72" rx="9"/><text x="611" y="247" class="bt" font-size="19">きのみと食材を</text><text x="611" y="272" class="bt" font-size="19">回収する</text>
+<rect class="b" x="138" y="319" width="176" height="72" rx="9"/><text x="226" y="349" class="bt" font-size="19">好きなきのみに</text><text x="226" y="374" class="bt" font-size="19">合わせる</text>
+<rect class="b" x="523" y="319" width="176" height="97" rx="9"/><text x="611" y="349" class="bt" font-size="19">レベルを</text><text x="611" y="374" class="bt" font-size="19">上げてから</text><text x="611" y="399" class="bt" font-size="19">回収する</text>
+<rect class="b" x="715" y="319" width="176" height="72" rx="9"/><text x="803" y="349" class="bt" font-size="19">メインスキルを</text><text x="803" y="374" class="bt" font-size="19">取りこぼさない</text>
+<rect class="b" x="907" y="319" width="176" height="47" rx="9"/><text x="996" y="349" class="bt" font-size="19">料理を作る</text>
+<rect class="b" x="1100" y="319" width="176" height="72" rx="9"/><text x="1188" y="349" class="bt" font-size="19">作れるカテゴリの</text><text x="1188" y="374" class="bt" font-size="19">料理を選ぶ</text>
+<rect class="b" x="1100" y="403" width="176" height="72" rx="9"/><text x="1188" y="433" class="bt" font-size="19">なべの容量を</text><text x="1188" y="458" class="bt" font-size="19">増やす</text>
+<rect class="b" x="138" y="505" width="176" height="72" rx="9"/><text x="226" y="535" class="bt" font-size="19">かけらやアメを</text><text x="226" y="560" class="bt" font-size="19">集める編成にする</text>
+<rect class="b" x="138" y="589" width="176" height="72" rx="9"/><text x="226" y="619" class="bt" font-size="19">稼ぎきるか、</text><text x="226" y="644" class="bt" font-size="19">絞るかを決める</text>
+<rect class="b" x="330" y="505" width="176" height="47" rx="9"/><text x="419" y="535" class="bt" font-size="19">ヒーラーを入れる</text>
+<rect class="b" x="330" y="564" width="176" height="72" rx="9"/><text x="419" y="594" class="bt" font-size="19">おてつだい</text><text x="419" y="619" class="bt" font-size="19">ボーナスを重ねる</text>
+<rect class="b" x="330" y="648" width="176" height="72" rx="9"/><text x="419" y="678" class="bt" font-size="19">いいキャンプ</text><text x="419" y="704" class="bt" font-size="19">チケットを活かす</text>
+<rect class="b" x="715" y="505" width="176" height="97" rx="9"/><text x="803" y="535" class="bt" font-size="19">スキルの</text><text x="803" y="560" class="bt" font-size="19">エナジーを</text><text x="803" y="585" class="bt" font-size="19">最大化する</text>
+<rect class="b" x="907" y="505" width="176" height="72" rx="9"/><text x="996" y="535" class="bt" font-size="19">主力の料理の</text><text x="996" y="560" class="bt" font-size="19">レベルを上げる</text>
+<rect class="b" x="907" y="589" width="176" height="72" rx="9"/><text x="996" y="619" class="bt" font-size="19">日曜の料理を</text><text x="996" y="644" class="bt" font-size="19">最大化する</text>
+<rect class="b" x="907" y="673" width="176" height="72" rx="9"/><text x="996" y="704" class="bt" font-size="19">食材ゲットで枠を</text><text x="996" y="729" class="bt" font-size="19">空ける</text>
+<rect class="b" x="1100" y="505" width="176" height="72" rx="9"/><text x="1188" y="535" class="bt" font-size="19">料理パワー</text><text x="1188" y="560" class="bt" font-size="19">アップを使う</text>
+<rect class="b" x="1100" y="589" width="176" height="47" rx="9"/><text x="1188" y="619" class="bt" font-size="19">食材を温存する</text>
+<rect class="b" x="138" y="775" width="176" height="72" rx="9"/><text x="226" y="806" class="bt" font-size="19">軸と、入れ替える</text><text x="226" y="831" class="bt" font-size="19">枠を分ける</text>
+<rect class="b" x="138" y="860" width="176" height="72" rx="9"/><text x="226" y="890" class="bt" font-size="19">5 匹の稼ぎを</text><text x="226" y="915" class="bt" font-size="19">最大化する</text>
+<rect class="b" x="330" y="775" width="176" height="72" rx="9"/><text x="419" y="806" class="bt" font-size="19">げんきを</text><text x="419" y="831" class="bt" font-size="19">81 以上に保つ</text>
+<rect class="b" x="330" y="860" width="176" height="97" rx="9"/><text x="419" y="890" class="bt" font-size="19">同じタイプで</text><text x="419" y="915" class="bt" font-size="19">おてつだい</text><text x="419" y="940" class="bt" font-size="19">ブーストを強める</text>
+<rect class="b" x="523" y="775" width="176" height="97" rx="9"/><text x="611" y="806" class="bt" font-size="19">きのみの</text><text x="611" y="831" class="bt" font-size="19">エナジーを</text><text x="611" y="856" class="bt" font-size="19">最大化する</text>
+<rect class="b" x="523" y="885" width="176" height="97" rx="9"/><text x="611" y="915" class="bt" font-size="19">いつのまに育成</text><text x="611" y="940" class="bt" font-size="19">で、きのみだけ</text><text x="611" y="965" class="bt" font-size="19">を集める</text>
+<rect class="b" x="523" y="994" width="176" height="72" rx="9"/><text x="611" y="1024" class="bt" font-size="19">きのみを月曜へ</text><text x="611" y="1049" class="bt" font-size="19">持ち越す</text>
+<rect class="b" x="715" y="775" width="176" height="97" rx="9"/><text x="803" y="806" class="bt" font-size="19">スキルの</text><text x="803" y="831" class="bt" font-size="19">発動回数を</text><text x="803" y="856" class="bt" font-size="19">最大化する</text>
+<rect class="b" x="715" y="885" width="176" height="72" rx="9"/><text x="803" y="915" class="bt" font-size="19">ためて、稼げる</text><text x="803" y="940" class="bt" font-size="19">日に回収する</text>
+<rect class="b" x="907" y="775" width="176" height="72" rx="9"/><text x="996" y="806" class="bt" font-size="19">大型料理を作る</text><text x="996" y="831" class="bt" font-size="19">回数を最大化する</text>
+<rect class="b" x="907" y="860" width="176" height="72" rx="9"/><text x="996" y="890" class="bt" font-size="19">次の料理までに</text><text x="996" y="915" class="bt" font-size="19">食材を集めきる</text>
+<rect class="b" x="1100" y="775" width="176" height="72" rx="9"/><text x="1188" y="806" class="bt" font-size="19">料理チャンスを</text><text x="1188" y="831" class="bt" font-size="19">効率的に使う</text>
+<rect class="b" x="1100" y="860" width="176" height="47" rx="9"/><text x="1188" y="890" class="bt" font-size="19">日曜鍋パをする</text>
+<path class="ln" d="M315 236H521" marker-end="url(#m)"/>
+<path class="ln" d="M700 236H898V342H906" marker-end="url(#m)"/>
+</svg>

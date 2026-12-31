@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1364" viewBox="0 0 1300 1364" role="img" aria-label="ポケモンスリープの奥行き。下へ行くほど、するかしないかを決めるのに要る知識が増える。横は行動の種類、矢印は行う順">
+<title>ポケモンスリープの奥行き</title>
+<style>svg{font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}text{fill:#1b1d22;font-weight:600}.b{fill:#fff;stroke:#5a6072;stroke-width:1.5}.r{fill:#1b1d22}.rt{fill:#fff;font-weight:700}.bt,.rt,.ntt,.l1,.l2{text-anchor:middle}.nt{fill:none;stroke:#6d7078;stroke-width:1.5;stroke-dasharray:5 4}.ntt{fill:#50545c}.l1{font-size:22px;font-weight:800}.l2{font-size:16px;fill:#50545c}.h{font-size:32px;font-weight:900}.sub{font-size:19px;font-weight:500;fill:#50545c}.ln{stroke:#c2185b;stroke-width:2.5;fill:none;stroke-linejoin:round}</style>
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c2185b"/></marker></defs>
+<rect width="1300" height="1364" fill="#fff"/>
+<text x="28" y="58" class="h">ポケモンスリープの奥行き</text><text x="28" y="94" class="sub">下へ行くほど、するかしないかを決めるのに要る知識が増える。横は行動の種類、矢印は行う順</text>
+<rect x="16" y="243" width="1268" height="97" fill="#ffffff"/><text x="72" y="288" class="l1">入口</text><text x="72" y="314" class="l2">知識 0 個</text>
+<rect x="16" y="340" width="1268" height="277" fill="#eef1fb"/><text x="72" y="475" class="l1">浅い</text><text x="72" y="501" class="l2">1〜2 個</text>
+<rect x="16" y="617" width="1268" height="378" fill="#dbe1f7"/><text x="72" y="802" class="l1">中くらい</text><text x="72" y="828" class="l2">3〜4 個</text>
+<rect x="16" y="996" width="1268" height="344" fill="#c3cdf1"/><text x="72" y="1164" class="l1">深い</text><text x="72" y="1190" class="l2">5 個以上</text>
+<rect class="r" x="138" y="128" width="112" height="89" rx="9"/>
+<text x="194" y="156" class="rt" font-size="18">リサーチ</text>
+<text x="194" y="179" class="rt" font-size="18">フィールド</text>
+<text x="194" y="201" class="rt" font-size="18">を選ぶ</text>
+<path class="ln" d="M251 173H264" marker-end="url(#m)"/>
+<rect class="r" x="266" y="128" width="240" height="89" rx="9"/>
+<text x="386" y="179" class="rt" font-size="18">睡眠を計測する</text>
+<path class="ln" d="M508 173H521" marker-end="url(#m)"/>
+<rect class="r" x="523" y="128" width="112" height="89" rx="9"/>
+<text x="579" y="156" class="rt" font-size="18">寝顔を</text>
+<text x="579" y="179" class="rt" font-size="18">リサーチ</text>
+<text x="579" y="201" class="rt" font-size="18">する</text>
+<path class="ln" d="M636 173H649" marker-end="url(#m)"/>
+<rect class="r" x="651" y="128" width="240" height="89" rx="9"/>
+<text x="771" y="179" class="rt" font-size="18">ポケモンを仲間にする</text>
+<path class="ln" d="M892 173H905" marker-end="url(#m)"/>
+<rect class="r" x="907" y="128" width="112" height="89" rx="9"/>
+<text x="963" y="156" class="rt" font-size="18">おてつだい</text>
+<text x="963" y="179" class="rt" font-size="18">で、カビゴン</text>
+<text x="963" y="201" class="rt" font-size="18">を育てる</text>
+<rect class="r" x="1036" y="128" width="112" height="89" rx="9"/>
+<text x="1092" y="168" class="rt" font-size="18">ポケモンを</text>
+<text x="1092" y="190" class="rt" font-size="18">育てる</text>
+<rect class="r" x="1164" y="128" width="112" height="89" rx="9"/>
+<text x="1220" y="156" class="rt" font-size="18">アメと</text>
+<text x="1220" y="179" class="rt" font-size="18">どうぐを</text>
+<text x="1220" y="201" class="rt" font-size="18">手に入れる</text>
+<rect class="nt" x="907" y="257" width="112" height="67" rx="9"/><text x="963" y="286" class="ntt" font-size="17">次の図に</text><text x="963" y="308" class="ntt" font-size="17">分けて示す</text>
+<rect class="b" x="266" y="354" width="112" height="89" rx="9"/><text x="322" y="383" class="bt" font-size="17">一緒に眠る</text><text x="322" y="405" class="bt" font-size="17">ポケモンを</text><text x="322" y="427" class="bt" font-size="17">決める</text>
+<rect class="b" x="394" y="354" width="112" height="67" rx="9"/><text x="451" y="383" class="bt" font-size="17">決まった</text><text x="451" y="405" class="bt" font-size="17">時刻に眠る</text>
+<rect class="b" x="394" y="433" width="112" height="67" rx="9"/><text x="451" y="461" class="bt" font-size="17">GO Plus +</text><text x="451" y="484" class="bt" font-size="17">で計測する</text>
+<rect class="b" x="394" y="512" width="112" height="67" rx="9"/><text x="451" y="540" class="bt" font-size="17">おこうを</text><text x="451" y="563" class="bt" font-size="17">セットする</text>
+<rect class="b" x="523" y="354" width="112" height="67" rx="9"/><text x="579" y="383" class="bt" font-size="17">寝顔図鑑の</text><text x="579" y="405" class="bt" font-size="17">寝顔を増やす</text>
+<rect class="b" x="523" y="433" width="112" height="67" rx="9"/><text x="579" y="461" class="bt" font-size="17">日曜の夜に</text><text x="579" y="484" class="bt" font-size="17">計測する</text>
+<rect class="b" x="523" y="512" width="112" height="89" rx="9"/><text x="579" y="540" class="bt" font-size="17">イベント</text><text x="579" y="563" class="bt" font-size="17">ランクを</text><text x="579" y="585" class="bt" font-size="17">上げる</text>
+<rect class="b" x="651" y="354" width="112" height="67" rx="9"/><text x="707" y="383" class="bt" font-size="17">ポケサブレを</text><text x="707" y="405" class="bt" font-size="17">あげる</text>
+<rect class="b" x="651" y="433" width="112" height="89" rx="9"/><text x="707" y="461" class="bt" font-size="17">なかよし</text><text x="707" y="484" class="bt" font-size="17">マイルを</text><text x="707" y="506" class="bt" font-size="17">ためる</text>
+<rect class="b" x="779" y="354" width="112" height="67" rx="9"/><text x="835" y="383" class="bt" font-size="17">仲間にした</text><text x="835" y="405" class="bt" font-size="17">数を増やす</text>
+<rect class="b" x="1036" y="354" width="112" height="67" rx="9"/><text x="1092" y="383" class="bt" font-size="17">おひるね島に</text><text x="1092" y="405" class="bt" font-size="17">預ける</text>
+<rect class="b" x="1036" y="433" width="112" height="89" rx="9"/><text x="1092" y="461" class="bt" font-size="17">アメで</text><text x="1092" y="484" class="bt" font-size="17">レベルを</text><text x="1092" y="506" class="bt" font-size="17">上げる</text>
+<rect class="b" x="1036" y="534" width="112" height="44" rx="9"/><text x="1092" y="563" class="bt" font-size="17">進化させる</text>
+<rect class="b" x="1164" y="354" width="112" height="89" rx="9"/><text x="1220" y="383" class="bt" font-size="17">ソーシャル</text><text x="1220" y="405" class="bt" font-size="17">リサーチで</text><text x="1220" y="427" class="bt" font-size="17">アメをもらう</text>
+<rect class="b" x="1164" y="456" width="112" height="67" rx="9"/><text x="1220" y="484" class="bt" font-size="17">ミッションを</text><text x="1220" y="506" class="bt" font-size="17">達成する</text>
+<rect class="b" x="138" y="631" width="112" height="89" rx="9"/><text x="194" y="660" class="bt" font-size="17">稼ぎやすい</text><text x="194" y="682" class="bt" font-size="17">フィールドを</text><text x="194" y="704" class="bt" font-size="17">選ぶ</text>
+<rect class="b" x="138" y="733" width="112" height="44" rx="9"/><text x="194" y="761" class="bt" font-size="17">捨て週にする</text>
+<rect class="b" x="266" y="631" width="112" height="89" rx="9"/><text x="322" y="660" class="bt" font-size="17">同じ</text><text x="322" y="682" class="bt" font-size="17">ポケモンと</text><text x="322" y="704" class="bt" font-size="17">眠り続ける</text>
+<rect class="b" x="266" y="733" width="112" height="89" rx="9"/><text x="322" y="761" class="bt" font-size="17">日中と眠る</text><text x="322" y="783" class="bt" font-size="17">チームを</text><text x="322" y="806" class="bt" font-size="17">分ける</text>
+<rect class="b" x="394" y="631" width="112" height="89" rx="9"/><text x="451" y="660" class="bt" font-size="17">ポケモンの</text><text x="451" y="682" class="bt" font-size="17">おこうを効率</text><text x="451" y="704" class="bt" font-size="17">的に消費する</text>
+<rect class="b" x="523" y="631" width="112" height="67" rx="9"/><text x="579" y="660" class="bt" font-size="17">レアな寝顔を</text><text x="579" y="682" class="bt" font-size="17">狙う</text>
+<rect class="b" x="523" y="710" width="112" height="89" rx="9"/><text x="579" y="738" class="bt" font-size="17">イベント</text><text x="579" y="761" class="bt" font-size="17">ボーナスを</text><text x="579" y="783" class="bt" font-size="17">最大化する</text>
+<rect class="b" x="651" y="631" width="112" height="67" rx="9"/><text x="707" y="660" class="bt" font-size="17">サブレ効率を</text><text x="707" y="682" class="bt" font-size="17">最大化する</text>
+<rect class="b" x="779" y="631" width="112" height="112" rx="9"/><text x="835" y="660" class="bt" font-size="17">フレンド</text><text x="835" y="682" class="bt" font-size="17">メダルで</text><text x="835" y="704" class="bt" font-size="17">狙いの個体を</text><text x="835" y="727" class="bt" font-size="17">出す</text>
+<rect class="b" x="779" y="755" width="112" height="89" rx="9"/><text x="835" y="783" class="bt" font-size="17">特別な</text><text x="835" y="806" class="bt" font-size="17">ポケモンを</text><text x="835" y="828" class="bt" font-size="17">仲間にする</text>
+<rect class="b" x="779" y="856" width="112" height="67" rx="9"/><text x="835" y="885" class="bt" font-size="17">色違いの</text><text x="835" y="907" class="bt" font-size="17">確率を上げる</text>
+<rect class="b" x="779" y="935" width="112" height="44" rx="9"/><text x="835" y="964" class="bt" font-size="17">種族差を見る</text>
+<rect class="b" x="1036" y="631" width="112" height="67" rx="9"/><text x="1092" y="660" class="bt" font-size="17">30止めに</text><text x="1092" y="682" class="bt" font-size="17">する</text>
+<rect class="b" x="1164" y="631" width="112" height="89" rx="9"/><text x="1220" y="660" class="bt" font-size="17">アメの好みが</text><text x="1220" y="682" class="bt" font-size="17">合うフレンド</text><text x="1220" y="704" class="bt" font-size="17">を探す</text>
+<rect class="b" x="1164" y="733" width="112" height="89" rx="9"/><text x="1220" y="761" class="bt" font-size="17">リサーチを</text><text x="1220" y="783" class="bt" font-size="17">あとで</text><text x="1220" y="806" class="bt" font-size="17">報告する</text>
+<rect class="b" x="1164" y="834" width="112" height="89" rx="9"/><text x="1220" y="862" class="bt" font-size="17">スリープ</text><text x="1220" y="885" class="bt" font-size="17">ポイントを</text><text x="1220" y="907" class="bt" font-size="17">効率的に使う</text>
+<rect class="b" x="138" y="1010" width="112" height="112" rx="9"/><text x="194" y="1038" class="bt" font-size="17">狙いに</text><text x="194" y="1060" class="bt" font-size="17">合わせて</text><text x="194" y="1083" class="bt" font-size="17">フィールドを</text><text x="194" y="1105" class="bt" font-size="17">選ぶ</text>
+<rect class="b" x="138" y="1133" width="112" height="67" rx="9"/><text x="194" y="1162" class="bt" font-size="17">EXモードを</text><text x="194" y="1184" class="bt" font-size="17">選ぶ</text>
+<rect class="b" x="138" y="1212" width="112" height="67" rx="9"/><text x="194" y="1241" class="bt" font-size="17">フィールド</text><text x="194" y="1263" class="bt" font-size="17">厳選をする</text>
+<rect class="b" x="394" y="1010" width="112" height="67" rx="9"/><text x="451" y="1038" class="bt" font-size="17">分割睡眠を</text><text x="451" y="1060" class="bt" font-size="17">する</text>
+<rect class="b" x="779" y="1010" width="112" height="44" rx="9"/><text x="835" y="1038" class="bt" font-size="17">個体差を見る</text>
+<rect class="b" x="779" y="1066" width="112" height="67" rx="9"/><text x="835" y="1094" class="bt" font-size="17">残すか、</text><text x="835" y="1117" class="bt" font-size="17">博士に送る</text>
+<rect class="b" x="1036" y="1010" width="112" height="89" rx="9"/><text x="1092" y="1038" class="bt" font-size="17">一番伸びる</text><text x="1092" y="1060" class="bt" font-size="17">ポケモンを</text><text x="1092" y="1083" class="bt" font-size="17">育てる</text>
+<rect class="b" x="1036" y="1111" width="112" height="89" rx="9"/><text x="1092" y="1139" class="bt" font-size="17">アメ</text><text x="1092" y="1162" class="bt" font-size="17">ブーストを</text><text x="1092" y="1184" class="bt" font-size="17">活かす</text>
+<rect class="b" x="1036" y="1212" width="112" height="112" rx="9"/><text x="1092" y="1241" class="bt" font-size="17">たねや</text><text x="1092" y="1263" class="bt" font-size="17">ミントの</text><text x="1092" y="1286" class="bt" font-size="17">効果を</text><text x="1092" y="1308" class="bt" font-size="17">最大化する</text>
+<path class="ln" d="M764 374H770V1032H778" marker-end="url(#m)"/>
+<path class="ln" d="M835 1055V1064" marker-end="url(#m)"/>
+</svg>
