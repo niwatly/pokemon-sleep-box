@@ -70,6 +70,20 @@ test("起床中の式は simulate（dist: false）の数と合う（天井を数
   assert.ok(checked >= 5, `${checked} 体`);
 });
 
+test("当たらない個体でも、きのみ・食材とくいは 78 回目、スキル・オールとくいは 142000 ÷ 基準の時間（切り上げ）回目のおてつだいで必ず発動する", () => {
+  for (const skillType of [false, true]) {
+    const p = data.db.pokemon.find((x) => { try { return ["Skills", "All"].includes(U.loadIndividual(data, x.id)[0].base.specialty) === skillType; } catch { return false; } });
+    const [ind] = U.loadIndividual(data, p.id), d = { ...ind.derived(), skill_rate: 0 }, step = d.help_sec * U.ENERGY_MAX_FACTOR;
+    const N = skillType ? Math.ceil(142000 / ind.base.frequency) : 78;
+    ind.derived = () => d;
+    for (const [n, want] of [[N - 1, 0], [N, 1], [2 * N - 1, 1], [2 * N, 2]]) {
+      const sec = step * (n + 0.5), a = U.simulate(ind, "awake", sec, null, undefined, { dist: false });
+      assert.equal(a.helps, n);
+      close(a.skill_count, want); close(RK.awakeMean(U, ind, sec).skill_count, want);
+    }
+  }
+});
+
 test("天井の平均：届かない回数なら n × p、K = 0 なら毎回当たる", () => {
   close(RK.pityMean(10, 0.1, 20), 1);
   close(RK.pityMean(5, 0.1, 0), 5);
