@@ -200,7 +200,8 @@ export class Individual {
     const berryCount = (["Berries", "All"].includes(b.specialty) ? 2 : 1) + (subs.includes("きのみの数S") ? 1 : 0);
     const slots = this.ingredients.filter((i) => i.key && this.level >= i.slot_level).map((i) => [i.key, i.count]);
     const isSkillType = ["Skills", "All"].includes(b.specialty);
-    const pity = isSkillType ? Math.ceil(142000 / b.frequency) : 78;
+    // 天井：この回数だけ続けて外れると、次の抽選で必ず当たる。きのみ・食材とくいは 77 回外れた次の 78 回目
+    const pity = isSkillType ? Math.ceil(142000 / b.frequency) : 77;
     const stockCap = isSkillType ? 2 : 1;
     return {
       display_sec: disp, help_sec: helpSec, interval_sec: helpSec * ENERGY_MAX_FACTOR, ing_rate: ingRate,
