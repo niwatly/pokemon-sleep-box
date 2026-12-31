@@ -20,7 +20,7 @@ const node = (args, env = {}) => spawnSync(process.execPath, args, { cwd: REPO, 
 test.after(() => rmSync(out, { recursive: true, force: true }));
 
 test("build:muse：固定したデータで束を作る", () => {
-  let r = node(["scripts/build.mjs"], { DATA_DIR: join(REPO, "test/fixtures/db"), DIST_DIR: out, OWNER_FILE: join(REPO, "test/fixtures/owner.json"), SLEEPBOX_IMG: "fake" });
+  let r = node(["scripts/build.mjs"], { DATA_DIR: join(REPO, "test/fixtures/db"), DIST_DIR: out, OWNER_FILE: join(REPO, "test/fixtures/owner.json"), SLEEPBOX_IMG: process.env.SLEEPBOX_IMG || "fake" });
   assert.equal(r.status, 0, r.stderr);
   r = node(["scripts/build-muse.mjs"], { DIST_DIR: out });
   assert.equal(r.status, 0, r.stderr);

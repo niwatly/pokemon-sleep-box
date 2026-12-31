@@ -35,9 +35,9 @@ const user = { id: "u_owner", isOwner: true, canEdit: true, canWrite: true };
 test("お試しの build：持ち主の設定の repository が空", () => {
   const trial = join(out, "owner-trial.json");
   writeFileSync(trial, JSON.stringify({ repository: "", task_mark: "", chat: "" }));
-  let r = node(["scripts/build.mjs"], { DATA_DIR: join(REPO, "test/fixtures/db-empty"), DIST_DIR: dist, OWNER_FILE: trial, SLEEPBOX_IMG: "fake" });
+  let r = node(["scripts/build.mjs"], { DATA_DIR: join(REPO, "test/fixtures/db-empty"), DIST_DIR: dist, OWNER_FILE: trial, SLEEPBOX_IMG: process.env.SLEEPBOX_IMG || "fake" });
   assert.equal(r.status, 0, r.stderr);
-  r = node(["scripts/build.mjs"], { DATA_DIR: join(REPO, "test/fixtures/db-empty"), DIST_DIR: owned, OWNER_FILE: join(REPO, "test/fixtures/owner.json"), SLEEPBOX_IMG: "fake" });
+  r = node(["scripts/build.mjs"], { DATA_DIR: join(REPO, "test/fixtures/db-empty"), DIST_DIR: owned, OWNER_FILE: join(REPO, "test/fixtures/owner.json"), SLEEPBOX_IMG: process.env.SLEEPBOX_IMG || "fake" });
   assert.equal(r.status, 0, r.stderr);
 });
 
