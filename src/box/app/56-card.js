@@ -8,7 +8,7 @@
 //  保存は能力 downloads。使えない基盤（null）では、メニューに項目を出さない。作るのに待ちが入るので、ダイアログで画像を見せてから「保存」を押してもらう
 //   （押した処理の中で save を呼ぶ）
 //  待ちを短くする：書体は、手持ちの個体に出る字をまとめて 1 回だけ、起動の後の手すきに取っておく。SVG は歯車を押した時点で組み始め、
-//   ダイアログには SVG をそのまま先に見せて、その間に PNG を作る
+//   ダイアログには SVG をそのまま先に見せて、その間に PNG を作る（WebKit では PNG ができてから見せる）
 let cardDl = null; // 能力 downloads（使えなければ null）
 let cardDlg = null; // 開いているダイアログ { svg（cardSvg の返り値）, view（見せている画像の URL）, blob（PNG）, url, err, saving, back, ov }
 const CARD_W = 400, CARD_SCALE = 3; // 画像の幅（CSS の px）と、1px を何画素で描くか。幅は src/box/card.css の .shcard と同じ
@@ -134,9 +134,11 @@ async function cardSvg(id, key) {
   let lack = !font;
   const h = cardHeight(el);
   await Promise.all([["img", "src"], ["image", "href"]].flatMap(([t, a]) => [...el.querySelectorAll(t)].map(async (i) => { const u = i.getAttribute(a), d = await cardSrc(u); if (u && !d) lack = true; i.setAttribute(a, d); })));
-  const wrap = document.createElement("div"); wrap.id = "detail"; wrap.style.cssText = `height:${h}px;background:var(--bg)`; wrap.append(el); // 高さの端数の行が透けないよう、地は包みにも塗る
+  const wrap = document.createElement("div"); wrap.id = "detail"; wrap.style.cssText = `zoom:${CARD_SCALE};height:${h}px;background:var(--bg)`; wrap.append(el); // 高さの端数の行が透けないよう、地は包みにも塗る
+  // 拡大は、SVG の座標（viewBox、transform）でなく中の HTML の zoom で掛ける。WebKit（iPhone）は、foreignObject の中の position や opacity を持つ部品に SVG の座標の拡大を掛けず、
+  //  その部品だけが小さく左上に寄って描ける
   const w = CARD_W * CARD_SCALE, H = h * CARD_SCALE;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-theme="dark" width="${w}" height="${H}" viewBox="0 0 ${CARD_W} ${h}"><style><![CDATA[${font}\n${cardCss()}]]></style><foreignObject x="0" y="0" width="${CARD_W}" height="${h}">${new window.XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" data-theme="dark" width="${w}" height="${H}"><style><![CDATA[${font}\n${cardCss()}]]></style><foreignObject x="0" y="0" width="${w}" height="${H}">${new window.XMLSerializer().serializeToString(wrap)}</foreignObject></svg>`;
   return { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`, w, h: H, lack, name: `${q.species_ja.replace(/[\\/:*?"<>|]/g, "")}_Lv${q.level}.png` };
 }
 // WebKit は、SVG を読み終えたと知らせた後に中の絵と書体を読むことがあり、初めの 1 回は欠けて描ける。
@@ -176,12 +178,14 @@ function cardOpen(id) {
   (async () => {
     try {
       me.svg = await cardPrep(id); if (!on()) return;
-      me.view = me.svg.src;
-      cardDraw();
-      await $("carddlg").querySelector("img").decode().catch(() => null); // 先に画像を見せる
-      await new Promise((r) => setTimeout(r, 0));
+      if (!CARD_RETRY) { // 先に画像を見せる。WebKit では、縮めて見せた SVG の中の部品がずれ、絵も欠けうるので、PNG ができてから見せる
+        me.view = me.svg.src;
+        cardDraw();
+        await $("carddlg").querySelector("img").decode().catch(() => null);
+        await new Promise((r) => setTimeout(r, 0));
+      }
       me.blob = await cardPng(me.svg); if (!on()) return;
-      if (CARD_RETRY) me.view = me.url = URL.createObjectURL(me.blob); // 先に見せた SVG が欠けていても、保存する画像に替わる
+      if (CARD_RETRY) me.view = me.url = URL.createObjectURL(me.blob);
       cardDraw();
       $("carddlg").querySelector('[data-card="ok"]').focus({ preventScroll: true });
     } catch (e) { console.warn("画像を作れなかった", e); me.err = "画像を作れませんでした。"; if (on()) cardDraw(); }
