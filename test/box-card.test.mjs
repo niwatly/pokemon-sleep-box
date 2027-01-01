@@ -41,7 +41,7 @@ const saved = (p) => p.evaluate(async () => {
 });
 // 作った画像の中の文字を確かめるため、画像に渡す SVG を控える
 const spySvg = (p) => p.evaluate(() => { const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src"); Object.defineProperty(HTMLImageElement.prototype, "src", { ...d, set(v) { if (v.startsWith("data:image/svg+xml;charset")) window.__SVG__ = decodeURIComponent(v.slice(v.indexOf(",") + 1)); d.set.call(this, v); } }); });
-const svgText = (p) => p.evaluate(() => { const d = new DOMParser().parseFromString(window.__SVG__, "image/svg+xml"); return { text: d.querySelector("foreignObject").textContent, blob: /(src|href)="(blob:|img\/)/.test(window.__SVG__) }; });
+const svgText = (p) => p.evaluate(() => { const d = new DOMParser().parseFromString(window.__SVG__, "image/svg+xml"); return { text: d.querySelector("foreignObject").textContent, blob: /(src|href)="(blob:|img\/)/.test(window.__SVG__), scaled: d.documentElement.hasAttribute("viewBox") || !!d.querySelector("foreignObject").closest("[transform]"), zoom: d.querySelector("foreignObject > *").style.zoom }; });
 const out = (name, r) => { if (process.env.CARD_OUT) writeFileSync(join(process.env.CARD_OUT, `${name}.png`), Buffer.from(r.b64, "base64")); };
 
 test("build：固定したデータ", () => {
@@ -91,6 +91,8 @@ test("仮定の Lv と条件、1 日の時間帯でも作れ、違う条件を�
     const t = await svgText(p);
     for (const x of ["Lv.51 → Lv.", "で計算", "起床中", "睡眠中", "いいキャンプチケット", "好きなきのみ", "真っ白ミント"]) assert.ok(t.text.includes(x), `${x} が画像にある`);
     assert.ok(!/SP /.test(t.text), "仮定の Lv では SP を出さない"); assert.ok(!t.blob, "絵はどれも埋めてある");
+    // 拡大は SVG の座標でなく中の HTML の zoom で掛ける（WebKit は foreignObject の中の position や opacity の部品に SVG の座標の拡大を掛けない。Chromium では崩れないので、形で確かめる）
+    assert.ok(!t.scaled, "SVG の座標で拡大しない"); assert.equal(t.zoom, "3", "中の HTML の zoom で拡大する");
   });
 });
 
