@@ -6,7 +6,7 @@
 //  同じ要素に同じ強さで同じ性質を競うものが無いことを確かめた。順を変えるとき、規則を別のファイルへ移すときも同じように確かめる
 import { readFileSync } from "node:fs";
 
-export const BOX_CSS = ["base", "backup", "list", "cand", "detail", "growth", "uc5", "skill"].map((f) => `src/box/${f}.css`);
+export const BOX_CSS = ["base", "backup", "list", "cand", "detail", "growth", "uc5", "skill", "analysis"].map((f) => `src/box/${f}.css`);
 
 // root：repository の根の URL（末尾が /）
 export const boxCss = (root) => BOX_CSS.map((f) => readFileSync(new URL(f, root), "utf8")).join("");

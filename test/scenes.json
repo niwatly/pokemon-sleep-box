@@ -8186,5 +8186,299 @@
     "check": "document.querySelector('#detail [data-act=\"fav\"]').matches('.chg[aria-pressed=\"true\"]') && !document.querySelector('#detail .creset').disabled"
    }
   ]
+ },
+ {
+  "id": "S211",
+  "title": "個体分析（食材の枠の「○ %ile / ○ 体に 1 体 ›」から）：柱、持っているもの、厳選シミュレーション、他のポケモンと比較",
+  "narrow": true,
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "check": "document.querySelector('#growth .an-now b').textContent==='97.8' && document.querySelector('#growth .an-od b').textContent==='46' && !!document.querySelector('#growth .an-rows')"
+   }
+  ]
+ },
+ {
+  "id": "S212",
+  "title": "個体分析で、入っていないサブスキルとせいかくを選び、金枠確定を 1 にする：柱が上がって元の高さに丸が残り、右の一覧は打ち消し線、2 つの数が替わる",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "click": "#growth [data-an=\"おてつだいスピードM\"]"
+   },
+   {
+    "click": "#growth [data-annat=\"ひかえめ\"]"
+   },
+   {
+    "click": "#growth [data-angold][data-d=\"1\"]"
+   },
+   {
+    "check": "!!document.querySelector('#growth .an-was') && !!document.querySelector('#growth .an-ln s')"
+   }
+  ]
+ },
+ {
+  "id": "S213",
+  "title": "S212 の後に戻すアイコンを押すと、開いたときの姿に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "click": "#growth [data-an=\"おてつだいスピードM\"]"
+   },
+   {
+    "click": "#growth [data-anreset]"
+   },
+   {
+    "check": "!document.querySelector('#growth .an-was') && document.querySelector('#growth [data-anreset]').disabled && document.querySelector('#growth .an-now b').textContent==='97.8'"
+   }
+  ]
+ },
+ {
+  "id": "S214",
+  "title": "個体分析の比較で食材の絵を選び、段を開く：その食材の個数で比べ、種族ごとの帯と数が出る",
+  "narrow": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "click": "#growth [data-anby=\"s\"]"
+   },
+   {
+    "click": "#growth .an-rb:not(.me):has(.an-un)"
+   },
+   {
+    "check": "!!document.querySelector('#growth .an-open') && !!document.querySelector('#growth .an-cnt')"
+   }
+  ]
+ },
+ {
+  "id": "S215",
+  "title": "個体分析（きのみの枠、睡眠中）：色が睡眠中の色になり、値も睡眠中",
+  "dark": true,
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p011\"]"
+   },
+   {
+    "click": "#detail [data-band=\"sl\"]"
+   },
+   {
+    "click": "#detail [data-det=\"b\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "check": "document.querySelector('#growth .an').dataset.bandOn==='sl'"
+   }
+  ]
+ },
+ {
+  "id": "S216",
+  "title": "個体分析（スキルの枠）：発動回数で測り、比べるのは同じスキルの種族だけ（くくりの切り替えなし）",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "check": "!document.querySelector('#growth .an-by') && /回/.test(document.querySelector('#growth .an-now').textContent)"
+   }
+  ]
+ },
+ {
+  "id": "S217",
+  "title": "個体分析（Lv12。サブスキルの枠が 1 つ）で「?」を押す：数の見かた",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p021\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "click": "#growth [data-pre=\"an\"]"
+   },
+   {
+    "check": "!!document.querySelector('.pop')"
+   }
+  ]
+ },
+ {
+  "id": "S218",
+  "title": "読み込み直し：個体分析を開いたまま読み込み直すと、同じ枠の個体分析に戻り、端末の「戻る」でおてつだいに戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p001\"]"
+   },
+   {
+    "click": "#detail [data-det=\"s\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "reload": true
+   },
+   {
+    "check": "document.querySelector('#growth .an-now').textContent.includes('回')"
+   },
+   {
+    "back": 1
+   },
+   {
+    "check": "document.documentElement.dataset.pane===\"detail\""
+   }
+  ],
+  "shot": false
+ },
+ {
+  "id": "S219",
+  "title": "広い画面で個体分析を横に並べたまま計算レベルを 70 にし、今の Lv に戻す：個体分析も Lv70 の数になり、戻すと今の Lv の数に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "check": "document.querySelector('#growth .an-now').textContent.includes('8,778')"
+   },
+   {
+    "click": "#detail [data-clv=\"70\"]"
+   },
+   {
+    "check": "!document.querySelector('#growth .an-now').textContent.includes('8,778')"
+   },
+   {
+    "click": "#detail [data-clv=\"\"]"
+   },
+   {
+    "check": "document.querySelector('#growth .an-now').textContent.includes('8,778')"
+   }
+  ],
+  "shot": false,
+  "sizes": [
+   {
+    "width": 1280,
+    "height": 800
+   }
+  ]
  }
 ]

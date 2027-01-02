@@ -27,11 +27,11 @@ const afterSlide = (moved, f, ids = []) => {
 //  違えば前の中身を消して「計算中…」（食材活用は「読み込み中…」。中のページの入れ物と同じ文と位置）にし、取ってある食材活用は隠す。計算は滑り始めた次の描画（afterSlide）
 function prep3() {
   const g = $("growth");
-  if (!g.hidden && g.dataset.key === `${third}:${current}`) return;
+  if (!g.hidden && g.dataset.key === thirdKey(current)) return;
   uc5Show(false); setGrowth(loading(third === "uc5" ? "読み込み中…" : "計算中…"));
 }
 // パンくずの 3 枚目の名前。面を滑らせる前に書き換える
-const thirdName = () => ({ skill: "スキル", uc5: "食材活用" })[third] ?? "個体情報";
+const thirdName = () => ({ skill: "スキル", uc5: "食材活用", rank: "個体分析" })[third] ?? "個体情報";
 // パンくずの帯: 見えている一番右の面までの道筋。手前の面は押すとその面へ、最後（いまの面）は太字
 //  見えている面: 720px 未満は html[data-pane] の 1 枚、720〜1079px は 2 枚（一覧＋おてつだい か おてつだい＋3 枚目）、1080px 以上は 3 枚。個体を選んでいなければ一覧まで
 function renderTopbar() {
@@ -70,7 +70,7 @@ new MutationObserver(renderTopbar).observe(document.documentElement, { attribute
 addEventListener("resize", renderTopbar);
 function setCrumb() {
   renderTopbar();
-  $("growth-pane").setAttribute("aria-label", third === "skill" ? "スキルの確率分布" : third === "uc5" ? "食材活用" : "個体情報");
+  $("growth-pane").setAttribute("aria-label", third === "skill" ? "スキルの確率分布" : third === "uc5" ? "食材活用" : third === "rank" ? "個体分析" : "個体情報");
 }
 $("list").addEventListener("click", (e) => {
   // 受けるのは個体のタイル（data-id を持つボタン）だけ。系統のタイル（.ftile）は 35-cand.js が受ける。図鑑の押せないタイル（div.tile.off）と
@@ -109,7 +109,7 @@ $("detail").addEventListener("click", (e) => {
   if (dt) { const snap = yvalsSnap(); setDet(DET === dt.dataset.det ? null : dt.dataset.det); renderDetail(); yvalsAnim(snap); kiraStop(); $("detail").querySelector(`[data-det="${dt.dataset.det}"]`)?.focus({ preventScroll: true }); return; }
   const bd = e.target.closest("[data-band]");
   //  「起床中」「睡眠中」の 2 つのボタン。押すとその時間帯、もう一度押すと 1 日に戻る
-  if (bd) { const b2 = bd.dataset.band; setBand(BAND === b2 ? "day" : b2); renderDetail(); if (third === "skill") renderGrowth(); /* 確率分布の面も時間帯に合わせる */ $("detail").querySelector(`[data-band="${b2}"]`)?.focus({ preventScroll: true }); return; }
+  if (bd) { const b2 = bd.dataset.band; setBand(BAND === b2 ? "day" : b2); renderDetail(); if (third === "skill" || third === "rank") renderGrowth(); /* 確率分布と個体分析の面も時間帯に合わせる */ $("detail").querySelector(`[data-band="${b2}"]`)?.focus({ preventScroll: true }); return; }
   // 銀種・金種（計算レベルによらず 1 つの値。育成計画の条件と同じ値）
   const sd = e.target.closest("[data-seed]");
   if (sd) { const c = cond(current), k = sd.dataset.seed; c[k] = !c[k]; renderDetail(); renderGrowth(); $("detail").querySelector(`[data-seed="${sd.dataset.seed}"]`)?.focus({ preventScroll: true }); return; }
@@ -129,7 +129,8 @@ $("detail").addEventListener("click", (e) => {
   const mt = e.target.closest("[data-mint]");
   if (mt) { const c = cond(current); c.mint = !c.mint; renderDetail(); renderGrowth(); $("detail").querySelector("[data-mint]")?.focus({ preventScroll: true }); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
-  if (b.dataset.act === "skill" || b.dataset.act === "uc5" || b.dataset.act === "info") {
+  if (b.dataset.act === "skill" || b.dataset.act === "uc5" || b.dataset.act === "info" || b.dataset.act === "rank") {
+    if (b.dataset.act === "rank") setAnK(DET);
     setThird(b.dataset.act); setCrumb();
     // 同じ個体・同じ計算レベルの食材活用を取ってあれば、読み込み直さずに見せて面を移すだけ
     if (third === "uc5" && uc5Frame()) { uc5Show(true); setGrowth(""); uc5Sync(); showPane("growth"); return; }
@@ -162,7 +163,7 @@ $("detail").addEventListener("click", (e) => {
   const b = e.target.closest("[data-clv]"); if (!b || b.disabled) return;
   const c = cond(current), t = b.dataset.clv ? +b.dataset.clv : null;
   try { if (t != null) loadInd(current, t); c.lv = t; } catch (err) { c.lv = null; }
-  renderDetail();
+  renderDetail(); if (third === "rank") renderGrowth();
   $("detail").querySelector(`[data-clv="${b.dataset.clv}"]`)?.focus({ preventScroll: true });
 });
 // 育成計画の目標は、おてつだいの計算レベル。道は見せるだけで押せない

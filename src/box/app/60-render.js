@@ -16,11 +16,13 @@ function renderGrowth() {
   }
   uc5Show(false);
   let body;
-  try { body = third === "skill" ? skillView(row.p) : third === "uc5" ? uc5No(row.p) : infoView(row.p); } catch (e) { body = `<p class="note">計算できません：${esc(e?.message || e)}</p>`; }
-  // 育成計画と確率分布の頭にも個体の見出し。育成計画は おてつだいの面の外の 3 枚目
-  if (third === "skill") body = identHead(calcP(row.p), { L: cond(row.p.id).lv ?? row.p.level }) + body;
-  setGrowth(`<div class="stack">${body}</div>`, `${third}:${row.p.id}`);
+  try { body = third === "skill" ? skillView(row.p) : third === "rank" ? anView(row.p) : third === "uc5" ? uc5No(row.p) : infoView(row.p); } catch (e) { body = `<p class="note">計算できません：${esc(e?.message || e)}</p>`; }
+  // 確率分布と個体分析の頭にも個体の見出し
+  if (third === "skill" || third === "rank") body = identHead(calcP(row.p), { L: cond(row.p.id).lv ?? row.p.level }) + body;
+  setGrowth(`<div class="stack">${body}</div>`, thirdKey(row.p.id));
 }
+// 3 枚目に描いたものの名前。個体分析は、来た枠ごとに別の面
+const thirdKey = (id) => `${third === "rank" ? `rank-${anK}` : third}:${id}`;
 // #growth の中身を差し替え、何を描いたか（3 枚目の面の種類と個体）を覚える。滑らせる前に、行き先と違う中身なら消すのに使う（70-actions.js の prep3）
 function setGrowth(html, key = "") {
   const g = $("growth"); g.innerHTML = html;

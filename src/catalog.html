@@ -459,6 +459,16 @@ html.shoot .cat-pane { overflow: visible; }
       <p class="cat-when">丸の絵と周りの一周の輪（同じ種族の中の順位が良いほど「良い」の色に濃い）、値、順位の 1 行（「99.8 %ile」。文字も輪と同じ濃さ）の 3 段。99 %ile 以上は輪の周りが控えめにきらめく。99.9 %ile は輪が光る。枠を押すと、その枠が回転木馬で手前に回ってきて大きくなり、円グラフに替わる。ほかの枠は輪の奥に小さく下がる。円グラフの上に評価（%ile、○体に 1 体）を置く。枠はいつも 3 つ。実物はおてつだいの画面にある。</p>
       <p class="cat-impl"><code>.yvals</code> <code>button.yv</code> <code>.yring</code> <code>.yi</code> <code>.yrk</code> <code>.odds</code> <code>.ypw</code> <code>.ypie</code> <code>.stag</code> <code>.yrate</code> — src/box/detail.css（中身は src/box/app/20-detail.js、src/box/app/21-yield.js、src/box/app/22-rating.js、光と星は src/box/app/23-kira.js）</p>
     </article>
+    <article class="cat-item" data-ds="個体分析の柱">
+      <h3>個体分析の柱 <small>同じ種族の中の高さと、何体に 1 体いるか（このアプリだけ）</small></h3>
+      <p class="cat-when">下の端が無補正、上の輪が 99.9 %ile の縦の柱。塗りは持っているサブスキルとせいかくの積み上げ。右の card に持っているものと「○体に1体」を 2 つ、その下に入れ替えて試す「厳選シミュレーション」。</p>
+      <p class="cat-impl"><code>.an-tw</code> <code>.an-mast</code> <code>.an-sum</code> <code>.an-sim</code> — src/box/analysis.css（中身は src/box/app/24-analysis.js）</p>
+    </article>
+    <article class="cat-item" data-ds="個体分析の帯">
+      <h3>個体分析の帯 <small>他のポケモンと比較（このアプリだけ）</small></h3>
+      <p class="cat-when">種族ごとの 50 %ile から 99.9 %ile までの帯を、近いものどうし 1 段に薄く重ねる。自分の段だけ時間帯の色で、今の値の縦の線が全部の段を通る。段を押すと種族ごとに開く。</p>
+      <p class="cat-impl"><code>.an-kin</code> <code>.an-rows</code> <code>.an-rb</code> <code>.an-open</code> — src/box/analysis.css（中身は src/box/app/24-analysis.js）</p>
+    </article>
   </section>
 
   <section class="cat-group" id="g-list">

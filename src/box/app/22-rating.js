@@ -31,6 +31,8 @@ const skillFeeds = (ind) => { const f = fxOf(ind), x = extraHelpsOf(ind) > 0, ki
 
 const rankMemo = new Map(); // 鍵（rankKey）→ { top: { aw, sl, day } のそれぞれに { b, i, s }（上位 %）, ms（かかった時間）, n（組の数）} か { err }
 let rankGen = 0, rankBusyKey = null; // rankBusyKey：いま計算している鍵（同じ鍵で描き直しても、走っている計算を捨てない）
+// 直前に計算し終えた母集団と値の表。個体分析（24-analysis.js）が、ほしいボーナスを持つ個体の割合と、柱の一番上（99.9 %ile の値）を出すのに使う。大きいので 1 つだけ持つ
+let rankTab = null; // { key, id, ind, c（条件の写し）, sneaky, k0, pop, vals, wsOf, lead, top }
 // 直前に出した順位（同じ個体だけ）。条件を変えた直後、計算が済むまでは前の順位を出し続け、%ile と星を消さない
 let rankLast = null; // { id, r }
 // 今の条件の順位。まだ無ければ計算を始め、同じ個体の直前の順位を返す（別の個体なら null）
@@ -84,11 +86,12 @@ async function rankRun(id) {
     ["aw", "sl", "day"].forEach((b, bi) => { top[b] = {}; RANK_KS.forEach((k, ki) => { top[b][k] = RK.topPercent(vals[bi * 3 + ki], wsOf[ki], mine[bi * 3 + ki]); }); });
     const ms = performance.now() - t0;
     rankMemo.set(key, { top, ms, n });
+    rankTab = { key, id, ind, c, sneaky, k0, pop, vals, wsOf, lead, top };
   } catch (e) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
     if (gen === rankGen) rankBusyKey = null;
-    if (gen === rankGen && current === id) { patchResult(id); refreshPop("rank"); }
+    if (gen === rankGen && current === id) { patchResult(id); refreshPop("rank"); if (third === "rank") renderGrowth(); }
     busyOff(tag);
   }
 }
@@ -129,4 +132,12 @@ function rankBands(pct) {
   const rk = { aw: "--cat3", sl: "--cat4" }[BAND] ?? "--ok", at = pct == null ? null : RANK_STEPS.find(([a]) => pct >= a);
   return `<div class="rkb">${[...RANK_STEPS].reverse().map((s) => `<span${s === at ? ' class="on"' : ""}><i style="background:color-mix(in srgb, var(${rk}) ${Math.round(s[1] * 100)}%, var(--line))"></i><small>${s[0] === 0 ? `${RANK_STEPS.at(-2)[0]} 未満` : `${s[0]}〜`}</small></span>`).join("")}</div>`;
 }
-const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; };
+const clearRank = () => { rankMemo.clear(); rankGen++; rankBusyKey = null; rankTab = null; };
+// 今の条件の表。無ければ（ほかの個体の計算で入れ替わった後など）計算し直し、済むまでは null。計算できないときは { err }
+function rankTable(id) {
+  const key = rankKey(id), m = rankMemo.get(key);
+  if (m?.err) return m;
+  if (m && rankTab?.key === key) return rankTab;
+  rankMemo.delete(key); rankGet(id);
+  return null;
+}
