@@ -104,8 +104,8 @@ function yRate(id, k) {
   return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
 // 評価の 1 行の文字の末尾に付ける ›。枠のボタンの中にはボタンを置けないので、見えない同じ文字を枠の外に重ねて末尾の位置を決める。
-//  文字と › は個体分析（24-analysis.js）への入口で、順位が出ているときだけ置く
-const rankQ = (id, k) => { const r = yRate(id, k); return r ? `<div class="yrq"><button class="drill sm" type="button" data-act="rank" aria-label="個体分析"><span class="yrate" aria-hidden="true">${r}</span></button></div>` : ""; };
+//  文字と › は個体分析（24-analysis.js）への入口で、順位が出ているときだけ置く。箱はいつも置く（後から入ると、描き直しの morph が隣の入口 .yside を作り替えてしまう）
+const rankQ = (id, k) => { const r = yRate(id, k); return `<div class="yrq">${r ? `<button class="drill sm" type="button" data-act="rank" aria-label="個体分析"><span class="yrate" aria-hidden="true">${r}</span></button>` : ""}</div>`; };
 function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
   PRE.detail = () => detailPre(id); // 時間帯の切り替えの右の「?」の中身（25-premise.js）
