@@ -8,15 +8,16 @@
 //  U G P BX data IMG SP_BY（00）：setBase。70 の start（起動で 1 回）。data.db は反映待ちの重ね・取り消しで 70（overlayPending）、37（candRegular）、47（一括登録）、48（askRemove）が置き換える
 //  rows（00）：sortRows（00。47 48 70 が呼ぶ）
 //  current（00）：setCurrent。05 の navApply、35 の openDetailFromCand、70 の一覧のタイルの click
-//  third（00）：setThird。05、35 の openDetailFromCand、70 の data-act の skill・uc5・info
+//  third（00）：setThird。05、35 の openDetailFromCand、70 の data-act の skill・uc5・info・rank
 //  CAMP（00）：setCampAll（食材活用にも渡す。05 の復元は uc5: false）。05、35 の candEvent、50 の campChanged、70 の data-act（camp、sim-reset、camp3）
 //  SNEAKY（00）：setSneaky。05、35 の candEvent、70 の data-act（sneaky、sim-reset）
 //  FAV（00）：setFav。05、35 の openDetailFromCand、70 の data-act（fav、sim-reset）。選抜はきのみを個数で出すので置かない
 //  SPD（00）：setSpd。05、35 の candEvent、70 の data-act（sim-reset）と change（data-spd）。4 つを一度に外すのは envReset（00。35 の openCand と戻す、70 の一覧から個体を開くときと戻す）
-//  BAND LVSEC DET（00）：setBand（35 の openDetailFromCand、70 の data-band）、setLvsec・setDet（70）
+//  BAND LVSEC DET（00）：setBand（05 の navApply、35 の openDetailFromCand、70 の data-band）、setLvsec・setDet（70）
 //  tickets napCandy cumul（00）：setTickets・setNapCandy（05、30 の growthSet）、setCumul（05、70 の data-act="cumul"）
 //  slide（00）：slideTo、stopSlide（05 の navApply が滑りを止める）
 //  candFam candTo candLens SKJ（35）：setCandOpen・setCandLens（05 の navApply）、setSKJ（70 の start）。ふだんは 35 の openCand・candEvent が書く
+//  anK（24）：setAnK（05 の navApply、70 の data-act="rank"）
 //  UC5 D5 DS5（50）：setUc5（70 の start、uc5DataLoad、uc5Pending）
 //  PENDING BULKS BASE_DB WB（70。const の Map と、起動で置く WB）：70 が書く。PENDING は 37 47 48 も足し引きする（Map の中身なので数えない）。REMOVED（48）、bu（47）は持ち主だけが書く
 // ブラウザのメニューと文字の選択を止める（テンプレートの src/lib/app-surface.js と src/ds.css。決まりは design-system.md の「ブラウザのメニューと文字の選択」）
@@ -96,7 +97,7 @@ const skLv = (lv) => lv == null ? "Lv 未登録" : `Lv${lv}`;
 // 稼働時間の書き方は「15.5h」（30 分刻みなので小数 1 桁。ちょうどの時間は「16h」）。アプリ全体でこの書き方
 const hm = (min) => `${(min / 60).toFixed(1)}h`; // 時間の長さはいつも小数 1 桁
 
-let third = "info"; // 3 枚目の掘り下げの種類：skill（確率分布）、uc5（食材活用）、info
+let third = "info"; // 3 枚目の掘り下げの種類：skill（確率分布）、rank（個体分析）、uc5（食材活用）、info
 let cumul = false; // 確率分布の見せ方：累積か、ちょうどその回数か // 3 枚目の面に出すもの：growth（育成計画）か skill（スキルの確率分布）
 let U, G, P, BX, data, IMG, SP_BY, rows = [], current = null, tickets = 0, napCandy = false; // napCandy：おひるね島でものひろいのアメを使うか // おひるねリラックスチケットの枚数（全個体で共通）
 const st = {}; // 個体ごとの条件：キャンチケ、日中と睡眠の稼働時間（分）、計算レベル（null は今の Lv）

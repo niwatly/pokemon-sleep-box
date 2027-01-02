@@ -1,7 +1,7 @@
 // ボックス 05-navstate.js：面と状態の保存と復元。
 // build（scripts/build.mjs）が src/box/app/*.js を名前の順につなぎ、src/box.html の 1 つの <script type="module"> の中身にする。
 //  保存するもの：何から開いたか（html[data-flow]）、いまの面の名前（html[data-pane]。番号ではなく名前。幅で 1〜3 枚並ぶので）、
-//   開いていた個体（current）とその個体の条件（cond。キャンチケ、稼働時間、計算レベル、銀種・金種）、3 枚目の種類（third）、
+//   開いていた個体（current）とその個体の条件（cond。キャンチケ、稼働時間、計算レベル、銀種・金種）、3 枚目の種類（third。個体分析はどの枠から来たか ank と、時間帯 band も）、
 //   育成計画と確率分布の切り替え（tickets、napCandy、cumul）、面ごとの縦スクロールの位置。
 //   一括登録の作業の途中の状態は戻さない
 //  保存先：sessionStorage（同じタブでの読み込み直し。09）と localStorage（閉じた後に開き直したとき。08）に同じものを書く。
@@ -35,7 +35,7 @@ function navSnap() {
   const scroll = {};
   for (const el of panes.children) if (el.id && el.scrollTop) scroll[el.id] = Math.round(el.scrollTop);
   return { v: NAV_V, at: new Date().toISOString(), flow: h.flow || "ind", pane: h.pane || "list", ind: current, cond: current != null && st[current] ? { ...st[current] } : null,
-    third, tickets, napCandy, cumul, camp: CAMP, sneaky: SNEAKY, fav: FAV, spd: SPD, scroll, fam: candFam, fto: candTo, cc: { ...candCond }, ck: candLens, cls: Math.round($("cand").querySelector(".clst")?.scrollTop ?? 0) };
+    third, ank: anK, band: BAND, tickets, napCandy, cumul, camp: CAMP, sneaky: SNEAKY, fav: FAV, spd: SPD, scroll, fam: candFam, fto: candTo, cc: { ...candCond }, ck: candLens, cls: Math.round($("cand").querySelector(".clst")?.scrollTop ?? 0) };
 }
 // すぐ書く（隠れるとき、閉じるとき）。戻し終えるまでは書かない（読み込んだ直後の一覧で、保存してあったものを上書きしないように）
 function navSaveNow() {
@@ -71,7 +71,7 @@ function navRestore() {
 }
 function navApply(s) {
   const h = document.documentElement.dataset;
-  if (["skill", "uc5", "info"].includes(s.third)) setThird(s.third);
+  if (["skill", "uc5", "info", "rank"].includes(s.third)) { setThird(s.third); if (s.third === "rank") { setAnK(s.ank); if (["aw", "sl", "day"].includes(s.band)) setBand(s.band); } }
   else if (s.third === "growth") { setThird("info"); if (s.pane === "growth") s.pane = "detail"; } // 前の版の保存：育成計画は おてつだいの面のレベリング
   if (Number.isFinite(s.tickets)) setTickets(s.tickets);
   // いいキャンプチケット。前の版の保存は、開いていた個体の条件（s.cond.camp）に持っていた

@@ -28,6 +28,8 @@
   /* 99.9 %ile の光と星（.kira）の起床中の色と、星に混ぜる白。ライトの --cat3 は文字のために暗く、光にすると濁るので、明るい金にする（文字には使わない） */
   --kira: #EBC21A;
   --kira-lift: 0%;
+  /* 個体分析で、数に入れている金のサブスキルボーナスの名前の文字。等級の金（--grade1）は地の色で薄いので、同じ色相で文字に使える濃さにする */
+  --gold-ink: #946200;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -43,6 +45,7 @@
     --cat3: #D8C53C;
     --kira: #D8C53C;
     --kira-lift: 22%;
+    --gold-ink: #F0C648;
   }
 }
 :root[data-theme="dark"] {
@@ -58,4 +61,5 @@
   --cat3: #D8C53C;
   --kira: #D8C53C;
   --kira-lift: 22%;
+  --gold-ink: #F0C648;
 }
