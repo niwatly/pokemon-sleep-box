@@ -30,7 +30,6 @@
 /* 厳選シミュレーション */
 .an-sim { min-width: 0; } .an-cl { display: block; margin: 10px 0 var(--space-1); font-size: var(--text-xs); line-height: 16px; color: var(--ink2); } .an-sim .sh { padding-bottom: 0; } .an-sim .sh + .an-cl { margin-top: var(--space-2); }
 .an .tchips { gap: 12px 6px; } .an .tchip { padding: 0 10px 0 8px; } .an .chc { padding: 0 11px; }
-.an .cchip { gap: 0; padding: 0 1px; } .an .cchip button { width: 17px; } .an .cchip .nm { gap: 3px; padding: 0; letter-spacing: -.06em; }
 /* 他のポケモンと比較：左の列（--rail）に顔、右に 50 %ile から 99.9 %ile の帯。--x：今の値の横の位置、--t：目盛り */
 .an-kin { min-width: 0; } .an-by { display: flex; margin: -4px 0 var(--space-1); } .an-by button { flex: 0 0 56px; } .an-by button:first-child { flex: 1 1 0; } .an-by img { display: block; width: 22px; height: 22px; margin: auto; object-fit: contain; }
 .an-ax { position: relative; height: 16px; margin-left: var(--rail); font-size: 11px; line-height: 16px; color: var(--ink2); white-space: nowrap; } .an-ax span { position: absolute; transform: translateX(-50%); } .an-ax em { position: absolute; right: calc(100% + 6px); width: 100px; }

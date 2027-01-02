@@ -166,7 +166,7 @@ function anKinHtml(t, s, c) {
   const ingImg = (k, px = "") => `<img src="${imgUrl(`ing/${k}.webp`)}" alt="${esc(U.INGREDIENT_JA[k] || k)}"${px}>`;
   const ings = [...new Set(t.ind.ingredients.filter((i) => i.key && t.ind.level >= i.slot_level).map((i) => i.key))];
   const opts = anK === "s" ? [] : anK === "b" ? [""] : ings;
-  const seg = opts.length ? `<div class="seg2 an-by"><button type="button" data-anby="e" class="${anBy === "e" ? "on" : ""}" aria-pressed="${anBy === "e"}">${anK === "b" ? "きのみ" : "食材"}エナジー</button>${opts.map((k) => { const on = anBy === "s" && anIng === k; return `<button type="button" data-anby="s" data-aning="${k}" class="${on ? "on" : ""}" aria-pressed="${on}" aria-label="${k ? `${esc(U.INGREDIENT_JA[k] || k)}の個数` : "同じきのみ"}">${k ? ingImg(k) : berryImg({ species_ja: t.ind.base.name_ja }, 22)}</button>`; }).join("")}</div>` : "";
+  const seg = opts.length ? `<div class="seg2 an-by"><button type="button" data-anby="e" class="${anBy === "e" ? "on" : ""}" aria-pressed="${anBy === "e"}">エナジー</button>${opts.map((k) => { const on = anBy === "s" && anIng === k; return `<button type="button" data-anby="s" data-aning="${k}" class="${on ? "on" : ""}" aria-pressed="${on}" aria-label="${k ? `${esc(U.INGREDIENT_JA[k] || k)}の個数` : "同じきのみ"}">${k ? ingImg(k) : berryImg({ species_ja: t.ind.base.name_ja }, 22)}</button>`; }).join("")}</div>` : "";
   const head = `<div class="sh"><h3>他のポケモンと比較</h3>${anK === "s" ? `<small>${esc(skillLabel(t.ind.main_skill.name))}</small>` : ""}</div>${seg}`;
   const K = anKin.get(anKinKey(t)), wrap = (x) => `<section class="an-kin">${head}<div class="ccard">${x}</div></section>`;
   if (!K) return wrap(loading());
