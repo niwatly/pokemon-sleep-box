@@ -240,12 +240,12 @@ html[data-dd] .tchip.sel select { pointer-events: none; }
 @media (hover: none) { .creset:active:not(:disabled) { background: var(--tint); } }
 /* 奥へ進む印。行の中の印にも、単独のボタンにも使う。押せないときは .drill.off */
 .drill { display: inline-flex; align-items: center; gap: 4px; color: var(--act); font: inherit; font-size: var(--text-m); font-weight: var(--weight-bold); white-space: nowrap; }
-.drill::after { content: "›"; font-size: 22px; line-height: 1; font-weight: var(--weight-regular); margin-top: -2px; }
+.drill::after { content: ""; flex: none; width: 7px; height: 11px; margin-top: 2px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 11'%3E%3Cpath d='M1.8 1.5l3.8 4-3.8 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 11'%3E%3Cpath d='M1.8 1.5l3.8 4-3.8 4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; } /* 「›」は絵で描く。文字の「›」は書体の中で低い所にあり、名前より下がって見える。margin-top は、行の箱の真ん中より少し下にある文字の真ん中に合わせる分 */
 button.drill { flex: none; min-height: var(--touch); min-width: var(--touch); padding: 0; border: 0; background: none; cursor: pointer; }
 button.drill:focus-visible { outline: 2px solid var(--act); outline-offset: 2px; border-radius: 6px; }
-.drill.off { color: var(--ink3); font-weight: var(--weight-medium); } .drill.off::after { content: ""; }
-/* 小さい形：28px の行の中や、一覧の行の補足の位置に置くとき。--text-s の太字と 18px の「›」。押せる大きさは --touch のまま（見えない範囲を上下に足す） */
-.drill.sm { position: relative; font-size: var(--text-s); } .drill.sm::after { font-size: 18px; margin-top: -1px; }
+.drill.off { color: var(--ink3); font-weight: var(--weight-medium); } .drill.off::after { display: none; }
+/* 小さい形：28px の行の中や、一覧の行の補足の位置に置くとき。--text-s の太字と 9px の「›」。押せる大きさは --touch のまま（見えない範囲を上下に足す） */
+.drill.sm { position: relative; font-size: var(--text-s); } .drill.sm::after { width: 5.5px; height: 9px; }
 button.drill.sm { min-height: 28px; } button.drill.sm::before { content: ""; position: absolute; inset: -8px 0; }
 /* loading：pane の中身の代わりに出す文。すぐ終わる計算では出さない（150ms 待ってから薄く出す） */
 .loading { margin: var(--space-6) 0; text-align: center; font-size: var(--text-s); color: var(--ink3); animation: fin var(--duration) ease-out 150ms both; }
