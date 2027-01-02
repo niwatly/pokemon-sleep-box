@@ -91,7 +91,7 @@ async function rankRun(id) {
     rankMemo.set(key, { err: String(e?.message || e) });
   } finally {
     if (gen === rankGen) rankBusyKey = null;
-    if (gen === rankGen && current === id) { patchResult(id); refreshPop("rank"); if (third === "rank") renderGrowth(); }
+    if (gen === rankGen && current === id) { patchResult(id); if (third === "rank") { renderGrowth(); refreshPop("an"); } }
     busyOff(tag);
   }
 }
