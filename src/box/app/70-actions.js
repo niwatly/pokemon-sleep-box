@@ -163,7 +163,7 @@ $("detail").addEventListener("click", (e) => {
   const b = e.target.closest("[data-clv]"); if (!b || b.disabled) return;
   const c = cond(current), t = b.dataset.clv ? +b.dataset.clv : null;
   try { if (t != null) loadInd(current, t); c.lv = t; } catch (err) { c.lv = null; }
-  renderDetail();
+  renderDetail(); if (third === "rank") renderGrowth();
   $("detail").querySelector(`[data-clv="${b.dataset.clv}"]`)?.focus({ preventScroll: true });
 });
 // 育成計画の目標は、おてつだいの計算レベル。道は見せるだけで押せない

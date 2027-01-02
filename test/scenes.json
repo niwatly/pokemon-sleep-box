@@ -8435,5 +8435,50 @@
    }
   ],
   "shot": false
+ },
+ {
+  "id": "S219",
+  "title": "広い画面で個体分析を横に並べたまま計算レベルを 70 にし、今の Lv に戻す：個体分析も Lv70 の数になり、戻すと今の Lv の数に戻る",
+  "user": {
+   "id": "u_owner",
+   "isOwner": true,
+   "canEdit": true,
+   "canWrite": true
+  },
+  "db": null,
+  "sample": null,
+  "actions": [
+   {
+    "click": ".tile[data-id=\"p053\"]"
+   },
+   {
+    "click": "#detail [data-det=\"i\"]"
+   },
+   {
+    "click": "#detail [data-act=\"rank\"]"
+   },
+   {
+    "check": "document.querySelector('#growth .an-now').textContent.includes('8,778')"
+   },
+   {
+    "click": "#detail [data-clv=\"70\"]"
+   },
+   {
+    "check": "!document.querySelector('#growth .an-now').textContent.includes('8,778')"
+   },
+   {
+    "click": "#detail [data-clv=\"\"]"
+   },
+   {
+    "check": "document.querySelector('#growth .an-now').textContent.includes('8,778')"
+   }
+  ],
+  "shot": false,
+  "sizes": [
+   {
+    "width": 1280,
+    "height": 800
+   }
+  ]
  }
 ]

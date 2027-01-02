@@ -127,6 +127,7 @@ const anKinKey = (t) => `${t.key}|${BAND}|${anK}|${anBy}|${anIng}`;
 const anSeen = () => document.documentElement.dataset.pane === "growth" || matchMedia("(min-width: 720px)").matches; // 隠れている間は計算しない（おてつだいで条件を替え続けるとき）
 const anPump = (n) => n.startsWith("パンプジン"); // 大きさ 4 種は、値の一番高い 1 つにまとめる
 async function anKinRun(t) {
+  if (t.key !== rankKey(t.id)) return; // 条件を替えた直後の、前の条件の表。順位の計算が済むと描き直して、また呼ばれる
   const key = anKinKey(t);
   if (anKin.has(key) || anBusy === key || !anSeen()) return;
   const gen = ++anGen, tag = busyTake("an"); anBusy = key;
