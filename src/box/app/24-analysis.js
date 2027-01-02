@@ -85,11 +85,12 @@ function anMast(t, s, c) {
   const add = (n, e1) => { if (e > 0 && e1 / e - 1 > 0.005) L.push([n, Y(e), Y(e1)]); e = e1; };
   for (const n of s.subs.filter(Boolean)) { cur = [...cur, n]; add(anShort(n), anVal(t, cur, up ? AN_NEUTRAL : s.nat)); }
   if (up) add(s.nat, anVal(t, cur, s.nat));
-  const high = y > 88; // 上の端に近いときは、今の値の文字を丸の下へ
-  let p = y * AN_H / 100 + (y > 95 ? -51 : high ? -34 : 2);
+  // 今の値の文字（高さ 40px）は丸の上に置き、上の端の「99.9 %ile」に当たる高さからは丸の下へ、さらに上では「99.9 %ile」を消して「?」の下へ
+  const high = y > 85, end = y > 92;
+  let p = y * AN_H / 100 + (end ? -51 : high ? -34 : 2);
   const seg = L.reverse().map(([n, a, b]) => { const q = Math.min((a + Math.min(100, b)) / 2 * AN_H / 100, p - 9); p = q - 8; return `<i class="an-cut" style="bottom:${a.toFixed(2)}%"></i><span class="an-nm" style="bottom:${q.toFixed(1)}px">${n}</span>`; }).join("");
   const z = Math.max(16, 9 - p), p2 = calcP(rowP(current)), name = anW();
-  return `<div class="an-tw${high ? " high" : ""}${y > 95 ? " end" : ""}${pct >= 99.9 ? " full" : ""}" style="--y:${y.toFixed(2)}%">
+  return `<div class="an-tw${high ? " high" : ""}${end ? " end" : ""}${pct >= 99.9 ? " full" : ""}" style="--y:${y.toFixed(2)}%">
     <div class="an-bell"><span>99.9 %ile</span><button class="qb" type="button" data-pre="an" aria-haspopup="dialog" aria-expanded="false" aria-label="数の見かた"></button></div>
     <div class="an-mast"><i class="an-fill"></i><i class="an-ring"></i>${seg}<span class="an-nm an-zero" style="--d:${z.toFixed(1)}px">無補正</span>${anDirty(s) ? `<i class="an-was" style="bottom:${Y(anVal(t, s.own, s.nat0)).toFixed(2)}%"></i>` : ""}<img class="an-puck" src="${pkImg(p2)}" alt=""><span class="an-now" role="img" aria-label="同じ種族の中で ${pct.toFixed(1)} パーセンタイル、${name} ${anFmt(c.e)}"><b>${pct.toFixed(1)}</b><small>%ile</small><span>${anFmt(c.e)}</span></span></div></div>`;
 }
