@@ -17,9 +17,8 @@ function growthEvo(p) {
   if (!r.finals.length) return { opts: null, def: p.species_ja, text: r.known ? `${p.species_ja}（最終進化）` : `${p.species_ja}（進化しない）`, val: p.species_ja };
   return { opts: [[p.species_ja, "なし"], ...r.finals.map((x) => [x, x]), ...r.mids.map((x) => [x, x])], def: r.finals.length === 1 ? r.finals[0] : p.species_ja };
 }
-// おてつだいの「?」は 2 つ。
+// おてつだいの「?」は 1 つ（%ile の意味と比べる相手は、個体分析の「?」に書く。24-analysis.js の anPre）。
 //  計算の前提（detailPre）：いつも出る行に、開いている枠の値に効いている行を足した箇条。値に効かないこと（スキルの 1 回の効果量など）は書かない
-//  順位について（rankPre）：%ile の意味と今の枠の順位、輪の色の帯、比べる相手
 const ingFactor = (ctx) => U.SKILL_ING_FACTOR[ctx.skillName] ?? 1; // 1 回の量に掛けた期待値の係数（表は calc/js/uc1.js の SKILL_ING_FACTOR）
 function detailPre(id) {
   // 確率分布と比較の面に共通の前提は、ここ（おてつだい）に書く。真っ白ミントなど、画面の chip に出ている条件は書かない
@@ -66,13 +65,4 @@ function skillPre(id, k, ctx, lb) {
     if (D5.skillKind(en) === "boost") out.push("同じタイプのポケモンがチームに 3 体いる場合の値");
   }
   return out;
-}
-// 順位について。順位が出るまで（計算の間）は、順位の数と帯の印を出さない
-//  「理想個体から数えて」：順位は枠の値の大きい方から数えた位置（calc/js/rating.js の topPercent）なので、先頭はその枠の値が一番高い個体
-function rankPre(id) {
-  const t = rankTop(id, DET), pct = t == null ? null : rankPct(t), [gold, silver, white] = [1, 2, 3].map((k) => Math.round(RK.TIER_WEIGHT[k] * 100));
-  const pos = pct == null ? "" : `<b>理想個体から数えて、1,000 体中 ${Math.max(1, Math.round((100 - pct) * 10)).toLocaleString("ja-JP")} 番目</b>`;
-  const vs = ["Lv とスキル Lv は同じ", `せいかくとサブスキルはランダム（サブスキルの出現率：金 ${gold}%、銀 ${silver}%、白 ${white}%）`];
-  if (RANK_GOLD[DET] && RK.leadingGold(rowP(id).subskills)) vs.push("銅メダルの効果（1 枠目が金スキル確定）を適用");
-  return { title: "順位について", html: `<p>%ile（パーセンタイル）は、同じ種族、同じ食材配列の中での順位。${pos}</p>${rankBands(pct)}<b>比較対象</b><ul>${vs.map((x) => `<li>${x}</li>`).join("")}</ul>` };
 }

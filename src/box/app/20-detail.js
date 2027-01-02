@@ -96,20 +96,19 @@ function detBandPct(id) {
   const pa = bandPct(col, H);
   return { aw: pa, sl: 100 - pa };
 }
-// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○体に 1 体」（比べる相手は「?」の前提に書く）
+// 開いた枠の評価の 1 行（円グラフの上）：小さな順位の輪、%ile、「○体に 1 体」（比べる相手は個体分析の「?」に書く）
 function yRate(id, k) {
   const t = rankTop(id, k);
   if (t == null) return "";
   const pct = rankPct(t), odds = pct < 50 ? "下位 50%" : `${Math.round(100 / Math.max(t, 0.01)).toLocaleString("ja-JP")} 体に 1 体`;
   return `<span class="yrp">${rankText(pct)}</span><span class="yro">${odds}</span>`;
 }
-// 評価の 1 行の文字の末尾に付ける › と「?」。枠のボタンの中にはボタンを置けないので、見えない同じ文字を枠の外に重ねて末尾の位置を決める。
+// 評価の 1 行の文字の末尾に付ける ›。枠のボタンの中にはボタンを置けないので、見えない同じ文字を枠の外に重ねて末尾の位置を決める。
 //  文字と › は個体分析（24-analysis.js）への入口で、順位が出ているときだけ置く
-const rankQ = (id, k) => { const r = yRate(id, k); return `<div class="yrq">${r ? `<button class="drill sm" type="button" data-act="rank" aria-label="個体分析"><span class="yrate" aria-hidden="true">${r}</span></button>` : ""}<button class="qb" type="button" data-pre="rank" aria-haspopup="dialog" aria-expanded="false" aria-label="順位について"></button></div>`; };
+const rankQ = (id, k) => { const r = yRate(id, k); return r ? `<div class="yrq"><button class="drill sm" type="button" data-act="rank" aria-label="個体分析"><span class="yrate" aria-hidden="true">${r}</span></button></div>` : ""; };
 function resultCells(id) {
   const { H, cols, ind, ctx, kinds } = yieldCols(id), h = H[BAND];
-  // 「?」の中身（25-premise.js）。計算の前提は時間帯の切り替えの右、順位についてはこの枠の並びの中の、開いた枠の %ile の行の文字の末尾に置く
-  PRE.detail = () => detailPre(id); PRE.rank = () => rankPre(id);
+  PRE.detail = () => detailPre(id); // 時間帯の切り替えの右の「?」の中身（25-premise.js）
   const n = cols.length, open = cols.findIndex((o) => o.k === DET);
   const cell = (o, i) => {
     // 丸と輪の箱（.yring）の中に円グラフ（.ypw）も置き、開くと箱が大きくなって円グラフに替わる（動きは yvalsAnim）
